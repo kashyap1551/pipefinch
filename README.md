@@ -2,7 +2,7 @@
 
 A B2B sales workspace, in progress: describe your business, confirm an ideal-customer profile, search a lead database, see ranked leads with a checkable reason, and export a first email draft per lead. Emails are never sent automatically.
 
-**State today:** the foundation only. The page shows invented demo data; no lead database or AI is called. Start with [docs/HANDOFF.md](docs/HANDOFF.md).
+**State today:** the home page ranks invented leads; `/profile` turns a short business description into a customer profile you confirm, then ranks the same invented leads against it. AI and live data are off unless switched on; no lead database or AI has ever been called. Start with [docs/HANDOFF.md](docs/HANDOFF.md).
 
 ## Run it
 
@@ -11,6 +11,7 @@ npm install
 npm run dev        # http://localhost:3000
 npm run verify     # type check, lint, tests, build
 npm run e2e:install && npm run e2e   # browser smoke test
+npm run eval:icp -- --dry            # scores saved, invented AI answers; no call
 ```
 
 Live data and AI are off by default. Variable names are listed in `.env.example`.

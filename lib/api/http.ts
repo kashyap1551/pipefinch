@@ -5,7 +5,7 @@ import { sharedUsageStore } from "../limits/memoryStore";
 import { sendProviderRequest } from "../net/send";
 import type { SearchDeps } from "../search/service";
 
-// What the two API routes share. This is where the server's environment is read; the services get it handed in.
+// What the API routes share. This is where the server's environment is read; the services get it handed in.
 // Nothing here or in the routes writes a log: requests carry keys, an access code and people's names.
 
 export const ACCESS_HEADER = "x-pipefinch-access-code";
@@ -31,6 +31,7 @@ const STATUS_BY_KIND: Record<string, number> = {
   legal_block: 451,
   not_set_up: 503,
   data_off: 503,
+  ai_off: 503,
   pending: 503,
   try_later: 503,
 };

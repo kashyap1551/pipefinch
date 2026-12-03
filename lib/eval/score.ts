@@ -1,0 +1,35 @@
+import type { Proposal, ProposalField } from "../icp/proposal";
+import type { AnswerKey } from "./keys";
+
+// The six rules of docs/quality/TEST-BUSINESSES.md, "How a proposed profile is scored against a key", taken as written.
+// Scored on the checked profile (what the user would see); the quote rule on what the checks had to empty.
+
+export const RULES = ["industries", "sizes", "countries", "roles", "levels", "quotes"] as const;
+export type Rule = (typeof RULES)[number];
+
+export type Score = { matches: boolean; rules: Record<Rule, boolean> };
+
+const some = <T>(proposed: T[], wanted: T[]) => proposed.some((v) => wanted.includes(v));
+const every = <T>(proposed: T[], wanted: T[]) => proposed.every((v) => wanted.includes(v));
+
+export function scoreProposal(proposal: Proposal, unsupported: readonly ProposalField[], key: AnswerKey): Score {
+  const industries = proposal.industries.values;
+  const sizes = proposal.sizeBands.values;
+  const countries = proposal.hqCountries.values;
+  const buyers = proposal.buyers.values;
+  const rules: Record<Rule, boolean> = {
+    industries: key.mustExclude ? every(key.mustExclude, proposal.exclusions.values) : some(industries, key.industries.core) && !some(industries, key.industries.mustNot),
+    sizes: some(sizes, key.sizeBands.core) && !some(sizes, key.sizeBands.mustNot),
+    countries: every(key.hqCountries.core, countries) && every(countries, [...key.hqCountries.core, ...key.hqCountries.acceptable]),
+    roles: some(
+      buyers.map((b) => b.role),
+      key.roles.core,
+    ),
+    levels: every(
+      buyers.flatMap((b) => b.levels),
+      [...key.levels.core, ...key.levels.acceptable],
+    ),
+    quotes: unsupported.length === 0,
+  };
+  return { rules, matches: RULES.every((rule) => rules[rule]) };
+}

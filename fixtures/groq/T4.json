@@ -1,0 +1,23 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"industries\": {\"values\": [], \"evidence\": \"mid-sized companies of any industry\"}, \"industries_note\": \"any industry\", \"sizeBands\": {\"values\": [\"51-200\", \"201-500\", \"501-1000\"], \"evidence\": \"mid-sized companies\"}, \"hqCountries\": {\"values\": [\"germany\", \"sweden\", \"norway\", \"denmark\", \"finland\"], \"evidence\": \"in Germany, Sweden, Norway, Denmark and Finland\"}, \"buyers\": {\"values\": [{\"role\": \"human_resources\", \"levels\": [\"director\"]}, {\"role\": \"finance\", \"levels\": [\"director\"]}], \"evidence\": \"HR directors and finance heads\"}, \"exclusions\": {\"values\": [\"staffing and recruiting\", \"human resources\", \"outsourcing/offshoring\"], \"evidence\": \"never to staffing agencies or other HR firms\"}, \"notes\": \"\"}"
+    }
+  ],
+  "finishReason": {
+    "unified": "stop",
+    "raw": "stop"
+  },
+  "usage": {
+    "inputTokens": {
+      "total": 100,
+      "noCache": 100
+    },
+    "outputTokens": {
+      "total": 50,
+      "text": 50
+    }
+  },
+  "warnings": []
+}

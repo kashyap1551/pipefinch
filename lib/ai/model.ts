@@ -1,0 +1,25 @@
+import { createGroq } from "@ai-sdk/groq";
+
+// The only file that knows which AI provider we use. Pattern copied from Career Co-pilot.
+
+/** Used when GROQ_MODEL is not set. */
+export const DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b";
+
+export class MissingSettingError extends Error {
+  constructor(name: string) {
+    super(`${name} is not set`);
+    this.name = "MissingSettingError";
+  }
+}
+
+type Env = Record<string, string | undefined>;
+
+export const modelName = (env: Env = process.env) => env.GROQ_MODEL?.trim() || DEFAULT_GROQ_MODEL;
+
+// Settings are read when this is called, not when the file loads, so a missing variable can never break `npm run build`.
+// Errors name the variable but never print its value.
+export function getModel(env: Env = process.env) {
+  const apiKey = env.GROQ_API_KEY?.trim();
+  if (!apiKey) throw new MissingSettingError("GROQ_API_KEY");
+  return createGroq({ apiKey })(modelName(env));
+}

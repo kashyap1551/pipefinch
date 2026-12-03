@@ -56,7 +56,8 @@ export function buildPdlSearchQuery(icp: Icp): PdlQuery {
   const must: Clause[] = [
     // The company's headquarters, never `location_country` (where the person lives).
     { terms: { job_company_location_country: hqCountries } },
-    { terms: { job_company_industry: industries } },
+    // No industries means "any industry": then there is no industry filter, only the exclusions below.
+    ...(industries.length ? [{ terms: { job_company_industry: industries } }] : []),
     { terms: { job_company_size: sizeBands } },
     { bool: { should: anyBuyer } },
   ];

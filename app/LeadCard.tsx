@@ -51,6 +51,7 @@ export function LeadCard({ ranked: { lead, fit, reasons } }: { ranked: RankedLea
             {" — "}
             <Field path={reason.fieldPath} value={reason.value} />
             {reason.inferred && <span className="italic"> ({UI.fromJobTitle})</span>}
+            {reason.anyIndustry && <span className="italic"> ({UI.anyIndustryAccepted})</span>}
           </li>
         ))}
       </ul>

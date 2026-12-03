@@ -69,6 +69,35 @@ Made by the builder without the owner; each is open to change.
 
 - 2026-12-03 — Reviewer: an imported lead with only a full name is split into first and last name only when it is exactly two words; otherwise no lookup is offered and the page says why (lib/email/lookup.ts). Builder: a "word" is letters with hyphens or apostrophes; a form of address (Dr, Prof, Mr, Mrs, Ms, Herr, Frau) does not count; half a name is not completed; only imported (csv) records are split; the record itself is not changed. A lead without a company web address gets its own sentence. No lookup button exists yet, so today the sentence appears on a lead card only.
 
+## Customer-profile builder (PF-3)
+
+- 2026-12-03 — Packages added, as the round lists: `ai` 7.0.188 and `@ai-sdk/groq` 4.0.90 (same major versions as Career Co-pilot).
+- 2026-12-03 — Builder: `GROQ_MODEL` is optional; unset means `openai/gpt-oss-20b`. Settings in one object (lib/ai/settings.ts): temperature 0, seed 20261203, reasoning effort medium, strict structured output; one answer may take 30 seconds, the SDK's two retries included.
+- 2026-12-03 — Reviewer: a profile may say "any industry" with no industries (`industriesNote`). Industry is then met for every lead that is not excluded. Builder: that includes a lead whose record states no industry (an exception to "no evidence never counts as met", marked "any industry accepted" on the reason and in the export); the search then sends no industry filter, only the exclusions; naming industries and "any industry" at once is refused. This replaces the PF-1 line "A confirmed ICP needs at least one industry".
+- 2026-12-03 — Builder: in the AI's answer format the note is spelled `industries_note`, as in the unchanged instruction text; in our code it is `industriesNote`. If an answer names industries and also says any industry, the named ones win (the narrower search).
+- 2026-12-03 — Builder: limits (3 industries, 3 buyer roles) and duplicates are handled by our code, not written into the answer format: the Groq pages read do not say whether strict mode accepts length limits. A role named twice becomes one buyer with both sets of levels.
+- 2026-12-03 — Builder: a quote must be an exact piece of the description (capitals and white space ignored), else the field is emptied to "not enough information". A field with a quote but no value is shown the same way.
+- 2026-12-03 — Builder: the AI proposes exclusions as industries only (the one exclusion that has a list of allowed values). The profile page offers no company-domain or title-word exclusions yet.
+- 2026-12-03 — Builder: choosing an example shows its fixed, hand-written profile at once, with AI on or off, and says no AI was used. The button always asks the server; with AI off the server answers "AI is switched off" and the page offers the examples.
+- 2026-12-03 — Builder: scoring follows the six written rules literally. Rule 6 counts as failed when our checks had to empty a field for lack of a quote. Open for the owner before the first measured run: see docs/rounds/PF-3-REPORT.md.
+- 2026-12-03 — Builder: `npm run eval:icp` without `--dry` needs `ICP_EVAL_GO=yes` in the shell (read before any settings file) and `AI_ENABLED=true`; with both it loads the owner's local settings file and waits a minute between two calls. No real run has been made.
+- 2026-12-03 — Not decided: the AI route has no access code and no daily limit of its own. `AI_ENABLED` must stay off on the public deployment until that is settled.
+
+## Groq and AI SDK: facts and sources
+
+Read on 2026-12-03. No Groq call was made. The long structured-outputs page was only partly returned word for word by the reading tool.
+
+| Taken | Source |
+| - | - |
+| `openai/gpt-oss-20b` supports Structured Outputs with `strict: true`; strict mode needs every field `required` and `additionalProperties: false`; no streaming or tool use with it | https://console.groq.com/docs/structured-outputs |
+| Model id `openai/gpt-oss-20b`; context window 131,072 | https://console.groq.com/docs/model/openai/gpt-oss-20b |
+| `reasoning_effort` low, medium, high for gpt-oss (default medium); temperature 0 to 2; `seed` is best effort, not guaranteed | https://console.groq.com/docs/api-reference, https://console.groq.com/docs/reasoning |
+| Errors 400, 413, 429, 498, 500, 502, 503 | https://console.groq.com/docs/errors |
+| For `openai/gpt-oss-20b`: 30 requests and 8,000 tokens a minute, 1,000 requests and 200,000 tokens a day. **The page did not show clearly that these are the free plan's numbers** | https://console.groq.com/docs/rate-limits |
+| `createGroq`, key sent in the `Authorization` header, provider options `reasoningEffort`, `structuredOutputs`, `strictJsonSchema` | bundled with the installed package: node_modules/@ai-sdk/groq/docs/09-groq.mdx |
+| `generateText` with `instructions`, `Output.object`, `timeout`; `MockLanguageModelV4` from `ai/test` | bundled with the installed package: node_modules/ai/docs (testing, structured data, generate-text reference) |
+| `outputFileTracingIncludes`, so the instruction file ships with the profile route | bundled with Next.js: node_modules/next/dist/docs/app/api-reference/config/next-config-js/output.md |
+
 ## People Data Labs: facts and sources
 
 | Taken | Source |
@@ -129,6 +158,8 @@ Not settled by the pages: which header spellings Pipedrive maps by itself (inclu
 - 2026-12-03 — Pipedrive's `Person - Job title` and `Person - LinkedIn URL` stay; the owner needs custom person fields for them.
 
 ## Unclear in the docs (to settle on the first approved live call)
+
+- Groq does not say how many allowed values or how large an answer format strict mode accepts. Ours carries 586 allowed values; one request is about 13,000 characters.
 
 - PDL says Search returns 200 for any valid request, even with no records (reference page), and also that 404 means no records (errors page). Pipefinch handles both.
 - PDL does not say in one place which field bundle the free plan gets; the fields page only says contact fields appear as true/false.

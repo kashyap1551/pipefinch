@@ -1,9 +1,10 @@
+import Link from "next/link";
 import { readSwitches } from "@/lib/config/switches";
 import { DEMO_ICP } from "@/lib/demo/icp";
 import { countryName, sizeName } from "@/lib/leads/display";
 import { loadLeads } from "@/lib/leads/source";
 import { rankLeads } from "@/lib/ranking/rank";
-import { Field, LeadCard } from "./LeadCard";
+import { RankedList } from "./RankedList";
 import { UI } from "./wording";
 
 const PROFILE: [string, string][] = [
@@ -23,6 +24,11 @@ export default async function Home() {
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <h1 className="text-3xl font-bold">{UI.title}</h1>
       <p className="mt-3 border-l-4 border-orange bg-white px-4 py-3">{UI.notice}</p>
+      <p className="mt-3">
+        <Link href="/profile" className="font-semibold text-teal underline">
+          {UI.builderLink}
+        </Link>
+      </p>
 
       <section aria-labelledby="profile-heading" className="mt-6">
         <h2 id="profile-heading" className="text-lg font-semibold text-teal">
@@ -51,31 +57,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="leads-heading" className="mt-6">
-        <h2 id="leads-heading" className="text-lg font-semibold text-teal">
-          {UI.listName}
-        </h2>
-        <ol aria-labelledby="leads-heading" className="mt-2 flex flex-col gap-3">
-          {ranked.map((r) => (
-            <LeadCard key={`${r.lead.person.fullName}|${r.lead.company.name}`} ranked={r} />
-          ))}
-        </ol>
-      </section>
-
-      <section aria-labelledby="excluded-heading" className="mt-6">
-        <h2 id="excluded-heading" className="text-lg font-semibold text-teal">
-          {UI.excludedHeading}
-        </h2>
-        <ul aria-labelledby="excluded-heading" className="mt-2 bg-white px-4 py-3 text-sm">
-          {excluded.map((e) => (
-            <li key={`${e.lead.person.fullName}|${e.lead.company.name}`} className="py-0.5">
-              <span className="font-medium">{e.lead.person.fullName}</span>
-              {" — "}
-              <Field path={e.field} value={e.value} />
-            </li>
-          ))}
-        </ul>
-      </section>
+      <RankedList ranked={ranked} excluded={excluded} listName={UI.listName} excludedName={UI.excludedHeading} />
     </main>
   );
 }

@@ -1,0 +1,195 @@
+import { readFileSync } from "node:fs";
+import { MockLanguageModelV4 } from "ai/test";
+import { describe, expect, it, vi } from "vitest";
+import { EXAMPLES } from "@/lib/demo/examples";
+import { ANSWER_KEYS } from "@/lib/eval/keys";
+import { runEval } from "@/lib/eval/run";
+import { scoreProposal } from "@/lib/eval/score";
+import { checkProposal, type Proposal } from "@/lib/icp/proposal";
+import { icpRequestHash } from "@/lib/icp/requestHash";
+import { COUNTRIES, INDUSTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS } from "@/lib/leads/vocab";
+import { fixture } from "./helpers";
+
+const doc = readFileSync("docs/quality/TEST-BUSINESSES.md", "utf8");
+
+/** The cells of one table row of one business, as the document has them: field, core, acceptable, must not. */
+function row(id: string, field: string): string[] {
+  const section = doc.split(`## ${id} — `)[1].split("\n---")[0];
+  const line = section.split("\n").find((l) => l.startsWith(`| ${field} |`))!;
+  return line.split("|").slice(1, -1).map((cell) => cell.trim());
+}
+
+const listed = (cell: string, allowed: readonly string[]) => cell.split(", ").filter((v) => allowed.includes(v));
+
+describe("the answer keys are the document's", () => {
+  const tables = [
+    ["industries", "Industries", INDUSTRIES],
+    ["sizeBands", "Size bands", SIZE_BANDS],
+    ["hqCountries", "HQ countries", COUNTRIES],
+    ["roles", "Buyer roles", JOB_ROLES],
+    ["levels", "Levels", JOB_LEVELS],
+  ] as const;
+
+  it.each(["T1", "T2", "T3", "T5"])("%s: core and acceptable values", (id) => {
+    for (const [name, label, allowed] of tables) {
+      const [, core, acceptable] = row(id, label);
+      expect(ANSWER_KEYS[id][name].core, `${id} ${label} core`).toEqual(listed(core, allowed));
+      expect(ANSWER_KEYS[id][name].acceptable, `${id} ${label} acceptable`).toEqual(listed(acceptable, allowed));
+    }
+  });
+
+  it.each(["T2", "T3", "T5"])("%s: values that must not appear", (id) => {
+    for (const [name, label, allowed] of tables.filter(([n]) => n === "industries" || n === "sizeBands")) {
+      expect(ANSWER_KEYS[id][name].mustNot, `${id} ${label}`).toEqual(listed(row(id, label)[3], allowed));
+    }
+  });
+
+  it("T1: the must-not values written as a sentence", () => {
+    expect(ANSWER_KEYS.T1.industries.mustNot).toEqual(["computer software"]);
+    expect(ANSWER_KEYS.T1.sizeBands.mustNot).toEqual(["1001-5000", "5001-10000", "10001+"]); // "1001-5000 and larger"
+  });
+
+  it("T4: the exclusions that are required, and its other values", () => {
+    expect(ANSWER_KEYS.T4.mustExclude).toEqual(["staffing and recruiting", "human resources", "outsourcing/offshoring"]);
+    expect(row("T4", "Industries")[3]).toContain("staffing and recruiting, human resources, outsourcing/offshoring must be EXCLUDED");
+    for (const [name, label, allowed] of tables.filter(([n]) => n !== "industries")) {
+      const [, core, acceptable] = row("T4", label);
+      expect(ANSWER_KEYS.T4[name].core, label).toEqual(listed(core, allowed));
+      expect(ANSWER_KEYS.T4[name].acceptable, label).toEqual(listed(acceptable, allowed));
+    }
+  });
+});
+
+const field = <T,>(values: T[]) => ({ values, evidence: "quoted" });
+
+/** A profile that matches T3, to be spoiled one rule at a time. */
+const good: Proposal = {
+  industries: field(["automotive"]),
+  sizeBands: field(["501-1000"]),
+  hqCountries: field(["germany", "france", "italy", "spain"]),
+  buyers: field([{ role: "operations", levels: ["director"] }]),
+  exclusions: field([]),
+  notes: "",
+};
+
+const failed = (change: Partial<Proposal>, id = "T3", unsupported: never[] | ["industries"] = []) =>
+  Object.entries(scoreProposal({ ...good, ...change }, unsupported, ANSWER_KEYS[id]).rules)
+    .filter(([, ok]) => !ok)
+    .map(([rule]) => rule);
+
+describe("scoring a proposal against a key", () => {
+  it("matches when every rule holds", () => {
+    expect(scoreProposal(good, [], ANSWER_KEYS.T3)).toEqual({ matches: true, rules: { industries: true, sizes: true, countries: true, roles: true, levels: true, quotes: true } });
+  });
+
+  it.each<[string, Partial<Proposal>, string]>([
+    ["no core industry", { industries: field(["machinery"]) }, "industries"],
+    ["a forbidden industry", { industries: field(["automotive", "retail"]) }, "industries"],
+    ["'any industry' where industries are expected", { industries: field([]), industriesNote: "any industry" }, "industries"],
+    ["no core size", { sizeBands: field(["201-500"]) }, "sizes"],
+    ["a forbidden size", { sizeBands: field(["501-1000", "11-50"]) }, "sizes"],
+    ["a missing core country", { hqCountries: field(["germany", "france", "italy"]) }, "countries"],
+    ["an extra country that is not acceptable", { hqCountries: field(["germany", "france", "italy", "spain", "poland"]) }, "countries"],
+    ["no core role", { buyers: field([{ role: "manufacturing", levels: [] }]) }, "roles"],
+    ["a level that is not acceptable", { buyers: field([{ role: "operations", levels: ["director", "entry"] }]) }, "levels"],
+  ])("fails on %s", (_, change, rule) => {
+    expect(failed(change)).toEqual([rule]);
+  });
+
+  it("allows an acceptable extra country", () => {
+    expect(failed({ hqCountries: field(["germany", "france", "italy", "spain", "czechia"]) })).toEqual([]);
+  });
+
+  it("fails on a value that was not supported by a quote", () => {
+    expect(failed({}, "T3", ["industries"])).toEqual(["quotes"]);
+  });
+
+  it("T4: asks for the three exclusions instead of an industry", () => {
+    const t4 = EXAMPLES[3].proposal;
+    expect(scoreProposal(t4, [], ANSWER_KEYS.T4).matches).toBe(true);
+    expect(scoreProposal({ ...t4, exclusions: field(["staffing and recruiting", "human resources"]) }, [], ANSWER_KEYS.T4).rules.industries).toBe(false);
+  });
+
+  it("matches every fixed example profile against its own key", () => {
+    for (const example of EXAMPLES) expect(scoreProposal(example.proposal, [], ANSWER_KEYS[example.id]).matches, example.id).toBe(true);
+  });
+
+  it("does not match the answer with a made-up quote", () => {
+    const answer = JSON.parse((fixture("groq/bad-quote.json") as { content: { text: string }[] }).content[0].text);
+    const { proposal, unsupported } = checkProposal(answer, EXAMPLES[1].description);
+    expect(scoreProposal(proposal, unsupported, ANSWER_KEYS.T2)).toMatchObject({ matches: false, rules: { industries: false, quotes: false, countries: true } });
+  });
+});
+
+describe("the eval command", () => {
+  const collect = () => {
+    const lines: string[] = [];
+    return { lines, log: (line: string) => void lines.push(line), text: () => lines.join("\n") };
+  };
+
+  it("--dry scores the saved answers without any call", async () => {
+    const out = collect();
+    const pause = vi.fn();
+    await expect(runEval(["--dry"], {}, { log: out.log, pause })).resolves.toBe(0); // the network guard fails this test if anything is sent
+    expect(pause).not.toHaveBeenCalled();
+    expect(out.text()).toContain("Saved answers only");
+    for (const example of EXAMPLES) expect(out.text()).toMatch(new RegExp(`\\| ${example.id} .*\\| yes \\|$`, "m"));
+    expect(out.text()).toContain("5 of 5 match (target: 4 of 5)");
+  });
+
+  it.each([{}, { ICP_EVAL_GO: "YES" }, { ICP_EVAL_GO: "true" }, { AI_ENABLED: "true", GROQ_API_KEY: "invented-not-a-key" }])("without ICP_EVAL_GO=yes (%o) calls nothing", async (env) => {
+    const out = collect();
+    const model = vi.fn();
+    await expect(runEval([], env, { log: out.log, model })).resolves.toBe(1);
+    expect(model).not.toHaveBeenCalled();
+    expect(out.lines[0]).toMatch(/^Request hash: [0-9a-f]{10}/);
+    expect(out.text()).toContain("ICP_EVAL_GO=yes");
+  });
+
+  it("with the go but AI switched off calls nothing", async () => {
+    const out = collect();
+    const model = vi.fn();
+    await expect(runEval([], { ICP_EVAL_GO: "yes" }, { log: out.log, model })).resolves.toBe(1);
+    expect(model).not.toHaveBeenCalled();
+    expect(out.text()).toContain("AI_ENABLED");
+  });
+
+  it("with the go prints the request hash before the first call", async () => {
+    const events: string[] = [];
+    let asked = 0;
+    const model = () => {
+      const name = EXAMPLES[asked++].id;
+      return new MockLanguageModelV4({
+        doGenerate: async () => {
+          events.push(`call ${name}`);
+          return fixture(`groq/${name}.json`) as never;
+        },
+      });
+    };
+    const pause = async (ms: number) => void events.push(`wait ${ms}`);
+    await expect(runEval([], { ICP_EVAL_GO: "yes", AI_ENABLED: "true" }, { log: (line) => void events.push(line), model, pause })).resolves.toBe(0);
+    expect(events[0]).toMatch(/^Request hash: [0-9a-f]{10}/);
+    // A minute between two calls, because of the tokens-per-minute limit; none before the first or after the last.
+    expect(events.filter((e) => /^(call|wait) /.test(e))).toEqual(["call T1", "wait 60000", "call T2", "wait 60000", "call T3", "wait 60000", "call T4", "wait 60000", "call T5"]);
+    expect(events.join("\n")).toContain("5 of 5 match");
+  });
+
+  it("counts a failed call as no match and carries on", async () => {
+    const out = collect();
+    const model = () =>
+      new MockLanguageModelV4({
+        doGenerate: async () => fixture("groq/bad-answer.json") as never,
+      });
+    await runEval([], { ICP_EVAL_GO: "yes", AI_ENABLED: "true" }, { log: out.log, model, pause: async () => {} });
+    expect(out.text()).toContain("0 of 5 match");
+    expect(out.text()).toContain("bad_response");
+  });
+
+  it("changes the request hash when a description or the model changes", () => {
+    const descriptions = EXAMPLES.map((e) => e.description);
+    const hash = icpRequestHash(descriptions, "openai/gpt-oss-20b");
+    expect(icpRequestHash(descriptions, "openai/gpt-oss-20b")).toBe(hash);
+    expect(icpRequestHash(descriptions, "openai/gpt-oss-120b")).not.toBe(hash);
+    expect(icpRequestHash([...descriptions.slice(1)], "openai/gpt-oss-20b")).not.toBe(hash);
+  });
+});
