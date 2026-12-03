@@ -110,7 +110,7 @@ Column names in the downloaded file. Not offered on any page yet. A company size
 
 | Status | File | Column names |
 | - | - | - |
-| DRAFT | HubSpot | "First name", "Last name", "Email", "Job title", "LinkedIn URL", "Company name", "Company domain name", "Industry", "Pipefinch full name", "Pipefinch company LinkedIn URL" |
+| DRAFT | HubSpot | "First name", "Last name", "Email", "Job title", "LinkedIn URL", "Company name", "Company domain name", "Industry", "LinkedIn company page", "Pipefinch industry", "Pipefinch full name" |
 | DRAFT | Pipedrive | "Person - Name", "Person - First name", "Person - Last name", "Person - Email", "Person - Job title", "Person - LinkedIn URL", "Organization - Name", "Organization - Website", "Organization - Industry", "Organization - LinkedIn profile" |
 | DRAFT | both | "Pipefinch role", "Pipefinch levels", "Pipefinch company size", "Pipefinch company HQ country", "Pipefinch company HQ city", "Pipefinch job start date", "Pipefinch last verified", "Pipefinch fit", "Pipefinch reasons", "Pipefinch email status" |
 

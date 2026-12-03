@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { EXPORT_HEADERS, EXPORT_TARGETS, exportCsv } from "@/lib/csv/export";
+import { HUBSPOT_INDUSTRIES } from "@/lib/csv/hubspotIndustry";
 import { importCsv } from "@/lib/csv/import";
 import { parseCsv } from "@/lib/csv/parse";
 import { DEMO_LEADS } from "@/lib/demo/leads";
 import type { Lead } from "@/lib/leads/types";
+import { INDUSTRIES } from "@/lib/leads/vocab";
 import { parsePdlSearchResponse } from "@/lib/providers/pdl";
 import { rankLeads } from "@/lib/ranking/rank";
 import { exampleIcp, exampleLead, fixture } from "./helpers";
@@ -89,6 +91,56 @@ describe("columns", () => {
       "Organization - Name": "kestrel sample robotics",
       "Organization - Website": "kestrel.example.com",
     });
+  });
+});
+
+describe("HubSpot's fixed list of industries", () => {
+  const inIndustry = (industry: string | null) => exampleLead({ company: { ...exampleLead().company, industry } });
+  const row = (industry: string | null) => table(exportCsv([{ lead: inIndustry(industry) }], "hubspot"))[0];
+
+  it("writes HubSpot's own value where there is an exact one", () => {
+    expect(row("airlines/aviation")).toMatchObject({ Industry: "Airlines/Aviation", "Pipefinch industry": "airlines/aviation" });
+  });
+
+  it.each(["industrial automation", "computer software", "maschinenbau"])("leaves HubSpot's column empty for %s and keeps our value beside it", (industry) => {
+    expect(row(industry)).toMatchObject({ Industry: "", "Pipefinch industry": industry });
+  });
+
+  it("leaves both empty when the record says nothing", () => {
+    expect(row(null)).toMatchObject({ Industry: "", "Pipefinch industry": "" });
+  });
+
+  it("maps only values of ours, each to a value that reads back as the same one", () => {
+    for (const [ours, theirs] of Object.entries(HUBSPOT_INDUSTRIES)) {
+      expect(INDUSTRIES).toContain(ours);
+      expect(theirs.toLowerCase()).toBe(ours);
+    }
+  });
+
+  it("brings the industry back on import, whether HubSpot's column holds it or not", () => {
+    for (const industry of ["airlines/aviation", "industrial automation", "maschinenbau"]) {
+      const back = importCsv(exportCsv([{ lead: inIndustry(industry) }], "hubspot"));
+      expect(back.ok && back.leads[0].company.industry).toBe(industry);
+    }
+  });
+
+  it("changes nothing for Pipedrive", () => {
+    expect(table(exportCsv([{ lead: inIndustry("industrial automation") }], "pipedrive"))[0]["Organization - Industry"]).toBe("industrial automation");
+    expect(EXPORT_HEADERS.pipedrive).not.toContain("Pipefinch industry");
+  });
+});
+
+describe("the company's LinkedIn page", () => {
+  const lead = exampleLead({ company: { ...exampleLead().company, linkedinUrl: "https://linkedin.example.com/company/demo-kestrel" } });
+
+  it("goes into HubSpot's own company property", () => {
+    expect(table(exportCsv([{ lead }], "hubspot"))[0]["LinkedIn company page"]).toBe(lead.company.linkedinUrl);
+    expect(EXPORT_HEADERS.hubspot).not.toContain("Pipefinch company LinkedIn URL");
+  });
+
+  it("is still read from a file written under the earlier column name", () => {
+    const back = importCsv("Full Name,Company,Pipefinch company LinkedIn URL\nJane Sample,Kestrel Sample Robotics,linkedin.example.com/company/demo-kestrel\n");
+    expect(back.ok && back.leads[0].company.linkedinUrl).toBe(lead.company.linkedinUrl);
   });
 });
 

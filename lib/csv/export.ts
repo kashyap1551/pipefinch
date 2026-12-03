@@ -2,6 +2,7 @@ import { countryName } from "../leads/display";
 import type { Lead } from "../leads/types";
 import type { Fit, Reason } from "../ranking/rank";
 import { neutralizeFormulas } from "./formulas";
+import { hubspotIndustry } from "./hubspotIndustry";
 
 // Leads as a CSV file for HubSpot or Pipedrive: UTF-8 with a byte order mark (so Excel reads umlauts), commas, CRLF.
 // Pure. What a record does not say stays an empty cell. Column names and their sources: docs/DECISIONS.md, "CSV columns".
@@ -42,9 +43,11 @@ const COLUMNS = {
     ["LinkedIn URL", ({ lead }) => lead.person.linkedinUrl],
     ["Company name", ({ lead }) => lead.company.name],
     ["Company domain name", ({ lead }) => lead.company.domain],
-    ["Industry", ({ lead }) => lead.company.industry],
+    // A fixed list in HubSpot: empty unless there is an exact value there (hubspotIndustry.ts). Ours is kept beside it.
+    ["Industry", ({ lead }) => hubspotIndustry(lead.company.industry)],
+    ["LinkedIn company page", ({ lead }) => lead.company.linkedinUrl],
+    ["Pipefinch industry", ({ lead }) => lead.company.industry],
     ["Pipefinch full name", ({ lead }) => lead.person.fullName],
-    ["Pipefinch company LinkedIn URL", ({ lead }) => lead.company.linkedinUrl],
     ...OWN_COLUMNS,
   ],
   // One row holds a person and their organization; the prefix says which "Name" is which.
