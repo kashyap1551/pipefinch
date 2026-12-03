@@ -103,7 +103,10 @@
       "WebFetch(domain:zod.dev)",
       "WebFetch(domain:playwright.dev)",
       "WebFetch(domain:tailwindcss.com)",
-      "WebFetch(domain:docs.github.com)"
+      "WebFetch(domain:docs.github.com)",
+      "WebFetch(domain:knowledge.hubspot.com)",
+      "WebFetch(domain:support.pipedrive.com)",
+      "WebFetch(domain:knowledge.apollo.io)"
     ],
     "defaultMode": "acceptEdits"
   }
