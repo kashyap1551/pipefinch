@@ -1,9 +1,11 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { UI } from "../app/wording";
+import { DEMO_ICP } from "../lib/demo/icp";
 import { DEMO_LEADS } from "../lib/demo/leads";
+import { rankLeads } from "../lib/ranking/rank";
 
-test("home page shows the invented demo leads, with no console error and no serious accessibility issue", async ({ page, baseURL }) => {
+test("home page shows the invented demo leads ranked with reasons, with no console error and no accessibility issue", async ({ page, baseURL }) => {
   const problems: string[] = [];
   const outside: string[] = [];
   page.on("console", (m) => {
@@ -22,20 +24,33 @@ test("home page shows the invented demo leads, with no console error and no seri
 
   await expect(page.getByRole("heading", { level: 1, name: UI.title })).toBeVisible();
   await expect(page.getByText(UI.notice)).toBeVisible();
-  const table = page.getByRole("table", { name: UI.tableName });
-  await expect(table.locator("tbody tr")).toHaveCount(DEMO_LEADS.length);
-  await expect(table.getByRole("columnheader")).toHaveText([UI.columnName, UI.columnTitle, UI.columnCompany, UI.columnSize, UI.columnCountry]);
-  const first = DEMO_LEADS[0];
-  await expect(table.locator("tbody tr").first()).toContainText(first.person.fullName);
-  await expect(table.locator("tbody tr").first()).toContainText(first.company.name);
 
-  // Only the table may scroll sideways, never the page.
+  const { ranked, excluded } = rankLeads(DEMO_LEADS, DEMO_ICP);
+  const cards = page.getByRole("list", { name: UI.listName }).locator(":scope > li");
+  await expect(cards).toHaveCount(ranked.length);
+
+  const first = cards.first();
+  await expect(first.getByRole("heading", { level: 3 })).toHaveText(ranked[0].lead.person.fullName);
+  await expect(first).toContainText(ranked[0].lead.company.name);
+  await expect(first.getByText(UI.fitHigh)).toBeVisible();
+  // A reason is checkable: it names the field of the record and shows its value.
+  const reasons = first.getByRole("list", { name: UI.reasonsName }).getByRole("listitem");
+  await expect(reasons).toHaveCount(ranked[0].reasons.length);
+  await expect(reasons.first().getByText("company.industry", { exact: true })).toBeVisible();
+  await expect(reasons.first()).toContainText(`${UI.criterionIndustry}: ${UI.outcomeMet}`);
+  await expect(reasons.first()).toContainText(`company.industry = ${ranked[0].lead.company.industry}`);
+
+  const leftOut = page.getByRole("list", { name: UI.excludedHeading }).getByRole("listitem");
+  await expect(leftOut).toHaveCount(excluded.length);
+  await expect(leftOut.first()).toContainText(excluded[0].lead.person.fullName);
+  await expect(leftOut.first()).toContainText("person.jobTitle");
+
+  // The page never scrolls sideways.
   const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
   expect(pageWidth).toBeLessThanOrEqual(page.viewportSize()!.width);
 
   const scan = await new AxeBuilder({ page }).analyze();
-  const grave = scan.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
-  expect(grave.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
+  expect(scan.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
 
   expect(outside, "requests to other hosts").toEqual([]);
   expect(problems, "console errors and page errors").toEqual([]);

@@ -11,14 +11,27 @@ Every sentence a user can read, and every instruction text given to an AI, is a 
 | DRAFT | title | Pipefinch — demo mode |
 | DRAFT | description | A B2B sales workspace. This version shows invented demo data only. |
 | DRAFT | notice | Every person and company below is invented. No lead database is searched and no email is sent. |
-| DRAFT | table name | Demo leads (invented) |
-| DRAFT | column | Name |
-| DRAFT | column | Job title |
-| DRAFT | column | Company |
-| DRAFT | column | Company size |
-| DRAFT | column | Company HQ country |
+| DRAFT | profile heading | Example profile (fixed for this demo) |
+| DRAFT | profile row | Industries |
+| DRAFT | profile row | Company size |
+| DRAFT | profile row | Company HQ country |
+| DRAFT | profile row | Buyers |
+| DRAFT | profile row | Left out: job titles containing |
+| DRAFT | rule heading | How fit is decided |
+| DRAFT | rule | High: every point is met. |
+| DRAFT | rule | Medium: the buyer role is met, and exactly one other point is not met or has no evidence. |
+| DRAFT | rule | Low: everything else. |
+| DRAFT | rule | “No evidence” means the record does not say. It never counts as met. |
+| DRAFT | list name | Demo leads (invented), best fit first |
+| DRAFT | list name | Reasons |
+| DRAFT | heading | Left out by the example profile |
+| DRAFT | fit badge | "High fit", "Medium fit", "Low fit" |
+| DRAFT | reason | "Industry", "Company size", "Company HQ country", "Buyer role", "Buyer level" |
+| DRAFT | reason answer | "met", "not met", "no evidence" |
 | DRAFT | missing value (lib/leads/display.ts) | Not stated |
 | DRAFT | size (lib/leads/display.ts) | "1–10 people", "1,001–5,000 people", "10,001+ people" |
+
+A reason on the page reads "Industry: met — company.industry = computer software": the field name of the lead record is shown as it is.
 
 ## Lead database errors (lib/providers/messages.ts, `pdl`)
 
