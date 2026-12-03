@@ -33,6 +33,10 @@ One dated line per decision or scope change. External facts carry the official p
 - 2026-12-03 — GitHub refused the first push of `main` (GH007, private email address). Git author and history left unchanged until the owner chooses a fix (docs/rounds/PF-1b-REPORT.md).
 - 2026-12-03 — GitHub's email block checks the most recent commit of a push; the private address form is `ID+USERNAME@users.noreply.github.com` (https://docs.github.com/en/account-and-profile/how-tos/email-preferences/blocking-command-line-pushes-that-expose-your-personal-email-address, https://docs.github.com/en/account-and-profile/reference/email-addresses-reference).
 - 2026-12-03 — Claude Code rules: `*` matches any text, and `Bash(ls*)` also matches `lsof` (used in tests/claudeGuards.test.ts; https://code.claude.com/docs/en/permissions). `acceptEdits` also auto-approves `mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp`, `sed` inside the working folder (https://code.claude.com/docs/en/permission-modes).
+- 2026-12-03 — Commits use GitHub's noreply address; history re-signed before the first push. Every commit ID and commit date changed; the files did not.
+- 2026-12-03 — Repository is public.
+- 2026-12-03 — Claude Code rules checked again: deny is read first, then ask, then allow, and an allow rule cannot make an exception to a deny rule; a final ` *` that is the only wildcard also matches the bare command; page-fetch rules match the exact host only; patterns that limit a command's options are fragile (https://code.claude.com/docs/en/permissions). An explicit ask rule still prompts in `acceptEdits` (https://code.claude.com/docs/en/permission-modes).
+- 2026-12-03 — Rules tightened for spellings that still got through: deny `git switch --force`, `git checkout -f`/`--force` and `git push -d`; `git pull --ff-only` is allowed only bare or with `origin`, because other options could follow it (flag spellings read from `-h` of git 2.39.5 on the owner's machine).
 
 ## Core engine (PF-2N, unattended night round)
 

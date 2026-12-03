@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const settings = JSON.parse(readFileSync(".claude/settings.json", "utf8")) as { permissions: { deny: string[]; ask: string[]; allow: string[] } };
+const settings = JSON.parse(readFileSync(".claude/settings.json", "utf8")) as { permissions: { deny: string[]; ask: string[]; allow: string[]; defaultMode: string } };
 
 /** The deny list as PF-1 committed it. Rules may be added; none of these may be dropped. */
 const PF1_DENY = [
@@ -42,14 +42,73 @@ const PF1_DENY = [
   "Edit(~/Desktop/career-copilot/**)",
 ];
 
-/** True when a Bash allow rule would let this command run without asking (`*` stands for any text). */
-function allows(rule: string, command: string): boolean {
+/**
+ * True when a Bash rule matches this command, as https://code.claude.com/docs/en/permissions describes it:
+ * `*` stands for any text, a final `:*` means ` *`, and a final ` *` that is the only wildcard also matches the bare command.
+ */
+function matches(rule: string, command: string): boolean {
   if (rule === "Bash") return true;
-  const pattern = /^Bash\((.*)\)$/.exec(rule)?.[1]?.replace(/:\*$/, "*");
+  const pattern = /^Bash\((.*)\)$/.exec(rule)?.[1]?.replace(/:\*$/, " *");
   if (pattern === undefined) return false;
+  if (pattern.endsWith(" *") && pattern.indexOf("*") === pattern.length - 1 && command === pattern.slice(0, -2)) return true;
   const literal = pattern.split("*").map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&"));
   return new RegExp(`^${literal.join(".*")}$`).test(command);
 }
+
+/** What the rules say about one simple command: deny is checked first, then ask, then allow. */
+function decide(command: string): "deny" | "ask" | "allow" | "unlisted" {
+  const { deny, ask, allow } = settings.permissions;
+  if (deny.some((rule) => matches(rule, command))) return "deny";
+  if (ask.some((rule) => matches(rule, command))) return "ask";
+  if (allow.some((rule) => matches(rule, command))) return "allow";
+  return "unlisted";
+}
+
+/** Deny rules added with PF-2N (reviewer) and PF-1c (spellings of the same actions that still slipped through). */
+const LATER_DENY = [
+  "Bash(git diff --no-index*)",
+  "Bash(git diff * --no-index*)",
+  "Bash(git difftool*)",
+  "Bash(git switch -f*)",
+  "Bash(git switch * -f*)",
+  "Bash(git switch --discard-changes*)",
+  "Bash(git switch * --discard-changes*)",
+  "Bash(git switch -C*)",
+  "Bash(git switch * -C*)",
+  "Bash(git switch --force*)",
+  "Bash(git switch * --force*)",
+  "Bash(git checkout -f*)",
+  "Bash(git checkout * -f*)",
+  "Bash(git checkout --force*)",
+  "Bash(git checkout * --force*)",
+  "Bash(git push -d*)",
+  "Bash(git push * -d*)",
+  "Bash(git add -f*)",
+  "Bash(git add * -f*)",
+  "Bash(git add --force*)",
+  "Bash(git add * --force*)",
+  "Bash(git fetch --upload-pack*)",
+  "Bash(git fetch * --upload-pack*)",
+];
+
+const ASK = ["Bash(git push*)", "Bash(rm *)", "Bash(rmdir *)", "Bash(sed *)", "Bash(git commit --amend*)", "Bash(git commit * --amend*)"];
+
+const DOC_HOSTS = [
+  "docs.peopledatalabs.com",
+  "hunter.io",
+  "help.hunter.io",
+  "console.groq.com",
+  "nextjs.org",
+  "vercel.com",
+  "ai-sdk.dev",
+  "zod.dev",
+  "playwright.dev",
+  "tailwindcss.com",
+  "docs.github.com",
+  "knowledge.hubspot.com",
+  "support.pipedrive.com",
+  "knowledge.apollo.io",
+];
 
 describe("Claude Code guard rails", () => {
   it("denies reading any env file", () => {
@@ -77,10 +136,78 @@ describe("Claude Code guard rails", () => {
   });
 
   it("has no allow rule wide enough to cover those commands", () => {
-    expect(allows("Bash(git *)", "git push origin main")).toBe(true);
-    expect(allows("Bash(npm:*)", "npm install left-pad")).toBe(true);
+    expect(matches("Bash(git *)", "git push origin main")).toBe(true);
+    expect(matches("Bash(npm:*)", "npm install left-pad")).toBe(true);
     const commands = ["git push", "git push origin main", "rm notes.txt", "curl https://example.com", "wget https://example.com", "npm install", "npm install left-pad", "npm i left-pad"];
-    for (const command of commands) expect(settings.permissions.allow.filter((rule) => allows(rule, command)), command).toEqual([]);
+    for (const command of commands) expect(settings.permissions.allow.filter((rule) => matches(rule, command)), command).toEqual([]);
+  });
+
+  it("matches wildcards the way the permission docs describe", () => {
+    expect(matches("Bash(ls *)", "ls")).toBe(true);
+    expect(matches("Bash(ls *)", "ls -la")).toBe(true);
+    expect(matches("Bash(ls *)", "lsof")).toBe(false);
+    expect(matches("Bash(ls*)", "lsof")).toBe(true);
+    expect(matches("Bash(git * main)", "git * main")).toBe(true);
+    expect(matches("Bash(git branch)", "git branch -f main")).toBe(false);
+  });
+
+  it("keeps every later deny rule", () => {
+    expect(settings.permissions.deny).toEqual(expect.arrayContaining(LATER_DENY));
+  });
+
+  it("keeps every ask rule", () => {
+    expect(settings.permissions.ask).toEqual(expect.arrayContaining(ASK));
+  });
+
+  it("asks for deletes, sed, amends and pushes, even though acceptEdits is on", () => {
+    expect(settings.permissions.defaultMode).toBe("acceptEdits");
+    const commands = ["rm notes.txt", "rmdir old", "sed -n 1p notes.txt", "git commit --amend --no-edit", "git commit -a --amend", "git push", "git push -u origin main"];
+    for (const command of commands) expect(decide(command), command).toBe("ask");
+  });
+
+  it("denies every spelling that throws work away, deletes on GitHub or runs a helper program", () => {
+    const commands = [
+      "rm -rf build",
+      "git push --force",
+      "git push origin main --force-with-lease",
+      "git push -d origin old",
+      "git push origin -d old",
+      "git push origin --delete old",
+      "git switch -f main",
+      "git switch --force main",
+      "git switch main --force",
+      "git switch main --discard-changes",
+      "git switch -C main",
+      "git switch --force-create main",
+      "git checkout -f main",
+      "git checkout --force main",
+      "git checkout -b new -f",
+      "git checkout -b new --force",
+      "git add -f notes.txt",
+      "git add notes.txt --force",
+      "git fetch --upload-pack=tool",
+      "git fetch origin --upload-pack=tool",
+      "git diff --no-index a b",
+      "git diff --stat --no-index a b",
+      "git difftool",
+    ];
+    for (const command of commands) expect(decide(command), command).toBe("deny");
+  });
+
+  it("still allows the everyday commands", () => {
+    const commands = ["npm run verify", "git status", "git diff", "git diff --stat", "git add docs", "git commit -m note", "git switch main", "git switch -c pf-2r-review", "git checkout -b my-fix", "git fetch", "git pull --ff-only", "git pull --ff-only origin", "ls", "ls docs"];
+    for (const command of commands) expect(decide(command), command).toBe("allow");
+  });
+
+  it("does not wave through history rewrites, branch moves or a pull with extra options", () => {
+    const commands = ["git rebase --root", "git branch -f main abc1234", "git config user.email someone@example.com", "git fetch other", "git pull --ff-only --upload-pack=tool", "git pull --ff-only origin --upload-pack=tool"];
+    for (const command of commands) expect(decide(command), command).toBe("unlisted");
+  });
+
+  it("allows page fetches only from the listed documentation hosts", () => {
+    const fetches = settings.permissions.allow.filter((rule) => rule.startsWith("WebFetch"));
+    expect(fetches).toEqual(DOC_HOSTS.map((host) => `WebFetch(domain:${host})`));
+    expect(fetches.filter((rule) => /domain:api\.|\*/.test(rule))).toEqual([]);
   });
 
   it("keeps the rules in CLAUDE.md, starting with the handoff", () => {

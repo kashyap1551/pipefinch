@@ -1,6 +1,6 @@
 # PF-1b report
 
-**Status:** branch `pf-1-foundation`; work commit 19fb983 (this report is in the commit right after it). `npm run verify` green: tsc, lint 0 errors 0 warnings, 143 tests, build. Browser test not run (no app code changed).
+**Status:** branch `pf-1-foundation`; work commit d284769 (this report is in the commit right after it). `npm run verify` green: tsc, lint 0 errors 0 warnings, 143 tests, build. Browser test not run (no app code changed).
 
 **The round is not complete: nothing is on GitHub yet.**
 

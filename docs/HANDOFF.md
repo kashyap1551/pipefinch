@@ -4,7 +4,7 @@
 
 - **Branch:** `pf-2n-core` (made from `pf-1-foundation`; `main` holds only the clean scaffold).
 - **GitHub:** remote `origin` = https://github.com/kashyap1551/pipefinch.git. **Nothing is pushed.**
-- **Last code commit:** b8ec584 "PF-2N F". The PF-2N report and this file are committed right after it.
+- **Last code commit:** e692f2d "PF-2N F". The PF-2N report and this file are committed right after it.
 - **State on 2026-12-03:** night round PF-2N done, parts A–F. `npm run verify` green (tsc, lint 0 errors 0 warnings, 299 tests, build). `npm run e2e` green (1280×800 and 390×844, no accessibility violation). No provider API has ever been called.
 - **Next:** the reviewer reads docs/rounds/PF-2N-REPORT.md. **PF-1c (re-sign and push) is still open and must be adjusted first:** it predates `pf-2n-core`, which sits on the old commits. Rounds are run with `/next-round`.
 

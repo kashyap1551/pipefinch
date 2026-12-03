@@ -1,19 +1,19 @@
 # PF-2N report: the core engine (unattended night round)
 
-**Status:** branch `pf-2n-core`, last code commit b8ec584 (this report is committed after it). `npm run verify` green: tsc, lint 0 errors 0 warnings, 299 tests (143 before), build. `npm run e2e` green on desktop and phone, with no accessibility violation. No provider was called, nothing was installed, nothing was pushed.
+**Status:** branch `pf-2n-core`, last code commit e692f2d (this report is committed after it). `npm run verify` green: tsc, lint 0 errors 0 warnings, 299 tests (143 before), build. `npm run e2e` green on desktop and phone, with no accessibility violation. No provider was called, nothing was installed, nothing was pushed.
 
-Before the branch: the reviewer's files were committed on `pf-1-foundation` (ad97aac).
+Before the branch: the reviewer's files were committed on `pf-1-foundation` (90fe20f).
 
 ## Parts
 
 | Part | Result |
 | - | - |
-| A. Ranking with reasons | **Done** (a232961). Rule in plain words: docs/RANKING.md. |
-| B. Search service and route | **Done** (0634d13). Tested with a pretend sender only. |
-| C. Email lookup for one picked lead | **Done** (717f748). Same. |
-| D. CSV import | **Done** (2cdf1f8), with one limit: Sales Navigator has no export of its own, so there is no column list for it. |
-| E. CSV export | **Done** (4e21b6f). Never tried in a real HubSpot or Pipedrive. |
-| F. Demo page | **Done** (b8ec584). 19 invented leads ranked with their reasons, 1 left out, and the fit rule shown. |
+| A. Ranking with reasons | **Done** (3f15570). Rule in plain words: docs/RANKING.md. |
+| B. Search service and route | **Done** (448dbfd). Tested with a pretend sender only. |
+| C. Email lookup for one picked lead | **Done** (e7fcf0f). Same. |
+| D. CSV import | **Done** (b9fc572), with one limit: Sales Navigator has no export of its own, so there is no column list for it. |
+| E. CSV export | **Done** (76113aa). Never tried in a real HubSpot or Pipedrive. |
+| F. Demo page | **Done** (e692f2d). 19 invented leads ranked with their reasons, 1 left out, and the fit rule shown. |
 
 ## Needs the owner
 

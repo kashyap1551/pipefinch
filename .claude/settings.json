@@ -50,7 +50,15 @@
       "Bash(git add --force*)",
       "Bash(git add * --force*)",
       "Bash(git fetch --upload-pack*)",
-      "Bash(git fetch * --upload-pack*)"
+      "Bash(git fetch * --upload-pack*)",
+      "Bash(git switch --force*)",
+      "Bash(git switch * --force*)",
+      "Bash(git checkout -f*)",
+      "Bash(git checkout * -f*)",
+      "Bash(git checkout --force*)",
+      "Bash(git checkout * --force*)",
+      "Bash(git push -d*)",
+      "Bash(git push * -d*)"
     ],
     "ask": [
       "Bash(git push*)",
@@ -84,7 +92,8 @@
       "Bash(git checkout -b *)",
       "Bash(git fetch)",
       "Bash(git fetch origin)",
-      "Bash(git pull --ff-only*)",
+      "Bash(git pull --ff-only)",
+      "Bash(git pull --ff-only origin)",
       "Bash(git worktree list)",
       "Bash(git rev-parse *)",
       "Bash(git remote -v)",
