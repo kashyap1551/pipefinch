@@ -12,6 +12,19 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
+/blob-report/
+/e2e/screenshots/
+
+# local data (searches, exports, saved leads): may hold real people, never commit
+/data/
+/.data/
+/local-data/
+/exports/
+
+# local Claude Code settings (may hold pasted paths or tokens)
+.claude/settings.local.json
 
 # next.js
 /.next/
@@ -30,8 +43,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files: never committed. .env.example (names only, no values) is the one exception.
 .env*
+!.env.example
 
 # vercel
 .vercel

@@ -1,0 +1,39 @@
+{
+  "data": {
+    "first_name": "Jane",
+    "last_name": "Sample",
+    "email": "jane.sample@example.com",
+    "score": 90,
+    "domain": "kestrel.example.com",
+    "accept_all": false,
+    "position": "Head of Sales",
+    "twitter": null,
+    "linkedin_url": null,
+    "phone_number": null,
+    "company": "Kestrel Sample Robotics",
+    "provenance": "found",
+    "sources": [
+      {
+        "domain": "example.org",
+        "uri": "https://example.org/team",
+        "extracted_on": "2026-05-01",
+        "last_seen_on": "2026-10-01",
+        "still_on_page": true
+      }
+    ],
+    "verification": {
+      "date": "2026-10-02",
+      "status": "valid"
+    }
+  },
+  "meta": {
+    "params": {
+      "first_name": "Jane",
+      "last_name": "Sample",
+      "full_name": null,
+      "domain": "kestrel.example.com",
+      "company": null,
+      "max_duration": null
+    }
+  }
+}

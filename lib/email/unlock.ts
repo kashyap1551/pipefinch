@@ -1,0 +1,70 @@
+import type { Switches } from "../config/switches";
+import { normalizeDomain } from "../leads/normalize";
+import type { Caps, UsageStore } from "../limits/caps";
+import { takeFromCap } from "../limits/spend";
+import { looksLikeKey } from "../net/keys";
+import type { Fetcher } from "../net/send";
+import { failure, type ProviderError } from "../providers/errors";
+import { buildEmailFinderRequest, parseEmailFinderResponse, type EmailFinderInput, type EmailFinderResult } from "../providers/hunter";
+import { APP_MESSAGES } from "../search/messages";
+
+// The work email of ONE person the user picked, from Hunter's Email Finder. There is no list version: a search never looks up emails.
+// No environment and no network of its own. A key passes into the request and nowhere else; nothing is logged.
+
+export type UnlockInput = {
+  /** The picked person: what the Finder needs, and nothing more. */
+  pick: EmailFinderInput;
+  /** The user's own email service key. With it, our cap does not apply. */
+  ownKey?: string;
+};
+
+export type UnlockDeps = {
+  switches: Switches;
+  /** True only after the owner's access code was checked. Without it the shared key is never used. */
+  ownerAccess: boolean;
+  ourKey?: string;
+  caps: Caps;
+  usage: UsageStore;
+  fetcher: Fetcher;
+  now: () => Date;
+};
+
+export type UnlockError = { kind: ProviderError["kind"] | "daily_cap" | "not_set_up" | "data_off" | "access"; message: string };
+
+export type UnlockResult = Extract<EmailFinderResult, { ok: true }> | { ok: false; error: UnlockError };
+
+const refused = (kind: UnlockError["kind"], message: string): UnlockResult => ({ ok: false, error: { kind, message } });
+const providerRefusal = (kind: "auth" | "bad_request" | "unreachable") => {
+  const { error } = failure("hunter", kind, 0);
+  return refused(error.kind, error.message);
+};
+
+export async function unlockEmail({ pick, ownKey }: UnlockInput, deps: UnlockDeps): Promise<UnlockResult> {
+  if (!deps.switches.dataEnabled) return refused("data_off", APP_MESSAGES.email_data_off);
+  const own = ownKey?.trim() || undefined;
+  if (!own && !deps.ownerAccess) return refused("access", APP_MESSAGES.email_needs_access);
+
+  // Everything that can be checked is checked before a unit of the cap is taken.
+  const person = { firstName: pick.firstName.trim(), lastName: pick.lastName.trim(), domain: normalizeDomain(pick.domain) ?? "" };
+  if (!person.firstName || !person.lastName || !person.domain) return providerRefusal("bad_request");
+  const key = own ?? deps.ourKey?.trim();
+  if (!key) return refused("not_set_up", APP_MESSAGES.email_not_set_up);
+  if (!looksLikeKey(key)) return providerRefusal("auth");
+  const request = buildEmailFinderRequest(person, key);
+
+  const taken = own ? null : await takeFromCap(deps.usage, "hunter", 1, deps.caps, deps.now());
+  if (taken && !taken.ok) return refused("daily_cap", APP_MESSAGES.email_cap);
+
+  let answer;
+  try {
+    answer = await deps.fetcher(request);
+  } catch {
+    // The lookup stays counted: it may have reached Hunter. The error itself is dropped (it could name the key or the person).
+    return providerRefusal("unreachable");
+  }
+
+  // Our cap counts lookups. An error answer was not one; an answer with nothing found was.
+  if (answer.status !== 200) await taken?.settleWith(0);
+  const result = parseEmailFinderResponse(answer.status, answer.body);
+  return result.ok ? result : refused(result.error.kind, result.error.message);
+}

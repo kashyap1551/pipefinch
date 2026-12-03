@@ -1,0 +1,9 @@
+{
+  "errors": [
+    {
+      "id": "invented_id",
+      "code": 500,
+      "details": "Invented example: server error"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "errors": [
+    {
+      "id": "claimed_email",
+      "code": 451,
+      "details": "Invented example: this person asked for processing to stop"
+    }
+  ]
+}

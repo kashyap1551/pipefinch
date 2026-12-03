@@ -1,0 +1,9 @@
+{
+  "errors": [
+    {
+      "id": "invented_id",
+      "code": 403,
+      "details": "Invented example: rate limit reached"
+    }
+  ]
+}

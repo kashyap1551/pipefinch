@@ -1,0 +1,63 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { UI } from "@/app/wording";
+import { EXPORT_HEADERS } from "@/lib/csv/export";
+import { IMPORT_MESSAGES } from "@/lib/csv/messages";
+import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
+import { APP_MESSAGES } from "@/lib/search/messages";
+
+const files = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]));
+
+const EXAMPLE = /(^|\.)example(\.(com|org|net))?$/;
+
+describe("no real personal data", () => {
+  const data = [...files("fixtures"), ...files("lib/demo"), ...files("tests"), ...files("e2e")];
+
+  it("uses only example addresses in fixtures, demo data and tests", () => {
+    for (const file of data) {
+      for (const [, domain] of readFileSync(file, "utf8").matchAll(/[\p{L}0-9._%+-]+@([a-z0-9-]+(?:\.[a-z0-9-]+)+)/gu)) {
+        expect(domain, `${file}: ${domain}`).toMatch(EXAMPLE);
+      }
+    }
+  });
+
+  it("points every fixture and demo profile at an example domain", () => {
+    for (const file of [...files("fixtures"), ...files("lib/demo")]) {
+      expect(readFileSync(file, "utf8"), file).not.toMatch(/(?<![a-z.])linkedin\.com/i);
+    }
+  });
+});
+
+describe("provider modules are pure", () => {
+  it("never read the environment or call the network", () => {
+    for (const file of files("lib/providers")) {
+      const code = readFileSync(file, "utf8");
+      expect(code, file).not.toMatch(/process\.env/);
+      expect(code, file).not.toMatch(/\bfetch\s*\(/);
+    }
+  });
+});
+
+describe("draft wording", () => {
+  const list = readFileSync("docs/WORDING.md", "utf8");
+
+  it("lists every sentence on the page", () => {
+    for (const sentence of Object.values(UI)) expect(list, sentence).toContain(sentence);
+  });
+
+  it("lists every answer of our own", () => {
+    for (const sentence of [...Object.values(APP_MESSAGES), ...Object.values(IMPORT_MESSAGES)]) expect(list, sentence).toContain(sentence);
+  });
+
+  it("lists every column name of the exported files", () => {
+    for (const header of Object.values(EXPORT_HEADERS).flat()) expect(list, header).toContain(`"${header}"`);
+  });
+
+  it("lists every provider error message", () => {
+    for (const [provider, messages] of Object.entries(PROVIDER_MESSAGES)) {
+      for (const sentence of Object.values(messages)) expect(list, `${provider}: ${sentence}`).toContain(sentence);
+    }
+  });
+});

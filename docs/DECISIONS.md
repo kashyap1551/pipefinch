@@ -1,0 +1,112 @@
+# Decisions
+
+One dated line per decision or scope change. External facts carry the official page they were read from (all read on 2026-12-03; no provider API was called).
+
+## Data providers (Day 0)
+
+- 2026-12-03 — Default people search: People Data Labs (PDL) Person Search API. Free plan: 100 records a month, contact data not included (https://docs.peopledatalabs.com/support/billing/compare-plans); 1 credit per profile returned (https://docs.peopledatalabs.com/support/billing/how-credits-work).
+- 2026-12-03 — Free plan returns job title, role, levels, company name/website/size/industry/HQ country and the LinkedIn URL; work email and phones are locked (Day-0 test; matches the "Professional Resume with T/F Flags" bundle, https://docs.peopledatalabs.com/docs/person-data-field-bundles).
+- 2026-12-03 — Default email finding: Hunter (Email Finder, Email Verifier). Free plan: 50 credits a month, API access included (https://help.hunter.io/en/articles/11060999-what-s-included-in-hunter-s-free-plan).
+- 2026-12-03 — Apollo: its free plan's people search is paid-only even with a work email (Day-0 test, not re-checked). So Apollo only with the user's own PAID key, switched off until tested. No Apollo client yet.
+- 2026-12-03 — Lesson from the Day-0 test: a person's country and their company's HQ country can differ. "Companies in Germany" filters on `job_company_location_country`, never `location_country`.
+
+## Foundation (PF-1)
+
+- 2026-12-03 — Next.js 16.5.0 (App Router), TypeScript strict, Tailwind 4, npm. ESLint held at 9.x: the scaffold installed ESLint 10, which eslint-config-next's plugins do not declare support for.
+- 2026-12-03 — Added `tsx` (not in the task list) to run `npm run verify`, as in Career Co-pilot.
+- 2026-12-03 — System fonts; the scaffold's Google fonts were removed so that build and page load nothing from another host.
+- 2026-12-03 — Kill switches `DATA_ENABLED` and `AI_ENABLED` are on only for the exact value `true`. `lib/leads/source.ts` never calls a live search while data is off. Any future sender of provider requests must go through it.
+- 2026-12-03 — Daily caps for our keys: PDL 20 records, Hunter 5 lookups, per UTC day (`PDL_DAILY_RECORD_CAP`, `HUNTER_DAILY_LOOKUP_CAP`). A setting that is not a whole number counts as 0, so a typo spends nothing. Caps do not apply to a user's own key (to be wired in later).
+- 2026-12-03 — Allowed values for industry, size, role, level and country are PDL's canonical lists (lib/leads/vocab.ts).
+- 2026-12-03 — A confirmed ICP needs at least one industry (max 3), one size band, one HQ country and one buyer role (max 3). A buyer with no levels means any level.
+- 2026-12-03 — Exclusions: company domains and industries go into the PDL query (`must_not`). Title keywords are filtered by our code after the search, so those records still cost a credit.
+- 2026-12-03 — The PDL request asks only for the fields Pipefinch keeps (`data_include`): no phones, no personal emails, no home location.
+- 2026-12-03 — A PDL work email (paid plans) is kept with status `unknown`: PDL gives no verification result with it.
+- 2026-12-03 — A record without a full name or company name is skipped, and still counted as billed.
+- 2026-12-03 — Hunter status mapping. Finder: `valid` → verified; `accept_all`, or `valid` on an accept-all domain → guessed; `unknown` → unknown; no verification and `provenance: inferred` → guessed. Verifier: `valid` → verified; `accept_all` → guessed; `webmail`, `unknown` or a new value → unknown; `invalid`, `disposable` → the address is removed.
+- 2026-12-03 — Provider error texts are never passed on to the user; only the short error name is kept.
+- 2026-12-03 — Git author for this repository is set locally (not globally) to the owner's name and account email. Change it before the first push if another address should appear.
+
+## Rounds and publishing (PF-1b)
+
+- 2026-12-03 — Rounds run from docs/rounds via /next-round; builder allow list added.
+- 2026-12-03 — GitHub refused the first push of `main` (GH007, private email address). Git author and history left unchanged until the owner chooses a fix (docs/rounds/PF-1b-REPORT.md).
+- 2026-12-03 — GitHub's email block checks the most recent commit of a push; the private address form is `ID+USERNAME@users.noreply.github.com` (https://docs.github.com/en/account-and-profile/how-tos/email-preferences/blocking-command-line-pushes-that-expose-your-personal-email-address, https://docs.github.com/en/account-and-profile/reference/email-addresses-reference).
+- 2026-12-03 — Claude Code rules: `*` matches any text, and `Bash(ls*)` also matches `lsof` (used in tests/claudeGuards.test.ts; https://code.claude.com/docs/en/permissions). `acceptEdits` also auto-approves `mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp`, `sed` inside the working folder (https://code.claude.com/docs/en/permission-modes).
+- 2026-12-03 — Commits use GitHub's noreply address; history re-signed before the first push. Every commit ID and commit date changed; the files did not.
+- 2026-12-03 — Repository is public.
+- 2026-12-03 — Claude Code rules checked again: deny is read first, then ask, then allow, and an allow rule cannot make an exception to a deny rule; a final ` *` that is the only wildcard also matches the bare command; page-fetch rules match the exact host only; patterns that limit a command's options are fragile (https://code.claude.com/docs/en/permissions). An explicit ask rule still prompts in `acceptEdits` (https://code.claude.com/docs/en/permission-modes).
+- 2026-12-03 — Rules tightened for spellings that still got through: deny `git switch --force`, `git checkout -f`/`--force` and `git push -d`; `git pull --ff-only` is allowed only bare or with `origin`, because other options could follow it (flag spellings read from `-h` of git 2.39.5 on the owner's machine).
+
+## Core engine (PF-2N, unattended night round)
+
+Made by the builder without the owner; each is open to change.
+
+- 2026-12-03 — Fit rule (docs/RANKING.md, DRAFT): high = every point met; medium = buyer role met and exactly one other point not met or without evidence; low = everything else. Level is not checked when the buyer accepts any level. A value that is missing or not on our lists is "no evidence".
+- 2026-12-03 — Excluded leads are not ranked; they are listed separately with the field that matched.
+- 2026-12-03 — Data off: search gives demo leads (own key or not); email lookup is refused. The shared keys are used only with the owner's access code (header `x-pipefinch-access-code`). Without a code, search gives demo leads and email lookup is refused; a wrong code is refused; with no code configured the shared keys are never used.
+- 2026-12-03 — A user's own key (headers `x-pipefinch-pdl-key`, `x-pipefinch-hunter-key`) needs no access code, skips our caps, and is not stored or logged. The routes log nothing and swallow unexpected errors.
+- 2026-12-03 — Search cap: the whole requested size is reserved first, or the search is refused; afterwards it is reduced to the records returned. An error answer gives the units back (PDL bills per record returned). No answer, or a 200 we cannot read, keeps them taken.
+- 2026-12-03 — Email cap counts lookups: one that finds nothing counts; an error answer is given back; no answer keeps it taken.
+- 2026-12-03 — The cap counter is in server memory: it resets on restart and each server process counts for itself.
+- 2026-12-03 — Requests leave only through lib/net/send.ts: https, the two provider hosts only, no redirects, 20-second limit. New error kind `unreachable` for both providers.
+- 2026-12-03 — Email lookup takes exactly one person per request, with `picked: true`; only first name, last name and company domain are sent.
+- 2026-12-03 — CSV import never guesses: a bare country or city is not the company's headquarters; full names are not split; role and level are not read from job titles; a size range other than ours is left empty; only Pipefinch's own email status column is believed.
+- 2026-12-03 — CSV export puts company size, headquarters, role, levels, dates, fit, reasons and email status in "Pipefinch …" columns. Formula protection also covers the text after a semicolon, tab or line break inside a cell, because German Excel splits at semicolons.
+
+## People Data Labs: facts and sources
+
+| Taken | Source |
+| - | - |
+| Endpoint `https://api.peopledatalabs.com/v5/person/search`; billed per record in `data`; default limit 10 requests a minute; response `status`, `data`, `total`, `scroll_token`; `titlecase` | https://docs.peopledatalabs.com/docs/reference-person-search-api |
+| `query` (Elasticsearch 7.7) or `sql`, not both; allowed query types include `term`, `terms`, `bool`; arrays max 1000; `size` 1–100, default 1; `data_include`; `titlecase` | https://docs.peopledatalabs.com/docs/input-parameters-person-search-api |
+| POST with a JSON body and `Content-Type: application/json`; `bool` with `should` and `must_not` | https://docs.peopledatalabs.com/docs/examples-person-search-api |
+| Key in header `X-Api-Key` | https://docs.peopledatalabs.com/docs/authentication |
+| Errors 400, 401, 402 `payment_required`, 404 `not_found`, 405, 429 `rate_limit_error`, 5xx `api_error`; body `status`, `error.type`, `error.message` | https://docs.peopledatalabs.com/docs/errors |
+| Field names and meanings (`full_name`, `job_title_*`, `job_company_*`, `job_start_date`, `job_last_verified`, `linkedin_url`, `work_email`, `location_country`); free plans see contact fields as true/false | https://docs.peopledatalabs.com/docs/fields |
+| Which fields are values and which are true/false flags | https://docs.peopledatalabs.com/docs/person-data-field-bundles |
+| Missing values are `null`, missing lists `[]` | https://docs.peopledatalabs.com/docs/data-formatting |
+| Strings are lowercase by default; dates are `YYYY`, `YYYY-MM` or `YYYY-MM-DD` | https://docs.peopledatalabs.com/docs/data-types |
+| Example record (addresses without `https://`, repeated levels) | https://docs.peopledatalabs.com/docs/example-record |
+| `job_company_website`, `job_company_location_country` and the other filter fields are exact-match (`keyword`) fields | https://docs.peopledatalabs.com/docs/elasticsearch-mapping |
+| Company sizes | https://docs.peopledatalabs.com/docs/company-sizes |
+| Job title levels | https://docs.peopledatalabs.com/docs/job-title-levels |
+| Job title roles | https://docs.peopledatalabs.com/docs/job-title-roles |
+| Industries | https://docs.peopledatalabs.com/docs/industries |
+| Countries | https://docs.peopledatalabs.com/docs/location-countries |
+| Rate limit headers and `x-totallimit-remaining` (not used yet) | https://docs.peopledatalabs.com/docs/usage-limits |
+| Free plan 100 records, contact data not included | https://docs.peopledatalabs.com/support/billing/compare-plans |
+| 1 credit per profile returned by Search | https://docs.peopledatalabs.com/support/billing/how-credits-work |
+| 402 means out of credits | https://docs.peopledatalabs.com/support/troubleshooting/out-of-credits |
+
+## Hunter: facts and sources
+
+| Taken | Source |
+| - | - |
+| `GET https://api.hunter.io/v2/email-finder` with `domain`, `first_name`, `last_name`; response `data.email`, `score`, `accept_all`, `provenance` (`found`, `inferred`, more may come), `verification.date/status` (`valid`, `accept_all`, `unknown`); no credit when nothing is found | https://hunter.io/api-documentation/v2 |
+| `GET https://api.hunter.io/v2/email-verifier` with `email`; `data.status` (`valid`, `invalid`, `accept_all`, `webmail`, `disposable`, `unknown`); 202 still running, 222 retry later | https://hunter.io/api-documentation/v2 |
+| Key in header `X-API-KEY` | https://hunter.io/api-documentation/v2 |
+| Errors: 400, 401, **403 = rate limit**, 404, 422, **429 = usage limit**, 451 `claimed_email`, 5xx; body `errors[].id/code/details` | https://hunter.io/api-documentation/v2 |
+| With a single credit pool a search costs 1 credit, a verification 0.5 | https://hunter.io/api-documentation/v2 |
+| Free plan 50 credits a month | https://help.hunter.io/en/articles/11060999-what-s-included-in-hunter-s-free-plan |
+
+## CSV columns: facts and sources
+
+Read on 2026-12-03 **through web search excerpts of the official pages**: those sites are not on the builder's list for opening pages. A test import with an invented file should confirm them.
+
+| Taken | Source |
+| - | - |
+| Apollo downloads use `Person Linkedin Url`, `Company Name`, `Website`, `Industry`, `# Employees`, `Company Country`, and `First Name`, `Last Name`, `Title` (shown for CSV enrichment; the header row of a plain contact export is not shown) | https://knowledge.apollo.io/hc/en-us/articles/4409226361229-Use-CSV-Enrichment |
+| HubSpot contact properties `First name`, `Last name`, `Email`, `Job title`, `Industry`; a contact's `Country/Region` is where the person lives | https://knowledge.hubspot.com/properties/hubspots-default-contact-properties |
+| HubSpot company properties `Company name`, `Company domain name`, `Number of employees`, `Website URL`, `Industry`, `Country/Region` | https://knowledge.hubspot.com/properties/hubspot-crm-default-company-properties |
+| Pipedrive: people have `Name` (or first and last name) and `Email`; organizations have `Name`, `Address`, `Website`, `LinkedIn profile`, `Industry`, `Number of employees`; columns are mapped by name or by hand; `Job title` may need a field of its own | https://support.pipedrive.com/en/article/import-fields, https://support.pipedrive.com/en/article/importing-mandatory-fields, https://support.pipedrive.com/en/article/importing-mapping-your-fields |
+| LinkedIn Sales Navigator offers no CSV export of leads or accounts | https://www.linkedin.com/help/linkedin/answer/a102031/export-account-and-lead-information-from-sales-navigator |
+
+## Unclear in the docs (to settle on the first approved live call)
+
+- PDL says Search returns 200 for any valid request, even with no records (reference page), and also that 404 means no records (errors page). Pipefinch handles both.
+- PDL does not say in one place which field bundle the free plan gets; the fields page only says contact fields appear as true/false.
+- PDL does not show what `titlecase: true` does to enum values; the parser lowercases them, so either way works.
+- Hunter shows no example of an Email Finder answer with no address. Pipefinch reads 200 with `data.email` null as "no match".
+- Hunter does not list the error `id` values for 401, 403 and 429.
+- Hunter counts a lookup differently from a verification (1 and 0.5 credits). Our Hunter cap counts lookups; how a verification counts against it is not decided.

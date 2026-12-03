@@ -1,69 +1,132 @@
-import Image from "next/image";
+import { readSwitches } from "@/lib/config/switches";
+import { DEMO_ICP } from "@/lib/demo/icp";
+import { countryName, sizeName } from "@/lib/leads/display";
+import { loadLeads } from "@/lib/leads/source";
+import type { LeadFieldPath, LeadFieldValue } from "@/lib/leads/types";
+import { shownValue } from "@/lib/ranking/display";
+import { rankLeads, type Criterion, type Fit, type Outcome, type RankedLead } from "@/lib/ranking/rank";
+import { UI } from "./wording";
 
-export default function Home() {
+const FIT: Record<Fit, { label: string; style: string }> = {
+  high: { label: UI.fitHigh, style: "border-teal bg-teal text-white" },
+  medium: { label: UI.fitMedium, style: "border-orange text-orange" },
+  low: { label: UI.fitLow, style: "border-ink/40 text-ink" },
+};
+
+const CRITERION: Record<Criterion, string> = {
+  industry: UI.criterionIndustry,
+  size: UI.criterionSize,
+  hqCountry: UI.criterionHqCountry,
+  role: UI.criterionRole,
+  level: UI.criterionLevel,
+};
+
+const OUTCOME: Record<Outcome, string> = { met: UI.outcomeMet, "not met": UI.outcomeNotMet, "no evidence": UI.outcomeNoEvidence };
+
+const PROFILE: [string, string][] = [
+  [UI.profileIndustries, DEMO_ICP.industries.join(", ")],
+  [UI.profileSizes, DEMO_ICP.sizeBands.map(sizeName).join(", ")],
+  [UI.profileCountries, DEMO_ICP.hqCountries.map(countryName).join(", ")],
+  [UI.profileBuyers, DEMO_ICP.buyers.map((b) => `${b.role}: ${b.levels.join(", ")}`).join(" · ")],
+  [UI.profileLeftOut, DEMO_ICP.exclusions.titleKeywords.join(", ")],
+];
+
+/** The field of the record a statement rests on, and what it says. */
+function Field({ path, value }: { path: LeadFieldPath; value: LeadFieldValue }) {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <span className="break-words">
+      <code className="font-mono text-xs">{path}</code> = {shownValue(path, value)}
+    </span>
+  );
+}
+
+function LeadCard({ ranked: { lead, fit, reasons } }: { ranked: RankedLead }) {
+  return (
+    <li className="bg-white px-4 py-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="font-semibold">{lead.person.fullName}</h3>
+        <span className={`rounded border px-2 py-0.5 text-sm font-semibold ${FIT[fit].style}`}>{FIT[fit].label}</span>
+      </div>
+      <p className="text-sm">
+        {lead.person.jobTitle} · {lead.company.name}
+      </p>
+      <ul aria-label={UI.reasonsName} className="mt-2 border-t border-ink/15 pt-2 text-sm">
+        {reasons.map((reason) => (
+          <li key={reason.criterion} className="py-0.5">
+            <span className="font-medium">
+              {CRITERION[reason.criterion]}: {OUTCOME[reason.outcome]}
+            </span>
+            {" — "}
+            <Field path={reason.fieldPath} value={reason.value} />
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}
+
+// There is no live search on this page yet, so these are always the invented demo leads, ranked against one invented profile.
+export default async function Home() {
+  const { leads } = await loadLeads(readSwitches(process.env));
+  const { ranked, excluded } = rankLeads(leads, DEMO_ICP);
+
+  return (
+    <main className="mx-auto w-full max-w-3xl px-4 py-8">
+      <h1 className="text-3xl font-bold">{UI.title}</h1>
+      <p className="mt-3 border-l-4 border-orange bg-white px-4 py-3">{UI.notice}</p>
+
+      <section aria-labelledby="profile-heading" className="mt-6">
+        <h2 id="profile-heading" className="text-lg font-semibold text-teal">
+          {UI.profileHeading}
+        </h2>
+        <dl className="mt-2 bg-white px-4 py-3 text-sm">
+          {PROFILE.map(([term, value]) => (
+            <div key={term} className="py-0.5">
+              <dt className="inline font-medium">{term}: </dt>
+              <dd className="inline">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="rule-heading" className="mt-6">
+        <h2 id="rule-heading" className="text-lg font-semibold text-teal">
+          {UI.ruleHeading}
+        </h2>
+        <div className="mt-2 bg-white px-4 py-3 text-sm">
+          {[UI.ruleHigh, UI.ruleMedium, UI.ruleLow, UI.ruleEvidence].map((rule) => (
+            <p key={rule} className="py-0.5">
+              {rule}
+            </p>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      <section aria-labelledby="leads-heading" className="mt-6">
+        <h2 id="leads-heading" className="text-lg font-semibold text-teal">
+          {UI.listName}
+        </h2>
+        <ol aria-labelledby="leads-heading" className="mt-2 flex flex-col gap-3">
+          {ranked.map((r) => (
+            <LeadCard key={`${r.lead.person.fullName}|${r.lead.company.name}`} ranked={r} />
+          ))}
+        </ol>
+      </section>
+
+      <section aria-labelledby="excluded-heading" className="mt-6">
+        <h2 id="excluded-heading" className="text-lg font-semibold text-teal">
+          {UI.excludedHeading}
+        </h2>
+        <ul aria-labelledby="excluded-heading" className="mt-2 bg-white px-4 py-3 text-sm">
+          {excluded.map((e) => (
+            <li key={`${e.lead.person.fullName}|${e.lead.company.name}`} className="py-0.5">
+              <span className="font-medium">{e.lead.person.fullName}</span>
+              {" — "}
+              <Field path={e.field} value={e.value} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
   );
 }

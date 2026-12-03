@@ -1,0 +1,7 @@
+{
+  "status": 402,
+  "error": {
+    "type": "payment_required",
+    "message": "Invented example: account maximum reached"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "errors": [
+    {
+      "id": "invented_id",
+      "code": 429,
+      "details": "Invented example: usage limit reached"
+    }
+  ]
+}

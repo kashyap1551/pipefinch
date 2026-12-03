@@ -1,0 +1,9 @@
+{
+  "errors": [
+    {
+      "id": "invented_id",
+      "code": 401,
+      "details": "Invented example: no valid API key was provided"
+    }
+  ]
+}

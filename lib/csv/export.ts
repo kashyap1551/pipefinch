@@ -1,0 +1,78 @@
+import { countryName } from "../leads/display";
+import type { Lead } from "../leads/types";
+import type { Fit, Reason } from "../ranking/rank";
+import { neutralizeFormulas } from "./formulas";
+
+// Leads as a CSV file for HubSpot or Pipedrive: UTF-8 with a byte order mark (so Excel reads umlauts), commas, CRLF.
+// Pure. What a record does not say stays an empty cell. Column names and their sources: docs/DECISIONS.md, "CSV columns".
+
+export type ExportRow = { lead: Lead; fit?: Fit; reasons?: Reason[] };
+
+type Column = [header: string, value: (row: ExportRow) => string | null | undefined];
+
+function reasonText({ fieldPath, outcome, value }: Reason): string {
+  const shown = Array.isArray(value) ? value.join(", ") : (value ?? "");
+  return `${fieldPath}: ${outcome}${shown ? ` (${shown})` : ""}`;
+}
+
+/** What neither CRM has a standard column for. The same in both files, and import reads them back. */
+const OWN_COLUMNS: Column[] = [
+  ["Pipefinch role", ({ lead }) => lead.person.role],
+  ["Pipefinch levels", ({ lead }) => lead.person.levels.join("; ")],
+  // "people" after the band, or a spreadsheet reads "1-10" as a date.
+  ["Pipefinch company size", ({ lead }) => lead.company.sizeRange && `${lead.company.sizeRange} people`],
+  // Not "Country/Region": on a contact that means where the person lives.
+  ["Pipefinch company HQ country", ({ lead }) => lead.company.hqCountry && countryName(lead.company.hqCountry)],
+  ["Pipefinch company HQ city", ({ lead }) => lead.company.hqCity],
+  ["Pipefinch job start date", ({ lead }) => lead.jobStartDate],
+  ["Pipefinch last verified", ({ lead }) => lead.lastVerified],
+  ["Pipefinch fit", ({ fit }) => fit],
+  ["Pipefinch reasons", ({ reasons }) => reasons?.map(reasonText).join("; ")],
+  ["Pipefinch email status", ({ lead }) => lead.email?.status],
+];
+
+const COLUMNS = {
+  hubspot: [
+    ["First name", ({ lead }) => lead.person.firstName],
+    ["Last name", ({ lead }) => lead.person.lastName],
+    ["Email", ({ lead }) => lead.email?.address],
+    ["Job title", ({ lead }) => lead.person.jobTitle],
+    ["LinkedIn URL", ({ lead }) => lead.person.linkedinUrl],
+    ["Company name", ({ lead }) => lead.company.name],
+    ["Company domain name", ({ lead }) => lead.company.domain],
+    ["Industry", ({ lead }) => lead.company.industry],
+    ["Pipefinch full name", ({ lead }) => lead.person.fullName],
+    ["Pipefinch company LinkedIn URL", ({ lead }) => lead.company.linkedinUrl],
+    ...OWN_COLUMNS,
+  ],
+  // One row holds a person and their organization; the prefix says which "Name" is which.
+  pipedrive: [
+    ["Person - Name", ({ lead }) => lead.person.fullName],
+    ["Person - First name", ({ lead }) => lead.person.firstName],
+    ["Person - Last name", ({ lead }) => lead.person.lastName],
+    ["Person - Email", ({ lead }) => lead.email?.address],
+    ["Person - Job title", ({ lead }) => lead.person.jobTitle],
+    ["Person - LinkedIn URL", ({ lead }) => lead.person.linkedinUrl],
+    ["Organization - Name", ({ lead }) => lead.company.name],
+    ["Organization - Website", ({ lead }) => lead.company.domain],
+    ["Organization - Industry", ({ lead }) => lead.company.industry],
+    ["Organization - LinkedIn profile", ({ lead }) => lead.company.linkedinUrl],
+    ...OWN_COLUMNS,
+  ],
+} satisfies Record<string, Column[]>;
+
+export type ExportTarget = keyof typeof COLUMNS;
+export const EXPORT_TARGETS = Object.keys(COLUMNS) as ExportTarget[];
+
+export const EXPORT_HEADERS = Object.fromEntries(EXPORT_TARGETS.map((t) => [t, COLUMNS[t].map(([header]) => header)])) as Record<ExportTarget, string[]>;
+
+function cell(text: string): string {
+  const safe = neutralizeFormulas(text);
+  return /[",;\t\r\n]|^\s|\s$/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
+}
+
+export function exportCsv(rows: readonly ExportRow[], target: ExportTarget): string {
+  const columns: Column[] = COLUMNS[target];
+  const lines = [columns.map(([header]) => header), ...rows.map((row) => columns.map(([, value]) => value(row) ?? ""))];
+  return `﻿${lines.map((line) => line.map(cell).join(",")).join("\r\n")}\r\n`;
+}
