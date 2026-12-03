@@ -34,4 +34,5 @@ export const UI = {
   outcomeMet: "met",
   outcomeNotMet: "not met",
   outcomeNoEvidence: "no evidence",
+  fromJobTitle: "from job title",
 } as const;

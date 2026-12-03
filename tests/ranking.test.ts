@@ -37,7 +37,8 @@ describe("reasons", () => {
         expect(CRITERIA).toContain(reason.criterion);
         expect(LEAD_FIELD_PATHS).toContain(reason.fieldPath);
         expect(reason.value).toEqual(leadField(lead, reason.fieldPath).value);
-        expect(Object.keys(reason).sort()).toEqual(["criterion", "fieldPath", "outcome", "value"]);
+        expect(Object.keys(reason).sort()).toEqual(["criterion", "fieldPath", ...(reason.inferred ? ["inferred"] : []), "outcome", "value"]);
+        if (reason.inferred) expect(reason.fieldPath).toBe("person.jobTitle");
         if (reason.outcome === "met") expect(hasLeadField(lead, reason.fieldPath)).toBe(true);
       }
     }
@@ -99,7 +100,8 @@ describe("fit", () => {
 
   it("is low when the role is not met, even if everything else is", () => {
     expect(fitFor(reasonsFor(withPerson({ role: "marketing" }), icp))).toBe("low");
-    expect(fitFor(reasonsFor(withPerson({ role: null }), icp))).toBe("low");
+    // No title either: otherwise the role would be read from "Head of Sales" (tests/titleRules.test.ts).
+    expect(fitFor(reasonsFor(withPerson({ role: null, jobTitle: null }), icp))).toBe("low");
   });
 });
 

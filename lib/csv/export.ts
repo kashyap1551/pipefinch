@@ -10,8 +10,10 @@ export type ExportRow = { lead: Lead; fit?: Fit; reasons?: Reason[] };
 
 type Column = [header: string, value: (row: ExportRow) => string | null | undefined];
 
-function reasonText({ fieldPath, outcome, value }: Reason): string {
-  const shown = Array.isArray(value) ? value.join(", ") : (value ?? "");
+function reasonText({ criterion, fieldPath, outcome, value, inferred }: Reason): string {
+  const stated = Array.isArray(value) ? value.join(", ") : (value ?? "");
+  // Role and level read from a title both name person.jobTitle, so the note says which of the two it is.
+  const shown = inferred ? `${stated}, ${criterion} from job title` : stated;
   return `${fieldPath}: ${outcome}${shown ? ` (${shown})` : ""}`;
 }
 

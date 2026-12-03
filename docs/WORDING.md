@@ -28,10 +28,11 @@ Every sentence a user can read, and every instruction text given to an AI, is a 
 | DRAFT | fit badge | "High fit", "Medium fit", "Low fit" |
 | DRAFT | reason | "Industry", "Company size", "Company HQ country", "Buyer role", "Buyer level" |
 | DRAFT | reason answer | "met", "not met", "no evidence" |
+| DRAFT | reason, read from the title | "from job title" |
 | DRAFT | missing value (lib/leads/display.ts) | Not stated |
 | DRAFT | size (lib/leads/display.ts) | "1–10 people", "1,001–5,000 people", "10,001+ people" |
 
-A reason on the page reads "Industry: met — company.industry = computer software": the field name of the lead record is shown as it is.
+A reason on the page reads "Industry: met — company.industry = computer software": the field name of the lead record is shown as it is. A reason read from the title reads "Buyer level: met — person.jobTitle = Vertriebsleiter (from job title)".
 
 ## Lead database errors (lib/providers/messages.ts, `pdl`)
 
@@ -102,7 +103,7 @@ Not shown anywhere yet.
 
 ## CSV export (lib/csv/export.ts)
 
-Column names in the downloaded file. Not offered on any page yet. A company size is written as for example "201-500 people"; the values of fit are "high", "medium", "low"; a reason reads "field: outcome (value)".
+Column names in the downloaded file. Not offered on any page yet. A company size is written as for example "201-500 people"; the values of fit are "high", "medium", "low"; a reason reads "field: outcome (value)", or "field: outcome (title, role from job title)" and the same for level when it was read from the title.
 
 | Status | File | Column names |
 | - | - | - |

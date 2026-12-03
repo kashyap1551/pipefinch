@@ -54,6 +54,11 @@ Made by the builder without the owner; each is open to change.
 - 2026-12-03 — CSV import never guesses: a bare country or city is not the company's headquarters; full names are not split; role and level are not read from job titles; a size range other than ours is left empty; only Pipefinch's own email status column is believed.
 - 2026-12-03 — CSV export puts company size, headquarters, role, levels, dates, fit, reasons and email status in "Pipefinch …" columns. Formula protection also covers the text after a semicolon, tab or line break inside a cell, because German Excel splits at semicolons.
 
+## Review fixes (PF-2R)
+
+- 2026-12-03 — Reviewer: role and level may be read from the job title with a written rule (lib/ranking/titleRules.ts, printed in docs/RANKING.md, table DRAFT). Only for what the record does not state; the reason names `person.jobTitle`, is marked `inferred` and says "from job title". The lead record itself is not changed, so an export does not write a read role or level into "Pipefinch role" or "Pipefinch levels". This replaces the PF-2N line "role and level are not read from job titles" (the CSV import still fills nothing in).
+- 2026-12-03 — Builder: role and level are two ordered lists, first match wins in each. A value the record states but we do not know is not overridden. "Intern" alone is not matched (in German it means "internal").
+
 ## People Data Labs: facts and sources
 
 | Taken | Source |
