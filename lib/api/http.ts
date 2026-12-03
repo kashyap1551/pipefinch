@@ -32,6 +32,8 @@ const STATUS_BY_KIND: Record<string, number> = {
   not_set_up: 503,
   data_off: 503,
   ai_off: 503,
+  needs_description: 400,
+  rejected: 422,
   pending: 503,
   try_later: 503,
 };

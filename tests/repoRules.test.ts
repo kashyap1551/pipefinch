@@ -5,6 +5,8 @@ import { UI } from "@/app/wording";
 import { EXPORT_HEADERS } from "@/lib/csv/export";
 import { IMPORT_MESSAGES } from "@/lib/csv/messages";
 import { EXAMPLES } from "@/lib/demo/examples";
+import { DRAFT_MESSAGES, DRAFT_REASONS } from "@/lib/email/draftMessages";
+import { TEMPLATES } from "@/lib/email/template";
 import { PROFILE_MESSAGES, PROFILE_NOTES } from "@/lib/icp/messages";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import { APP_MESSAGES } from "@/lib/search/messages";
@@ -55,6 +57,11 @@ describe("draft wording", () => {
 
   it("lists every answer of the profile suggestion, and the names in the example menu", () => {
     for (const sentence of [...Object.values(PROFILE_MESSAGES), ...Object.values(PROFILE_NOTES), ...EXAMPLES.map((e) => e.name)]) expect(list, sentence).toContain(sentence);
+  });
+
+  it("lists every answer of the email draft, every reason to reject one, and the words of the template", () => {
+    for (const sentence of [...Object.values(DRAFT_MESSAGES), ...Object.values(DRAFT_REASONS)]) expect(list, sentence).toContain(sentence);
+    for (const word of Object.values(TEMPLATES).flatMap((t) => Object.values(t))) expect(list, word).toContain(`"${word.trim()}"`);
   });
 
   it("lists every column name of the exported files", () => {

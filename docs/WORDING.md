@@ -165,6 +165,65 @@ Sent by the API; no page shows them yet. The two "lookup_needs_…" sentences sh
 | DRAFT | lookup_needs_two_names | No email lookup for this lead: it needs a first and a last name. A full name is split only when it is exactly two words. |
 | DRAFT | lookup_needs_domain | No email lookup for this lead: the company's web address is missing. |
 
+## Email draft: answers (lib/email/draftMessages.ts)
+
+Sent by `POST /api/draft`.
+
+| Status | Kind | Sentence |
+| - | - | - |
+| DRAFT | rejected | The AI's draft was rejected and is not shown. |
+| DRAFT | bad_request | The draft request was not understood. Confirm a profile and try again. |
+| DRAFT | needs_description | A draft by AI needs your business description of 20 to 2,000 characters. |
+| DRAFT | daily_cap | Today's AI calls with the shared key are used up. Use the template, or try again tomorrow. |
+| DRAFT | not_set_up | The AI service is not set up on this server. |
+| DRAFT | rate_limited | The AI service is busy. Wait a minute, then try again. |
+| DRAFT | bad_response | The AI sent an answer we could not use. Try again. |
+| DRAFT | unreachable | The AI service could not be reached. Try again later. |
+| DRAFT | unknown | The email draft failed. Try again later. |
+
+## Email draft: why our checks reject a draft (lib/email/draftMessages.ts)
+
+Shown after the "rejected" sentence, at most four. Where a thing was found, it follows in quotation marks, for example: `It names a city that is not in the record or your description: “munich”.`
+
+| Status | Kind | Sentence |
+| - | - | - |
+| DRAFT | empty | It has no subject or no text. |
+| DRAFT | long | Its text is longer than 120 words. |
+| DRAFT | subject | Its subject is longer than 100 characters. |
+| DRAFT | fact | It lists a fact that is not what the record says |
+| DRAFT | company | It names a company that is not in the record or your description |
+| DRAFT | title | It names a job title that is not in the record or your description |
+| DRAFT | city | It names a city that is not in the record or your description |
+| DRAFT | country | It names a country that is not in the record or your description |
+| DRAFT | industry | It names an industry that is not in the record or your description |
+| DRAFT | name | It uses a name that is not in the record or your description |
+| DRAFT | number | It states a number that is not in the record or your description |
+| DRAFT | banned | It uses a phrase Pipefinch does not allow |
+| DRAFT | link | It contains a link, a web address or an email address. |
+| DRAFT | address | It guesses a form of address, which the record does not state |
+| DRAFT | informal | The German text says “du”. It must use the formal “Sie”. |
+| DRAFT | noSie | The German text never uses the formal “Sie”. |
+
+The banned phrases themselves (flattery, invented familiarity, English and German) are the list BANNED_PHRASES in lib/email/draftWords.ts. **DRAFT** for the owner.
+
+## Email template without AI (lib/email/template.ts)
+
+The pieces of the email that code builds from the record. It reads: greeting + full name; why + (as + job title +) at + company + end; the gap in [brackets] for the user to write; the question; closing and name gap. The subject is "subject" + company, or "short" when that would be too long.
+
+| Status | Piece | English | German |
+| - | - | - | - |
+| DRAFT | subject | "A question for" | "Eine Frage zu" |
+| DRAFT | short | "A short question" | "Eine kurze Frage" |
+| DRAFT | greeting | "Hello" | "Guten Tag" |
+| DRAFT | why | "I am writing to you because you work" | "ich schreibe Ihnen, weil Sie" |
+| DRAFT | as | "as" | "als" |
+| DRAFT | at | "at" | "bei" |
+| DRAFT | end | "." | "tätig sind." |
+| DRAFT | gap | "[Add one sentence about what you offer and why it matters for this job.]" | "[Ergänzen Sie einen Satz zu Ihrem Angebot und dazu, warum es für diese Aufgabe zählt.]" |
+| DRAFT | ask | "Would a 15-minute call next week be useful?" | "Passt Ihnen nächste Woche ein Gespräch von 15 Minuten?" |
+| DRAFT | closing | "Kind regards" | "Mit freundlichen Grüßen" |
+| DRAFT | sign | "[Your name]" | "[Ihr Name]" |
+
 ## CSV import (lib/csv/messages.ts)
 
 Not shown anywhere yet.
@@ -208,3 +267,6 @@ Seen by whoever starts the server, in its log. The value of the code is never sh
 | DRAFT | Customer-profile instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `77e56c9128` for what is sent, `4e244c5348` for the file (both pinned in tests/aiModel.test.ts) | docs/wording/ICP-INSTRUCTIONS.md |
 | DRAFT | The description is sent after it, between a line `<description>` and a line `</description>`, with nothing else added | lib/icp/propose.ts |
 | DRAFT | The answer format: our field names and allowed values, no sentences | lib/icp/proposal.ts |
+| DRAFT | First-email instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `14c22cc8a5` for what is sent, `cf0cbc55c6` for the file (both pinned in tests/draft.test.ts) | docs/wording/EMAIL-INSTRUCTIONS.md |
+| DRAFT | After it: the lead's facts between `<facts>` lines, the seller's description between `<seller>` lines, the buyers between `<buyers>` lines, and the language between `<language>` tags | lib/email/draft.ts |
+| DRAFT | The email answer format: subject, body, factsUsed with a fixed list of field names, no sentences | lib/email/draft.ts |

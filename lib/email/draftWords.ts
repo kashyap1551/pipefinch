@@ -1,0 +1,93 @@
+import type { Industry } from "../leads/vocab";
+
+// The word lists of the draft checks (lib/email/draftCheck.ts). Ours, DRAFT, and NOT complete: a name that is on no list can only
+// be caught where the language gives it away (in English: a capital letter). All words lowercase.
+
+/** Phrases no draft may use, whatever the language it was asked for in: flattery, invented familiarity, promises, attachments. */
+export const BANNED_PHRASES: readonly string[] = [
+  // English
+  "i saw your", "i've seen your", "i have seen your", "saw your post", "i noticed your", "i came across your", "i've been following", "i have been following",
+  "loved your", "love what you", "impressed by", "i was impressed", "amazing work", "great work", "great job", "huge fan",
+  "congrats", "congratulations", "as we discussed", "as discussed", "as promised", "following up", "great to connect", "good to connect",
+  "i hope this email finds you", "i hope this finds you", "hope you are doing well", "hope you're doing well",
+  "guarantee", "guaranteed", "risk-free", "market leader", "market-leading", "world-class", "best-in-class",
+  "attached", "attachment", "enclosed", "click here",
+  // German
+  "ich habe gesehen", "ich habe ihren", "ich habe ihre", "ich habe ihr", "mir ist aufgefallen", "ich bin auf sie gestoßen", "ich bin auf ihr", "ich verfolge",
+  "beeindruckt", "beeindruckend", "begeistert von", "großartig", "tolle arbeit",
+  "glückwunsch", "glückwünsche", "gratuliere", "gratulation", "wie besprochen", "wie versprochen", "ich melde mich noch einmal",
+  "ich hoffe, diese e-mail erreicht sie", "ich hoffe, es geht ihnen gut",
+  "garantiert", "garantieren", "garantie", "risikofrei", "marktführer", "marktführend", "weltklasse",
+  "anhang", "im anhang", "anbei", "beigefügt", "angehängt", "klicken sie hier",
+];
+
+/** Cities the check knows, each with its other spellings. */
+export const CITIES: readonly (readonly string[])[] = [
+  ["berlin"], ["munich", "münchen", "muenchen"], ["hamburg"], ["cologne", "köln", "koeln"], ["frankfurt"], ["stuttgart"], ["düsseldorf", "dusseldorf", "duesseldorf"],
+  ["leipzig"], ["dresden"], ["hanover", "hannover"], ["nuremberg", "nürnberg", "nuernberg"], ["bremen"], ["dortmund"], ["mannheim"], ["karlsruhe"], ["bonn"], ["augsburg"], ["freiburg"],
+  ["vienna", "wien"], ["graz"], ["linz"], ["salzburg"], ["innsbruck"], ["zurich", "zürich", "zuerich"], ["geneva", "genf"], ["basel"], ["bern"], ["lausanne"],
+  ["london"], ["manchester"], ["birmingham"], ["dublin"], ["edinburgh"], ["paris"], ["lyon"], ["marseille"], ["toulouse"], ["lille"],
+  ["amsterdam"], ["rotterdam"], ["utrecht"], ["eindhoven"], ["the hague", "den haag"], ["brussels", "brüssel", "bruessel"], ["antwerp", "antwerpen"],
+  ["copenhagen", "kopenhagen"], ["aarhus"], ["stockholm"], ["gothenburg", "göteborg"], ["malmö", "malmo"], ["oslo"], ["helsinki"], ["tampere"],
+  ["warsaw", "warschau"], ["krakow", "kraków", "krakau"], ["wroclaw", "wrocław", "breslau"], ["gdansk", "gdańsk", "danzig"], ["poznan", "poznań", "posen"],
+  ["prague", "prag"], ["brno"], ["budapest"], ["bratislava"], ["ljubljana"], ["zagreb"], ["bucharest", "bukarest"], ["tallinn"], ["riga"], ["vilnius"],
+  ["madrid"], ["barcelona"], ["valencia"], ["bilbao"], ["lisbon", "lissabon"], ["porto"], ["rome", "rom"], ["milan", "mailand"], ["turin", "torino"], ["bologna"], ["naples", "neapel"], ["athens", "athen"],
+  ["new york"], ["san francisco"], ["boston"], ["chicago"], ["toronto"], ["singapore"], ["tokyo"], ["dubai"],
+];
+
+/** What people from a country are called, in English: allowed where the country itself is. */
+export const DEMONYMS: Readonly<Record<string, string>> = {
+  german: "germany", austrian: "austria", swiss: "switzerland", british: "united kingdom", dutch: "netherlands", french: "france",
+  italian: "italy", spanish: "spain", polish: "poland", swedish: "sweden", norwegian: "norway", danish: "denmark", finnish: "finland", czech: "czechia", belgian: "belgium",
+};
+
+/** German words for an industry on our list. */
+export const GERMAN_INDUSTRY_WORDS: Readonly<Record<string, readonly Industry[]>> = {
+  logistik: ["logistics and supply chain"],
+  logistikbranche: ["logistics and supply chain"],
+  lagerwirtschaft: ["warehousing"],
+  automobilindustrie: ["automotive"],
+  automobilbranche: ["automotive"],
+  maschinenbau: ["machinery", "mechanical or industrial engineering"],
+  einzelhandel: ["retail"],
+  großhandel: ["wholesale"],
+  gastronomie: ["restaurants"],
+  baubranche: ["construction"],
+  bauwirtschaft: ["construction"],
+  bankwesen: ["banking"],
+  versicherungsbranche: ["insurance"],
+  pharmaindustrie: ["pharmaceuticals"],
+  lebensmittelindustrie: ["food production"],
+  softwarebranche: ["computer software"],
+  telekommunikation: ["telecommunications"],
+  gesundheitswesen: ["hospital & health care"],
+  personaldienstleistung: ["staffing and recruiting"],
+  chemieindustrie: ["chemicals"],
+};
+
+/** Job titles. Each match, as a whole, must stand in the record or the seller's description. */
+export const TITLE_PATTERNS: readonly RegExp[] = [
+  /(?<!\p{L})(ceo|cfo|cto|coo|cio|cmo|cro|chro|vp|svp|evp|vice president|president|co-founder|cofounder|founder|owner|supervisor|team lead)s?(?!\p{L})/giu,
+  /(?<!\p{L})chief \p{L}+ officers?(?!\p{L})/giu,
+  /(?<!\p{L})(head|director|vice president|vp|manager|leiterin|leiter) (of|der|des) (the )?\p{L}+/giu,
+  /(?<!\p{L})(operations|sales|marketing|finance|hr|human resources|engineering|logistics|production|quality|fleet|purchasing|procurement|it|product|plant|warehouse|general|managing|account|project|office) (manager|director|lead)s?(?!\p{L})/giu,
+  /(?<!\p{L})(manager|director)s?(?!\p{L})/giu,
+  /(?<!\p{L})\p{L}*(geschäftsführer|inhaber|gründer|vorstand|vorständin|leiter|direktor|prokurist|werkstudent|praktikant|chef)(in)?s?(?!\p{L})/giu,
+  // "Leiter Einkauf": the department is part of the title.
+  /(?<!\p{L})[Ll]eiter(in)? \p{Lu}\p{L}+/gu,
+];
+
+/** Capitalised English words that are not names: the pronoun, days, months, greetings and closings. */
+export const ENGLISH_CAPITALS: readonly string[] = [
+  "i", "i'm", "i've", "i'll", "i'd",
+  "monday", "tuesday", "wednesday", "thursday", "friday",
+  "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
+  "hi", "hello", "dear", "best", "kind", "warm", "regards", "thanks", "thank", "sincerely", "sir", "madam",
+  "hr", "it", "eu",
+];
+
+/** After "… bei" in German, these are not an employer. */
+export const GERMAN_AFTER_BEI: readonly string[] = ["ihnen", "ihrem", "ihren", "ihrer", "ihres", "bedarf", "interesse", "fragen", "gelegenheit", "der", "dem", "den"];
+
+/** In a greeting, these capitalised words are not a person. */
+export const GREETING_WORDS: readonly string[] = ["there", "sir", "madam", "damen", "herren", "und", "tag", "morgen", "team", "all"];

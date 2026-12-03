@@ -1,0 +1,11 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"subject\": \"Lighting costs at your Munich site\", \"body\": \"Hello Jane Sample,\\n\\nyou are Head of Operations at Kestrel Sample Logistics, with 900 people at your Munich site. Lagerlicht retrofits warehouses with motion-sensing LED lighting that cuts energy bills.\\n\\nWould a 15-minute call next week be useful?\\n\\nKind regards\", \"factsUsed\": [{\"fieldPath\": \"company.name\", \"value\": \"Kestrel Sample Logistics\"}, {\"fieldPath\": \"company.hqCity\", \"value\": \"munich\"}]}"
+    }
+  ],
+  "finishReason": { "unified": "stop", "raw": "stop" },
+  "usage": { "inputTokens": { "total": 100, "noCache": 100 }, "outputTokens": { "total": 50, "text": 50 } },
+  "warnings": []
+}

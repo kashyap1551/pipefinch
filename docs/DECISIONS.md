@@ -92,6 +92,15 @@ Made by the builder without the owner; each is open to change.
 - 2026-12-03 — Reviewer: "any industry" stays "met" with the reason "any industry accepted". Kept.
 - 2026-12-03 — Reviewer: `POST /api/profile` needs the owner's access code, like search, and counts against a daily cap for our Groq key (`AI_DAILY_CALL_CAP`, default 20, the same in-memory store). Replaces the PF-3 "Not decided" line. Builder: without a code the route answers "needs the access code" and the page offers the examples; a wrong code is refused even with AI off. A call that was sent stays counted, whatever came back; one counted call may be up to three requests, because the AI library retries.
 
+## Email drafts (PF-4 B)
+
+- 2026-12-03 — Reviewer: the second AI job is a short first email (EN or DE): at most 120 words, one clear ask, no flattery, no invented familiarity, no claims about the seller beyond the seller's description, formal "Sie", no links, no attachments. Code checks every draft and a rejected one is never shown as usable. With AI off, code builds a labelled template. A real eval run needs `EMAIL_EVAL_GO=yes` from the owner.
+- 2026-12-03 — Builder: only these record fields are sent to the model, and only they may be cited: name (full, first, last), job title, role, levels, company name, size, industry, HQ country and city. No email address, profile link, web address or date leaves the server. The seller's description and the profile's buyers go with them.
+- 2026-12-03 — Builder: without the owner's access the route gives the template (labelled), not an error; a wrong code is refused. Drafts and profile suggestions count against the same daily AI cap.
+- 2026-12-03 — Builder: the checks. In English every capitalised word inside a sentence must stand in the facts or the description. German capitalises every noun, so there only these are recognised: greeting names, forms of address, company legal forms, "… bei X", and the lists of cities, countries, industries and job titles in lib/email/draftWords.ts. **What can get through:** in German an invented company without a legal form and not after "bei", a city not on the list, a person named outside the greeting, a number written as a word; in English a single invented word at the start of a sentence. Read every draft before using it.
+- 2026-12-03 — Builder: stricter than asked: a number must stand in the record or the description (except a call length up to 60 minutes); any link, web or email address is refused; so is Mr, Ms, Herr, Frau, Dr or Prof unless the record has it, because the record states no gender.
+- 2026-12-03 — Builder: model, settings and strict structured output are those of the profile suggestion (lib/ai/settings.ts). No new fact about Groq or the AI library was needed; no call was made.
+
 ## Groq and AI SDK: facts and sources
 
 Read on 2026-12-03. No Groq call was made. The long structured-outputs page was only partly returned word for word by the reading tool.
@@ -105,7 +114,7 @@ Read on 2026-12-03. No Groq call was made. The long structured-outputs page was 
 | For `openai/gpt-oss-20b`: 30 requests and 8,000 tokens a minute, 1,000 requests and 200,000 tokens a day. **The page did not show clearly that these are the free plan's numbers** | https://console.groq.com/docs/rate-limits |
 | `createGroq`, key sent in the `Authorization` header, provider options `reasoningEffort`, `structuredOutputs`, `strictJsonSchema` | bundled with the installed package: node_modules/@ai-sdk/groq/docs/09-groq.mdx |
 | `generateText` with `instructions`, `Output.object`, `timeout`; `MockLanguageModelV4` from `ai/test` | bundled with the installed package: node_modules/ai/docs (testing, structured data, generate-text reference) |
-| `outputFileTracingIncludes`, so the instruction file ships with the profile route | bundled with Next.js: node_modules/next/dist/docs/app/api-reference/config/next-config-js/output.md |
+| `outputFileTracingIncludes`, so the instruction files ship with the profile and draft routes | bundled with Next.js: node_modules/next/dist/docs/app/api-reference/config/next-config-js/output.md |
 
 ## People Data Labs: facts and sources
 
