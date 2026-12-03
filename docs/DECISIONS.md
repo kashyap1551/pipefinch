@@ -34,6 +34,22 @@ One dated line per decision or scope change. External facts carry the official p
 - 2026-12-03 — GitHub's email block checks the most recent commit of a push; the private address form is `ID+USERNAME@users.noreply.github.com` (https://docs.github.com/en/account-and-profile/how-tos/email-preferences/blocking-command-line-pushes-that-expose-your-personal-email-address, https://docs.github.com/en/account-and-profile/reference/email-addresses-reference).
 - 2026-12-03 — Claude Code rules: `*` matches any text, and `Bash(ls*)` also matches `lsof` (used in tests/claudeGuards.test.ts; https://code.claude.com/docs/en/permissions). `acceptEdits` also auto-approves `mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp`, `sed` inside the working folder (https://code.claude.com/docs/en/permission-modes).
 
+## Core engine (PF-2N, unattended night round)
+
+Made by the builder without the owner; each is open to change.
+
+- 2026-12-03 — Fit rule (docs/RANKING.md, DRAFT): high = every point met; medium = buyer role met and exactly one other point not met or without evidence; low = everything else. Level is not checked when the buyer accepts any level. A value that is missing or not on our lists is "no evidence".
+- 2026-12-03 — Excluded leads are not ranked; they are listed separately with the field that matched.
+- 2026-12-03 — Data off: search gives demo leads (own key or not); email lookup is refused. The shared keys are used only with the owner's access code (header `x-pipefinch-access-code`). Without a code, search gives demo leads and email lookup is refused; a wrong code is refused; with no code configured the shared keys are never used.
+- 2026-12-03 — A user's own key (headers `x-pipefinch-pdl-key`, `x-pipefinch-hunter-key`) needs no access code, skips our caps, and is not stored or logged. The routes log nothing and swallow unexpected errors.
+- 2026-12-03 — Search cap: the whole requested size is reserved first, or the search is refused; afterwards it is reduced to the records returned. An error answer gives the units back (PDL bills per record returned). No answer, or a 200 we cannot read, keeps them taken.
+- 2026-12-03 — Email cap counts lookups: one that finds nothing counts; an error answer is given back; no answer keeps it taken.
+- 2026-12-03 — The cap counter is in server memory: it resets on restart and each server process counts for itself.
+- 2026-12-03 — Requests leave only through lib/net/send.ts: https, the two provider hosts only, no redirects, 20-second limit. New error kind `unreachable` for both providers.
+- 2026-12-03 — Email lookup takes exactly one person per request, with `picked: true`; only first name, last name and company domain are sent.
+- 2026-12-03 — CSV import never guesses: a bare country or city is not the company's headquarters; full names are not split; role and level are not read from job titles; a size range other than ours is left empty; only Pipefinch's own email status column is believed.
+- 2026-12-03 — CSV export puts company size, headquarters, role, levels, dates, fit, reasons and email status in "Pipefinch …" columns. Formula protection also covers the text after a semicolon, tab or line break inside a cell, because German Excel splits at semicolons.
+
 ## People Data Labs: facts and sources
 
 | Taken | Source |

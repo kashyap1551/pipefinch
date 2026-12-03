@@ -2,33 +2,36 @@
 
 ## START HERE
 
-- **Branch:** `pf-1-foundation` (`main` holds only the clean scaffold, f216a1b).
-- **GitHub:** remote `origin` = https://github.com/kashyap1551/pipefinch.git added. **Nothing is pushed:** GitHub refused `main` (GH007, private email address); `pf-1-foundation` was not attempted.
-- **Last code commit:** 19fb983 "PF-1b: round files and builder permissions". The PF-1b report and this file were committed right after it.
-- **State on 2026-12-03:** round PF-1b done except the push. `npm run verify` green (tsc, lint 0 errors 0 warnings, 143 tests, build). `npm run e2e` last run green in PF-1 (1280×800 and 390×844). No provider API has ever been called.
-- **Next:** the owner chooses how to fix the push (docs/rounds/PF-1b-REPORT.md). Rounds are run with `/next-round`. Do not start PF-2 without a round file.
+- **Branch:** `pf-2n-core` (made from `pf-1-foundation`; `main` holds only the clean scaffold).
+- **GitHub:** remote `origin` = https://github.com/kashyap1551/pipefinch.git. **Nothing is pushed.**
+- **Last code commit:** b8ec584 "PF-2N F". The PF-2N report and this file are committed right after it.
+- **State on 2026-12-03:** night round PF-2N done, parts A–F. `npm run verify` green (tsc, lint 0 errors 0 warnings, 299 tests, build). `npm run e2e` green (1280×800 and 390×844, no accessibility violation). No provider API has ever been called.
+- **Next:** the reviewer reads docs/rounds/PF-2N-REPORT.md. **PF-1c (re-sign and push) is still open and must be adjusted first:** it predates `pf-2n-core`, which sits on the old commits. Rounds are run with `/next-round`.
 
 ## Done
 
 - App scaffold: Next.js 16.5.0, TypeScript strict, Tailwind 4.
-- Safety: CLAUDE.md rules, .claude/settings.json deny rules, `npm run verify`, CI file (not running anywhere yet), tests with a cleared environment and blocked network, browser smoke test with accessibility scan.
-- Core: lead record (lib/leads), confirmed profile (lib/icp), PDL search request and parser, Hunter finder and verifier (lib/providers), daily caps (lib/limits), kill switches (lib/config), invented fixtures.
-- Demo mode: 20 invented leads at 5 invented companies; placeholder home page.
+- Safety: CLAUDE.md rules, .claude/settings.json rules, `npm run verify`, CI file (not running anywhere yet), tests with a cleared environment and blocked network.
+- Core: lead record, confirmed profile, PDL search and Hunter modules, daily caps, kill switches, invented fixtures.
+- Ranking with checkable reasons (lib/ranking, docs/RANKING.md).
+- Search: `findLeads` (lib/search) and `POST /api/search`. Email: `unlockEmail` (lib/email) and `POST /api/email`. Both behind `DATA_ENABLED`, the access code and the caps; the only sender is lib/net/send.ts.
+- CSV import and export (lib/csv).
+- Home page: invented leads ranked against a fixed example profile, each with its reasons.
 
 ## Not built yet
 
-- Nothing sends a request to a provider. Builders and parsers exist; the sender does not. When it does, it must sit behind `loadLeads` (lib/leads/source.ts) and reserve from the caps first.
-- No storage for the cap counter (`UsageStore` is only an interface).
-- No AI, no Apollo, no ranking, no CSV, no settings page.
+- No screen calls the two API routes, and none imports or downloads a CSV.
+- A lasting, shared store for the cap counter (it is in memory now).
+- No AI, no Apollo, no settings page, no email verifier route.
 
-## Next (docs/PLAN.md, Day 2)
+## Next (docs/PLAN.md)
 
-ICP builder and search.
+AI profile proposal, input and confirm screens, results and unlock screens.
 
 ## Waiting for the owner
 
-- Choose the fix for the refused push, and look at the allow-list points (docs/rounds/PF-1b-REPORT.md).
-- Approve or change the DRAFT sentences in docs/WORDING.md.
+- The "Needs the owner" list in docs/rounds/PF-2N-REPORT.md.
+- Approve or change the DRAFT sentences in docs/WORDING.md and the rule in docs/RANKING.md.
 - Points to settle on the first approved live call: docs/DECISIONS.md, "Unclear in the docs".
 
 ## Good to know
