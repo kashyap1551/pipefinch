@@ -71,6 +71,22 @@ Sent by the API; no page shows them yet.
 | DRAFT | email_data_off | Email lookup is switched off in this demo. |
 | DRAFT | email_needs_access | Email lookup needs the access code or your own email service key. |
 
+## CSV import (lib/csv/messages.ts)
+
+Not shown anywhere yet.
+
+| Status | Kind | Sentence |
+| - | - | - |
+| DRAFT | empty_file | The file is empty. |
+| DRAFT | no_name_column | The file has no column with a person's name. |
+| DRAFT | no_company_column | The file has no column with a company name. |
+| DRAFT | no_name | No name in this row. |
+| DRAFT | no_company | No company name in this row. |
+| DRAFT | too_many_cells | This row has more cells than the header row. |
+| DRAFT | broken_quotes | The quotation marks in this row are broken. |
+| DRAFT | unclosed_quote | A quotation mark is opened here and never closed. This row and the rest of the file could not be read. |
+| DRAFT | unreadable | This row could not be read. |
+
 ## AI instruction texts
 
 None yet. No AI is connected.

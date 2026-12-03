@@ -70,6 +70,17 @@ One dated line per decision or scope change. External facts carry the official p
 | With a single credit pool a search costs 1 credit, a verification 0.5 | https://hunter.io/api-documentation/v2 |
 | Free plan 50 credits a month | https://help.hunter.io/en/articles/11060999-what-s-included-in-hunter-s-free-plan |
 
+## CSV columns: facts and sources
+
+Read on 2026-12-03 **through web search excerpts of the official pages**: those sites are not on the builder's list for opening pages. A test import with an invented file should confirm them.
+
+| Taken | Source |
+| - | - |
+| Apollo downloads use `Person Linkedin Url`, `Company Name`, `Website`, `Industry`, `# Employees`, `Company Country`, and `First Name`, `Last Name`, `Title` (shown for CSV enrichment; the header row of a plain contact export is not shown) | https://knowledge.apollo.io/hc/en-us/articles/4409226361229-Use-CSV-Enrichment |
+| HubSpot contact properties `First name`, `Last name`, `Email`, `Job title`, `Industry`; a contact's `Country/Region` is where the person lives | https://knowledge.hubspot.com/properties/hubspots-default-contact-properties |
+| HubSpot company properties `Company name`, `Company domain name`, `Number of employees`, `Website URL`, `Industry`, `Country/Region` | https://knowledge.hubspot.com/properties/hubspot-crm-default-company-properties |
+| LinkedIn Sales Navigator offers no CSV export of leads or accounts | https://www.linkedin.com/help/linkedin/answer/a102031/export-account-and-lead-information-from-sales-navigator |
+
 ## Unclear in the docs (to settle on the first approved live call)
 
 - PDL says Search returns 200 for any valid request, even with no records (reference page), and also that 404 means no records (errors page). Pipefinch handles both.
