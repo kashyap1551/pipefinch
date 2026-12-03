@@ -11,7 +11,6 @@
       "Bash(tail *.env*)",
       "Bash(less *.env*)",
       "Bash(source *.env*)",
-
       "Bash(git push --force*)",
       "Bash(git push * --force*)",
       "Bash(git push -f*)",
@@ -32,14 +31,58 @@
       "Bash(git branch * -D *)",
       "Bash(git branch --delete*)",
       "Bash(git clean*)",
-
       "Bash(rm -rf*)",
       "Bash(rm -fr*)",
       "Bash(rm * -rf*)",
-
       "Edit(~/Desktop/career-copilot-auto/**)",
       "Edit(~/Desktop/career-copilot/**)"
     ],
-    "ask": ["Bash(git push*)"]
+    "ask": [
+      "Bash(git push*)"
+    ],
+    "allow": [
+      "Bash(npm run verify)",
+      "Bash(npm run lint*)",
+      "Bash(npm run build)",
+      "Bash(npm test*)",
+      "Bash(npm run test*)",
+      "Bash(npm run e2e)",
+      "Bash(npm run e2e -- *)",
+      "Bash(npx tsc --noEmit*)",
+      "Bash(npx vitest *)",
+      "Bash(npx playwright test*)",
+      "Bash(npx eslint *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git branch)",
+      "Bash(git branch --show-current)",
+      "Bash(git switch *)",
+      "Bash(git checkout -b *)",
+      "Bash(git fetch*)",
+      "Bash(git pull --ff-only*)",
+      "Bash(git worktree list)",
+      "Bash(git rev-parse *)",
+      "Bash(git remote -v)",
+      "Bash(ls*)",
+      "Bash(pwd)",
+      "Bash(wc *)",
+      "WebSearch",
+      "WebFetch(domain:docs.peopledatalabs.com)",
+      "WebFetch(domain:hunter.io)",
+      "WebFetch(domain:help.hunter.io)",
+      "WebFetch(domain:console.groq.com)",
+      "WebFetch(domain:nextjs.org)",
+      "WebFetch(domain:vercel.com)",
+      "WebFetch(domain:ai-sdk.dev)",
+      "WebFetch(domain:zod.dev)",
+      "WebFetch(domain:playwright.dev)",
+      "WebFetch(domain:tailwindcss.com)",
+      "WebFetch(domain:docs.github.com)"
+    ],
+    "defaultMode": "acceptEdits"
   }
 }
