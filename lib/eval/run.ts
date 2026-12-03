@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import type { LanguageModel } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { OWNER_RUN } from "../ai/allowance";
-import { aiReport } from "../ai/failure";
+import { evalAiReport } from "../ai/failure";
 import { modelName } from "../ai/model";
 import { EXAMPLES, type Example } from "../demo/examples";
 import { readInstructions } from "../icp/instructions";
@@ -48,7 +48,7 @@ async function table(deps: (example: Example) => ProposeDeps, { log, examples, s
   for (const [index, example] of examples.entries()) {
     if (index > 0) await between?.();
     const failures: string[] = [];
-    const report = aiReport((line) => failures.push(`${example.id}: ${line}`), key);
+    const report = evalAiReport((line) => failures.push(`${example.id}: ${line}`), key);
     const result = await proposeIcp(example.description, { ...deps(example), report });
     if (!result.ok) {
       log(`| ${example.id} |${" - |".repeat(RULES.length)} no |`);

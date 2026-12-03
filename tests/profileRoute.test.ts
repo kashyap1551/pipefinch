@@ -27,7 +27,7 @@ function aiOn() {
 function mockAi() {
   const content = JSON.stringify({
     industries: { values: ["warehousing"], evidence: "warehouses" },
-    industries_note: null,
+    industries_note: "none",
     sizeBands: nothing,
     hqCountries: { values: ["germany", "austria"], evidence: "in Germany and Austria" },
     buyers: nothing,

@@ -9,11 +9,13 @@ import { proposeIcp, serverProposeDeps } from "@/lib/icp/propose";
 
 // THE SCHEMA CHECK. Both AI answer formats must stay inside what Groq's structured-outputs page lists for strict mode
 // (https://console.groq.com/docs/structured-outputs, "Schema Requirements"; docs/DECISIONS.md, "Groq"):
-// types string, number, boolean, integer, object, array; enum; anyOf; null in a union; every property required;
-// additionalProperties false. A keyword that is not listed there fails here, whether Groq would take it or not.
+// types string, number, boolean, integer, object, array; enum; every property required; additionalProperties false.
+// A keyword that is not listed there fails here, whether Groq would take it or not. The page also lists anyOf and unions with
+// null, but Groq refused a real answer over one (PF-5b): no null, no type array and no anyOf, oneOf or allOf, at any level.
 
-const KEYWORDS = ["type", "properties", "required", "additionalProperties", "items", "enum", "anyOf"];
-const TYPES = ["string", "number", "boolean", "integer", "object", "array", "null"];
+const KEYWORDS = ["type", "properties", "required", "additionalProperties", "items", "enum"];
+const TYPES = ["string", "number", "boolean", "integer", "object", "array"];
+const COMPOSITIONS = ["anyOf", "oneOf", "allOf"];
 
 type Node = Record<string, unknown>;
 
@@ -23,8 +25,10 @@ function problems(node: unknown, at = "root"): string[] {
   const schema = node as Node;
   const found = Object.keys(schema).filter((key) => !KEYWORDS.includes(key)).map((key) => `${at}: keyword ${key}`);
   const types = schema.type === undefined ? [] : [schema.type].flat();
+  if (Array.isArray(schema.type)) found.push(`${at}: a type array`);
   found.push(...types.filter((type) => !TYPES.includes(type as string)).map((type) => `${at}: type ${String(type)}`));
-  if (types.length === 0 && schema.anyOf === undefined) found.push(`${at}: neither a type nor anyOf`);
+  if (types.length === 0) found.push(`${at}: no type`);
+  if (Array.isArray(schema.enum) && schema.enum.includes(null)) found.push(`${at}: null among the allowed values`);
   if (types.includes("object")) {
     const properties = (schema.properties ?? {}) as Node;
     if (schema.additionalProperties !== false) found.push(`${at}: additionalProperties is not false`);
@@ -33,7 +37,10 @@ function problems(node: unknown, at = "root"): string[] {
     for (const [name, child] of Object.entries(properties)) found.push(...problems(child, `${at}.${name}`));
   }
   if (types.includes("array")) found.push(...problems(schema.items, `${at}[]`));
-  if (schema.anyOf !== undefined) (schema.anyOf as unknown[]).forEach((child, i) => found.push(...problems(child, `${at}|${i}`)));
+  // Refused above; what stands inside is read too, so that nothing hides there.
+  for (const composition of COMPOSITIONS) {
+    ((schema[composition] ?? []) as unknown[]).forEach((child, i) => found.push(...problems(child, `${at}|${i}`)));
+  }
   return found;
 }
 
@@ -76,7 +83,21 @@ describe("schema check: the check itself", () => {
     ["an open object", z.object({ a: z.looseObject({}) }), "root.a: additionalProperties is not false"],
     ["a fixed value", z.strictObject({ a: z.literal("x") }), "root.a: keyword const"],
     ["a limit inside a union", z.strictObject({ a: z.string().max(2).nullable() }), "root.a|0: keyword maxLength"],
+    ["a text that may be null", z.strictObject({ a: z.string().nullable() }), "root.a: a type array"],
+    ["a list value that may be null", z.strictObject({ a: z.enum(["x"]).nullable() }), "root.a: keyword anyOf"],
+    ["the null inside such a union", z.strictObject({ a: z.enum(["x"]).nullable() }), "root.a|1: type null"],
+    ["a union without null", z.strictObject({ a: z.union([z.string(), z.number()]) }), "root.a: a type array"],
+    ["a union deep down", z.strictObject({ a: z.array(z.strictObject({ b: z.enum(["x"]).nullable() })) }), "root.a[].b: keyword anyOf"],
+    ["a joined schema", z.strictObject({ a: z.intersection(z.string(), z.string()) }), "root.a: keyword allOf"],
   ])("catches %s", (_, schema, problem) => {
     expect(problems(sentSchema(schema))).toContain(problem);
+  });
+
+  it.each<[string, object, string]>([
+    ["a type array", { type: ["string", "null"] }, "root: a type array"],
+    ["a oneOf", { oneOf: [{ type: "string" }] }, "root: keyword oneOf"],
+    ["null among the allowed values", { type: "string", enum: ["x", null] }, "root: null among the allowed values"],
+  ])("catches %s, written by hand", (_, schema, problem) => {
+    expect(problems(schema)).toContain(problem);
   });
 });

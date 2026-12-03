@@ -3,7 +3,7 @@ import { MockLanguageModelV4 } from "ai/test";
 import { describe, expect, it, vi } from "vitest";
 import { MissingSettingError } from "@/lib/ai/model";
 import { PROFILE_MESSAGES, PROFILE_NOTES } from "@/lib/icp/messages";
-import { checkProposal, NOT_ENOUGH } from "@/lib/icp/proposal";
+import { checkProposal, NO_VALUE, NOT_ENOUGH } from "@/lib/icp/proposal";
 import { proposeIcp, serverProposeDeps, toProfileError, type ProposeDeps } from "@/lib/icp/propose";
 import { fixture } from "./helpers";
 
@@ -29,7 +29,7 @@ const T4 = "Nordlohn employs 1,200 people and runs payroll and HR administration
 const nothing = { values: [], evidence: NOT_ENOUGH };
 const raw = (change: object = {}) => ({
   industries: nothing,
-  industries_note: null,
+  industries_note: NO_VALUE,
   sizeBands: nothing,
   hqCountries: nothing,
   buyers: nothing,

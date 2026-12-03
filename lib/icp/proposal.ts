@@ -14,6 +14,8 @@ const MAX_NOTES = 1000;
 /** How much of the values we could not place is repeated in the notes. */
 const MAX_DROPPED = 10;
 const MAX_DROPPED_TEXT = 60;
+/** "No value" in the model's answer. Its format holds no null and no union: Groq refused a real answer over one (docs/DECISIONS.md, PF-5b). */
+export const NO_VALUE = "none";
 
 // The model's answer format. Groq's strict mode wants every property required and no others. Only the SHORT lists travel in it as
 // allowed values; industries and countries are plain text there and are mapped onto our lists by our code (lib/leads/vocabMap.ts).
@@ -23,10 +25,10 @@ const quoted = <T extends z.ZodType>(value: T) => z.strictObject({ values: z.arr
 export const modelAnswerSchema = z.strictObject({
   industries: quoted(z.string()),
   // Spelled as in the instruction text.
-  industries_note: z.enum([ANY_INDUSTRY]).nullable(),
+  industries_note: z.enum([ANY_INDUSTRY, NO_VALUE]),
   sizeBands: quoted(z.enum(SIZE_BANDS)),
   hqCountries: quoted(z.string()),
-  buyers: quoted(z.strictObject({ role: z.enum(JOB_ROLES).nullable(), levels: z.array(z.enum(JOB_LEVELS)) })),
+  buyers: quoted(z.strictObject({ role: z.enum([...JOB_ROLES, NO_VALUE]), levels: z.array(z.enum(JOB_LEVELS)) })),
   exclusions: quoted(z.string()),
   notes: z.string(),
 });
@@ -92,7 +94,8 @@ function readBuyers(values: unknown, drop: (levels: string) => void): Buyer[] {
   const byRole = new Map<Buyer["role"], Buyer["levels"]>();
   for (const entry of list(values)) {
     const given = record(entry).role;
-    const role = given === null ? null : allowed([given], JOB_ROLES)[0];
+    // From here on "no role" is null, as everywhere in our own code.
+    const role = given === NO_VALUE || given === null ? null : allowed([given], JOB_ROLES)[0];
     if (role !== undefined) byRole.set(role, [...new Set([...(byRole.get(role) ?? []), ...allowed(record(entry).levels, JOB_LEVELS)])]);
   }
   const open = byRole.get(null);
@@ -122,6 +125,7 @@ export function checkProposal(answer: unknown, description: string): Checked {
   }
 
   // "Any industry" is a claim of its own and needs its quote too. Named industries are the narrower answer, so they win over it.
+  // Anything else in the note, NO_VALUE included, means no note.
   const saysAny = raw.industries_note === ANY_INDUSTRY && !list(record(raw.industries).values).some((v) => typeof v === "string" && mapIndustry(v));
   const industries = check("industries", industry(PROFILE_NOTES.industry), MAX_INDUSTRIES, saysAny);
   const sizeBands = check("sizeBands", (v) => allowed(v, SIZE_BANDS), SIZE_BANDS.length);

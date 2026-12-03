@@ -283,6 +283,35 @@ describe("the eval command", () => {
     expect(out.text()).toContain("finish reason length");
   });
 
+  describe("a refused answer", () => {
+    const KEY = "invented-not-a-key";
+    const go = { ICP_EVAL_GO: "yes", AI_ENABLED: "true", GROQ_API_KEY: KEY };
+    const refused = (more: object) => vi.fn(async () => Response.json({ error: { message: "Invented: no match.", type: "invalid_request_error", code: "json_validate_failed", ...more } }, { status: 400 }));
+    const label = "T1: failed_generation (first 300 characters): ";
+
+    it("shows the first 300 characters of what the model generated, without the key or the prompt", async () => {
+      const out = collect();
+      const generated = `{"industries_note": null, "key": "${KEY}", "echo": "<description>\n${EXAMPLES[0].description}\n</description>", "rest": "${"x".repeat(600)}"}`;
+      vi.stubGlobal("fetch", refused({ failed_generation: generated }));
+      await runEval(["--only", "T1"], go, { log: out.log });
+      const line = out.lines.find((l) => l.startsWith(label))!;
+      expect(line.slice(label.length)).toHaveLength(300);
+      expect(line).toContain('{"industries_note": null');
+      expect(line).not.toContain(KEY);
+      expect(line).not.toContain("tablet till app");
+      expect(line).not.toContain("\n");
+      expect(out.text()).toContain("T1: AI call failed: error AI_APICallError | HTTP 400");
+    });
+
+    it("adds no line when Groq sent none", async () => {
+      const out = collect();
+      vi.stubGlobal("fetch", refused({}));
+      await runEval(["--only", "T1"], go, { log: out.log });
+      expect(out.text()).toContain("T1: AI call failed");
+      expect(out.text()).not.toContain("failed_generation");
+    });
+  });
+
   it("changes the request hash when a description or the model changes", () => {
     const descriptions = EXAMPLES.map((e) => e.description);
     const hash = icpRequestHash(descriptions, "openai/gpt-oss-20b");

@@ -128,6 +128,14 @@ Made by the builder without the owner; each is open to change.
 - 2026-12-03 — Reviewer: `--only <id>` for both evals (`eval:icp`: T1–T5; `eval:email`: a saved answer's name, which picks its case). Builder: a real `--only` run sends exactly one request (no retries); an unknown id calls nothing.
 - 2026-12-03 — Builder: the pinned settings test (tests/aiModel.test.ts) was changed to name the new length limit, as the decided setting.
 
+## Second real AI run: no `null` in an answer format (PF-5b)
+
+- 2026-12-03 — Owner: one real call (`--only T1`, request hash 60e6907237, openai/gpt-oss-20b) printed: `AI_APICallError | HTTP 400 | type invalid_request_error | code json_validate_failed | finish reason none | message: Generated JSON does not match the expected schema. ... Error: jsonschema: '/industries_note' does not validate with /properties/industries_note/type: expected string, but got null`.
+- 2026-12-03 — Reviewer: **cause:** the model answered `null` for `industries_note` (right for T1) and Groq's check refused it. The path shows that Groq read our `anyOf` of a string and `null` as a plain string. `buyers[].role` had the same pattern. Groq's page says of strict mode "Never errors or produces invalid JSON"; the message we got is the kind it describes for best-effort mode. So unions with `null` are not safe with Groq. The 4096 length limit gave the model room to answer: it stays.
+- 2026-12-03 — Reviewer: **fix:** no `null`, `anyOf`, `oneOf`, `allOf` or type array in any answer format; the plain value `"none"` means "no value" (`NO_VALUE`, lib/icp/proposal.ts). Builder: our own code turns it back right after the model (a buyer's role is `null` inside Pipefinch, the "any industry" note is absent), so the form, ranking, export and demo data are unchanged. The email format had none of these and did not change. Replaces the PF-5a line "`anyOf` with `null` stays" and the `anyOf` and `null` allowances of tests/answerFormat.test.ts.
+- 2026-12-03 — Reviewer: when Groq returns `failed_generation`, the two eval commands print its first 300 characters. Builder: the server log never does; the key is blanked, and by the same rule as the error line so are stretches of 24 characters or more that repeat what was sent (so a long quote from the description shows as `[sent text]`) and, in a draft, the person's and company's names. Replaces "never `failed_generation`" (PF-5a) for the evals only.
+- 2026-12-03 — Builder: tests whose invented model answers said `null` now say `"none"`; the request test names the new allowed values. The ICP instruction text was not touched.
+
 ## Groq and AI SDK: facts and sources
 
 Read on 2026-12-03. No Groq call was made. The long structured-outputs page was only partly returned word for word by the reading tool.
@@ -141,6 +149,7 @@ Read on 2026-12-03. No Groq call was made. The long structured-outputs page was 
 | For `openai/gpt-oss-20b`: 30 requests and 8,000 tokens a minute, 1,000 requests and 200,000 tokens a day. **The page did not show clearly that these are the free plan's numbers** | https://console.groq.com/docs/rate-limits |
 | `createGroq`, key sent in the `Authorization` header, provider options `reasoningEffort`, `structuredOutputs`, `strictJsonSchema` | bundled with the installed package: node_modules/@ai-sdk/groq/docs/09-groq.mdx |
 | Strict mode: every property `required`, `additionalProperties: false`; types string, number, boolean, integer, object, array, enum; `anyOf`; "no value" as a union with `null`. No other keyword rule and no size or depth limit is stated (PF-5a, the page's text read in full) | https://console.groq.com/docs/structured-outputs.md |
+| Strict mode "Never errors or produces invalid JSON"; best-effort mode "Can sometimes produce malformed JSON syntax or trigger 400 errors due to schema validation failures"; "no value" is shown as `"type": ["string", "null"]`; `anyOf` is listed too (PF-5b, read word for word) | https://console.groq.com/docs/structured-outputs.md |
 | `max_completion_tokens` default 1024, "may be too low for complex reasoning"; reasoning is part of the token output; `reasoning_format` not supported for gpt-oss (PF-5a) | https://console.groq.com/docs/reasoning.md |
 | `max_tokens` "Deprecated in favor of `max_completion_tokens`"; values of `reasoning_effort` outside a model's set are refused with 400 (PF-5a) | https://console.groq.com/docs/api-reference |
 | `openai/gpt-oss-20b` max output 65,536 tokens (PF-5a) | https://console.groq.com/docs/model/openai/gpt-oss-20b |
@@ -211,7 +220,9 @@ Not settled by the pages: which header spellings Pipedrive maps by itself (inclu
 ## Unclear in the docs (to settle on the first approved live call)
 
 - Groq does not say how many allowed values or how large an answer format strict mode accepts. Since PF-4 ours carries only the short lists; one request is about 3,700 characters.
-- Groq's structured-outputs page lists `anyOf` and shows "no value" as a union with `null` (read in full in PF-5a), which settles the earlier line about our "no role" and "any industry" fields.
+- Settled on 2026-12-03 by a real call (PF-5b): do not use `anyOf` with `null` with Groq, although its page lists `anyOf`. "No role" and "no industry note" are the plain value `"none"`.
+- Groq does not say why a request sent with `strict: true` can still be refused as `json_validate_failed`, which its page describes for best-effort mode only.
+- `failed_generation` is on neither the structured-outputs nor the errors page. Pipefinch reads `error.failed_generation` only when it is there; the name rests on the round file and on developers' reports (for example https://github.com/mozilla-ai/otari/issues/3033), not on Groq's documentation.
 - Groq does not say what happens when a strict answer reaches the length limit, whether `max_tokens` still sets that limit for gpt-oss, or whether the requested limit counts against the 8,000 tokens a minute.
 
 - PDL says Search returns 200 for any valid request, even with no records (reference page), and also that 404 means no records (errors page). Pipefinch handles both.

@@ -2,7 +2,7 @@
   "content": [
     {
       "type": "text",
-      "text": "{\"industries\": {\"values\": [\"automotive\"], \"evidence\": \"automotive suppliers\"}, \"industries_note\": null, \"sizeBands\": {\"values\": [\"501-1000\", \"1001-5000\"], \"evidence\": \"plants\"}, \"hqCountries\": {\"values\": [\"germany\", \"france\", \"italy\", \"spain\"], \"evidence\": \"at plants in Germany, France, Italy and Spain\"}, \"buyers\": {\"values\": [{\"role\": \"operations\", \"levels\": [\"director\", \"vp\"]}, {\"role\": \"engineering\", \"levels\": [\"director\"]}], \"evidence\": \"heads of quality and production\"}, \"exclusions\": {\"values\": [], \"evidence\": \"not enough information\"}, \"notes\": \"There is no allowed role for quality; operations and engineering are the nearest.\"}"
+      "text": "{\"industries\": {\"values\": [\"automotive\"], \"evidence\": \"automotive suppliers\"}, \"industries_note\": \"none\", \"sizeBands\": {\"values\": [\"501-1000\", \"1001-5000\"], \"evidence\": \"plants\"}, \"hqCountries\": {\"values\": [\"germany\", \"france\", \"italy\", \"spain\"], \"evidence\": \"at plants in Germany, France, Italy and Spain\"}, \"buyers\": {\"values\": [{\"role\": \"operations\", \"levels\": [\"director\", \"vp\"]}, {\"role\": \"engineering\", \"levels\": [\"director\"]}], \"evidence\": \"heads of quality and production\"}, \"exclusions\": {\"values\": [], \"evidence\": \"not enough information\"}, \"notes\": \"There is no allowed role for quality; operations and engineering are the nearest.\"}"
     }
   ],
   "finishReason": {

@@ -74,6 +74,17 @@ describe("the email eval command", () => {
       expect(out.text()).toContain("warehouse-en: AI call failed: error AI_APICallError | HTTP 503 | type api_error");
     });
 
+    it("shows what the model generated when the answer was refused, without the key or the person", async () => {
+      const out = collect();
+      const error = { message: "Invented: no match.", type: "invalid_request_error", code: "json_validate_failed", failed_generation: '{"subject": "Invented", "body": "Hello Jane Sample, invented-not-a-key"' };
+      vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error }, { status: 400 })));
+      await runEmailEval(["--only", "email-good-en"], { EMAIL_EVAL_GO: "yes", AI_ENABLED: "true", GROQ_API_KEY: "invented-not-a-key" }, { log: out.log });
+      const line = out.lines.find((l) => l.startsWith("warehouse-en: failed_generation (first 300 characters): "))!;
+      expect(line).toContain('{"subject": "Invented"');
+      expect(line).not.toContain("invented-not-a-key");
+      expect(line).not.toContain("Jane");
+    });
+
     it("scores that saved answer alone with --dry", async () => {
       const out = collect();
       await expect(runEmailEval(["--dry", "--only", "email-made-up-fact"], {}, { log: out.log })).resolves.toBe(0);

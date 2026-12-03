@@ -2,7 +2,8 @@ import { APICallError, NoObjectGeneratedError, NoOutputGeneratedError, RetryErro
 import { MissingSettingError } from "./model";
 
 // What went wrong with an AI call: one of a few kinds for the user, and one line of technical detail for the server log and the
-// evals. The line never holds the key, the answer, or what was sent.
+// evals. The line never holds the key, the answer, or what was sent. The evals, whose businesses and people are invented, add the
+// start of what the model generated when Groq returns it; the server log never does.
 
 export type AiFailureKind = "not_set_up" | "bad_response" | "unreachable" | "rate_limited" | "unknown";
 
@@ -73,8 +74,11 @@ function safe(text: unknown, { key, sent = [], names = [] }: AiFailureContext, m
   return clean.slice(0, max);
 }
 
-/** Groq's own error body: { error: { message, type, code } }. https://console.groq.com/docs/errors shows message and type. */
-function groqError(body: string | undefined): { message?: unknown; type?: unknown; code?: unknown } {
+/**
+ * Groq's own error body: { error: { message, type, code } }. https://console.groq.com/docs/errors shows message and type.
+ * `failed_generation` is on none of the pages read (docs/DECISIONS.md, "Unclear in the docs"): read only when it is there.
+ */
+function groqError(body: string | undefined): { message?: unknown; type?: unknown; code?: unknown; failed_generation?: unknown } {
   try {
     return JSON.parse(body ?? "")?.error ?? {};
   } catch {
@@ -100,6 +104,14 @@ export function describeAiFailure(raw: unknown, context: AiFailureContext = {}):
   ].join(" | ");
 }
 
+/** The start of the answer Groq refused, blanked like the line above; null when Groq sent none. For the evals only. */
+export function describeFailedGeneration(raw: unknown, context: AiFailureContext = {}): string | null {
+  const error = lastOf(raw);
+  const generated = APICallError.isInstance(error) ? groqError(error.responseBody).failed_generation : undefined;
+  if (typeof generated !== "string" || !generated.trim()) return null;
+  return `failed_generation (first ${MAX_MESSAGE} characters): ${safe(generated, context, MAX_MESSAGE)}`;
+}
+
 export type AiReport = (error: unknown, context: AiFailureContext) => void;
 
 /** Writes the line about a failed call; `key` is blanked out of it. */
@@ -107,3 +119,12 @@ export const aiReport =
   (write: (line: string) => void, key?: string): AiReport =>
   (error, context) =>
     write(describeAiFailure(error, { ...context, key }));
+
+/** The eval commands' report: the same line, then what the model generated, if Groq returned it. */
+export const evalAiReport =
+  (write: (line: string) => void, key?: string): AiReport =>
+  (error, context) => {
+    aiReport(write, key)(error, context);
+    const generated = describeFailedGeneration(error, { ...context, key });
+    if (generated) write(generated);
+  };

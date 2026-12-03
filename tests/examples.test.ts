@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { EXAMPLES } from "@/lib/demo/examples";
 import { formToIcp, proposalToForm, type ProfileForm } from "@/lib/icp/form";
-import { checkProposal, type Proposal } from "@/lib/icp/proposal";
+import { checkProposal, NO_VALUE, type Proposal } from "@/lib/icp/proposal";
 import { icpSchema, type Icp } from "@/lib/icp/types";
 
 const doc = readFileSync("docs/quality/TEST-BUSINESSES.md", "utf8");
@@ -58,7 +58,7 @@ const CORE: Record<string, Icp> = {
 };
 
 /** An example's fixed profile in the shape a model answers in, so the same checks can be run over it. */
-const asAnswer = (p: Proposal) => ({ ...p, industries_note: p.industriesNote ?? null });
+const asAnswer = (p: Proposal) => ({ ...p, industries_note: p.industriesNote ?? NO_VALUE });
 
 describe("the five examples", () => {
   it("are T1 to T5", () => {

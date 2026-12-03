@@ -129,9 +129,9 @@ describe("the request to the model", () => {
     expect(properties.sizeBands.properties.values.items.enum).toEqual([...SIZE_BANDS]);
     const buyer = properties.buyers.properties.values.items.properties;
     expect(buyer.levels.items.enum).toEqual([...JOB_LEVELS]);
-    // A role from our list, or none (a buyer defined by level alone).
-    expect(buyer.role.anyOf).toEqual([{ type: "string", enum: [...JOB_ROLES] }, { type: "null" }]);
-    expect(JSON.stringify(properties.industries_note)).toContain("any industry");
+    // A role from our list, or "none" (a buyer defined by level alone). No null anywhere (tests/noValue.test.ts).
+    expect(buyer.role).toEqual({ type: "string", enum: [...JOB_ROLES, "none"] });
+    expect(properties.industries_note).toEqual({ type: "string", enum: ["any industry", "none"] });
   });
 
   it("is small: no long list of values travels with it", async () => {

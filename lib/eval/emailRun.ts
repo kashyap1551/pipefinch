@@ -4,7 +4,7 @@ import type { LanguageModel } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { OWNER_RUN } from "../ai/allowance";
 import { sentSchema } from "../ai/answerFormat";
-import { aiReport } from "../ai/failure";
+import { evalAiReport } from "../ai/failure";
 import { modelName } from "../ai/model";
 import { GENERATION_SETTINGS } from "../ai/settings";
 import { buildDraftPrompt, draftEmail, draftSchema, serverDraftDeps, type DraftDeps } from "../email/draft";
@@ -89,7 +89,7 @@ export async function runEmailEval(argv: readonly string[], env: Record<string, 
   const failures: string[] = [];
   for (const [index, input] of cases.entries()) {
     if (index > 0) await pause(PAUSE_MS);
-    const report = aiReport((line) => failures.push(`${input.id}: ${line}`), env.GROQ_API_KEY);
+    const report = evalAiReport((line) => failures.push(`${input.id}: ${line}`), env.GROQ_API_KEY);
     const result = await draftEmail(input, { ...real, ...(model ? { model } : {}), report, ...(only.one ? { maxRetries: 0 } : {}) });
     if (result.ok) {
       accepted++;
