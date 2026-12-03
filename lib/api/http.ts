@@ -29,6 +29,7 @@ const STATUS_BY_KIND: Record<string, number> = {
   rate_limited: 429,
   legal_block: 451,
   not_set_up: 503,
+  data_off: 503,
   pending: 503,
   try_later: 503,
 };

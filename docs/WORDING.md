@@ -55,7 +55,7 @@ Not shown anywhere yet.
 | DRAFT | bad_response | The email service sent an answer we could not read. |
 | DRAFT | unknown | The email lookup failed for a reason we do not recognise. |
 
-## Pipefinch's own answers: search (lib/search/messages.ts)
+## Pipefinch's own answers: search and email lookup (lib/search/messages.ts)
 
 Sent by the API; no page shows them yet.
 
@@ -65,6 +65,11 @@ Sent by the API; no page shows them yet.
 | DRAFT | search_cap | The daily search limit of the shared key does not cover this search. Ask for fewer leads, try again tomorrow, or use your own key. |
 | DRAFT | search_not_set_up | The shared lead database key is not set up. |
 | DRAFT | wrong_access_code | That access code is not right. |
+| DRAFT | email_bad_request | The email request was not understood. Pick one lead and try again. |
+| DRAFT | email_cap | Today's email lookups with the shared key are used up. Try again tomorrow, or use your own key. |
+| DRAFT | email_not_set_up | The shared email service key is not set up. |
+| DRAFT | email_data_off | Email lookup is switched off in this demo. |
+| DRAFT | email_needs_access | Email lookup needs the access code or your own email service key. |
 
 ## AI instruction texts
 
