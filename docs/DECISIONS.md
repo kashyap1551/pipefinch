@@ -101,6 +101,12 @@ Made by the builder without the owner; each is open to change.
 - 2026-12-03 — Builder: stricter than asked: a number must stand in the record or the description (except a call length up to 60 minutes); any link, web or email address is refused; so is Mr, Ms, Herr, Frau, Dr or Prof unless the record has it, because the record states no gender.
 - 2026-12-03 — Builder: model, settings and strict structured output are those of the profile suggestion (lib/ai/settings.ts). No new fact about Groq or the AI library was needed; no call was made.
 
+## Demo leads for the examples (PF-4 C)
+
+- 2026-12-03 — Reviewer: for each of T1–T5, 8 invented leads at invented companies, built to land as roughly 2 High, 3 Medium, 3 Low against that example's profile, with one whose HQ country differs from the person's country and one without a role. Builder: exactly 2, 3 and 3, pinned in tests/exampleLeads.test.ts.
+- 2026-12-03 — Builder: the lead record has no country for a person (by design), so "another country" shows only in the job title (for example "Owner, Operations Austria" at a company headquartered in Italy). Fit is judged on the headquarters.
+- 2026-12-03 — Builder: the 20 earlier demo leads stay and are used by the home page and for any other profile. A demo search ranks an example's own leads when the page names that example (`demoSet` on `POST /api/search`); a live search ignores it.
+
 ## Groq and AI SDK: facts and sources
 
 Read on 2026-12-03. No Groq call was made. The long structured-outputs page was only partly returned word for word by the reading tool.

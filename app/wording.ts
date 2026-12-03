@@ -80,6 +80,7 @@ export const UI = {
   leadsReady: "The ranked leads are below.",
   liveListName: "Leads, best fit first",
   demoFit: "The demo leads were not made for your profile, so many may fit poorly.",
+  demoForExample: "These demo leads were invented to go with the example you chose.",
   excludedByYours: "Left out by your profile",
 
   // A buyer without a role.

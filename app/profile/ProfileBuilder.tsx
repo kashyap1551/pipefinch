@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { EXAMPLES, type Example } from "@/lib/demo/examples";
+import { EXAMPLES, type Example, type ExampleId } from "@/lib/demo/examples";
 import { formToIcp, proposalToForm, type ProfileForm as Form, type RequiredField } from "@/lib/icp/form";
 import { profileError } from "@/lib/icp/messages";
 import { DESCRIPTION_MAX, DESCRIPTION_MIN, type Proposal } from "@/lib/icp/proposal";
@@ -17,8 +17,9 @@ import { ProfileForm } from "./ProfileForm";
 /** How many records a search from this page asks for. This page sends no access code, so only demo leads can come back. */
 const SEARCH_SIZE = 20;
 
-type Shown = { source: "ai" | "example"; proposal: Proposal; form: Form };
-type Found = Ranking & { mode: LeadList["mode"] };
+/** `set` is the example whose own invented leads a demo search ranks, when the description is one of the examples. */
+type Shown = { source: "ai" | "example"; proposal: Proposal; form: Form; set?: ExampleId };
+type Found = Ranking & { mode: LeadList["mode"]; set?: ExampleId };
 type Problem = { kind: string; message: string };
 
 const FIELD_NAME: Record<RequiredField, string> = { industries: UI.profileIndustries, sizeBands: UI.profileSizes, hqCountries: UI.profileCountries, buyers: UI.profileBuyers, openBuyerLevels: UI.openBuyerNeeds };
@@ -60,9 +61,9 @@ export function ProfileBuilder() {
     setShown(next);
   }
 
-  function chooseExample({ description: text, proposal }: Example) {
+  function chooseExample({ id, description: text, proposal }: Example) {
     setDescription(text);
-    show({ source: "example", proposal, form: proposalToForm(proposal) });
+    show({ source: "example", proposal, form: proposalToForm(proposal), set: id });
   }
 
   async function suggest() {
@@ -74,7 +75,7 @@ export function ProfileBuilder() {
     if (ticket !== current.current) return;
     setBusy(null);
     if (!result.ok) return setProblem(result.error);
-    setShown({ source: "ai", proposal: result.proposal, form: proposalToForm(result.proposal) });
+    setShown({ source: "ai", proposal: result.proposal, form: proposalToForm(result.proposal), set: EXAMPLES.find((e) => e.description === description)?.id });
   }
 
   function change(part: Partial<Form>) {
@@ -91,11 +92,11 @@ export function ProfileBuilder() {
     if (!read.ok) return setMissing(read.missing);
     const ticket = ++current.current;
     setBusy("search");
-    const result = await post<Found>("/api/search", { icp: read.icp, size: SEARCH_SIZE });
+    const result = await post<Found>("/api/search", { icp: read.icp, size: SEARCH_SIZE, demoSet: shown.set });
     if (ticket !== current.current) return;
     setBusy(null);
     if (!result.ok) return setSearchProblem(result.error);
-    setFound(result);
+    setFound({ ...result, set: shown.set });
   }
 
   return (
@@ -208,7 +209,7 @@ export function ProfileBuilder() {
         <>
           {found.mode === "demo" && (
             <p className="mt-6 border-l-4 border-orange bg-white px-4 py-3 text-sm">
-              {UI.notice} {UI.demoFit}
+              {UI.notice} {found.set ? UI.demoForExample : UI.demoFit}
             </p>
           )}
           <RankedList ranked={found.ranked} excluded={found.excluded} listName={found.mode === "demo" ? UI.listName : UI.liveListName} excludedName={UI.excludedByYours} />

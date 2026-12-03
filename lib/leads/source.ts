@@ -1,4 +1,6 @@
 import type { Switches } from "../config/switches";
+import { EXAMPLE_LEADS } from "../demo/exampleLeads";
+import type { ExampleId } from "../demo/examples";
 import { DEMO_LEADS } from "../demo/leads";
 import type { Lead } from "./types";
 
@@ -6,7 +8,8 @@ import type { Lead } from "./types";
 
 export type LeadList = { mode: "demo" | "live"; leads: Lead[] };
 
-export async function loadLeads(switches: Switches, liveSearch?: () => Promise<Lead[]>): Promise<LeadList> {
-  if (!switches.dataEnabled || !liveSearch) return { mode: "demo", leads: DEMO_LEADS };
+/** `demoSet` names the example whose invented leads to show instead of the general ones. It never replaces a live search. */
+export async function loadLeads(switches: Switches, liveSearch?: () => Promise<Lead[]>, demoSet?: ExampleId): Promise<LeadList> {
+  if (!switches.dataEnabled || !liveSearch) return { mode: "demo", leads: demoSet ? EXAMPLE_LEADS[demoSet] : DEMO_LEADS };
   return { mode: "live", leads: await liveSearch() };
 }

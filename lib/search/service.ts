@@ -1,4 +1,5 @@
 import type { Switches } from "../config/switches";
+import type { ExampleId } from "../demo/examples";
 import type { Icp } from "../icp/types";
 import { loadLeads } from "../leads/source";
 import type { Lead } from "../leads/types";
@@ -20,6 +21,8 @@ export type SearchInput = {
   size: number;
   /** The user's own lead database key, accepted only with data and own keys switched on. With it, our caps do not apply. */
   ownKey?: string;
+  /** While demo leads are shown: the example whose own invented leads to use. Ignored by a live search. */
+  demoSet?: ExampleId;
 };
 
 export type SearchDeps = {
@@ -53,7 +56,7 @@ class Stopped extends Error {
 const stop = (kind: SearchError["kind"], message: string) => new Stopped({ kind, message });
 const stopFor = (error: ProviderError) => stop(error.kind, error.message);
 
-export async function findLeads({ icp, size, ownKey }: SearchInput, deps: SearchDeps): Promise<SearchResult> {
+export async function findLeads({ icp, size, ownKey, demoSet }: SearchInput, deps: SearchDeps): Promise<SearchResult> {
   const wanted = Math.min(size, PDL_MAX_SIZE);
   const own = ownKey?.trim() || undefined;
   let total: number | null = null;
@@ -87,7 +90,7 @@ export async function findLeads({ icp, size, ownKey }: SearchInput, deps: Search
   }
 
   try {
-    const list = await loadLeads(deps.switches, own || deps.ownerAccess ? liveSearch : undefined);
+    const list = await loadLeads(deps.switches, own || deps.ownerAccess ? liveSearch : undefined, demoSet);
     const { ranked, excluded } = rankLeads(list.leads, icp);
     return { ok: true, mode: list.mode, total, ranked: ranked.slice(0, wanted), excluded };
   } catch (error) {

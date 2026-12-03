@@ -37,7 +37,7 @@ A reason on the page reads "Industry: met — company.industry = computer softwa
 
 ## Profile page (/profile, app/wording.ts)
 
-Role, level and industry values are shown as our lists write them (an underscore becomes a space). The "demo leads" notice above the results is the home page's notice followed by "demo caveat".
+Role, level and industry values are shown as our lists write them (an underscore becomes a space). The "demo leads" notice above the results is the home page's notice followed by "demo caveat", or by "demo leads of an example" when an example's description was used.
 
 | Status | Where | Sentence |
 | - | - | - |
@@ -75,6 +75,7 @@ Role, level and industry values are shown as our lists write them (an underscore
 | DRAFT | screen readers only | The ranked leads are below. |
 | DRAFT | list name, live data (not reachable from this page yet) | Leads, best fit first |
 | DRAFT | demo caveat | The demo leads were not made for your profile, so many may fit poorly. |
+| DRAFT | demo leads of an example | These demo leads were invented to go with the example you chose. |
 | DRAFT | heading | Left out by your profile |
 | DRAFT | reason, with any industry | "any industry accepted" |
 | DRAFT | a buyer without a role: its name in the profile | any role (owners and top managers) |
