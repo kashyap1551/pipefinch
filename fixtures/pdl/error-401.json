@@ -1,0 +1,7 @@
+{
+  "status": 401,
+  "error": {
+    "type": "authentication_error",
+    "message": "Invented example: missing or invalid key"
+  }
+}

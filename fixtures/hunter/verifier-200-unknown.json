@@ -1,0 +1,26 @@
+{
+  "data": {
+    "status": "unknown",
+    "score": 40,
+    "email": "jane.sample@example.com",
+    "regexp": true,
+    "gibberish": false,
+    "disposable": false,
+    "webmail": false,
+    "mx_records": true,
+    "smtp_server": true,
+    "smtp_check": false,
+    "accept_all": false,
+    "block": false,
+    "verification": {
+      "date": "2026-10-02",
+      "status": "unknown"
+    },
+    "sources": []
+  },
+  "meta": {
+    "params": {
+      "email": "jane.sample@example.com"
+    }
+  }
+}

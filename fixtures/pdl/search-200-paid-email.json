@@ -1,0 +1,30 @@
+{
+  "status": 200,
+  "data": [
+    {
+      "id": "INVENTED_RECORD_0005",
+      "full_name": "jane sample",
+      "first_name": "jane",
+      "last_name": "sample",
+      "job_title": "marketing manager",
+      "job_title_role": "marketing",
+      "job_title_levels": [
+        "manager"
+      ],
+      "job_company_name": "kestrel sample robotics",
+      "job_company_website": "kestrel.example.com",
+      "job_company_size": "201-500",
+      "job_company_industry": "industrial automation",
+      "job_company_location_country": "germany",
+      "job_company_location_locality": "berlin",
+      "job_company_linkedin_url": "linkedin.example.com/company/kestrel-sample-robotics",
+      "location_country": "germany",
+      "linkedin_url": "linkedin.example.com/in/jane-sample",
+      "job_start_date": "2023-01",
+      "job_last_verified": "2026-10-01",
+      "work_email": "jane.sample@example.com"
+    }
+  ],
+  "scroll_token": null,
+  "total": 1
+}

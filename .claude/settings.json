@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(.env*)",
+      "Read(**/.env*)",
+      "Bash(cat *.env*)",
+      "Bash(grep *.env*)",
+      "Bash(head *.env*)",
+      "Bash(tail *.env*)",
+      "Bash(less *.env*)",
+      "Bash(source *.env*)",
+
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * -f*)",
+      "Bash(git push * +*)",
+      "Bash(git push --delete*)",
+      "Bash(git push * --delete*)",
+      "Bash(git reset --hard*)",
+      "Bash(git reset * --hard*)",
+      "Bash(git stash)",
+      "Bash(git stash *)",
+      "Bash(git checkout .)",
+      "Bash(git checkout -- *)",
+      "Bash(git checkout * -- *)",
+      "Bash(git branch -d*)",
+      "Bash(git branch -D*)",
+      "Bash(git branch * -d *)",
+      "Bash(git branch * -D *)",
+      "Bash(git branch --delete*)",
+      "Bash(git clean*)",
+
+      "Bash(rm -rf*)",
+      "Bash(rm -fr*)",
+      "Bash(rm * -rf*)",
+
+      "Edit(~/Desktop/career-copilot-auto/**)",
+      "Edit(~/Desktop/career-copilot/**)"
+    ],
+    "ask": ["Bash(git push*)"]
+  }
+}

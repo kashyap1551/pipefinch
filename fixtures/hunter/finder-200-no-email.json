@@ -1,0 +1,31 @@
+{
+  "data": {
+    "first_name": "Jane",
+    "last_name": "Sample",
+    "email": null,
+    "score": null,
+    "domain": "kestrel.example.com",
+    "accept_all": null,
+    "position": "Head of Sales",
+    "twitter": null,
+    "linkedin_url": null,
+    "phone_number": null,
+    "company": "Kestrel Sample Robotics",
+    "provenance": null,
+    "sources": [],
+    "verification": {
+      "date": null,
+      "status": null
+    }
+  },
+  "meta": {
+    "params": {
+      "first_name": "Jane",
+      "last_name": "Sample",
+      "full_name": null,
+      "domain": "kestrel.example.com",
+      "company": null,
+      "max_duration": null
+    }
+  }
+}

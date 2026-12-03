@@ -1,0 +1,58 @@
+# Wording
+
+Every sentence a user can read, and every instruction text given to an AI, is a **DRAFT** until the owner approves it. Approval is one dated line in docs/DECISIONS.md; then mark the row APPROVED here.
+
+`tests/repoRules.test.ts` fails when a sentence in the code is missing from this list.
+
+## Home page (app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | title | Pipefinch — demo mode |
+| DRAFT | description | A B2B sales workspace. This version shows invented demo data only. |
+| DRAFT | notice | Every person and company below is invented. No lead database is searched and no email is sent. |
+| DRAFT | table name | Demo leads (invented) |
+| DRAFT | column | Name |
+| DRAFT | column | Job title |
+| DRAFT | column | Company |
+| DRAFT | column | Company size |
+| DRAFT | column | Company HQ country |
+| DRAFT | missing value (lib/leads/display.ts) | Not stated |
+| DRAFT | size (lib/leads/display.ts) | "1–10 people", "1,001–5,000 people", "10,001+ people" |
+
+## Lead database errors (lib/providers/messages.ts, `pdl`)
+
+Not shown anywhere yet.
+
+| Status | Kind | Sentence |
+| - | - | - |
+| DRAFT | bad_request | The lead database did not accept this search. Change the profile and try again. |
+| DRAFT | auth | The lead database did not accept the key. Check the key in your settings. |
+| DRAFT | out_of_credits | The lead database account has no credits left. |
+| DRAFT | no_match | No people matched this profile. Try wider filters. |
+| DRAFT | rate_limited | Too many searches in a short time. Wait a minute, then try again. |
+| DRAFT | server | The lead database has a problem on its side. Try again later. |
+| DRAFT | bad_response | The lead database sent an answer we could not read. |
+| DRAFT | unknown | The search failed for a reason we do not recognise. |
+
+## Email service errors (lib/providers/messages.ts, `hunter`)
+
+Not shown anywhere yet.
+
+| Status | Kind | Sentence |
+| - | - | - |
+| DRAFT | bad_request | The email service did not accept these details. Check the name and company domain. |
+| DRAFT | auth | The email service did not accept the key. Check the key in your settings. |
+| DRAFT | out_of_credits | The email service account has reached its usage limit. |
+| DRAFT | no_match | No work email was found for this person. |
+| DRAFT | rate_limited | Too many email lookups in a short time. Wait a moment, then try again. |
+| DRAFT | legal_block | This person has asked the email service not to process their data. Do not contact them using this tool. |
+| DRAFT | pending | The email check is still running. Try again shortly. |
+| DRAFT | try_later | The email could not be checked just now. Try again later. |
+| DRAFT | server | The email service has a problem on its side. Try again later. |
+| DRAFT | bad_response | The email service sent an answer we could not read. |
+| DRAFT | unknown | The email lookup failed for a reason we do not recognise. |
+
+## AI instruction texts
+
+None yet. No AI is connected.

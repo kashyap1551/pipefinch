@@ -1,0 +1,73 @@
+# Decisions
+
+One dated line per decision or scope change. External facts carry the official page they were read from (all read on 2026-12-03; no provider API was called).
+
+## Data providers (Day 0)
+
+- 2026-12-03 — Default people search: People Data Labs (PDL) Person Search API. Free plan: 100 records a month, contact data not included (https://docs.peopledatalabs.com/support/billing/compare-plans); 1 credit per profile returned (https://docs.peopledatalabs.com/support/billing/how-credits-work).
+- 2026-12-03 — Free plan returns job title, role, levels, company name/website/size/industry/HQ country and the LinkedIn URL; work email and phones are locked (Day-0 test; matches the "Professional Resume with T/F Flags" bundle, https://docs.peopledatalabs.com/docs/person-data-field-bundles).
+- 2026-12-03 — Default email finding: Hunter (Email Finder, Email Verifier). Free plan: 50 credits a month, API access included (https://help.hunter.io/en/articles/11060999-what-s-included-in-hunter-s-free-plan).
+- 2026-12-03 — Apollo: its free plan's people search is paid-only even with a work email (Day-0 test, not re-checked). So Apollo only with the user's own PAID key, switched off until tested. No Apollo client yet.
+- 2026-12-03 — Lesson from the Day-0 test: a person's country and their company's HQ country can differ. "Companies in Germany" filters on `job_company_location_country`, never `location_country`.
+
+## Foundation (PF-1)
+
+- 2026-12-03 — Next.js 16.5.0 (App Router), TypeScript strict, Tailwind 4, npm. ESLint held at 9.x: the scaffold installed ESLint 10, which eslint-config-next's plugins do not declare support for.
+- 2026-12-03 — Added `tsx` (not in the task list) to run `npm run verify`, as in Career Co-pilot.
+- 2026-12-03 — System fonts; the scaffold's Google fonts were removed so that build and page load nothing from another host.
+- 2026-12-03 — Kill switches `DATA_ENABLED` and `AI_ENABLED` are on only for the exact value `true`. `lib/leads/source.ts` never calls a live search while data is off. Any future sender of provider requests must go through it.
+- 2026-12-03 — Daily caps for our keys: PDL 20 records, Hunter 5 lookups, per UTC day (`PDL_DAILY_RECORD_CAP`, `HUNTER_DAILY_LOOKUP_CAP`). A setting that is not a whole number counts as 0, so a typo spends nothing. Caps do not apply to a user's own key (to be wired in later).
+- 2026-12-03 — Allowed values for industry, size, role, level and country are PDL's canonical lists (lib/leads/vocab.ts).
+- 2026-12-03 — A confirmed ICP needs at least one industry (max 3), one size band, one HQ country and one buyer role (max 3). A buyer with no levels means any level.
+- 2026-12-03 — Exclusions: company domains and industries go into the PDL query (`must_not`). Title keywords are filtered by our code after the search, so those records still cost a credit.
+- 2026-12-03 — The PDL request asks only for the fields Pipefinch keeps (`data_include`): no phones, no personal emails, no home location.
+- 2026-12-03 — A PDL work email (paid plans) is kept with status `unknown`: PDL gives no verification result with it.
+- 2026-12-03 — A record without a full name or company name is skipped, and still counted as billed.
+- 2026-12-03 — Hunter status mapping. Finder: `valid` → verified; `accept_all`, or `valid` on an accept-all domain → guessed; `unknown` → unknown; no verification and `provenance: inferred` → guessed. Verifier: `valid` → verified; `accept_all` → guessed; `webmail`, `unknown` or a new value → unknown; `invalid`, `disposable` → the address is removed.
+- 2026-12-03 — Provider error texts are never passed on to the user; only the short error name is kept.
+- 2026-12-03 — Git author for this repository is set locally (not globally) to the owner's name and account email. Change it before the first push if another address should appear.
+
+## People Data Labs: facts and sources
+
+| Taken | Source |
+| - | - |
+| Endpoint `https://api.peopledatalabs.com/v5/person/search`; billed per record in `data`; default limit 10 requests a minute; response `status`, `data`, `total`, `scroll_token`; `titlecase` | https://docs.peopledatalabs.com/docs/reference-person-search-api |
+| `query` (Elasticsearch 7.7) or `sql`, not both; allowed query types include `term`, `terms`, `bool`; arrays max 1000; `size` 1–100, default 1; `data_include`; `titlecase` | https://docs.peopledatalabs.com/docs/input-parameters-person-search-api |
+| POST with a JSON body and `Content-Type: application/json`; `bool` with `should` and `must_not` | https://docs.peopledatalabs.com/docs/examples-person-search-api |
+| Key in header `X-Api-Key` | https://docs.peopledatalabs.com/docs/authentication |
+| Errors 400, 401, 402 `payment_required`, 404 `not_found`, 405, 429 `rate_limit_error`, 5xx `api_error`; body `status`, `error.type`, `error.message` | https://docs.peopledatalabs.com/docs/errors |
+| Field names and meanings (`full_name`, `job_title_*`, `job_company_*`, `job_start_date`, `job_last_verified`, `linkedin_url`, `work_email`, `location_country`); free plans see contact fields as true/false | https://docs.peopledatalabs.com/docs/fields |
+| Which fields are values and which are true/false flags | https://docs.peopledatalabs.com/docs/person-data-field-bundles |
+| Missing values are `null`, missing lists `[]` | https://docs.peopledatalabs.com/docs/data-formatting |
+| Strings are lowercase by default; dates are `YYYY`, `YYYY-MM` or `YYYY-MM-DD` | https://docs.peopledatalabs.com/docs/data-types |
+| Example record (addresses without `https://`, repeated levels) | https://docs.peopledatalabs.com/docs/example-record |
+| `job_company_website`, `job_company_location_country` and the other filter fields are exact-match (`keyword`) fields | https://docs.peopledatalabs.com/docs/elasticsearch-mapping |
+| Company sizes | https://docs.peopledatalabs.com/docs/company-sizes |
+| Job title levels | https://docs.peopledatalabs.com/docs/job-title-levels |
+| Job title roles | https://docs.peopledatalabs.com/docs/job-title-roles |
+| Industries | https://docs.peopledatalabs.com/docs/industries |
+| Countries | https://docs.peopledatalabs.com/docs/location-countries |
+| Rate limit headers and `x-totallimit-remaining` (not used yet) | https://docs.peopledatalabs.com/docs/usage-limits |
+| Free plan 100 records, contact data not included | https://docs.peopledatalabs.com/support/billing/compare-plans |
+| 1 credit per profile returned by Search | https://docs.peopledatalabs.com/support/billing/how-credits-work |
+| 402 means out of credits | https://docs.peopledatalabs.com/support/troubleshooting/out-of-credits |
+
+## Hunter: facts and sources
+
+| Taken | Source |
+| - | - |
+| `GET https://api.hunter.io/v2/email-finder` with `domain`, `first_name`, `last_name`; response `data.email`, `score`, `accept_all`, `provenance` (`found`, `inferred`, more may come), `verification.date/status` (`valid`, `accept_all`, `unknown`); no credit when nothing is found | https://hunter.io/api-documentation/v2 |
+| `GET https://api.hunter.io/v2/email-verifier` with `email`; `data.status` (`valid`, `invalid`, `accept_all`, `webmail`, `disposable`, `unknown`); 202 still running, 222 retry later | https://hunter.io/api-documentation/v2 |
+| Key in header `X-API-KEY` | https://hunter.io/api-documentation/v2 |
+| Errors: 400, 401, **403 = rate limit**, 404, 422, **429 = usage limit**, 451 `claimed_email`, 5xx; body `errors[].id/code/details` | https://hunter.io/api-documentation/v2 |
+| With a single credit pool a search costs 1 credit, a verification 0.5 | https://hunter.io/api-documentation/v2 |
+| Free plan 50 credits a month | https://help.hunter.io/en/articles/11060999-what-s-included-in-hunter-s-free-plan |
+
+## Unclear in the docs (to settle on the first approved live call)
+
+- PDL says Search returns 200 for any valid request, even with no records (reference page), and also that 404 means no records (errors page). Pipefinch handles both.
+- PDL does not say in one place which field bundle the free plan gets; the fields page only says contact fields appear as true/false.
+- PDL does not show what `titlecase: true` does to enum values; the parser lowercases them, so either way works.
+- Hunter shows no example of an Email Finder answer with no address. Pipefinch reads 200 with `data.email` null as "no match".
+- Hunter does not list the error `id` values for 401, 403 and 429.
+- Hunter counts a lookup differently from a verification (1 and 0.5 credits). Our Hunter cap counts lookups; how a verification counts against it is not decided.

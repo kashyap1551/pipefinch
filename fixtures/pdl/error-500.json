@@ -1,0 +1,7 @@
+{
+  "status": 500,
+  "error": {
+    "type": "api_error",
+    "message": "Invented example: unexpected server condition"
+  }
+}

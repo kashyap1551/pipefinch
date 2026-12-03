@@ -1,0 +1,99 @@
+{
+  "status": 200,
+  "data": [
+    {
+      "id": "INVENTED_RECORD_0001",
+      "full_name": "jane sample",
+      "first_name": "jane",
+      "last_name": "sample",
+      "job_title": "head of sales",
+      "job_title_role": "sales",
+      "job_title_levels": [
+        "director"
+      ],
+      "job_company_name": "kestrel sample robotics",
+      "job_company_website": "kestrel.example.com",
+      "job_company_size": "201-500",
+      "job_company_industry": "industrial automation",
+      "job_company_location_country": "germany",
+      "job_company_location_locality": "berlin",
+      "job_company_linkedin_url": "linkedin.example.com/company/kestrel-sample-robotics",
+      "location_country": "germany",
+      "linkedin_url": "linkedin.example.com/in/jane-sample",
+      "job_start_date": "2024-03",
+      "job_last_verified": "2026-10-01",
+      "work_email": true
+    },
+    {
+      "id": "INVENTED_RECORD_0002",
+      "full_name": "max muster",
+      "first_name": "max",
+      "last_name": "muster",
+      "job_title": "vertriebsleiter",
+      "job_title_role": "sales",
+      "job_title_levels": [
+        "director"
+      ],
+      "job_company_name": "lumen sample logistics ag",
+      "job_company_website": "lumen.example.net",
+      "job_company_size": "51-200",
+      "job_company_industry": "logistics and supply chain",
+      "job_company_location_country": "switzerland",
+      "job_company_location_locality": "zurich",
+      "job_company_linkedin_url": "linkedin.example.com/company/lumen-sample-logistics-ag",
+      "location_country": "germany",
+      "linkedin_url": "linkedin.example.com/in/max-muster",
+      "job_start_date": "2022-11-15",
+      "job_last_verified": "2026-09-12",
+      "work_email": true
+    },
+    {
+      "id": "INVENTED_RECORD_0003",
+      "full_name": "erika beispiel",
+      "first_name": "erika",
+      "last_name": "beispiel",
+      "job_title": "geschäftsführerin",
+      "job_title_role": "operations",
+      "job_title_levels": [
+        "cxo",
+        "owner",
+        "cxo"
+      ],
+      "job_company_name": "birke sample software",
+      "job_company_website": "birke.example.org",
+      "job_company_size": "11-50",
+      "job_company_industry": "computer software",
+      "job_company_location_country": "austria",
+      "job_company_location_locality": "vienna",
+      "job_company_linkedin_url": "linkedin.example.com/company/birke-sample-software",
+      "location_country": "austria",
+      "linkedin_url": null,
+      "job_start_date": "2020",
+      "job_last_verified": "2026-08-30",
+      "work_email": false
+    },
+    {
+      "id": "INVENTED_RECORD_0004",
+      "full_name": "tomas probe",
+      "first_name": "tomas",
+      "last_name": "probe",
+      "job_title": "sales consultant",
+      "job_title_role": null,
+      "job_title_levels": [],
+      "job_company_name": "quarz sample consulting",
+      "job_company_website": "quarz.example.com",
+      "job_company_size": null,
+      "job_company_industry": "management consulting",
+      "job_company_location_country": "germany",
+      "job_company_location_locality": null,
+      "job_company_linkedin_url": "linkedin.example.com/company/quarz-sample-consulting",
+      "location_country": "germany",
+      "linkedin_url": "linkedin.example.com/in/tomas-probe",
+      "job_start_date": null,
+      "job_last_verified": null,
+      "work_email": false
+    }
+  ],
+  "scroll_token": "000$0.000000",
+  "total": 57
+}
