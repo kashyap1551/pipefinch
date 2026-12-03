@@ -87,6 +87,16 @@ Not shown anywhere yet.
 | DRAFT | unclosed_quote | A quotation mark is opened here and never closed. This row and the rest of the file could not be read. |
 | DRAFT | unreadable | This row could not be read. |
 
+## CSV export (lib/csv/export.ts)
+
+Column names in the downloaded file. Not offered on any page yet. A company size is written as for example "201-500 people"; the values of fit are "high", "medium", "low"; a reason reads "field: outcome (value)".
+
+| Status | File | Column names |
+| - | - | - |
+| DRAFT | HubSpot | "First name", "Last name", "Email", "Job title", "LinkedIn URL", "Company name", "Company domain name", "Industry", "Pipefinch full name", "Pipefinch company LinkedIn URL" |
+| DRAFT | Pipedrive | "Person - Name", "Person - First name", "Person - Last name", "Person - Email", "Person - Job title", "Person - LinkedIn URL", "Organization - Name", "Organization - Website", "Organization - Industry", "Organization - LinkedIn profile" |
+| DRAFT | both | "Pipefinch role", "Pipefinch levels", "Pipefinch company size", "Pipefinch company HQ country", "Pipefinch company HQ city", "Pipefinch job start date", "Pipefinch last verified", "Pipefinch fit", "Pipefinch reasons", "Pipefinch email status" |
+
 ## AI instruction texts
 
 None yet. No AI is connected.

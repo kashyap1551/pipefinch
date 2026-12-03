@@ -3,6 +3,7 @@ import { httpsUrl, normalizeDomain } from "../leads/normalize";
 import { EMAIL_STATUSES, leadSchema, type EmailStatus, type Lead } from "../leads/types";
 import { SIZE_BANDS, type SizeBand } from "../leads/vocab";
 import { COLUMN_ALIASES, headerKey, type ImportField } from "./columns";
+import { restoreFormulas } from "./formulas";
 import { IMPORT_MESSAGES } from "./messages";
 import { parseCsv } from "./parse";
 
@@ -41,7 +42,7 @@ const SIZE_TOP: [number, SizeBand][] = [
 /** A head count or one of our bands. A different range ("50-200") could fall in two bands, so it says nothing. */
 function readSize(text: string): SizeBand | null {
   // Thousands separators go, English or German; a decimal point stays and makes the number unreadable.
-  const plain = text.replace(/\s/g, "").replace(/(?<=\d)[.,](?=\d{3}(?!\d))/g, "").replace("–", "-");
+  const plain = text.replace(/\s*(people|employees|mitarbeiter)$/i, "").replace(/\s/g, "").replace(/(?<=\d)[.,](?=\d{3}(?!\d))/g, "").replace("–", "-");
   if ((SIZE_BANDS as readonly string[]).includes(plain)) return plain as SizeBand;
   if (!/^\d+$/.test(plain) || Number(plain) < 1) return null;
   return SIZE_TOP.find(([top]) => Number(plain) <= top)![1];
@@ -113,7 +114,7 @@ export function importCsv(text: string): ImportResult {
   const skipped: SkippedRow[] = [];
   rows.forEach(({ cells, problem }, index) => {
     if (!problem && cells.every((c) => !c.trim())) return; // a blank line
-    const value = (field: ImportField) => columns[field].map((i) => cells[i]?.trim() ?? "").find(Boolean) ?? "";
+    const value = (field: ImportField) => columns[field].map((i) => restoreFormulas(cells[i] ?? "").trim()).find(Boolean) ?? "";
     const tooMany = cells.slice(keys.length).some((c) => c.trim());
     const read = problem ?? (tooMany ? "too_many_cells" : readLead(value));
     if (typeof read === "string") skipped.push({ row: index + 2, reason: read, message: IMPORT_MESSAGES[read] });

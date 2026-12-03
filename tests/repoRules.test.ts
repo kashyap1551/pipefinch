@@ -2,6 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { UI } from "@/app/wording";
+import { EXPORT_HEADERS } from "@/lib/csv/export";
 import { IMPORT_MESSAGES } from "@/lib/csv/messages";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import { APP_MESSAGES } from "@/lib/search/messages";
@@ -48,6 +49,10 @@ describe("draft wording", () => {
 
   it("lists every answer of our own", () => {
     for (const sentence of [...Object.values(APP_MESSAGES), ...Object.values(IMPORT_MESSAGES)]) expect(list, sentence).toContain(sentence);
+  });
+
+  it("lists every column name of the exported files", () => {
+    for (const header of Object.values(EXPORT_HEADERS).flat()) expect(list, header).toContain(`"${header}"`);
   });
 
   it("lists every provider error message", () => {

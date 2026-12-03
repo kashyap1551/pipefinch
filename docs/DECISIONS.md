@@ -79,6 +79,7 @@ Read on 2026-12-03 **through web search excerpts of the official pages**: those 
 | Apollo downloads use `Person Linkedin Url`, `Company Name`, `Website`, `Industry`, `# Employees`, `Company Country`, and `First Name`, `Last Name`, `Title` (shown for CSV enrichment; the header row of a plain contact export is not shown) | https://knowledge.apollo.io/hc/en-us/articles/4409226361229-Use-CSV-Enrichment |
 | HubSpot contact properties `First name`, `Last name`, `Email`, `Job title`, `Industry`; a contact's `Country/Region` is where the person lives | https://knowledge.hubspot.com/properties/hubspots-default-contact-properties |
 | HubSpot company properties `Company name`, `Company domain name`, `Number of employees`, `Website URL`, `Industry`, `Country/Region` | https://knowledge.hubspot.com/properties/hubspot-crm-default-company-properties |
+| Pipedrive: people have `Name` (or first and last name) and `Email`; organizations have `Name`, `Address`, `Website`, `LinkedIn profile`, `Industry`, `Number of employees`; columns are mapped by name or by hand; `Job title` may need a field of its own | https://support.pipedrive.com/en/article/import-fields, https://support.pipedrive.com/en/article/importing-mandatory-fields, https://support.pipedrive.com/en/article/importing-mapping-your-fields |
 | LinkedIn Sales Navigator offers no CSV export of leads or accounts | https://www.linkedin.com/help/linkedin/answer/a102031/export-account-and-lead-information-from-sales-navigator |
 
 ## Unclear in the docs (to settle on the first approved live call)
