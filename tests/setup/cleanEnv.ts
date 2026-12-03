@@ -5,6 +5,7 @@ import { beforeEach } from "vitest";
 export const CLEARED_VARIABLES = [
   "DATA_ENABLED",
   "AI_ENABLED",
+  "OWN_KEYS_ENABLED",
   "PDL_API_KEY",
   "HUNTER_API_KEY",
   "APOLLO_API_KEY",

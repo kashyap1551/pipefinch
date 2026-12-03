@@ -2,6 +2,7 @@ import { countryName } from "../leads/display";
 import type { Lead } from "../leads/types";
 import type { Fit, Reason } from "../ranking/rank";
 import { neutralizeFormulas } from "./formulas";
+import { hubspotIndustry } from "./hubspotIndustry";
 
 // Leads as a CSV file for HubSpot or Pipedrive: UTF-8 with a byte order mark (so Excel reads umlauts), commas, CRLF.
 // Pure. What a record does not say stays an empty cell. Column names and their sources: docs/DECISIONS.md, "CSV columns".
@@ -10,8 +11,10 @@ export type ExportRow = { lead: Lead; fit?: Fit; reasons?: Reason[] };
 
 type Column = [header: string, value: (row: ExportRow) => string | null | undefined];
 
-function reasonText({ fieldPath, outcome, value }: Reason): string {
-  const shown = Array.isArray(value) ? value.join(", ") : (value ?? "");
+function reasonText({ criterion, fieldPath, outcome, value, inferred }: Reason): string {
+  const stated = Array.isArray(value) ? value.join(", ") : (value ?? "");
+  // Role and level read from a title both name person.jobTitle, so the note says which of the two it is.
+  const shown = inferred ? `${stated}, ${criterion} from job title` : stated;
   return `${fieldPath}: ${outcome}${shown ? ` (${shown})` : ""}`;
 }
 
@@ -40,9 +43,11 @@ const COLUMNS = {
     ["LinkedIn URL", ({ lead }) => lead.person.linkedinUrl],
     ["Company name", ({ lead }) => lead.company.name],
     ["Company domain name", ({ lead }) => lead.company.domain],
-    ["Industry", ({ lead }) => lead.company.industry],
+    // A fixed list in HubSpot: empty unless there is an exact value there (hubspotIndustry.ts). Ours is kept beside it.
+    ["Industry", ({ lead }) => hubspotIndustry(lead.company.industry)],
+    ["LinkedIn company page", ({ lead }) => lead.company.linkedinUrl],
+    ["Pipefinch industry", ({ lead }) => lead.company.industry],
     ["Pipefinch full name", ({ lead }) => lead.person.fullName],
-    ["Pipefinch company LinkedIn URL", ({ lead }) => lead.company.linkedinUrl],
     ...OWN_COLUMNS,
   ],
   // One row holds a person and their organization; the prefix says which "Name" is which.

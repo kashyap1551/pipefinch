@@ -7,6 +7,7 @@ describe("the CI workflow", () => {
   it("switches data and AI off", () => {
     expect(ci).toContain('DATA_ENABLED: "false"');
     expect(ci).toContain('AI_ENABLED: "false"');
+    expect(ci).toContain('OWN_KEYS_ENABLED: "false"');
   });
 
   it("is given no secret", () => {

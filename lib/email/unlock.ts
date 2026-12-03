@@ -14,7 +14,7 @@ import { APP_MESSAGES } from "../search/messages";
 export type UnlockInput = {
   /** The picked person: what the Finder needs, and nothing more. */
   pick: EmailFinderInput;
-  /** The user's own email service key. With it, our cap does not apply. */
+  /** The user's own email service key, accepted only with own keys switched on. With it, our cap does not apply. */
   ownKey?: string;
 };
 
@@ -29,7 +29,7 @@ export type UnlockDeps = {
   now: () => Date;
 };
 
-export type UnlockError = { kind: ProviderError["kind"] | "daily_cap" | "not_set_up" | "data_off" | "access"; message: string };
+export type UnlockError = { kind: ProviderError["kind"] | "daily_cap" | "not_set_up" | "data_off" | "own_keys_off" | "access"; message: string };
 
 export type UnlockResult = Extract<EmailFinderResult, { ok: true }> | { ok: false; error: UnlockError };
 
@@ -42,6 +42,7 @@ const providerRefusal = (kind: "auth" | "bad_request" | "unreachable") => {
 export async function unlockEmail({ pick, ownKey }: UnlockInput, deps: UnlockDeps): Promise<UnlockResult> {
   if (!deps.switches.dataEnabled) return refused("data_off", APP_MESSAGES.email_data_off);
   const own = ownKey?.trim() || undefined;
+  if (own && !deps.switches.ownKeysEnabled) return refused("own_keys_off", APP_MESSAGES.own_keys_off);
   if (!own && !deps.ownerAccess) return refused("access", APP_MESSAGES.email_needs_access);
 
   // Everything that can be checked is checked before a unit of the cap is taken.

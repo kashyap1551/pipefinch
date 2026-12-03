@@ -19,7 +19,7 @@ export const COLUMN_ALIASES = {
   companyName: ["company name", "organization - name", "organization name", "company", "organization", "account name", "firma", "unternehmen"],
   domain: ["company domain name", "company domain", "organization - website", "company website", "website", "website url", "domain"],
   size: ["pipefinch company size", "number of employees", "# employees", "organization - number of employees", "company size", "employees", "mitarbeiter"],
-  industry: ["industry", "organization - industry", "company industry", "branche"],
+  industry: ["pipefinch industry", "industry", "organization - industry", "company industry", "branche"],
   hqCountry: ["pipefinch company hq country", "company country", "company hq country", "company country/region", "firmenland"],
   hqCity: ["pipefinch company hq city", "company city", "company hq city"],
   companyLinkedinUrl: ["pipefinch company linkedin url", "company linkedin url", "organization - linkedin profile", "linkedin company page"],

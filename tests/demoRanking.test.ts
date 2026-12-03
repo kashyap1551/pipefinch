@@ -15,10 +15,23 @@ describe("the example profile of the demo", () => {
     expect(icpSchema.parse(DEMO_ICP)).toEqual(DEMO_ICP);
   });
 
+  it("ranks the Sales Development Representative low: the right department, but a level nobody asked for", () => {
+    const jonas = ranked.find((r) => r.lead.person.fullName === "Jonas Testmann")!;
+    expect(jonas.reasons.filter((r) => r.outcome !== "met").map((r) => [r.criterion, r.outcome])).toEqual([["level", "not met"]]);
+    expect(jonas.fit).toBe("low");
+  });
+
+  it("shows one lead whose role is read from the title and whose level is unknown", () => {
+    const noah = ranked.find((r) => r.lead.person.fullName === "Noah Exemple")!;
+    expect(noah.reasons.find((r) => r.criterion === "role")).toMatchObject({ outcome: "met", inferred: true });
+    expect(noah.reasons.find((r) => r.criterion === "level")).toMatchObject({ outcome: "no evidence", fieldPath: "person.levels" });
+    expect(noah.fit).toBe("medium");
+  });
+
   it("shows every kind of fit and one lead left out", () => {
     expect(withFit("high")).toEqual(["David Muster", "Elif Probe", "Greta Musterfrau", "Hannes Sample", "Katrin Mustermann", "Luca Probst"]);
-    expect(withFit("medium")).toEqual(["Jonas Testmann", "Noah Exemple"]);
-    expect(withFit("low")).toHaveLength(11);
+    expect(withFit("medium")).toEqual(["Noah Exemple"]);
+    expect(withFit("low")).toHaveLength(12);
     expect(withFit("low")).toContain("Tilda Example");
     expect(excluded.map((e) => [e.lead.person.fullName, e.field, e.matched])).toEqual([["Ben Sample", "person.jobTitle", "freelance"]]);
   });

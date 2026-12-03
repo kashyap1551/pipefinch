@@ -7,7 +7,7 @@ import { exampleIcp, fixture } from "./helpers";
 
 // The real route, with global fetch mocked. The network guard stays on for everything else.
 
-const CODE = "invented-access-code";
+const CODE = "invented-access-code-long";
 const OUR_KEY = "invented-shared-key";
 const OWN_KEY = "invented-own-key";
 
@@ -129,6 +129,7 @@ describe("POST /api/search", () => {
 
   it("lets a user's own key search without a code and past our caps", async () => {
     vi.stubEnv("DATA_ENABLED", "true");
+    vi.stubEnv("OWN_KEYS_ENABLED", "true");
     vi.stubEnv("PDL_DAILY_RECORD_CAP", "0");
     const fetch = mockFetch(200, "pdl/search-200.json");
     const response = await ask(undefined, withOwnKey);
@@ -136,8 +137,18 @@ describe("POST /api/search", () => {
     expect(fetch.mock.calls[0][1]).toMatchObject({ headers: { "X-Api-Key": OWN_KEY } });
   });
 
+  it("refuses a user's own key while own keys are switched off", async () => {
+    liveEnv();
+    const fetch = mockFetch(200, "pdl/search-200.json");
+    const response = await ask(undefined, withOwnKey);
+    expect(response.status).toBe(403);
+    expect(await response.json()).toEqual({ ok: false, error: { kind: "own_keys_off", message: APP_MESSAGES.own_keys_off } });
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
   it("never writes a key to the log or into an answer", async () => {
     liveEnv();
+    vi.stubEnv("OWN_KEYS_ENABLED", "true");
     const written: string[] = [];
     const keep = (...parts: unknown[]) => {
       written.push(parts.map((p) => (p instanceof Error ? `${p.message} ${p.stack}` : JSON.stringify(p))).join(" "));

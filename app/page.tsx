@@ -2,26 +2,9 @@ import { readSwitches } from "@/lib/config/switches";
 import { DEMO_ICP } from "@/lib/demo/icp";
 import { countryName, sizeName } from "@/lib/leads/display";
 import { loadLeads } from "@/lib/leads/source";
-import type { LeadFieldPath, LeadFieldValue } from "@/lib/leads/types";
-import { shownValue } from "@/lib/ranking/display";
-import { rankLeads, type Criterion, type Fit, type Outcome, type RankedLead } from "@/lib/ranking/rank";
+import { rankLeads } from "@/lib/ranking/rank";
+import { Field, LeadCard } from "./LeadCard";
 import { UI } from "./wording";
-
-const FIT: Record<Fit, { label: string; style: string }> = {
-  high: { label: UI.fitHigh, style: "border-teal bg-teal text-white" },
-  medium: { label: UI.fitMedium, style: "border-orange text-orange" },
-  low: { label: UI.fitLow, style: "border-ink/40 text-ink" },
-};
-
-const CRITERION: Record<Criterion, string> = {
-  industry: UI.criterionIndustry,
-  size: UI.criterionSize,
-  hqCountry: UI.criterionHqCountry,
-  role: UI.criterionRole,
-  level: UI.criterionLevel,
-};
-
-const OUTCOME: Record<Outcome, string> = { met: UI.outcomeMet, "not met": UI.outcomeNotMet, "no evidence": UI.outcomeNoEvidence };
 
 const PROFILE: [string, string][] = [
   [UI.profileIndustries, DEMO_ICP.industries.join(", ")],
@@ -30,40 +13,6 @@ const PROFILE: [string, string][] = [
   [UI.profileBuyers, DEMO_ICP.buyers.map((b) => `${b.role}: ${b.levels.join(", ")}`).join(" · ")],
   [UI.profileLeftOut, DEMO_ICP.exclusions.titleKeywords.join(", ")],
 ];
-
-/** The field of the record a statement rests on, and what it says. */
-function Field({ path, value }: { path: LeadFieldPath; value: LeadFieldValue }) {
-  return (
-    <span className="break-words">
-      <code className="font-mono text-xs">{path}</code> = {shownValue(path, value)}
-    </span>
-  );
-}
-
-function LeadCard({ ranked: { lead, fit, reasons } }: { ranked: RankedLead }) {
-  return (
-    <li className="bg-white px-4 py-3">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-semibold">{lead.person.fullName}</h3>
-        <span className={`rounded border px-2 py-0.5 text-sm font-semibold ${FIT[fit].style}`}>{FIT[fit].label}</span>
-      </div>
-      <p className="text-sm">
-        {lead.person.jobTitle} · {lead.company.name}
-      </p>
-      <ul aria-label={UI.reasonsName} className="mt-2 border-t border-ink/15 pt-2 text-sm">
-        {reasons.map((reason) => (
-          <li key={reason.criterion} className="py-0.5">
-            <span className="font-medium">
-              {CRITERION[reason.criterion]}: {OUTCOME[reason.outcome]}
-            </span>
-            {" — "}
-            <Field path={reason.fieldPath} value={reason.value} />
-          </li>
-        ))}
-      </ul>
-    </li>
-  );
-}
 
 // There is no live search on this page yet, so these are always the invented demo leads, ranked against one invented profile.
 export default async function Home() {

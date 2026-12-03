@@ -54,6 +54,21 @@ Made by the builder without the owner; each is open to change.
 - 2026-12-03 — CSV import never guesses: a bare country or city is not the company's headquarters; full names are not split; role and level are not read from job titles; a size range other than ours is left empty; only Pipefinch's own email status column is believed.
 - 2026-12-03 — CSV export puts company size, headquarters, role, levels, dates, fit, reasons and email status in "Pipefinch …" columns. Formula protection also covers the text after a semicolon, tab or line break inside a cell, because German Excel splits at semicolons.
 
+## Review fixes (PF-2R)
+
+- 2026-12-03 — Reviewer: role and level may be read from the job title with a written rule (lib/ranking/titleRules.ts, printed in docs/RANKING.md, table DRAFT). Only for what the record does not state; the reason names `person.jobTitle`, is marked `inferred` and says "from job title". The lead record itself is not changed, so an export does not write a read role or level into "Pipefinch role" or "Pipefinch levels". This replaces the PF-2N line "role and level are not read from job titles" (the CSV import still fills nothing in).
+- 2026-12-03 — Builder: role and level are two ordered lists, first match wins in each. A value the record states but we do not know is not overridden. "Intern" alone is not matched (in German it means "internal").
+
+- 2026-12-03 — Reviewer: tighter Medium. A known buyer level outside the profile's levels is Low, even with the right department; an unknown level with the right department stays Medium. Replaces that part of the PF-2N fit rule.
+- 2026-12-03 — Builder: both Medium leads of the demo page had a known level and became Low. One invented demo lead (Noah Exemple) now states no role and no level, so the page still shows a Medium and one reason read "from job title".
+
+- 2026-12-03 — Reviewer: the v1 public deployment is demo only (`DATA_ENABLED` off there). Live data runs only on the owner's own machine (`npm run dev` with `.env.local`). This makes the in-memory daily caps acceptable for v1: PDL's own monthly limit is the hard stop, and no money can be spent on free plans.
+- 2026-12-03 — Reviewer: new switch `OWN_KEYS_ENABLED` (on only for the exact value `true`). A user's own key is accepted only with `DATA_ENABLED` and `OWN_KEYS_ENABLED` both on; the shared keys still need the access code. Replaces the PF-2N "own key needs no access code" line only in that own keys must now be switched on.
+- 2026-12-03 — Builder: with data on and own keys off, a request that sends an own key is refused (kind `own_keys_off`, 403), not ignored, so the shared key is never spent in its place. With data off nothing changes. Three DRAFT messages no longer suggest using an own key.
+- 2026-12-03 — Reviewer: the access code needs at least 24 characters. The server refuses to start with a shorter one (instrumentation.ts), naming the variable and never the value; builder: a short code also opens nothing if it gets through. Use a long random code. Unset stays allowed: then the shared keys are never used.
+
+- 2026-12-03 — Reviewer: an imported lead with only a full name is split into first and last name only when it is exactly two words; otherwise no lookup is offered and the page says why (lib/email/lookup.ts). Builder: a "word" is letters with hyphens or apostrophes; a form of address (Dr, Prof, Mr, Mrs, Ms, Herr, Frau) does not count; half a name is not completed; only imported (csv) records are split; the record itself is not changed. A lead without a company web address gets its own sentence. No lookup button exists yet, so today the sentence appears on a lead card only.
+
 ## People Data Labs: facts and sources
 
 | Taken | Source |
@@ -92,15 +107,26 @@ Made by the builder without the owner; each is open to change.
 
 ## CSV columns: facts and sources
 
-Read on 2026-12-03 **through web search excerpts of the official pages**: those sites are not on the builder's list for opening pages. A test import with an invented file should confirm them.
+Checked again in PF-2R on 2026-12-03. HubSpot and Pipedrive pages were opened. **Apollo's help site refused automated reading (HTTP 403)**, so its names still rest on web search excerpts. No file has been test-imported into any of the three.
 
 | Taken | Source |
 | - | - |
-| Apollo downloads use `Person Linkedin Url`, `Company Name`, `Website`, `Industry`, `# Employees`, `Company Country`, and `First Name`, `Last Name`, `Title` (shown for CSV enrichment; the header row of a plain contact export is not shown) | https://knowledge.apollo.io/hc/en-us/articles/4409226361229-Use-CSV-Enrichment |
-| HubSpot contact properties `First name`, `Last name`, `Email`, `Job title`, `Industry`; a contact's `Country/Region` is where the person lives | https://knowledge.hubspot.com/properties/hubspots-default-contact-properties |
-| HubSpot company properties `Company name`, `Company domain name`, `Number of employees`, `Website URL`, `Industry`, `Country/Region` | https://knowledge.hubspot.com/properties/hubspot-crm-default-company-properties |
-| Pipedrive: people have `Name` (or first and last name) and `Email`; organizations have `Name`, `Address`, `Website`, `LinkedIn profile`, `Industry`, `Number of employees`; columns are mapped by name or by hand; `Job title` may need a field of its own | https://support.pipedrive.com/en/article/import-fields, https://support.pipedrive.com/en/article/importing-mandatory-fields, https://support.pipedrive.com/en/article/importing-mapping-your-fields |
-| LinkedIn Sales Navigator offers no CSV export of leads or accounts | https://www.linkedin.com/help/linkedin/answer/a102031/export-account-and-lead-information-from-sales-navigator |
+| HubSpot default contact properties `First name`, `Last name`, `Email`, `Job title`, `LinkedIn URL`, `Industry`, `Company name` | https://knowledge.hubspot.com/properties/hubspots-default-contact-properties |
+| HubSpot default company properties `Company name`, `Company domain name`, `Industry`, `Number of employees`, `Website URL`, `Country/Region` (the company's), `City`, `LinkedIn company page`; `Industry` has about 150 pre-defined options, and the page gives one example, `Airlines/Aviation` | https://knowledge.hubspot.com/properties/hubspot-crm-default-company-properties |
+| HubSpot import: each column header corresponds to a property; for default pick lists such as `Industry` a value must match an option's English label or internal value | https://knowledge.hubspot.com/import-and-export/set-up-your-import-file, https://knowledge.hubspot.com/import-and-export/troubleshoot-import-errors |
+| The list of HubSpot's Industry options was **not** found on knowledge.hubspot.com. One page points to a Google spreadsheet of possible values, on a site the builder may not open | https://knowledge.hubspot.com/records/enrich-your-contact-and-company-data |
+| Pipedrive import fields: person `Name`, `phone`, `email`, `label`, `marketing status`; organization `Name`, `address`, `website`, `LinkedIn profile`, `industry`, `annual revenue`, `number of employees` | https://support.pipedrive.com/en/article/import-fields |
+| Pipedrive: a person needs a name, or first name and last name; columns are mapped automatically by column name, else by hand | https://support.pipedrive.com/en/article/importing-data-into-pipedrive-with-spreadsheets, https://support.pipedrive.com/en/article/importing-mandatory-fields, https://support.pipedrive.com/en/article/importing-mapping-your-fields |
+| Pipedrive: people have no job title field by default; no default LinkedIn field for people is listed on the pages read | https://support.pipedrive.com/en/article/data-fields-in-pipedrive, https://support.pipedrive.com/en/article/import-fields |
+| Apollo (search excerpts only): enrichment downloads use headers such as `Person Linkedin Url` and `Company Name` | https://knowledge.apollo.io/hc/en-us/articles/4409226361229-Use-CSV-Enrichment |
+| Apollo (search excerpts only): the contact export's fields include `First name`, `Last name`, `Title`, `Company name`, `Website`, `Industry`, `Email`, `# employees`, `Company country`, `Person linkedin url`, `Company linkedin url`. Import ignores capitals, and reads all of these | https://knowledge.apollo.io/hc/en-us/articles/4409237712141-Export-Contacts-to-a-CSV |
+| LinkedIn Sales Navigator offers no CSV export of leads or accounts (read in PF-2N) | https://www.linkedin.com/help/linkedin/answer/a102031/export-account-and-lead-information-from-sales-navigator |
+
+Not settled by the pages: which header spellings Pipedrive maps by itself (including our "Person - " and "Organization - " prefixes), and whether Pipedrive's organization industry takes any text.
+
+- 2026-12-03 — PF-2R: the company's LinkedIn page now goes into HubSpot's own column `LinkedIn company page` (it was in a "Pipefinch …" column, which import still reads).
+- 2026-12-03 — Reviewer: HubSpot's `Industry` is filled only where our value has an exact HubSpot equivalent; our value is kept in `Pipefinch industry` (builder: always, mapped or not). Builder: only `Airlines/Aviation` could be verified, so for every other industry HubSpot's column stays empty until the owner supplies HubSpot's list.
+- 2026-12-03 — Pipedrive's `Person - Job title` and `Person - LinkedIn URL` stay; the owner needs custom person fields for them.
 
 ## Unclear in the docs (to settle on the first approved live call)
 

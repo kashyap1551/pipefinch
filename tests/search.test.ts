@@ -15,11 +15,12 @@ const NOW = new Date("2026-12-03T10:00:00Z");
 const TODAY = "2026-12-03";
 
 const answer = (status: number, file: string) => vi.fn<SearchDeps["fetcher"]>(async () => ({ status, body: fixture(file) }));
+const OWN_KEYS_ON = { dataEnabled: true, aiEnabled: false, ownKeysEnabled: true };
 const found = () => answer(200, "pdl/search-200.json"); // four records
 
 function deps(change: Partial<SearchDeps> = {}): SearchDeps {
   return {
-    switches: { dataEnabled: true, aiEnabled: false },
+    switches: { dataEnabled: true, aiEnabled: false, ownKeysEnabled: false },
     ownerAccess: true,
     ourKey: OUR_KEY,
     caps: { pdl: 20, hunter: 5 } as Caps,
@@ -36,7 +37,7 @@ const sent = (fetcher: ReturnType<typeof found>, call = 0): ProviderRequest => f
 
 describe("where leads come from", () => {
   it("gives the ranked demo leads while data is off, whatever keys are around", async () => {
-    const d = deps({ switches: { dataEnabled: false, aiEnabled: false } });
+    const d = deps({ switches: { dataEnabled: false, aiEnabled: false, ownKeysEnabled: false } });
     const result = await findLeads({ icp, size: 100, ownKey: OWN_KEY }, d);
     expect(result).toMatchObject({ ok: true, mode: "demo" });
     if (!result.ok) return;
@@ -47,8 +48,8 @@ describe("where leads come from", () => {
   });
 
   it("gives no more demo leads than asked for", async () => {
-    const result = await findLeads({ icp, size: 3 }, deps({ switches: { dataEnabled: false, aiEnabled: false } }));
-    expect(result.ok && result.ranked.map((r) => r.lead.person.fullName)).toEqual(["Greta Musterfrau", "Jonas Testmann", "Hannes Sample"]);
+    const result = await findLeads({ icp, size: 3 }, deps({ switches: { dataEnabled: false, aiEnabled: false, ownKeysEnabled: false } }));
+    expect(result.ok && result.ranked.map((r) => r.lead.person.fullName)).toEqual(["Greta Musterfrau", "Hannes Sample", "Ines Beispielhuber"]);
   });
 
   it("gives demo leads without owner access and without an own key", async () => {
@@ -144,7 +145,7 @@ describe("a live search with the shared key", () => {
 describe("a search with the user's own key", () => {
   it("skips our caps and sends that key", async () => {
     const fetcher = found();
-    const d = deps({ fetcher, caps: { pdl: 0, hunter: 0 }, ownerAccess: false, ourKey: undefined });
+    const d = deps({ switches: OWN_KEYS_ON, fetcher, caps: { pdl: 0, hunter: 0 }, ownerAccess: false, ourKey: undefined });
     expect(await findLeads({ icp, size: 50, ownKey: OWN_KEY }, d)).toMatchObject({ ok: true, mode: "live" });
     expect(sent(fetcher).headers["X-Api-Key"]).toBe(OWN_KEY);
     expect(await d.usage.load(TODAY)).toEqual(emptyUsage(TODAY));
@@ -152,12 +153,12 @@ describe("a search with the user's own key", () => {
 
   it("never puts a key in the result", async () => {
     for (const fetcher of [found(), answer(401, "pdl/error-401.json"), vi.fn(async () => Promise.reject(new Error(OWN_KEY)))]) {
-      expect(JSON.stringify(await findLeads({ icp, size: 10, ownKey: OWN_KEY }, deps({ fetcher })))).not.toContain(OWN_KEY);
+      expect(JSON.stringify(await findLeads({ icp, size: 10, ownKey: OWN_KEY }, deps({ switches: OWN_KEYS_ON, fetcher })))).not.toContain(OWN_KEY);
     }
   });
 
   it("refuses a key with characters no key has, without sending it", async () => {
-    const d = deps();
+    const d = deps({ switches: OWN_KEYS_ON });
     expect(await findLeads({ icp, size: 10, ownKey: "two words\nand a line" }, d)).toEqual({ ok: false, error: { kind: "auth", message: PROVIDER_MESSAGES.pdl.auth } });
     expect(d.fetcher).not.toHaveBeenCalled();
   });

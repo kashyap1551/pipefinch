@@ -2,12 +2,17 @@
 
 Needs the owner awake: it installs two packages (asks). No real AI call in this round: tests use saved answers; the first real Groq run is a separate step with the owner's go.
 
-Branch: from the end of PF-2R (`pf-2r-review`), `git switch -c pf-3-icp`.
+Branch: see "Before you start".
+
+## Before you start
+- PR #1 (PF-1 → PF-1c) is merged into `main` on GitHub. The owner has committed `.env.example` (one new name, `OWN_KEYS_ENABLED`) on `pf-2r-review` himself, because you may not touch env files.
+- Commit this round file's change on `pf-2r-review` (`PF-3: reviewer files`), then push `pf-2r-review` with `-u` (asks the owner). The reviewer opens the pull request.
+- Then `git switch -c pf-3-icp`.
 
 ## 0. Packages
-`npm install ai@^7 @ai-sdk/groq@^4` (the versions Career Co-pilot uses; read ~/Desktop/career-copilot/package.json to match majors). Nothing else.
+`npm install ai@^7 @ai-sdk/groq@^4` (the versions Career Co-pilot uses; read ~/Desktop/career-copilot-auto/package.json to match majors). Nothing else.
 
-## A. Model and settings (copy Career Co-pilot's pattern, read-only from ~/Desktop/career-copilot/lib/ai/)
+## A. Model and settings (copy Career Co-pilot's pattern, read-only from ~/Desktop/career-copilot-auto/lib/ai/ — CLAUDE.md rule 8: only that folder may be read)
 - lib/ai/model.ts: createGroq with GROQ_API_KEY and GROQ_MODEL (default documented: `openai/gpt-oss-20b`), settings read at call time, errors name the variable never the value.
 - lib/ai/settings.ts: temperature 0, a fixed seed, Groq reasoningEffort "medium" — one object, used everywhere.
 - AI_ENABLED off (default) → never calls the model.

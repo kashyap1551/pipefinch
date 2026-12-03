@@ -1,6 +1,6 @@
 # How Pipefinch ranks leads
 
-This is the rule in plain words. The code is `lib/ranking/rank.ts`; its tests are `tests/ranking.test.ts`. No AI is involved. **DRAFT** until the owner approves it.
+This is the rule in plain words. The code is `lib/ranking/rank.ts` and `lib/ranking/titleRules.ts`; their tests are `tests/ranking.test.ts` and `tests/titleRules.test.ts`. No AI is involved. **DRAFT** until the owner approves it.
 
 ## What is checked
 
@@ -22,15 +22,49 @@ Each point gets one of three answers:
 
 Every answer shows the field it came from and the value in that field.
 
+**A gap filled from the job title:** when the record states no role, or no level, it may be read from the job title with the written rule below. The reason then names `person.jobTitle`, shows the title and says "from job title". What a record states itself is never overridden, not even by a clearer title, and not even when it is a value we do not know. A title the rule cannot read stays "no evidence".
+
 **Level:** the levels asked are those of the buyer with the person's role. If the person's role matches no buyer, the levels of all buyers are used. If that buyer accepts any level, level is not checked at all.
+
+## Reading role and level from a job title
+
+**DRAFT** until the owner approves it. The table lives in `lib/ranking/titleRules.ts`; the copy here is checked by a test. Words are matched whole, whatever the capitals or punctuation. Role and level are read separately; in each list the first matching rule wins. A rule that gives "nothing" stops the search. Used only for what the record does not state.
+
+| # | Role | Words in the job title |
+| - | - | - |
+| 1 | sales_engineering | sales engineer, sales engineering, presales, pre sales, vertriebsingenieur, vertriebsingenieurin |
+| 2 | sales | sales, sdr, bdr, business development representative, revenue operations, vertrieb, vertriebsleiter, vertriebsleiterin, vertriebsmitarbeiter, vertriebsmitarbeiterin, verkauf, verkaufsleiter, verkaufsleiterin |
+| 3 | marketing | marketing, marketingleiter, marketingleiterin, cmo, demand generation |
+| 4 | human_resources | human resources, hr, talent acquisition, recruiter, recruiterin, personalleiter, personalleiterin, personalreferent, personalreferentin, personalwesen |
+| 5 | engineering | engineering, software engineer, software developer, softwareentwickler, softwareentwicklerin, cto, chief technology officer, head of it, it leiter, it leiterin, leiter it, leiterin it |
+| 6 | finance | finance, cfo, chief financial officer, controller, controlling, finanzen, buchhaltung |
+| 7 | product | product manager, product managerin, product owner, head of product, produktmanager, produktmanagerin |
+| 8 | operations | operations, coo, chief operating officer |
+| 9 | legal | legal, general counsel, rechtsabteilung, justiziar, justiziarin |
+| 10 | support | customer support, technical support, customer service, kundendienst |
+
+| # | Level | Words in the job title |
+| - | - | - |
+| 1 | training | werkstudent, werkstudentin, working student, praktikant, praktikantin, internship, sales intern, marketing intern, trainee, auszubildende, auszubildender, azubi |
+| 2 | nothing | assistant, assistent, assistentin, assistenz |
+| 3 | nothing | product owner, process owner, system owner, art director |
+| 4 | owner, cxo | founder ceo, founder and ceo, ceo founder, ceo and founder, inhaber geschäftsführer, inhaberin geschäftsführerin, geschäftsführender gesellschafter, geschäftsführende gesellschafterin |
+| 5 | owner | owner, founder, cofounder, inhaber, inhaberin, gründer, gründerin, mitgründer, mitgründerin |
+| 6 | vp | vp, svp, evp, vice president, vizepräsident, vizepräsidentin |
+| 7 | cxo | ceo, cfo, cto, coo, cmo, cro, cso, cio, chief executive officer, chief financial officer, chief technology officer, chief operating officer, chief marketing officer, chief revenue officer, chief sales officer, chief information officer, chief commercial officer, managing director, geschäftsführer, geschäftsführerin, vorstand, vorständin |
+| 8 | director | director, direktor, direktorin, head of, leiter, leiterin, vertriebsleiter, vertriebsleiterin, verkaufsleiter, verkaufsleiterin, marketingleiter, marketingleiterin, personalleiter, personalleiterin, abteilungsleiter, abteilungsleiterin, bereichsleiter, bereichsleiterin |
+| 9 | entry | junior |
+| 10 | manager | manager, managerin, team lead, teamlead, teamleiter, teamleiterin, gruppenleiter, gruppenleiterin |
+| 11 | senior | senior |
+| 12 | entry | sdr, bdr, sales development representative, business development representative |
 
 ## Fit
 
 - **High:** every point checked is met.
-- **Medium:** the buyer role is met, and exactly one other point is not met or has no evidence.
+- **Medium:** the buyer role is met, exactly one other point is not met or has no evidence, and the level is not a known one outside the profile.
 - **Low:** everything else.
 
-So a person in the right department with the wrong seniority, at a company that matches in every other way, is **medium**.
+A level that is **known** and not asked for (stated by the record, or read from the title) is always **low**, even with the right department at a matching company. An **unknown** level with the right department stays **medium**.
 
 ## Order of the list
 

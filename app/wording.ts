@@ -13,7 +13,7 @@ export const UI = {
 
   ruleHeading: "How fit is decided",
   ruleHigh: "High: every point is met.",
-  ruleMedium: "Medium: the buyer role is met, and exactly one other point is not met or has no evidence.",
+  ruleMedium: "Medium: the buyer role is met, and exactly one other point is not met or has no evidence. A known buyer level that is not asked for is always Low.",
   ruleLow: "Low: everything else.",
   ruleEvidence: "“No evidence” means the record does not say. It never counts as met.",
 
@@ -34,4 +34,5 @@ export const UI = {
   outcomeMet: "met",
   outcomeNotMet: "not met",
   outcomeNoEvidence: "no evidence",
+  fromJobTitle: "from job title",
 } as const;

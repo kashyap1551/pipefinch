@@ -37,7 +37,8 @@ describe("reasons", () => {
         expect(CRITERIA).toContain(reason.criterion);
         expect(LEAD_FIELD_PATHS).toContain(reason.fieldPath);
         expect(reason.value).toEqual(leadField(lead, reason.fieldPath).value);
-        expect(Object.keys(reason).sort()).toEqual(["criterion", "fieldPath", "outcome", "value"]);
+        expect(Object.keys(reason).sort()).toEqual(["criterion", "fieldPath", ...(reason.inferred ? ["inferred"] : []), "outcome", "value"]);
+        if (reason.inferred) expect(reason.fieldPath).toBe("person.jobTitle");
         if (reason.outcome === "met") expect(hasLeadField(lead, reason.fieldPath)).toBe(true);
       }
     }
@@ -90,7 +91,19 @@ describe("fit", () => {
   it("is medium when the role is met and exactly one other criterion is not", () => {
     expect(fitFor(reasonsFor(withCompany({ hqCountry: "austria" }), icp))).toBe("medium");
     expect(fitFor(reasonsFor(withCompany({ sizeRange: null }), icp))).toBe("medium");
-    expect(fitFor(reasonsFor(withPerson({ levels: ["entry"] }), icp))).toBe("medium");
+  });
+
+  it("is low when the level is known and not asked for, even with the right role and everything else met", () => {
+    expect(fitFor(reasonsFor(withPerson({ levels: ["entry"] }), icp))).toBe("low");
+  });
+
+  it("is low when a level read from the job title is not asked for", () => {
+    expect(fitFor(reasonsFor(withPerson({ jobTitle: "Sales Development Representative", levels: [] }), icp))).toBe("low");
+  });
+
+  it("stays medium when the level is unknown and the role is met", () => {
+    expect(fitFor(reasonsFor(withPerson({ jobTitle: "Ansprechpartner", levels: [] }), icp))).toBe("medium");
+    expect(fitFor(reasonsFor(withPerson({ levels: ["grandmaster"] }), icp))).toBe("medium");
   });
 
   it("is low when two criteria are not met", () => {
@@ -99,7 +112,8 @@ describe("fit", () => {
 
   it("is low when the role is not met, even if everything else is", () => {
     expect(fitFor(reasonsFor(withPerson({ role: "marketing" }), icp))).toBe("low");
-    expect(fitFor(reasonsFor(withPerson({ role: null }), icp))).toBe("low");
+    // No title either: otherwise the role would be read from "Head of Sales" (tests/titleRules.test.ts).
+    expect(fitFor(reasonsFor(withPerson({ role: null, jobTitle: null }), icp))).toBe("low");
   });
 });
 
@@ -108,8 +122,8 @@ describe("ranking the invented leads", () => {
     const { ranked, excluded } = rankLeads(DEMO_LEADS, icp);
     expect(excluded).toEqual([]);
     expect(ranked).toHaveLength(DEMO_LEADS.length);
-    expect(names(ranked).slice(0, 5)).toEqual(["Greta Musterfrau", "Jonas Testmann", "Hannes Sample", "Ines Beispielhuber", "Luca Probst"]);
-    expect(ranked.slice(0, 5).map((r) => [r.fit, r.metCount])).toEqual([["high", 5], ["medium", 4], ["low", 4], ["low", 4], ["low", 3]]);
+    expect(names(ranked).slice(0, 5)).toEqual(["Greta Musterfrau", "Hannes Sample", "Ines Beispielhuber", "Jonas Testmann", "Luca Probst"]);
+    expect(ranked.slice(0, 5).map((r) => [r.fit, r.metCount])).toEqual([["high", 5], ["low", 4], ["low", 4], ["low", 4], ["low", 3]]);
   });
 
   it("ranks the weak-fit demo lead low", () => {
