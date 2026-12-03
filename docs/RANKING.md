@@ -8,7 +8,7 @@ Each lead is checked against the confirmed profile, one point at a time.
 
 | Point | Field of the lead record | Met when |
 | - | - | - |
-| Company industry | `company.industry` | it is one of the profile's industries |
+| Company industry | `company.industry` | it is one of the profile's industries, or the profile accepts any industry |
 | Company size | `company.sizeRange` | it is one of the profile's size bands |
 | Company headquarters country | `company.hqCountry` | it is one of the profile's countries (where the company sits, not where the person lives) |
 | Buyer role | `person.role` | it is the role of one of the profile's buyers |
@@ -21,6 +21,8 @@ Each point gets one of three answers:
 - **no evidence**: the record does not say, or says something that is not on our lists. This never counts as met.
 
 Every answer shows the field it came from and the value in that field.
+
+**Any industry:** when the confirmed profile names no industry and says "any industry", the industry point is **met** for every lead that is not excluded, even one whose record states no industry. The reason shows the field and says "any industry accepted". Nothing is asked of the field, so there is nothing a record could fail to prove. Excluded industries are left out as always.
 
 **A gap filled from the job title:** when the record states no role, or no level, it may be read from the job title with the written rule below. The reason then names `person.jobTitle`, shows the title and says "from job title". What a record states itself is never overridden, not even by a clearer title, and not even when it is a value we do not know. A title the rule cannot read stays "no evidence".
 

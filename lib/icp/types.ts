@@ -6,6 +6,8 @@ import { COUNTRIES, INDUSTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS } from "../lea
 export const MAX_INDUSTRIES = 3;
 export const MAX_BUYERS = 3;
 export const MAX_EXCLUSIONS = 100;
+/** The one note a profile may carry in place of industries. */
+export const ANY_INDUSTRY = "any industry";
 
 const word = z.string().trim().min(2).max(100);
 
@@ -22,13 +24,21 @@ export const exclusionsSchema = z.strictObject({
   titleKeywords: z.array(word).max(MAX_EXCLUSIONS),
 });
 
-export const icpSchema = z.strictObject({
-  industries: z.array(z.enum(INDUSTRIES)).min(1).max(MAX_INDUSTRIES),
+const profile = z.strictObject({
+  /** Empty only together with `industriesNote`. */
+  industries: z.array(z.enum(INDUSTRIES)).max(MAX_INDUSTRIES),
+  industriesNote: z.literal(ANY_INDUSTRY).optional(),
   sizeBands: z.array(z.enum(SIZE_BANDS)).min(1),
   /** Where the COMPANY has its headquarters. */
   hqCountries: z.array(z.enum(COUNTRIES)).min(1),
   buyers: z.array(buyerSchema).min(1).max(MAX_BUYERS),
   exclusions: exclusionsSchema.default({ companyDomains: [], industries: [], titleKeywords: [] }),
+});
+
+/** Either one to three industries, or none and the note "any industry": never both, never neither. */
+export const icpSchema = profile.refine((icp) => (icp.industries.length === 0) === (icp.industriesNote === ANY_INDUSTRY), {
+  path: ["industries"],
+  message: "Name at least one industry, or say that any industry will do",
 });
 
 export type Icp = z.infer<typeof icpSchema>;

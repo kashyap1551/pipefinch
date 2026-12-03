@@ -31,8 +31,72 @@ Every sentence a user can read, and every instruction text given to an AI, is a 
 | DRAFT | reason, read from the title | "from job title" |
 | DRAFT | missing value (lib/leads/display.ts) | Not stated |
 | DRAFT | size (lib/leads/display.ts) | "1–10 people", "1,001–5,000 people", "10,001+ people" |
+| DRAFT | link to the profile page | Suggest a customer profile for your business |
 
-A reason on the page reads "Industry: met — company.industry = computer software": the field name of the lead record is shown as it is. A reason read from the title reads "Buyer level: met — person.jobTitle = Vertriebsleiter (from job title)".
+A reason on the page reads "Industry: met — company.industry = computer software": the field name of the lead record is shown as it is. A reason read from the title reads "Buyer level: met — person.jobTitle = Vertriebsleiter (from job title)". With a profile that accepts any industry it reads "Industry: met — company.industry = banking (any industry accepted)".
+
+## Profile page (/profile, app/wording.ts)
+
+Role, level and industry values are shown as our lists write them (an underscore becomes a space). The "demo leads" notice above the results is the home page's notice followed by "demo caveat".
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | title | Pipefinch — customer profile |
+| DRAFT | heading | Your customer profile, from two sentences |
+| DRAFT | link back | Back to the demo page |
+| DRAFT | text box label | What does your business sell, and to whom? |
+| DRAFT | counter, after the numbers | "characters" |
+| DRAFT | example menu | Try an example |
+| DRAFT | example menu, first entry | Choose an example |
+| DRAFT | **notice: what is sent where** | When you press the button below, your text goes to Pipefinch's server. If AI is switched on there, it is sent on to Groq, an AI service, which suggests the profile. Pipefinch does not store it. Leave out names and contact details of people. Choosing an example sends nothing. |
+| DRAFT | button | Suggest my customer profile |
+| DRAFT | button while waiting | Suggesting a profile… |
+| DRAFT | list under "AI is switched off" | Examples you can try |
+| DRAFT | no answer from the server | The server could not be reached. Try again. |
+| DRAFT | heading | Check and change the profile |
+| DRAFT | screen readers only | A profile is ready to check. |
+| DRAFT | where a profile came from | Suggested by AI from your text. Check every field before you confirm. |
+| DRAFT | where a profile came from | A fixed example profile, written by hand. No AI was used. |
+| DRAFT | before the AI's remarks | Notes from the AI |
+| DRAFT | before a quote | From the text |
+| DRAFT | field without a quote | not enough information |
+| DRAFT | field name | Never sell to these industries |
+| DRAFT | tick box | Any industry |
+| DRAFT | empty field | Nothing chosen |
+| DRAFT | buyer without a level | No level chosen: any level |
+| DRAFT | field name | Levels |
+| DRAFT | buttons | "Add", "Remove" |
+| DRAFT | lists | "Add an industry", "Add a company size", "Add a country", "Add a buyer role", "Add a level", "Add an industry to leave out" |
+| DRAFT | screen readers only, before a number | "Buyer" |
+| DRAFT | above the confirm button | Confirming sends the profile, not your text, to Pipefinch's server, which ranks leads against it. |
+| DRAFT | button | Confirm profile |
+| DRAFT | button while waiting | Searching… |
+| DRAFT | before the empty fields | Fill these before you confirm |
+| DRAFT | screen readers only | The ranked leads are below. |
+| DRAFT | list name, live data (not reachable from this page yet) | Leads, best fit first |
+| DRAFT | demo caveat | The demo leads were not made for your profile, so many may fit poorly. |
+| DRAFT | heading | Left out by your profile |
+| DRAFT | reason, with any industry | "any industry accepted" |
+
+## Profile suggestion: answers (lib/icp/messages.ts)
+
+| Status | Kind | Sentence |
+| - | - | - |
+| DRAFT | ai_off | AI is switched off. Try one of the examples. |
+| DRAFT | bad_request | Describe your business in 20 to 2,000 characters. |
+| DRAFT | not_set_up | The AI service is not set up on this server. |
+| DRAFT | rate_limited | The AI service is busy. Wait a minute, then try again. |
+| DRAFT | bad_response | The AI sent an answer we could not use. Try again. |
+| DRAFT | unreachable | The AI service could not be reached. Try again later. |
+| DRAFT | unknown | The profile suggestion failed. Try again later. |
+
+## The five examples (lib/demo/examples.ts)
+
+Invented businesses. The descriptions are the exact inputs of docs/quality/TEST-BUSINESSES.md (**DRAFT for the owner**, answer keys included). Each fixed profile is that key's "core" column; the quotes under its fields were chosen by hand by the builder.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | menu entries | "Kassenwerk (10 people)", "Lagerlicht (60 people)", "Prüfwerk Analytics (300 people)", "Nordlohn (1,200 people)", "Atlas Freight Systems (5,000 people)" |
 
 ## Lead database errors (lib/providers/messages.ts, `pdl`)
 
@@ -124,4 +188,10 @@ Seen by whoever starts the server, in its log. The value of the code is never sh
 
 ## AI instruction texts
 
-None yet. No AI is connected.
+**No real run until the owner approves the text.** Approval is one dated line in docs/DECISIONS.md.
+
+| Status | Text | Where it lives |
+| - | - | - |
+| DRAFT | Customer-profile instructions, sent whole (its title line included). SHA-256, first 10 hex: `366cb4a07c` (pinned in tests/aiModel.test.ts) | docs/wording/ICP-INSTRUCTIONS.md |
+| DRAFT | The description is sent after it, between a line `<description>` and a line `</description>`, with nothing else added | lib/icp/propose.ts |
+| DRAFT | The answer format: our field names and allowed values, no sentences | lib/icp/proposal.ts |

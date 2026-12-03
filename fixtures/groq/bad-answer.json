@@ -1,0 +1,23 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"industries\": {\"values\": [\"logistics and supply chain\", \"warehousing\", \"machinery\"], \"evidence\": \"warehouses all over Europe\"}, \"industries_note\": null, \"sizeBands\": {\"values\": [\"201-500\", \"250-500\"], \"evidence\": \"with large halls\"}, \"hqCountries\": {\"values\": [\"germany\", \"austria\", \"switzerland\"], \"evidence\": \"Germany, Austria and Switzerland\"}, \"buyers\": {\"values\": [{\"role\": \"operations\", \"levels\": [\"director\", \"manager\"]}], \"evidence\": \"cuts energy bills\"}, \"exclusions\": {\"values\": [], \"evidence\": \"not enough information\"}, \"notes\": \"\"}"
+    }
+  ],
+  "finishReason": {
+    "unified": "stop",
+    "raw": "stop"
+  },
+  "usage": {
+    "inputTokens": {
+      "total": 100,
+      "noCache": 100
+    },
+    "outputTokens": {
+      "total": 50,
+      "text": 50
+    }
+  },
+  "warnings": []
+}

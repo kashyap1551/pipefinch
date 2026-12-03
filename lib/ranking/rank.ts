@@ -1,5 +1,5 @@
 import { exclusionFor } from "../icp/exclusions";
-import type { Icp } from "../icp/types";
+import { ANY_INDUSTRY, type Icp } from "../icp/types";
 import { leadField, type Lead, type LeadFieldPath, type LeadFieldValue } from "../leads/types";
 import { COUNTRIES, INDUSTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS } from "../leads/vocab";
 import { readTitle, type TitleReading } from "./titleRules";
@@ -23,6 +23,8 @@ export type Reason = {
   value: LeadFieldValue;
   /** The outcome was read from the job title, because the record states no role (or level) of its own. */
   inferred?: true;
+  /** Industry is met because the profile accepts any industry, whatever the record says (or does not say). */
+  anyIndustry?: true;
 };
 
 export type RankedLead = { lead: Lead; fit: Fit; metCount: number; reasons: Reason[] };
@@ -60,6 +62,13 @@ function judge(lead: Lead, criterion: Criterion, known: readonly string[], wante
   return { criterion, outcome, fieldPath: "person.jobTitle", value: lead.person.jobTitle, inferred: true };
 }
 
+/** With "any industry" there is nothing to compare: it is met. Excluded industries never get this far (rankLeads). */
+function judgeIndustry(lead: Lead, icp: Icp): Reason {
+  if (icp.industriesNote !== ANY_INDUSTRY) return judge(lead, "industry", INDUSTRIES, icp.industries);
+  const fieldPath = FIELD.industry;
+  return { criterion: "industry", outcome: "met", fieldPath, value: leadField(lead, fieldPath).value, anyIndustry: true };
+}
+
 /** The levels asked of this lead: those of the buyers with its role, or of all buyers if none has it. null means any level will do. */
 function levelsAsked(lead: Lead, icp: Icp, title: TitleReading): string[] | null {
   const role = lead.person.role ?? title.role;
@@ -73,7 +82,7 @@ export function reasonsFor(lead: Lead, icp: Icp): Reason[] {
   const title = readTitle(lead.person.jobTitle);
   const levels = levelsAsked(lead, icp, title);
   return [
-    judge(lead, "industry", INDUSTRIES, icp.industries),
+    judgeIndustry(lead, icp),
     judge(lead, "size", SIZE_BANDS, icp.sizeBands),
     judge(lead, "hqCountry", COUNTRIES, icp.hqCountries),
     judge(lead, "role", JOB_ROLES, icp.buyers.map((b) => b.role), title.role ? [title.role] : []),

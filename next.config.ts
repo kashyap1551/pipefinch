@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The profile route reads its instruction text from this file (lib/icp/instructions.ts).
+  outputFileTracingIncludes: { "/api/profile": ["./docs/wording/ICP-INSTRUCTIONS.md"] },
   turbopack: {
     rules: {
       "*.css": {
