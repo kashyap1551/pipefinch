@@ -2,10 +2,11 @@
 
 ## START HERE
 
-- **Branch:** `pf-1-foundation` (`main` holds only the clean scaffold, f216a1b). No GitHub remote. Nothing pushed.
-- **Last code commit:** 70a14f4 "PF-1: foundation". This file was committed right after it.
-- **State on 2026-12-03:** round PF-1 done. `npm run verify` green (tsc, lint 0 errors 0 warnings, 140 tests, build). `npm run e2e` green at 1280×800 and 390×844. No provider API has ever been called.
-- **Next:** the owner and the reviewer check the PF-1 report. Do not start PF-2 without a new prompt.
+- **Branch:** `pf-1-foundation` (`main` holds only the clean scaffold, f216a1b).
+- **GitHub:** remote `origin` = https://github.com/kashyap1551/pipefinch.git added. **Nothing is pushed:** GitHub refused `main` (GH007, private email address); `pf-1-foundation` was not attempted.
+- **Last code commit:** 19fb983 "PF-1b: round files and builder permissions". The PF-1b report and this file were committed right after it.
+- **State on 2026-12-03:** round PF-1b done except the push. `npm run verify` green (tsc, lint 0 errors 0 warnings, 143 tests, build). `npm run e2e` last run green in PF-1 (1280×800 and 390×844). No provider API has ever been called.
+- **Next:** the owner chooses how to fix the push (docs/rounds/PF-1b-REPORT.md). Rounds are run with `/next-round`. Do not start PF-2 without a round file.
 
 ## Done
 
@@ -26,6 +27,7 @@ ICP builder and search.
 
 ## Waiting for the owner
 
+- Choose the fix for the refused push, and look at the allow-list points (docs/rounds/PF-1b-REPORT.md).
 - Approve or change the DRAFT sentences in docs/WORDING.md.
 - Points to settle on the first approved live call: docs/DECISIONS.md, "Unclear in the docs".
 

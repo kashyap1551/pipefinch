@@ -27,6 +27,13 @@ One dated line per decision or scope change. External facts carry the official p
 - 2026-12-03 — Provider error texts are never passed on to the user; only the short error name is kept.
 - 2026-12-03 — Git author for this repository is set locally (not globally) to the owner's name and account email. Change it before the first push if another address should appear.
 
+## Rounds and publishing (PF-1b)
+
+- 2026-12-03 — Rounds run from docs/rounds via /next-round; builder allow list added.
+- 2026-12-03 — GitHub refused the first push of `main` (GH007, private email address). Git author and history left unchanged until the owner chooses a fix (docs/rounds/PF-1b-REPORT.md).
+- 2026-12-03 — GitHub's email block checks the most recent commit of a push; the private address form is `ID+USERNAME@users.noreply.github.com` (https://docs.github.com/en/account-and-profile/how-tos/email-preferences/blocking-command-line-pushes-that-expose-your-personal-email-address, https://docs.github.com/en/account-and-profile/reference/email-addresses-reference).
+- 2026-12-03 — Claude Code rules: `*` matches any text, and `Bash(ls*)` also matches `lsof` (used in tests/claudeGuards.test.ts; https://code.claude.com/docs/en/permissions). `acceptEdits` also auto-approves `mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp`, `sed` inside the working folder (https://code.claude.com/docs/en/permission-modes).
+
 ## People Data Labs: facts and sources
 
 | Taken | Source |
