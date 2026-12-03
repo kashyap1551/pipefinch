@@ -4,6 +4,8 @@ import { defineConfig } from "@playwright/test";
 // with data and AI switched off in the server. Specs are e2e/*.e2e.ts: vitest only looks in tests/.
 
 const PORT = 3200;
+/** An invented code for this server only, so that the browser test can try a right and a wrong one. It opens nothing: data and AI are off. */
+export const E2E_ACCESS_CODE = "invented-e2e-access-code-000000";
 
 export default defineConfig({
   testDir: "./e2e",
@@ -23,6 +25,6 @@ export default defineConfig({
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: false,
     timeout: 300_000,
-    env: { DATA_ENABLED: "false", AI_ENABLED: "false", OWN_KEYS_ENABLED: "false", NEXT_TELEMETRY_DISABLED: "1" },
+    env: { DATA_ENABLED: "false", AI_ENABLED: "false", OWN_KEYS_ENABLED: "false", PIPEFINCH_ACCESS_CODE: E2E_ACCESS_CODE, NEXT_TELEMETRY_DISABLED: "1" },
   },
 });

@@ -1,4 +1,3 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { UI } from "../app/wording";
 import { EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
@@ -6,34 +5,7 @@ import { EXAMPLES, type ExampleId } from "../lib/demo/examples";
 import { formToIcp, proposalToForm } from "../lib/icp/form";
 import { PROFILE_MESSAGES } from "../lib/icp/messages";
 import { rankLeads } from "../lib/ranking/rank";
-
-/** Collects what must stay empty: requests to other hosts, and console and page errors. */
-function watch(page: Page, baseURL: string) {
-  const outside: string[] = [];
-  const problems: string[] = [];
-  page.on("console", (m) => {
-    if (m.type() === "error") problems.push(`console: ${m.text()}`);
-  });
-  page.on("pageerror", (e) => problems.push(`page: ${e.message}`));
-  return {
-    outside,
-    problems,
-    start: () =>
-      page.route("**/*", (route) => {
-        const url = route.request().url();
-        if (url.startsWith(baseURL)) return route.continue();
-        outside.push(url);
-        return route.abort();
-      }),
-  };
-}
-
-async function accessible(page: Page) {
-  const scan = await new AxeBuilder({ page }).analyze();
-  expect(scan.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
-  // The page never scrolls sideways.
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
-}
+import { accessible, watch } from "./helpers";
 
 /** The two main buttons are white on teal. (The accessibility scan only marks white on white as "to be reviewed".) */
 async function readable(page: Page, name: string) {

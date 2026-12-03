@@ -1,4 +1,5 @@
 import { checkAccess, type Access } from "../access/check";
+import { ACCESS_HEADER } from "../access/header";
 import { readSwitches } from "../config/switches";
 import { readCaps } from "../limits/caps";
 import { sharedUsageStore } from "../limits/memoryStore";
@@ -8,7 +9,7 @@ import type { SearchDeps } from "../search/service";
 // What the API routes share. This is where the server's environment is read; the services get it handed in.
 // Nothing here or in the routes writes a log: requests carry keys, an access code and people's names.
 
-export const ACCESS_HEADER = "x-pipefinch-access-code";
+export { ACCESS_HEADER };
 export const PDL_KEY_HEADER = "x-pipefinch-pdl-key";
 export const HUNTER_KEY_HEADER = "x-pipefinch-hunter-key";
 

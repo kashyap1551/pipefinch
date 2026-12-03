@@ -2,7 +2,7 @@
 
 A B2B sales workspace, in progress: describe your business, confirm an ideal-customer profile, search a lead database, see ranked leads with a checkable reason, and export a first email draft per lead. Emails are never sent automatically.
 
-**State today:** the home page ranks invented leads; `/profile` turns a short business description into a customer profile you confirm, then ranks the same invented leads against it. AI and live data are off unless switched on; no lead database or AI has ever been called. Start with [docs/HANDOFF.md](docs/HANDOFF.md).
+**State today:** the home page ranks invented leads. `/profile` turns a short business description into a customer profile you confirm, then ranks invented leads against it; there you pick leads, look up a work email (invented for demo leads), draft a first email and download CSV. `/import` ranks your own CSV file in the browser. AI and live data are off unless switched on; no lead database, email service or AI has ever been called. Start with [docs/HANDOFF.md](docs/HANDOFF.md).
 
 ## Run it
 

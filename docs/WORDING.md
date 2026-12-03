@@ -82,6 +82,96 @@ Role, level and industry values are shown as our lists write them (an underscore
 | DRAFT | a buyer without a role that has neither owner nor cxo | a buyer without a role needs the level owner or cxo |
 | DRAFT | reason, with a buyer without a role | "any role accepted at this level" |
 
+## Working screens: Pages and links (app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | link to the import page | Rank your own list (CSV) |
+| DRAFT | link back to the profile page | Set up a customer profile |
+
+## Working screens: Owner mode (app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | heading, opens the field | Owner mode |
+| DRAFT | field name | Access code |
+| DRAFT | under the field | Unlocks live search, email lookup and AI drafts where the server allows them. The code is kept only in this page's memory and is forgotten when you reload. |
+| DRAFT | how many leads a search asks for, shown once a code is typed | Leads to ask for (a live search costs one credit per lead) |
+
+## Working screens: Results: picking and email lookup (app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | tick box, followed by the person's name | Pick |
+| DRAFT | after the number of picked leads | picked |
+| DRAFT | above the list | Find email sends this person's first name, last name and company web address to Pipefinch's server, which asks the email service if lookup is switched on there and your access code is right. Demo leads get invented results, and nothing is sent for them. |
+| DRAFT | button | Find email |
+| DRAFT | button while waiting | Looking up… |
+| DRAFT | before an address | Work email |
+| DRAFT | before an address the record already has | Email in the record |
+| DRAFT | after an address | verified |
+| DRAFT | after an address | guessed, not verified |
+| DRAFT | after an address | not checked |
+| DRAFT | under a demo result | Invented demo result. No lookup was made. |
+| DRAFT | link, shown when the record has a LinkedIn address | Open on LinkedIn |
+
+## Working screens: Results: email draft (app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | above the list | Draft email sends this lead's name, job title, role, level, company name, size, industry and headquarters, with your business description and buyers, to Pipefinch's server. If AI is switched on there and your access code is right, they are sent on to Groq, an AI service. |
+| DRAFT | field name | Language |
+| DRAFT | choice | English |
+| DRAFT | choice | German |
+| DRAFT | button | Draft email |
+| DRAFT | button while waiting | Drafting… |
+| DRAFT | heading, followed by the person's name | Email draft for |
+| DRAFT | above an AI draft | Drafted by AI and checked by code. The checks can miss things: read it before you use it. |
+| DRAFT | above a template | Template made by code from the record's fields. No AI was used. |
+| DRAFT | why a template | AI is switched off. |
+| DRAFT | why a template | A draft by AI needs the access code. |
+| DRAFT | field name | Subject |
+| DRAFT | screen readers only | Email text |
+| DRAFT | list name | Facts from the record used in this draft |
+| DRAFT | **on every draft** (the reviewer's sentence) | Pipefinch never sends emails. In Germany and the EU, cold email to businesses can need prior consent — check before you send. |
+| DRAFT | button | Copy |
+| DRAFT | after copying | Copied. |
+| DRAFT | when copying is refused | Copying did not work. Select the text and copy it yourself. |
+
+## Working screens: Results: download (app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | heading | Download the picked leads |
+| DRAFT | field name | File for |
+| DRAFT | choice | HubSpot |
+| DRAFT | choice | Pipedrive |
+| DRAFT | button | Download CSV |
+| DRAFT | while nothing is picked | Pick at least one lead. |
+
+## Working screens: Import page (/import) (app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | title | Pipefinch — import |
+| DRAFT | heading | Rank your own list |
+| DRAFT | **notice: what is sent where** | Your CSV file is read in this page and is not uploaded. It is forgotten when you reload. Finding or drafting an email for a lead sends that lead's details, as said above the list. |
+| DRAFT | field name | CSV file |
+| DRAFT | file over the limit | That file is too large. The limit is 2 MB. |
+| DRAFT | file that cannot be opened | The file could not be read. |
+| DRAFT | before the number | Leads read |
+| DRAFT | before the number | Rows skipped |
+| DRAFT | table name | Skipped rows |
+| DRAFT | column | Row |
+| DRAFT | column | Why |
+| DRAFT | before the column names | Columns not used |
+| DRAFT | without a confirmed profile | Confirm a customer profile first. Your imported leads are then ranked against it. |
+| DRAFT | when no row could be used | No leads could be read from this file. |
+| DRAFT | heading | Ranked against your confirmed profile |
+| DRAFT | list name | Imported leads, best fit first |
+| DRAFT | screen readers only | The file has been read. |
+| DRAFT | a buyer with no level chosen | any level |
+
 ## Profile suggestion: answers (lib/icp/messages.ts)
 
 | Status | Kind | Sentence |
@@ -114,7 +204,7 @@ Invented businesses. The descriptions are the exact inputs of docs/quality/TEST-
 
 ## Lead database errors (lib/providers/messages.ts, `pdl`)
 
-Not shown anywhere yet.
+Shown on the profile page when a live search fails (owner mode only).
 
 | Status | Kind | Sentence |
 | - | - | - |
@@ -130,7 +220,7 @@ Not shown anywhere yet.
 
 ## Email service errors (lib/providers/messages.ts, `hunter`)
 
-Not shown anywhere yet.
+Shown under a picked lead after "Find email". For a demo lead only "no_match" appears, as an invented result.
 
 | Status | Kind | Sentence |
 | - | - | - |
@@ -149,7 +239,7 @@ Not shown anywhere yet.
 
 ## Pipefinch's own answers: search and email lookup (lib/search/messages.ts)
 
-Sent by the API; no page shows them yet. The two "lookup_needs_…" sentences show on a lead's card.
+Sent by the API and shown by the working screens. The two "lookup_needs_…" sentences show on a lead's card.
 
 | Status | Kind | Sentence |
 | - | - | - |
@@ -168,7 +258,7 @@ Sent by the API; no page shows them yet. The two "lookup_needs_…" sentences sh
 
 ## Email draft: answers (lib/email/draftMessages.ts)
 
-Sent by `POST /api/draft`.
+Sent by `POST /api/draft`, shown above the template that takes the draft's place.
 
 | Status | Kind | Sentence |
 | - | - | - |
@@ -227,7 +317,7 @@ The pieces of the email that code builds from the record. It reads: greeting + f
 
 ## CSV import (lib/csv/messages.ts)
 
-Not shown anywhere yet.
+Shown on the import page.
 
 | Status | Kind | Sentence |
 | - | - | - |
@@ -243,7 +333,7 @@ Not shown anywhere yet.
 
 ## CSV export (lib/csv/export.ts)
 
-Column names in the downloaded file. Not offered on any page yet. A company size is written as for example "201-500 people"; the values of fit are "high", "medium", "low"; a reason reads "field: outcome (value)", or "field: outcome (title, role from job title)" and the same for level when it was read from the title.
+Column names in the downloaded file ("Download CSV" for the picked leads). A company size is written as for example "201-500 people"; the values of fit are "high", "medium", "low"; a reason reads "field: outcome (value)", or "field: outcome (title, role from job title)" and the same for level when it was read from the title.
 
 | Status | File | Column names |
 | - | - | - |

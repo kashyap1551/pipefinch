@@ -5,39 +5,37 @@ import { EXAMPLES, type Example, type ExampleId } from "@/lib/demo/examples";
 import { formToIcp, proposalToForm, type ProfileForm as Form, type RequiredField } from "@/lib/icp/form";
 import { profileError } from "@/lib/icp/messages";
 import { DESCRIPTION_MAX, DESCRIPTION_MIN, type Proposal } from "@/lib/icp/proposal";
+import type { Icp } from "@/lib/icp/types";
 import type { LeadList } from "@/lib/leads/source";
 import type { Ranking } from "@/lib/ranking/rank";
-import { RankedList } from "../RankedList";
+import { OwnerAccess } from "../OwnerAccess";
+import { post, type Problem } from "../post";
+import { Results } from "../results/Results";
+import { useSession } from "../session";
 import { UI } from "../wording";
 import { button, control, mainButton } from "./ChipField";
 import { ProfileForm } from "./ProfileForm";
 
 // Description → proposed profile (AI, or a fixed example) → the user checks and confirms it → ranked leads with reasons.
 
-/** How many records a search from this page asks for. This page sends no access code, so only demo leads can come back. */
-const SEARCH_SIZE = 20;
+/** How many leads a search asks for without an access code: only demo leads can come back then. */
+const DEMO_SIZE = 20;
+/** With a code a search may be live, and each lead it returns costs a credit: the owner chooses, and starts low. */
+const OWNER_SIZES = [1, 5, 10, 20] as const;
 
 /** `set` is the example whose own invented leads a demo search ranks, when the description is one of the examples. */
 type Shown = { source: "ai" | "example"; proposal: Proposal; form: Form; set?: ExampleId };
-type Found = Ranking & { mode: LeadList["mode"]; set?: ExampleId };
-type Problem = { kind: string; message: string };
+type Found = Ranking & { mode: LeadList["mode"]; set?: ExampleId; icp: Icp; description: string; run: number };
 
 const FIELD_NAME: Record<RequiredField, string> = { industries: UI.profileIndustries, sizeBands: UI.profileSizes, hqCountries: UI.profileCountries, buyers: UI.profileBuyers, openBuyerLevels: UI.openBuyerNeeds };
 
 /** Answers after which only the examples are left to try. */
 const OFFERS_EXAMPLES = ["ai_off", "access", "daily_cap"];
 
-async function post<T>(url: string, body: unknown): Promise<({ ok: true } & T) | { ok: false; error: Problem }> {
-  try {
-    const response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    return await response.json();
-  } catch {
-    return { ok: false, error: { kind: "request", message: UI.requestFailed } };
-  }
-}
-
 export function ProfileBuilder() {
-  const [description, setDescription] = useState("");
+  const { accessCode, confirmed, setConfirmed } = useSession();
+  const [description, setDescription] = useState(confirmed?.description ?? "");
+  const [ownerSize, setOwnerSize] = useState<number>(5);
   const [shown, setShown] = useState<Shown | null>(null);
   const [problem, setProblem] = useState<Problem | null>(null);
   const [searchProblem, setSearchProblem] = useState<Problem | null>(null);
@@ -71,7 +69,7 @@ export function ProfileBuilder() {
     if (description.trim().length < DESCRIPTION_MIN) return setProblem(profileError("bad_request"));
     const ticket = current.current;
     setBusy("suggest");
-    const result = await post<{ proposal: Proposal }>("/api/profile", { description });
+    const result = await post<{ ok: true; proposal: Proposal }>("/api/profile", { description }, accessCode);
     if (ticket !== current.current) return;
     setBusy(null);
     if (!result.ok) return setProblem(result.error);
@@ -90,17 +88,20 @@ export function ProfileBuilder() {
     clearSearch();
     const read = formToIcp(shown.form);
     if (!read.ok) return setMissing(read.missing);
+    setConfirmed({ icp: read.icp, description });
     const ticket = ++current.current;
     setBusy("search");
-    const result = await post<Found>("/api/search", { icp: read.icp, size: SEARCH_SIZE, demoSet: shown.set });
+    const size = accessCode.trim() ? ownerSize : DEMO_SIZE;
+    const result = await post<Ranking & { ok: true; mode: LeadList["mode"] }>("/api/search", { icp: read.icp, size, demoSet: shown.set }, accessCode);
     if (ticket !== current.current) return;
     setBusy(null);
     if (!result.ok) return setSearchProblem(result.error);
-    setFound({ ...result, set: shown.set });
+    setFound({ ...result, set: shown.set, icp: read.icp, description, run: ticket });
   }
 
   return (
     <>
+      <OwnerAccess />
       <form
         className="mt-4"
         onSubmit={(e) => {
@@ -189,6 +190,18 @@ export function ProfileBuilder() {
           )}
           <ProfileForm proposal={shown.proposal} form={shown.form} onChange={change} />
           <p className="mt-3 text-sm">{UI.confirmNote}</p>
+          {accessCode.trim() && (
+            <label className="mt-2 block text-sm font-semibold">
+              {UI.ownerSize}
+              <select className={`${control} mt-1 block`} value={ownerSize} onChange={(e) => setOwnerSize(Number(e.target.value))}>
+                {OWNER_SIZES.map((size) => (
+                  <option key={size} value={size}>
+                    {size}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           <button type="button" disabled={busy === "search"} className={`${mainButton} mt-2`} onClick={() => void confirm()}>
             {busy === "search" ? UI.confirming : UI.confirm}
           </button>
@@ -212,7 +225,15 @@ export function ProfileBuilder() {
               {UI.notice} {found.set ? UI.demoForExample : UI.demoFit}
             </p>
           )}
-          <RankedList ranked={found.ranked} excluded={found.excluded} listName={found.mode === "demo" ? UI.listName : UI.liveListName} excludedName={UI.excludedByYours} />
+          <Results
+            key={found.run}
+            ranked={found.ranked}
+            excluded={found.excluded}
+            listName={found.mode === "demo" ? UI.listName : UI.liveListName}
+            excludedName={UI.excludedByYours}
+            icp={found.icp}
+            description={found.description}
+          />
         </>
       )}
     </>

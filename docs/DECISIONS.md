@@ -107,6 +107,17 @@ Made by the builder without the owner; each is open to change.
 - 2026-12-03 — Builder: the lead record has no country for a person (by design), so "another country" shows only in the job title (for example "Owner, Operations Austria" at a company headquartered in Italy). Fit is judged on the headquarters.
 - 2026-12-03 — Builder: the 20 earlier demo leads stay and are used by the home page and for any other profile. A demo search ranks an example's own leads when the page names that example (`demoSet` on `POST /api/search`); a live search ignores it.
 
+## Working screens (PF-4 D)
+
+- 2026-12-03 — Reviewer: results can be picked; each picked lead offers "Find email", "Draft email" (EN/DE) with the facts used and the consent note, "Copy" and, with a LinkedIn address, "Open on LinkedIn"; picked leads download as CSV for HubSpot or Pipedrive; /import reads a file, shows the skipped rows and ranks the rest; an access-code field unlocks live search, email lookup and AI where the server allows them, kept in page memory only.
+- 2026-12-03 — Builder: the confirmed profile, the description, an imported file and the access code live in React memory shared by the pages (app/session.tsx). Moving by the page's links keeps them; a reload forgets them. Nothing is put in storage, cookies or addresses.
+- 2026-12-03 — Builder: a demo lead's email result is invented in the browser (verified, guessed or not found; lib/demo/emails.ts) and says so; nothing is sent for it. Any other lead goes to `POST /api/email`, one person at a time; no address is ever made up for it. A record that already has an email address shows it and offers no lookup.
+- 2026-12-03 — Builder: a draft request carries no email address, profile link, company web address or date, also from the browser to our server (lib/email/draftRequest.ts). After any error, a rejection included, the page shows the code-made template with the problem above it.
+- 2026-12-03 — Builder: "Open on LinkedIn" appears only for a secure address on linkedin.com (a demo lead's invented example address also), so an imported file cannot send the button elsewhere.
+- 2026-12-03 — Builder: the CSV file is read in the browser and not uploaded; limit 2 MB; a file that is not valid UTF-8 is read as windows-1252 (German Excel).
+- 2026-12-03 — Builder: with an access code typed, a search asks for 1, 5, 10 or 20 leads, 5 to start with, because each lead of a live search costs a credit. Without a code it asks for 20 (demo).
+- 2026-12-03 — Builder: the browser test server has an invented access code, with data and AI off, to try a right and a wrong code.
+
 ## Groq and AI SDK: facts and sources
 
 Read on 2026-12-03. No Groq call was made. The long structured-outputs page was only partly returned word for word by the reading tool.
