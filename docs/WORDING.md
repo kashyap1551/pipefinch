@@ -71,7 +71,7 @@ Not shown anywhere yet.
 
 ## Pipefinch's own answers: search and email lookup (lib/search/messages.ts)
 
-Sent by the API; no page shows them yet.
+Sent by the API; no page shows them yet. The two "lookup_needs_…" sentences show on a lead's card.
 
 | Status | Kind | Sentence |
 | - | - | - |
