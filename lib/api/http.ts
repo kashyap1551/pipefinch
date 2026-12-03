@@ -23,6 +23,7 @@ const STATUS_BY_KIND: Record<string, number> = {
   bad_request: 400,
   access: 401,
   auth: 401,
+  own_keys_off: 403,
   out_of_credits: 402,
   no_match: 404,
   daily_cap: 429,

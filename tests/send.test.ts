@@ -30,9 +30,9 @@ describe("sending a provider request", () => {
 
 describe("the owner's access code", () => {
   it("opens only for the exact code", () => {
-    expect(checkAccess("invented-access-code", "invented-access-code")).toBe("granted");
-    expect(checkAccess("invented-access-code", "invented-access-cod")).toBe("wrong");
-    expect(checkAccess("invented-access-code", "INVENTED-ACCESS-CODE")).toBe("wrong");
+    expect(checkAccess("invented-access-code-long", "invented-access-code-long")).toBe("granted");
+    expect(checkAccess("invented-access-code-long", "invented-access-code-lon")).toBe("wrong");
+    expect(checkAccess("invented-access-code-long", "INVENTED-ACCESS-CODE-LONG")).toBe("wrong");
   });
 
   it("opens for nobody while no code is configured", () => {
@@ -43,7 +43,7 @@ describe("the owner's access code", () => {
   });
 
   it("treats a missing code as a visitor, not as a wrong guess", () => {
-    expect(checkAccess("invented-access-code", null)).toBe("none");
-    expect(checkAccess("invented-access-code", "")).toBe("none");
+    expect(checkAccess("invented-access-code-long", null)).toBe("none");
+    expect(checkAccess("invented-access-code-long", "")).toBe("none");
   });
 });

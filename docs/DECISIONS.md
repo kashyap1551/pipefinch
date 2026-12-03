@@ -62,6 +62,11 @@ Made by the builder without the owner; each is open to change.
 - 2026-12-03 — Reviewer: tighter Medium. A known buyer level outside the profile's levels is Low, even with the right department; an unknown level with the right department stays Medium. Replaces that part of the PF-2N fit rule.
 - 2026-12-03 — Builder: both Medium leads of the demo page had a known level and became Low. One invented demo lead (Noah Exemple) now states no role and no level, so the page still shows a Medium and one reason read "from job title".
 
+- 2026-12-03 — Reviewer: the v1 public deployment is demo only (`DATA_ENABLED` off there). Live data runs only on the owner's own machine (`npm run dev` with `.env.local`). This makes the in-memory daily caps acceptable for v1: PDL's own monthly limit is the hard stop, and no money can be spent on free plans.
+- 2026-12-03 — Reviewer: new switch `OWN_KEYS_ENABLED` (on only for the exact value `true`). A user's own key is accepted only with `DATA_ENABLED` and `OWN_KEYS_ENABLED` both on; the shared keys still need the access code. Replaces the PF-2N "own key needs no access code" line only in that own keys must now be switched on.
+- 2026-12-03 — Builder: with data on and own keys off, a request that sends an own key is refused (kind `own_keys_off`, 403), not ignored, so the shared key is never spent in its place. With data off nothing changes. Three DRAFT messages no longer suggest using an own key.
+- 2026-12-03 — Reviewer: the access code needs at least 24 characters. The server refuses to start with a shorter one (instrumentation.ts), naming the variable and never the value; builder: a short code also opens nothing if it gets through. Use a long random code. Unset stays allowed: then the shared keys are never used.
+
 ## People Data Labs: facts and sources
 
 | Taken | Source |

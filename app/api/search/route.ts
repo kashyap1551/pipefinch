@@ -7,7 +7,7 @@ import { APP_MESSAGES } from "@/lib/search/messages";
 import { findLeads } from "@/lib/search/service";
 
 // POST /api/search: { icp, size } → ranked leads.
-// The shared key is only used with the owner's access code; a user's own key comes in a header and is never kept.
+// The shared key is only used with the owner's access code; a user's own key comes in a header, is accepted only with OWN_KEYS_ENABLED, and is never kept.
 
 const bodySchema = z.strictObject({ icp: icpSchema, size: z.number().int().min(1).max(PDL_MAX_SIZE).default(10) });
 

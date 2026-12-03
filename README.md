@@ -14,3 +14,10 @@ npm run e2e:install && npm run e2e   # browser smoke test
 ```
 
 Live data and AI are off by default. Variable names are listed in `.env.example`.
+
+## Where live data may run
+
+The public deployment is **demo only**: `DATA_ENABLED` stays off there. Live data runs only on the owner's own machine, with `npm run dev` and the settings in `.env.local`.
+
+- `OWN_KEYS_ENABLED` (off unless exactly `true`): a user's own provider key is accepted only when this and `DATA_ENABLED` are both on.
+- `PIPEFINCH_ACCESS_CODE`: needed for the shared keys. Use a long random code, at least 24 characters; the server does not start with a shorter one. `openssl rand -base64 32` makes a suitable one.

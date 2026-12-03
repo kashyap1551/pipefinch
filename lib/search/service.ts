@@ -18,7 +18,7 @@ export type SearchInput = {
   icp: Icp;
   /** How many records to ask for. Each one returned costs a credit. */
   size: number;
-  /** The user's own lead database key. With it, our caps do not apply. */
+  /** The user's own lead database key, accepted only with data and own keys switched on. With it, our caps do not apply. */
   ownKey?: string;
 };
 
@@ -33,7 +33,7 @@ export type SearchDeps = {
   now: () => Date;
 };
 
-export type SearchError = { kind: ProviderError["kind"] | "daily_cap" | "not_set_up"; message: string };
+export type SearchError = { kind: ProviderError["kind"] | "daily_cap" | "not_set_up" | "own_keys_off"; message: string };
 
 export type SearchResult =
   | ({
@@ -57,6 +57,8 @@ export async function findLeads({ icp, size, ownKey }: SearchInput, deps: Search
   const wanted = Math.min(size, PDL_MAX_SIZE);
   const own = ownKey?.trim() || undefined;
   let total: number | null = null;
+  // Refused out loud rather than ignored: ignoring it could spend the shared key when the user meant their own. With data off nothing is sent at all.
+  if (own && deps.switches.dataEnabled && !deps.switches.ownKeysEnabled) return { ok: false, error: { kind: "own_keys_off", message: APP_MESSAGES.own_keys_off } };
 
   async function liveSearch(): Promise<Lead[]> {
     const key = own ?? deps.ourKey?.trim();

@@ -23,6 +23,6 @@ export default defineConfig({
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: false,
     timeout: 300_000,
-    env: { DATA_ENABLED: "false", AI_ENABLED: "false", NEXT_TELEMETRY_DISABLED: "1" },
+    env: { DATA_ENABLED: "false", AI_ENABLED: "false", OWN_KEYS_ENABLED: "false", NEXT_TELEMETRY_DISABLED: "1" },
   },
 });

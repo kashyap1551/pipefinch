@@ -16,6 +16,7 @@ concurrency:
 env:
   DATA_ENABLED: "false"
   AI_ENABLED: "false"
+  OWN_KEYS_ENABLED: "false"
   NEXT_TELEMETRY_DISABLED: "1"
 
 jobs:

@@ -4,7 +4,7 @@ import { GATES, lastLines } from "./verifySummary";
 // npm run verify: the four gates before a commit, in order, ONE line each. On the first failure it prints the end of that gate's output and exits
 // non-zero. The gates run with data and AI switched off, whatever the shell or .env.local says.
 
-const env = { ...process.env, FORCE_COLOR: "0", DATA_ENABLED: "false", AI_ENABLED: "false", NEXT_TELEMETRY_DISABLED: "1" };
+const env = { ...process.env, FORCE_COLOR: "0", DATA_ENABLED: "false", AI_ENABLED: "false", OWN_KEYS_ENABLED: "false", NEXT_TELEMETRY_DISABLED: "1" };
 
 for (const gate of GATES) {
   let output = "";

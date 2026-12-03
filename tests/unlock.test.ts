@@ -13,11 +13,12 @@ const NOW = new Date("2026-12-03T10:00:00Z");
 const TODAY = "2026-12-03";
 
 const answer = (status: number, file: string) => vi.fn<UnlockDeps["fetcher"]>(async () => ({ status, body: fixture(file) }));
+const OWN_KEYS_ON = { dataEnabled: true, aiEnabled: false, ownKeysEnabled: true };
 const found = () => answer(200, "hunter/finder-200-valid.json");
 
 function deps(change: Partial<UnlockDeps> = {}): UnlockDeps {
   return {
-    switches: { dataEnabled: true, aiEnabled: false },
+    switches: { dataEnabled: true, aiEnabled: false, ownKeysEnabled: false },
     ownerAccess: true,
     ourKey: OUR_KEY,
     caps: { pdl: 20, hunter: 5 },
@@ -101,7 +102,7 @@ describe("looking up one picked person's work email", () => {
 
 describe("who may look up", () => {
   it("looks up nothing while data is off, even with an own key", async () => {
-    const d = deps({ switches: { dataEnabled: false, aiEnabled: false } });
+    const d = deps({ switches: { dataEnabled: false, aiEnabled: false, ownKeysEnabled: false } });
     expect(await unlockEmail({ pick, ownKey: OWN_KEY }, d)).toEqual({ ok: false, error: { kind: "data_off", message: APP_MESSAGES.email_data_off } });
     expect(d.fetcher).not.toHaveBeenCalled();
     expect(await used(d)).toBe(0);
@@ -121,7 +122,7 @@ describe("who may look up", () => {
 
   it("lets an own key look up past our cap and leaves the cap untouched", async () => {
     const fetcher = found();
-    const d = deps({ fetcher, caps: { pdl: 0, hunter: 0 }, ownerAccess: false });
+    const d = deps({ switches: OWN_KEYS_ON, fetcher, caps: { pdl: 0, hunter: 0 }, ownerAccess: false });
     expect((await unlockEmail({ pick, ownKey: OWN_KEY }, d)).ok).toBe(true);
     expect(fetcher.mock.calls[0][0].headers["X-API-KEY"]).toBe(OWN_KEY);
     expect(fetcher.mock.calls[0][0].url).not.toContain(OWN_KEY);
@@ -130,7 +131,7 @@ describe("who may look up", () => {
 
   it("never puts a key in the result", async () => {
     for (const fetcher of [found(), answer(401, "hunter/error-401.json"), vi.fn(async () => Promise.reject(new Error(OWN_KEY)))]) {
-      expect(JSON.stringify(await unlockEmail({ pick, ownKey: OWN_KEY }, deps({ fetcher })))).not.toContain(OWN_KEY);
+      expect(JSON.stringify(await unlockEmail({ pick, ownKey: OWN_KEY }, deps({ switches: OWN_KEYS_ON, fetcher })))).not.toContain(OWN_KEY);
     }
   });
 });

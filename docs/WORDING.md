@@ -76,14 +76,15 @@ Sent by the API; no page shows them yet.
 | Status | Kind | Sentence |
 | - | - | - |
 | DRAFT | search_bad_request | The search request was not understood. Check the profile and try again. |
-| DRAFT | search_cap | The daily search limit of the shared key does not cover this search. Ask for fewer leads, try again tomorrow, or use your own key. |
+| DRAFT | search_cap | The daily search limit of the shared key does not cover this search. Ask for fewer leads or try again tomorrow. |
 | DRAFT | search_not_set_up | The shared lead database key is not set up. |
 | DRAFT | wrong_access_code | That access code is not right. |
+| DRAFT | own_keys_off | Using your own key is switched off here. |
 | DRAFT | email_bad_request | The email request was not understood. Pick one lead and try again. |
-| DRAFT | email_cap | Today's email lookups with the shared key are used up. Try again tomorrow, or use your own key. |
+| DRAFT | email_cap | Today's email lookups with the shared key are used up. Try again tomorrow. |
 | DRAFT | email_not_set_up | The shared email service key is not set up. |
 | DRAFT | email_data_off | Email lookup is switched off in this demo. |
-| DRAFT | email_needs_access | Email lookup needs the access code or your own email service key. |
+| DRAFT | email_needs_access | Email lookup needs the access code. |
 
 ## CSV import (lib/csv/messages.ts)
 
@@ -110,6 +111,14 @@ Column names in the downloaded file. Not offered on any page yet. A company size
 | DRAFT | HubSpot | "First name", "Last name", "Email", "Job title", "LinkedIn URL", "Company name", "Company domain name", "Industry", "Pipefinch full name", "Pipefinch company LinkedIn URL" |
 | DRAFT | Pipedrive | "Person - Name", "Person - First name", "Person - Last name", "Person - Email", "Person - Job title", "Person - LinkedIn URL", "Organization - Name", "Organization - Website", "Organization - Industry", "Organization - LinkedIn profile" |
 | DRAFT | both | "Pipefinch role", "Pipefinch levels", "Pipefinch company size", "Pipefinch company HQ country", "Pipefinch company HQ city", "Pipefinch job start date", "Pipefinch last verified", "Pipefinch fit", "Pipefinch reasons", "Pipefinch email status" |
+
+## Server start (lib/access/codeRule.ts)
+
+Seen by whoever starts the server, in its log. The value of the code is never shown.
+
+| Status | Kind | Sentence |
+| - | - | - |
+| DRAFT | access code too short | PIPEFINCH_ACCESS_CODE is too short: it needs at least 24 characters. Use a long random code, or leave it unset. |
 
 ## AI instruction texts
 
