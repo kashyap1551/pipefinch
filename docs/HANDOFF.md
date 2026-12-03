@@ -2,11 +2,10 @@
 
 ## START HERE
 
-- **Branch:** `pf-4-drafts` (made from `pf-3-icp`).
-- **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. `pf-3-icp` was pushed at the start of PF-4. **`pf-4-drafts` is not pushed.**
-- **Last work commit:** 78e98a8 "PF-4 D". The PF-4 report and this file are committed right after it.
-- **State on 2026-12-03:** PF-4 done. `npm run verify` green (tsc, lint 0 errors 0 warnings, 824 tests, build). `npm run e2e` green (1280×800 and 390×844, no accessibility violation). No lead, email or AI provider has ever been called.
-- **Next:** the owner reads docs/rounds/PF-4-REPORT.md, approves the two instruction texts and the wording; then the first real AI runs, with the owner's go. Rounds are run with `/next-round`.
+- **Branch:** `pf-5a-ai-fix` (made from `pf-4-drafts`).
+- **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PF-5a ends by pushing `pf-4-drafts` and `pf-5a-ai-fix`; check `git status -sb` that it went through.
+- **State on 2026-12-03:** PF-5a done. The owner's first real profile run failed for all five businesses (`bad_response`). Likeliest cause, not proven: no length limit on the request (docs/rounds/PF-5a-REPORT.md). `npm run verify` and `npm run e2e` green. Claude Code has never called a lead, email or AI provider.
+- **Next:** the owner makes ONE real call: `AI_ENABLED=true ICP_EVAL_GO=yes npm run eval:icp -- --only T1`, and sends the whole output. Rounds are run with `/next-round`.
 
 ## Done
 
@@ -20,7 +19,8 @@
 - Customer profile (lib/icp) and first-email drafts (lib/email/draft.ts, checks in draftCheck.ts, template without AI in template.ts). Instruction texts in docs/wording/, both DRAFT, hashes pinned in tests/aiModel.test.ts and tests/draft.test.ts.
 - Pages: `/` (invented leads against a fixed profile), `/profile` (description or example → editable profile → results), `/import` (own CSV, read in the browser). Results: pick, find email (invented for demo leads), draft EN/DE, copy, LinkedIn link, CSV download. Owner mode: access code in page memory only (app/session.tsx).
 - Demo data: 20 general invented leads and 8 for each example (lib/demo).
-- Eval: `npm run eval:icp -- --dry` and `npm run eval:email -- --dry` on saved answers (fixtures/groq); real runs need `ICP_EVAL_GO=yes` / `EMAIL_EVAL_GO=yes` from the owner.
+- Eval: `npm run eval:icp -- --dry` and `npm run eval:email -- --dry` on saved answers (fixtures/groq); real runs need `ICP_EVAL_GO=yes` / `EMAIL_EVAL_GO=yes` from the owner. `--only <id>` runs one item (a real run: exactly one request).
+- A failed AI call explains itself in one line (eval output and server log, lib/ai/failure.ts). tests/answerFormat.test.ts guards what the answer formats may hold.
 
 ## Not built yet
 
