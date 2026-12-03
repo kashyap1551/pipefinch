@@ -48,7 +48,7 @@ describe("where leads come from", () => {
 
   it("gives no more demo leads than asked for", async () => {
     const result = await findLeads({ icp, size: 3 }, deps({ switches: { dataEnabled: false, aiEnabled: false } }));
-    expect(result.ok && result.ranked.map((r) => r.lead.person.fullName)).toEqual(["Greta Musterfrau", "Jonas Testmann", "Hannes Sample"]);
+    expect(result.ok && result.ranked.map((r) => r.lead.person.fullName)).toEqual(["Greta Musterfrau", "Hannes Sample", "Ines Beispielhuber"]);
   });
 
   it("gives demo leads without owner access and without an own key", async () => {

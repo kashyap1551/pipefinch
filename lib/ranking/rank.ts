@@ -85,7 +85,9 @@ export function fitFor(reasons: Reason[]): Fit {
   const missed = reasons.filter((r) => r.outcome !== "met");
   if (missed.length === 0) return "high";
   const roleMet = reasons.some((r) => r.criterion === "role" && r.outcome === "met");
-  return roleMet && missed.length === 1 ? "medium" : "low";
+  // A level the record (or its title) states and nobody asked for is the wrong person. An unknown level may still be the right one.
+  const wrongLevel = missed.some((r) => r.criterion === "level" && r.outcome === "not met");
+  return roleMet && missed.length === 1 && !wrongLevel ? "medium" : "low";
 }
 
 const compareText = (a: string, b: string) => a.localeCompare(b, "de");

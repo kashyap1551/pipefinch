@@ -61,10 +61,10 @@ Every answer shows the field it came from and the value in that field.
 ## Fit
 
 - **High:** every point checked is met.
-- **Medium:** the buyer role is met, and exactly one other point is not met or has no evidence.
+- **Medium:** the buyer role is met, exactly one other point is not met or has no evidence, and the level is not a known one outside the profile.
 - **Low:** everything else.
 
-So a person in the right department with the wrong seniority, at a company that matches in every other way, is **medium**.
+A level that is **known** and not asked for (stated by the record, or read from the title) is always **low**, even with the right department at a matching company. An **unknown** level with the right department stays **medium**.
 
 ## Order of the list
 

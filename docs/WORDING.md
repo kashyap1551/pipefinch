@@ -19,7 +19,7 @@ Every sentence a user can read, and every instruction text given to an AI, is a 
 | DRAFT | profile row | Left out: job titles containing |
 | DRAFT | rule heading | How fit is decided |
 | DRAFT | rule | High: every point is met. |
-| DRAFT | rule | Medium: the buyer role is met, and exactly one other point is not met or has no evidence. |
+| DRAFT | rule | Medium: the buyer role is met, and exactly one other point is not met or has no evidence. A known buyer level that is not asked for is always Low. |
 | DRAFT | rule | Low: everything else. |
 | DRAFT | rule | “No evidence” means the record does not say. It never counts as met. |
 | DRAFT | list name | Demo leads (invented), best fit first |

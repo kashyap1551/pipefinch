@@ -16,7 +16,7 @@ const ROBOTICS = company("Kestrel Sample Robotics", "kestrel.example.com", "201-
 const LOGISTICS = company("Lumen Sample Logistics AG", "lumen.example.net", "501-1000", "logistics and supply chain", "switzerland", "zurich");
 const MACHINES = company("Nordlicht Muster Maschinenbau", "nordlicht.example.net", "1001-5000", "mechanical or industrial engineering", "netherlands", "utrecht");
 
-type Row = [first: string, last: string, title: string, role: JobRole, levels: JobLevel[], started?: string];
+type Row = [first: string, last: string, title: string, role: JobRole | null, levels: JobLevel[], started?: string];
 
 const slug = (text: string) => text.toLowerCase().replace(/ü/g, "ue").replace(/ö/g, "oe").replace(/ä/g, "ae").replace(/[^a-z0-9]+/g, "-");
 
@@ -55,7 +55,8 @@ export const DEMO_LEADS: Lead[] = [
     ["Katrin", "Mustermann", "Chief Revenue Officer", "sales", ["cxo"], "2025-02"],
     ["Luca", "Probst", "Head of Revenue Operations", "sales", ["director"], "2022-07"],
     ["Mira", "Samplova", "Personalleiterin", "human_resources", ["director"]],
-    ["Noah", "Exemple", "Teamleiter Vertrieb DACH", "sales", ["manager"], "2024-03"],
+    // Meant to have gaps: no role and no level on the record. The role is read from the title; the level stays unknown.
+    ["Noah", "Exemple", "Ansprechpartner Vertrieb DACH", null, [], "2024-03"],
   ]),
   ...people(MACHINES, [
     ["Olga", "Sampleson", "Chief Financial Officer", "finance", ["cxo"], "2020"],

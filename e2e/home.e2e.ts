@@ -40,6 +40,9 @@ test("home page shows the invented demo leads ranked with reasons, with no conso
   await expect(reasons.first()).toContainText(`${UI.criterionIndustry}: ${UI.outcomeMet}`);
   await expect(reasons.first()).toContainText(`company.industry = ${ranked[0].lead.company.industry}`);
 
+  // A role that was read from the job title says so.
+  await expect(cards.filter({ hasText: "Noah Exemple" })).toContainText(`person.jobTitle = Ansprechpartner Vertrieb DACH (${UI.fromJobTitle})`);
+
   const leftOut = page.getByRole("list", { name: UI.excludedHeading }).getByRole("listitem");
   await expect(leftOut).toHaveCount(excluded.length);
   await expect(leftOut.first()).toContainText(excluded[0].lead.person.fullName);
