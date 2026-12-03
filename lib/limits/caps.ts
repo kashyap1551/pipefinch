@@ -1,14 +1,14 @@
 // Daily caps for OUR keys, so a demo cannot burn through the free credits. PDL is counted in records, Hunter in lookups.
-// Pure: state goes in, new state comes out. Where the state is kept comes later (UsageStore).
+// Pure: state goes in, new state comes out. Where the state is kept is a UsageStore (lib/limits/memoryStore.ts).
 
 export type CappedProvider = "pdl" | "hunter";
 export type Caps = Record<CappedProvider, number>;
 export type Usage = { day: string; used: Record<CappedProvider, number> };
 
-/** Storage comes in a later round; it must make load-reserve-save safe against two requests at once. */
 export interface UsageStore {
   load(day: string): Promise<Usage>;
-  save(usage: Usage): Promise<void>;
+  /** Reads, changes and saves a day's usage as ONE step, so that two requests at once cannot both take the last units. */
+  update<T>(day: string, change: (usage: Usage) => { usage: Usage; result: T }): Promise<T>;
 }
 
 export const DEFAULT_CAPS: Caps = { pdl: 20, hunter: 5 };

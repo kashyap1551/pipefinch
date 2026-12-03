@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { UI } from "@/app/wording";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
+import { APP_MESSAGES } from "@/lib/search/messages";
 
 const files = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]));
@@ -42,6 +43,10 @@ describe("draft wording", () => {
 
   it("lists every sentence on the page", () => {
     for (const sentence of Object.values(UI)) expect(list, sentence).toContain(sentence);
+  });
+
+  it("lists every answer of our own", () => {
+    for (const sentence of Object.values(APP_MESSAGES)) expect(list, sentence).toContain(sentence);
   });
 
   it("lists every provider error message", () => {

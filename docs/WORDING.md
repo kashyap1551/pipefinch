@@ -32,6 +32,7 @@ Not shown anywhere yet.
 | DRAFT | no_match | No people matched this profile. Try wider filters. |
 | DRAFT | rate_limited | Too many searches in a short time. Wait a minute, then try again. |
 | DRAFT | server | The lead database has a problem on its side. Try again later. |
+| DRAFT | unreachable | The lead database could not be reached. Try again later. |
 | DRAFT | bad_response | The lead database sent an answer we could not read. |
 | DRAFT | unknown | The search failed for a reason we do not recognise. |
 
@@ -50,8 +51,20 @@ Not shown anywhere yet.
 | DRAFT | pending | The email check is still running. Try again shortly. |
 | DRAFT | try_later | The email could not be checked just now. Try again later. |
 | DRAFT | server | The email service has a problem on its side. Try again later. |
+| DRAFT | unreachable | The email service could not be reached. Try again later. |
 | DRAFT | bad_response | The email service sent an answer we could not read. |
 | DRAFT | unknown | The email lookup failed for a reason we do not recognise. |
+
+## Pipefinch's own answers: search (lib/search/messages.ts)
+
+Sent by the API; no page shows them yet.
+
+| Status | Kind | Sentence |
+| - | - | - |
+| DRAFT | search_bad_request | The search request was not understood. Check the profile and try again. |
+| DRAFT | search_cap | The daily search limit of the shared key does not cover this search. Ask for fewer leads, try again tomorrow, or use your own key. |
+| DRAFT | search_not_set_up | The shared lead database key is not set up. |
+| DRAFT | wrong_access_code | That access code is not right. |
 
 ## AI instruction texts
 
