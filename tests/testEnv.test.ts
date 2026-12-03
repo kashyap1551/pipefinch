@@ -22,7 +22,7 @@ describe("a clean environment for every test", () => {
 
   it("covers every variable name Pipefinch reads", () => {
     expect([...CLEARED_VARIABLES]).toEqual(
-      expect.arrayContaining(["DATA_ENABLED", "AI_ENABLED", "PDL_API_KEY", "HUNTER_API_KEY", "GROQ_API_KEY", "GROQ_MODEL", "ICP_EVAL_GO", "PIPEFINCH_ACCESS_CODE", "OWN_KEYS_ENABLED"]),
+      expect.arrayContaining(["DATA_ENABLED", "AI_ENABLED", "PDL_API_KEY", "HUNTER_API_KEY", "GROQ_API_KEY", "GROQ_MODEL", "ICP_EVAL_GO", "PIPEFINCH_ACCESS_CODE", "OWN_KEYS_ENABLED", "AI_DAILY_CALL_CAP"]),
     );
   });
 });

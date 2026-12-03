@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
+import { OWNER_RUN } from "@/lib/ai/allowance";
 import { DEFAULT_GROQ_MODEL, getModel, MissingSettingError, modelName } from "@/lib/ai/model";
 import { GENERATION_SETTINGS } from "@/lib/ai/settings";
 import { INSTRUCTIONS_FILE, readInstructions } from "@/lib/icp/instructions";
 import { buildPrompt, proposeIcp, serverProposeDeps } from "@/lib/icp/propose";
-import { COUNTRIES, INDUSTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS } from "@/lib/leads/vocab";
+import { JOB_LEVELS, JOB_ROLES, SIZE_BANDS } from "@/lib/leads/vocab";
 import { fixture } from "./helpers";
 
 const KEY = "invented-not-a-key";
@@ -38,18 +39,29 @@ describe("model settings", () => {
   });
 });
 
+const hash10 = (text: string | Buffer) => createHash("sha256").update(text).digest("hex").slice(0, 10);
+
 describe("the instruction text", () => {
   // Pinned: any edit to the text shows up here. Changing the text needs a new hash AND the owner's approval (docs/WORDING.md).
-  it("is the pinned draft", () => {
-    expect(createHash("sha256").update(readFileSync(INSTRUCTIONS_FILE)).digest("hex").slice(0, 10)).toBe("366cb4a07c");
+  it("is the pinned draft: the file, and what is sent of it", () => {
+    expect(hash10(readFileSync(INSTRUCTIONS_FILE))).toBe("4e244c5348");
+    expect(hash10(readInstructions())).toBe("77e56c9128");
   });
 
-  it("is the reviewer's draft, unchanged", () => {
-    expect(readFileSync(INSTRUCTIONS_FILE, "utf8")).toBe(readFileSync("docs/drafts/ICP-INSTRUCTIONS.md", "utf8"));
+  it("is the reviewer's first draft with the two changes of PF-4, and no other", () => {
+    const decided = readFileSync("docs/drafts/ICP-INSTRUCTIONS.md", "utf8")
+      .replace("using only the allowed values given below", "using only the values the answer format allows")
+      .replace("Use only the allowed values listed for", "Use only the values the answer format allows for");
+    expect(readFileSync(INSTRUCTIONS_FILE, "utf8")).toBe(decided);
   });
 
-  it("is what the code loads", () => {
-    expect(readInstructions()).toBe(readFileSync("docs/wording/ICP-INSTRUCTIONS.md", "utf8"));
+  it("is sent without its title line, and otherwise whole", () => {
+    const [title, blank, ...body] = readFileSync(INSTRUCTIONS_FILE, "utf8").split("\n");
+    expect(title).toMatch(/^# .*DRAFT/);
+    expect(blank).toBe("");
+    expect(readInstructions()).toBe(body.join("\n"));
+    expect(readInstructions()).not.toContain("DRAFT");
+    expect(readInstructions().startsWith("You turn")).toBe(true);
   });
 });
 
@@ -67,7 +79,7 @@ async function capturedRequest(description: string) {
     }),
   );
   vi.stubGlobal("fetch", fetch);
-  const result = await proposeIcp(description, serverProposeDeps({ AI_ENABLED: "true", GROQ_API_KEY: KEY }));
+  const result = await proposeIcp(description, serverProposeDeps({ AI_ENABLED: "true", GROQ_API_KEY: KEY }, OWNER_RUN));
   const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
   return { result, calls: fetch.mock.calls.length, url: String(url), init, body: JSON.parse(String(init.body)) };
 }
@@ -108,17 +120,24 @@ describe("the request to the model", () => {
     }
   });
 
-  it("offers only our allowed values", async () => {
+  it("offers only our allowed values for the small lists, and plain text for industries and countries", async () => {
     const { body } = await capturedRequest(T2);
     const { properties } = body.response_format.json_schema.schema;
     expect(Object.keys(properties)).toEqual(["industries", "industries_note", "sizeBands", "hqCountries", "buyers", "exclusions", "notes"]);
-    expect(properties.industries.properties.values.items.enum).toEqual([...INDUSTRIES]);
-    expect(properties.exclusions.properties.values.items.enum).toEqual([...INDUSTRIES]);
+    for (const field of ["industries", "exclusions", "hqCountries"]) expect(properties[field].properties.values.items, field).toEqual({ type: "string" });
     expect(properties.sizeBands.properties.values.items.enum).toEqual([...SIZE_BANDS]);
-    expect(properties.hqCountries.properties.values.items.enum).toEqual([...COUNTRIES]);
-    expect(properties.buyers.properties.values.items.properties.role.enum).toEqual([...JOB_ROLES]);
-    expect(properties.buyers.properties.values.items.properties.levels.items.enum).toEqual([...JOB_LEVELS]);
+    const buyer = properties.buyers.properties.values.items.properties;
+    expect(buyer.levels.items.enum).toEqual([...JOB_LEVELS]);
+    // A role from our list, or none (a buyer defined by level alone).
+    expect(buyer.role.anyOf).toEqual([{ type: "string", enum: [...JOB_ROLES] }, { type: "null" }]);
     expect(JSON.stringify(properties.industries_note)).toContain("any industry");
+  });
+
+  it("is small: no long list of values travels with it", async () => {
+    const { init } = await capturedRequest(T2);
+    expect(String(init.body).length).toBeLessThan(5000);
+    expect(String(init.body)).not.toContain("translation and localization");
+    expect(String(init.body)).not.toContain("zimbabwe");
   });
 
   it("keeps the key in the header, out of the body", async () => {

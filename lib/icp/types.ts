@@ -11,11 +11,19 @@ export const ANY_INDUSTRY = "any industry";
 
 const word = z.string().trim().min(2).max(100);
 
-export const buyerSchema = z.strictObject({
-  role: z.enum(JOB_ROLES),
-  /** Empty means any level. */
-  levels: z.array(z.enum(JOB_LEVELS)),
-});
+/** The levels that may stand without a role: records often name no department for the person at the top. */
+export const ROLELESS_LEVELS = ["owner", "cxo"] as const;
+
+export const allowsNoRole = (levels: readonly string[]) => levels.some((level) => (ROLELESS_LEVELS as readonly string[]).includes(level));
+
+export const buyerSchema = z
+  .strictObject({
+    /** null means "whatever the department": allowed only when the levels include owner or cxo. */
+    role: z.enum(JOB_ROLES).nullable(),
+    /** Empty means any level. */
+    levels: z.array(z.enum(JOB_LEVELS)),
+  })
+  .refine((buyer) => buyer.role !== null || allowsNoRole(buyer.levels), { path: ["levels"], message: "A buyer without a role needs the level owner or cxo" });
 
 export const exclusionsSchema = z.strictObject({
   companyDomains: z.array(word).max(MAX_EXCLUSIONS),

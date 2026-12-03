@@ -11,11 +11,11 @@ export type ExportRow = { lead: Lead; fit?: Fit; reasons?: Reason[] };
 
 type Column = [header: string, value: (row: ExportRow) => string | null | undefined];
 
-function reasonText({ criterion, fieldPath, outcome, value, inferred, anyIndustry }: Reason): string {
+function reasonText({ criterion, fieldPath, outcome, value, inferred, anyIndustry, anyRole }: Reason): string {
   const stated = Array.isArray(value) ? value.join(", ") : (value ?? "");
   // Role and level read from a title both name person.jobTitle, so the note says which of the two it is.
-  const note = inferred ? `${criterion} from job title` : anyIndustry ? "any industry accepted" : "";
-  const shown = [stated, note].filter(Boolean).join(", ");
+  const notes = [inferred && `${criterion} from job title`, anyIndustry && "any industry accepted", anyRole && "any role accepted at this level"];
+  const shown = [stated, ...notes].filter(Boolean).join(", ");
   return `${fieldPath}: ${outcome}${shown ? ` (${shown})` : ""}`;
 }
 

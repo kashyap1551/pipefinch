@@ -26,7 +26,7 @@ function deps(c: Combo, file: string) {
     switches: { dataEnabled: c.dataEnabled, aiEnabled: false, ownKeysEnabled: c.ownKeysEnabled },
     ownerAccess: c.ownerAccess,
     ourKey: OUR_KEY,
-    caps: { pdl: 20, hunter: 5 },
+    caps: { pdl: 20, hunter: 5, ai: 20 },
     usage: memoryUsageStore(),
     fetcher: vi.fn<SearchDeps["fetcher"]>(async () => ({ status: 200, body: fixture(file) })),
     now: () => NOW,

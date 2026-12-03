@@ -56,7 +56,7 @@ export const UI = {
   proposalReady: "A profile is ready to check.",
   sourceAi: "Suggested by AI from your text. Check every field before you confirm.",
   sourceExample: "A fixed example profile, written by hand. No AI was used.",
-  aiNotes: "Notes from the AI",
+  aiNotes: "Notes",
   fromText: "From the text",
   notEnough: "not enough information",
   excludedIndustries: "Never sell to these industries",
@@ -81,4 +81,9 @@ export const UI = {
   liveListName: "Leads, best fit first",
   demoFit: "The demo leads were not made for your profile, so many may fit poorly.",
   excludedByYours: "Left out by your profile",
+
+  // A buyer without a role.
+  openBuyer: "any role (owners and top managers)",
+  openBuyerNeeds: "a buyer without a role needs the level owner or cxo",
+  anyRoleAccepted: "any role accepted at this level",
 } as const;

@@ -6,12 +6,14 @@ Vocabulary is People Data Labs' (lib/leads/vocab.ts).
 
 ## How a proposed profile is scored against a key
 
+Rules 4 and 5 were settled by the reviewer on **2026-12-03**, before the first measured run. The other rules are unchanged.
+
 A profile **matches the key** when all of these hold:
 1. Industries: at least one "core" industry proposed, and none from "must not".
 2. Size bands: at least one "core" band proposed, and none from "must not".
 3. HQ countries: every "core" country proposed; extra countries only from "acceptable".
-4. Buyer roles: at least one "core" role proposed.
-5. Levels: every proposed level is in "acceptable levels" (no "entry", "training", "unpaid").
+4. Buyer roles: at least one "core" role proposed, and none from "must not". A buyer may have no role only when its levels include owner or cxo. Where a key says so (T1, for level owner), such a buyer counts as the core role.
+5. Levels: every proposed level is in the key's core or acceptable levels (no "entry", "training", "unpaid"). A buyer with no levels fails this rule.
 6. Every proposed field quotes words from the description, or says "not enough information".
 
 Target (from the PR/FAQ): 4 of 5 businesses match.

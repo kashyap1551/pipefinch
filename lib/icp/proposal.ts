@@ -1,6 +1,8 @@
 import { z } from "zod";
-import { COUNTRIES, INDUSTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS, type Country, type Industry, type SizeBand } from "../leads/vocab";
-import { ANY_INDUSTRY, MAX_BUYERS, MAX_EXCLUSIONS, MAX_INDUSTRIES, type Buyer } from "./types";
+import { COUNTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS, type Country, type Industry, type SizeBand } from "../leads/vocab";
+import { mapCountry, mapIndustry } from "../leads/vocabMap";
+import { PROFILE_NOTES } from "./messages";
+import { allowsNoRole, ANY_INDUSTRY, MAX_BUYERS, MAX_EXCLUSIONS, MAX_INDUSTRIES, type Buyer } from "./types";
 
 // A profile as PROPOSED by the AI, before the user confirms it: the shape the model must answer in, and the checks our code runs
 // on that answer. The model is never trusted. Pure; safe to load in the browser.
@@ -9,19 +11,23 @@ export const DESCRIPTION_MIN = 20;
 export const DESCRIPTION_MAX = 2000;
 export const NOT_ENOUGH = "not enough information";
 const MAX_NOTES = 1000;
+/** How much of the values we could not place is repeated in the notes. */
+const MAX_DROPPED = 10;
+const MAX_DROPPED_TEXT = 60;
 
-// The model's answer format. Groq's strict mode wants every property required and no others. Caps and duplicates are not in the
-// schema (the documentation does not say which limits strict mode accepts): checkProposal enforces them.
+// The model's answer format. Groq's strict mode wants every property required and no others. Only the SHORT lists travel in it as
+// allowed values; industries and countries are plain text there and are mapped onto our lists by our code (lib/leads/vocabMap.ts).
+// Caps and duplicates are not in the schema (the documentation does not say which limits strict mode accepts): checkProposal enforces them.
 const quoted = <T extends z.ZodType>(value: T) => z.strictObject({ values: z.array(value), evidence: z.string() });
 
 export const modelAnswerSchema = z.strictObject({
-  industries: quoted(z.enum(INDUSTRIES)),
+  industries: quoted(z.string()),
   // Spelled as in the instruction text.
   industries_note: z.enum([ANY_INDUSTRY]).nullable(),
   sizeBands: quoted(z.enum(SIZE_BANDS)),
-  hqCountries: quoted(z.enum(COUNTRIES)),
-  buyers: quoted(z.strictObject({ role: z.enum(JOB_ROLES), levels: z.array(z.enum(JOB_LEVELS)) })),
-  exclusions: quoted(z.enum(INDUSTRIES)),
+  hqCountries: quoted(z.string()),
+  buyers: quoted(z.strictObject({ role: z.enum(JOB_ROLES).nullable(), levels: z.array(z.enum(JOB_LEVELS)) })),
+  exclusions: quoted(z.string()),
   notes: z.string(),
 });
 
@@ -63,12 +69,36 @@ const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 const allowed = <T extends string>(values: unknown, vocabulary: readonly T[]): T[] =>
   [...new Set(list(values))].filter((v): v is T => (vocabulary as readonly unknown[]).includes(v));
 
-/** Buyers with an allowed role; a role named twice becomes one buyer with the levels of both. */
-function readBuyers(values: unknown): Buyer[] {
+const shortened = (text: string) => {
+  const flatText = text.replace(/\s+/g, " ").trim();
+  return flatText.length > MAX_DROPPED_TEXT ? `${flatText.slice(0, MAX_DROPPED_TEXT)}…` : flatText;
+};
+
+/** Values written as text, each once, in our spelling. What cannot be placed is handed to `drop`. */
+function placed<T extends string>(values: unknown, map: (written: string) => T | null, drop: (written: string) => void): T[] {
+  const found = new Set<T>();
+  for (const value of list(values)) {
+    // An empty entry, or the words for an empty field, name nothing that could be missed.
+    if (typeof value !== "string" || !value.trim() || flat(value) === NOT_ENOUGH) continue;
+    const match = map(value);
+    if (match) found.add(match);
+    else drop(value);
+  }
+  return [...found];
+}
+
+/** Buyers with an allowed role, or with none and the level owner or cxo; the same role named twice becomes one buyer with the levels of both. */
+function readBuyers(values: unknown, drop: (levels: string) => void): Buyer[] {
   const byRole = new Map<Buyer["role"], Buyer["levels"]>();
   for (const entry of list(values)) {
-    const [role] = allowed([record(entry).role], JOB_ROLES);
-    if (role) byRole.set(role, [...new Set([...(byRole.get(role) ?? []), ...allowed(record(entry).levels, JOB_LEVELS)])]);
+    const given = record(entry).role;
+    const role = given === null ? null : allowed([given], JOB_ROLES)[0];
+    if (role !== undefined) byRole.set(role, [...new Set([...(byRole.get(role) ?? []), ...allowed(record(entry).levels, JOB_LEVELS)])]);
+  }
+  const open = byRole.get(null);
+  if (open && !allowsNoRole(open)) {
+    byRole.delete(null);
+    drop(open.join(", ") || PROFILE_NOTES.none);
   }
   return [...byRole].map(([role, levels]) => ({ role, levels }));
 }
@@ -76,6 +106,10 @@ function readBuyers(values: unknown): Buyer[] {
 export function checkProposal(answer: unknown, description: string): Checked {
   const raw = record(answer);
   const unsupported: ProposalField[] = [];
+  const dropped: string[] = [];
+  const industry = (kind: string) => (values: unknown) => placed(values, mapIndustry, (written) => dropped.push(`${kind} "${shortened(written)}"`));
+  const countries = (values: unknown) => placed(values, mapCountry, (written) => dropped.push(`${PROFILE_NOTES.country} "${shortened(written)}"`));
+  const buyers = (values: unknown) => readBuyers(values, (levels) => dropped.push(`${PROFILE_NOTES.openBuyer} ${levels})`));
 
   function check<T>(field: ProposalField, read: (values: unknown) => T[], max: number, claimsMore = false): Quoted<T> {
     const given = record(raw[field]);
@@ -88,18 +122,26 @@ export function checkProposal(answer: unknown, description: string): Checked {
   }
 
   // "Any industry" is a claim of its own and needs its quote too. Named industries are the narrower answer, so they win over it.
-  const saysAny = raw.industries_note === ANY_INDUSTRY && allowed(record(raw.industries).values, INDUSTRIES).length === 0;
-  const industries = check("industries", (v) => allowed(v, INDUSTRIES), MAX_INDUSTRIES, saysAny);
+  const saysAny = raw.industries_note === ANY_INDUSTRY && !list(record(raw.industries).values).some((v) => typeof v === "string" && mapIndustry(v));
+  const industries = check("industries", industry(PROFILE_NOTES.industry), MAX_INDUSTRIES, saysAny);
+  const sizeBands = check("sizeBands", (v) => allowed(v, SIZE_BANDS), SIZE_BANDS.length);
+  const hqCountries = check("hqCountries", countries, COUNTRIES.length);
+  const wantedBuyers = check("buyers", buyers, MAX_BUYERS);
+  const exclusions = check("exclusions", industry(PROFILE_NOTES.exclusion), MAX_EXCLUSIONS);
+
+  const theirs = typeof raw.notes === "string" ? raw.notes.trim().slice(0, MAX_NOTES) : "";
+  const more = dropped.length > MAX_DROPPED ? ` (+${dropped.length - MAX_DROPPED})` : "";
+  const ours = dropped.length ? `${PROFILE_NOTES.leftOut}: ${dropped.slice(0, MAX_DROPPED).join(", ")}${more}.` : "";
 
   return {
     proposal: {
       industries,
       ...(saysAny && industries.evidence !== NOT_ENOUGH ? { industriesNote: ANY_INDUSTRY } : {}),
-      sizeBands: check("sizeBands", (v) => allowed(v, SIZE_BANDS), SIZE_BANDS.length),
-      hqCountries: check("hqCountries", (v) => allowed(v, COUNTRIES), COUNTRIES.length),
-      buyers: check("buyers", readBuyers, MAX_BUYERS),
-      exclusions: check("exclusions", (v) => allowed(v, INDUSTRIES), MAX_EXCLUSIONS),
-      notes: typeof raw.notes === "string" ? raw.notes.trim().slice(0, MAX_NOTES) : "",
+      sizeBands,
+      hqCountries,
+      buyers: wantedBuyers,
+      exclusions,
+      notes: [theirs, ours].filter(Boolean).join("\n"),
     },
     unsupported,
   };

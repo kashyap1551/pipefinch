@@ -44,6 +44,22 @@ describe("the answer keys are the document's", () => {
     }
   });
 
+  it.each(["T1", "T2", "T3", "T4", "T5"])("%s: roles that must not appear", (id) => {
+    expect(ANSWER_KEYS[id].roles.mustNot).toEqual(listed(row(id, "Buyer roles")[3], JOB_ROLES));
+  });
+
+  it("only T1 lets a buyer without a role count, and only as an owner", () => {
+    expect(Object.values(ANSWER_KEYS).map((key) => key.noRoleCountsAt)).toEqual([["owner"], undefined, undefined, undefined, undefined]);
+  });
+
+  it("the document states the three scoring rules, dated", () => {
+    const scoring = doc.split("## How a proposed profile is scored against a key")[1].split("\n---")[0];
+    expect(scoring).toContain("2026-12-03");
+    expect(scoring).toContain("at least one \"core\" role proposed, and none from \"must not\"");
+    expect(scoring).toContain("A buyer may have no role only when its levels include owner or cxo");
+    expect(scoring).toContain("A buyer with no levels fails this rule");
+  });
+
   it("T1: the must-not values written as a sentence", () => {
     expect(ANSWER_KEYS.T1.industries.mustNot).toEqual(["computer software"]);
     expect(ANSWER_KEYS.T1.sizeBands.mustNot).toEqual(["1001-5000", "5001-10000", "10001+"]); // "1001-5000 and larger"
@@ -90,10 +106,37 @@ describe("scoring a proposal against a key", () => {
     ["a forbidden size", { sizeBands: field(["501-1000", "11-50"]) }, "sizes"],
     ["a missing core country", { hqCountries: field(["germany", "france", "italy"]) }, "countries"],
     ["an extra country that is not acceptable", { hqCountries: field(["germany", "france", "italy", "spain", "poland"]) }, "countries"],
-    ["no core role", { buyers: field([{ role: "manufacturing", levels: [] }]) }, "roles"],
+    ["no core role", { buyers: field([{ role: "manufacturing", levels: ["director"] }]) }, "roles"],
+    ["a forbidden role beside a core one", { buyers: field([{ role: "operations", levels: ["director"] }, { role: "sales", levels: ["director"] }]) }, "roles"],
     ["a level that is not acceptable", { buyers: field([{ role: "operations", levels: ["director", "entry"] }]) }, "levels"],
+    ["a buyer with no levels", { buyers: field([{ role: "operations", levels: [] }]) }, "levels"],
+    ["one buyer of two with no levels", { buyers: field([{ role: "operations", levels: ["director"] }, { role: "manufacturing", levels: [] }]) }, "levels"],
   ])("fails on %s", (_, change, rule) => {
     expect(failed(change)).toEqual([rule]);
+  });
+
+  describe("a buyer without a role", () => {
+    const t1 = (buyers: Proposal["buyers"]["values"]) => scoreProposal({ ...EXAMPLES[0].proposal, buyers: field(buyers) }, [], ANSWER_KEYS.T1).rules;
+
+    it("T1: counts as the core role when its level is owner", () => {
+      expect(t1([{ role: null, levels: ["owner"] }])).toMatchObject({ roles: true, levels: true });
+    });
+
+    it("T1: does not count with cxo alone", () => {
+      expect(t1([{ role: null, levels: ["cxo"] }]).roles).toBe(false);
+    });
+
+    it("T1: does not excuse a forbidden role", () => {
+      expect(t1([{ role: null, levels: ["owner"] }, { role: "engineering", levels: ["owner"] }]).roles).toBe(false);
+    });
+
+    it("is not enough for another business", () => {
+      expect(failed({ buyers: field([{ role: null, levels: ["cxo"] }]) })).toEqual(["roles"]);
+    });
+
+    it("beside a core role changes nothing", () => {
+      expect(failed({ buyers: field([{ role: "operations", levels: ["director"] }, { role: null, levels: ["cxo"] }]) })).toEqual([]);
+    });
   });
 
   it("allows an acceptable extra country", () => {

@@ -57,7 +57,7 @@ Role, level and industry values are shown as our lists write them (an underscore
 | DRAFT | screen readers only | A profile is ready to check. |
 | DRAFT | where a profile came from | Suggested by AI from your text. Check every field before you confirm. |
 | DRAFT | where a profile came from | A fixed example profile, written by hand. No AI was used. |
-| DRAFT | before the AI's remarks | Notes from the AI |
+| DRAFT | before the notes (the AI's remarks, and what Pipefinch left out) | Notes |
 | DRAFT | before a quote | From the text |
 | DRAFT | field without a quote | not enough information |
 | DRAFT | field name | Never sell to these industries |
@@ -77,18 +77,31 @@ Role, level and industry values are shown as our lists write them (an underscore
 | DRAFT | demo caveat | The demo leads were not made for your profile, so many may fit poorly. |
 | DRAFT | heading | Left out by your profile |
 | DRAFT | reason, with any industry | "any industry accepted" |
+| DRAFT | a buyer without a role: its name in the profile | any role (owners and top managers) |
+| DRAFT | a buyer without a role that has neither owner nor cxo | a buyer without a role needs the level owner or cxo |
+| DRAFT | reason, with a buyer without a role | "any role accepted at this level" |
 
 ## Profile suggestion: answers (lib/icp/messages.ts)
 
 | Status | Kind | Sentence |
 | - | - | - |
 | DRAFT | ai_off | AI is switched off. Try one of the examples. |
+| DRAFT | access | Suggesting a profile from your own text needs the access code. Try one of the examples. |
+| DRAFT | daily_cap | Today's AI calls with the shared key are used up. Try one of the examples, or try again tomorrow. |
 | DRAFT | bad_request | Describe your business in 20 to 2,000 characters. |
 | DRAFT | not_set_up | The AI service is not set up on this server. |
 | DRAFT | rate_limited | The AI service is busy. Wait a minute, then try again. |
 | DRAFT | bad_response | The AI sent an answer we could not use. Try again. |
 | DRAFT | unreachable | The AI service could not be reached. Try again later. |
 | DRAFT | unknown | The profile suggestion failed. Try again later. |
+
+What Pipefinch adds under the notes when a proposed value is not on its lists, for example: `Left out, not on Pipefinch's lists: industry "robots", country "Atlantis".`
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | start of the added line | Left out, not on Pipefinch's lists |
+| DRAFT | before each value | "industry", "country", "industry to leave out" |
+| DRAFT | a dropped buyer | "buyer without a role (levels:" followed by its levels, or "none" |
 
 ## The five examples (lib/demo/examples.ts)
 
@@ -192,6 +205,6 @@ Seen by whoever starts the server, in its log. The value of the code is never sh
 
 | Status | Text | Where it lives |
 | - | - | - |
-| DRAFT | Customer-profile instructions, sent whole (its title line included). SHA-256, first 10 hex: `366cb4a07c` (pinned in tests/aiModel.test.ts) | docs/wording/ICP-INSTRUCTIONS.md |
+| DRAFT | Customer-profile instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `77e56c9128` for what is sent, `4e244c5348` for the file (both pinned in tests/aiModel.test.ts) | docs/wording/ICP-INSTRUCTIONS.md |
 | DRAFT | The description is sent after it, between a line `<description>` and a line `</description>`, with nothing else added | lib/icp/propose.ts |
 | DRAFT | The answer format: our field names and allowed values, no sentences | lib/icp/proposal.ts |

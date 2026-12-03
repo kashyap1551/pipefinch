@@ -2,9 +2,9 @@ import { APICallError, RetryError } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { describe, expect, it, vi } from "vitest";
 import { MissingSettingError } from "@/lib/ai/model";
-import { PROFILE_MESSAGES } from "@/lib/icp/messages";
+import { PROFILE_MESSAGES, PROFILE_NOTES } from "@/lib/icp/messages";
 import { checkProposal, NOT_ENOUGH } from "@/lib/icp/proposal";
-import { proposeIcp, toProfileError, type ProposeDeps } from "@/lib/icp/propose";
+import { proposeIcp, serverProposeDeps, toProfileError, type ProposeDeps } from "@/lib/icp/propose";
 import { fixture } from "./helpers";
 
 type Saved = { content: { type: "text"; text: string }[] };
@@ -18,6 +18,8 @@ function deps(model: MockLanguageModelV4 | (() => never), aiEnabled = true): Pro
     switches: { dataEnabled: false, aiEnabled, ownKeysEnabled: false },
     model: typeof model === "function" ? model : () => model,
     instructions: () => "invented instructions",
+    ownerAccess: true,
+    takeCall: async () => true,
   };
 }
 
@@ -55,6 +57,50 @@ describe("proposeIcp with AI switched off", () => {
     vi.stubEnv("GROQ_API_KEY", "invented-not-a-key");
     const result = await proposeIcp(T2); // the network guard fails this test if anything is sent
     expect(result.ok ? "ok" : result.error.kind).toBe("ai_off");
+  });
+});
+
+describe("proposeIcp: our key", () => {
+  it("is not used without the owner's access, whatever else is right", async () => {
+    const model = answering("T2");
+    const takeCall = vi.fn(async () => true);
+    const result = await proposeIcp(T2, { ...deps(model), ownerAccess: false, takeCall });
+    expect(result).toEqual({ ok: false, error: { kind: "access", message: PROFILE_MESSAGES.access } });
+    expect(takeCall).not.toHaveBeenCalled();
+    expect(model.doGenerateCalls).toHaveLength(0);
+  });
+
+  it("is not used once today's calls are gone", async () => {
+    const model = answering("T2");
+    const result = await proposeIcp(T2, { ...deps(model), takeCall: async () => false });
+    expect(result).toEqual({ ok: false, error: { kind: "daily_cap", message: PROFILE_MESSAGES.daily_cap } });
+    expect(model.doGenerateCalls).toHaveLength(0);
+  });
+
+  it("takes one call before it asks", async () => {
+    const events: string[] = [];
+    const model = new MockLanguageModelV4({
+      doGenerate: async () => {
+        events.push("asked");
+        return saved("T2") as never;
+      },
+    });
+    await proposeIcp(T2, { ...deps(model), takeCall: async () => events.push("taken") > 0 });
+    expect(events).toEqual(["taken", "asked"]);
+  });
+
+  it("spends nothing on a bad description or a server that is not set up", async () => {
+    const takeCall = vi.fn(async () => true);
+    await proposeIcp("too short", { ...deps(answering("T2")), takeCall });
+    const unset = deps((() => {
+      throw new MissingSettingError("GROQ_API_KEY");
+    }) as never);
+    expect(await proposeIcp(T2, { ...unset, takeCall })).toMatchObject({ error: { kind: "not_set_up" } });
+    expect(takeCall).not.toHaveBeenCalled();
+  });
+
+  it("is closed unless the caller opens it", () => {
+    expect(serverProposeDeps({ AI_ENABLED: "true" }).ownerAccess).toBe(false);
   });
 });
 
@@ -165,6 +211,38 @@ describe("the checks after the model", () => {
     expect(proposal.hqCountries.values).toEqual(["germany"]);
     expect(proposal.buyers.values).toEqual([{ role: "operations", levels: ["director"] }]);
     expect(proposal.exclusions).toEqual(nothing);
+  });
+
+  it("maps industries and countries as written onto our lists, and names what it could not map", () => {
+    const { proposal, unsupported } = checkProposal(
+      raw({
+        industries: { values: [" IT Services ", "robots"], evidence: "manufacturers" },
+        hqCountries: { values: ["Deutschland", "germany", "UK", "Atlantis"], evidence: "Germany" },
+        exclusions: { values: ["Staffing", "aliens"], evidence: "energy bills" },
+        notes: "An invented remark.",
+      }),
+      T2,
+    );
+    expect(proposal.industries.values).toEqual(["information technology and services"]);
+    expect(proposal.hqCountries.values).toEqual(["germany", "united kingdom"]);
+    expect(proposal.exclusions.values).toEqual(["staffing and recruiting"]);
+    expect(proposal.notes).toBe(`An invented remark.\n${PROFILE_NOTES.leftOut}: industry "robots", country "Atlantis", industry to leave out "aliens".`);
+    expect(unsupported).toEqual([]);
+  });
+
+  it("adds no note when everything was understood", () => {
+    expect(checkProposal(raw({ hqCountries: { values: ["UK", "not enough information", " "], evidence: "Germany" } }), T2).proposal.notes).toBe("");
+  });
+
+  it("applies the limit of three after mapping, so a dropped value takes no place", () => {
+    const { proposal } = checkProposal(raw({ industries: { values: ["robots", "machinery", "automotive", "warehousing", "banking"], evidence: "manufacturers" } }), T2);
+    expect(proposal.industries.values).toEqual(["machinery", "automotive", "warehousing"]);
+  });
+
+  it("keeps a long or endless list of dropped values short", () => {
+    const { proposal } = checkProposal(raw({ hqCountries: { values: Array.from({ length: 500 }, (_, i) => `nowhere ${i} ${"x".repeat(500)}`), evidence: "Germany" } }), T2);
+    expect(proposal.notes.length).toBeLessThan(1500);
+    expect(proposal.notes).toContain("nowhere 0");
   });
 
   it("removes duplicates and joins a role named twice", () => {

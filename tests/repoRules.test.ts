@@ -5,7 +5,7 @@ import { UI } from "@/app/wording";
 import { EXPORT_HEADERS } from "@/lib/csv/export";
 import { IMPORT_MESSAGES } from "@/lib/csv/messages";
 import { EXAMPLES } from "@/lib/demo/examples";
-import { PROFILE_MESSAGES } from "@/lib/icp/messages";
+import { PROFILE_MESSAGES, PROFILE_NOTES } from "@/lib/icp/messages";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import { APP_MESSAGES } from "@/lib/search/messages";
 
@@ -54,7 +54,7 @@ describe("draft wording", () => {
   });
 
   it("lists every answer of the profile suggestion, and the names in the example menu", () => {
-    for (const sentence of [...Object.values(PROFILE_MESSAGES), ...EXAMPLES.map((e) => e.name)]) expect(list, sentence).toContain(sentence);
+    for (const sentence of [...Object.values(PROFILE_MESSAGES), ...Object.values(PROFILE_NOTES), ...EXAMPLES.map((e) => e.name)]) expect(list, sentence).toContain(sentence);
   });
 
   it("lists every column name of the exported files", () => {

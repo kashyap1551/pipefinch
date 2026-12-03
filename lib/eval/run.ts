@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import type { LanguageModel } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
+import { OWNER_RUN } from "../ai/allowance";
 import { modelName } from "../ai/model";
 import { EXAMPLES, type Example } from "../demo/examples";
 import { readInstructions } from "../icp/instructions";
@@ -13,7 +14,7 @@ import { RULES, scoreProposal } from "./score";
 // ICP_EVAL_GO=yes (the owner sets it, for that run only) and AI_ENABLED=true.
 
 const TARGET = 4;
-/** Between two real calls. One request is large (every allowed value travels in it) and the plan limits tokens per minute (docs/DECISIONS.md, "Groq"). */
+/** Between two real calls: the plan limits tokens per minute (docs/DECISIONS.md, "Groq"). */
 const PAUSE_MS = 60_000;
 
 const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
@@ -64,6 +65,7 @@ export async function runEval(argv: readonly string[], env: Record<string, strin
   if (argv.includes("--dry")) {
     log("Saved answers only (invented, fixtures/groq). No call was made. They say nothing about how good the model is.");
     const dry = (example: Example): ProposeDeps => ({
+      ...OWNER_RUN,
       switches: { dataEnabled: false, aiEnabled: true, ownKeysEnabled: false },
       model: () => savedModel(example),
       instructions: readInstructions,
@@ -76,7 +78,7 @@ export async function runEval(argv: readonly string[], env: Record<string, strin
     log("No call was made. A real run needs ICP_EVAL_GO=yes, set by the owner for that run. For saved answers, add --dry.");
     return 1;
   }
-  const real = serverProposeDeps(env);
+  const real = serverProposeDeps(env, OWNER_RUN);
   if (!real.switches.aiEnabled) {
     log("No call was made. AI is switched off: a real run also needs AI_ENABLED=true.");
     return 1;

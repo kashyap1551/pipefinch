@@ -83,6 +83,15 @@ Made by the builder without the owner; each is open to change.
 - 2026-12-03 — Builder: `npm run eval:icp` without `--dry` needs `ICP_EVAL_GO=yes` in the shell (read before any settings file) and `AI_ENABLED=true`; with both it loads the owner's local settings file and waits a minute between two calls. No real run has been made.
 - 2026-12-03 — Not decided: the AI route has no access code and no daily limit of its own. `AI_ENABLED` must stay off on the public deployment until that is settled.
 
+## Fixes after PF-3 (PF-4 A)
+
+- 2026-12-03 — Reviewer: only the body of the instruction text is sent, never its title line. "using only the allowed values given below" became "using only the values the answer format allows", and rule 3's "listed" likewise. Still DRAFT. Replaces "an unchanged copy" of docs/drafts/ICP-INSTRUCTIONS.md.
+- 2026-12-03 — Reviewer: in the AI's answer format only size bands, roles and levels are fixed lists. Industries, countries and exclusions are plain text there and are mapped in code (exact match after lowercasing and trimming, plus a small alias table, lib/leads/vocabMap.ts). What does not map is dropped and named in the notes. A request is now about 3,700 characters (was about 13,000). This settles the "Unclear in the docs" line about 586 allowed values. Builder: one consequence is that the model no longer sees the names on our industry list.
+- 2026-12-03 — Reviewer, fixed before the first measured run: the role rule fails if any "must not" role is proposed; a buyer may have no role only when its levels include owner or cxo (ICP type, ranking, T1 key); a buyer with no levels fails the level rule (docs/quality/TEST-BUSINESSES.md).
+- 2026-12-03 — Builder: a buyer without a role takes anyone at one of its levels, whatever the department (docs/RANKING.md, DRAFT). The search asks the lead database for that level without a role. For T1 it counts as the core role only with level owner, as the table says.
+- 2026-12-03 — Reviewer: "any industry" stays "met" with the reason "any industry accepted". Kept.
+- 2026-12-03 — Reviewer: `POST /api/profile` needs the owner's access code, like search, and counts against a daily cap for our Groq key (`AI_DAILY_CALL_CAP`, default 20, the same in-memory store). Replaces the PF-3 "Not decided" line. Builder: without a code the route answers "needs the access code" and the page offers the examples; a wrong code is refused even with AI off. A call that was sent stays counted, whatever came back; one counted call may be up to three requests, because the AI library retries.
+
 ## Groq and AI SDK: facts and sources
 
 Read on 2026-12-03. No Groq call was made. The long structured-outputs page was only partly returned word for word by the reading tool.
@@ -159,7 +168,8 @@ Not settled by the pages: which header spellings Pipedrive maps by itself (inclu
 
 ## Unclear in the docs (to settle on the first approved live call)
 
-- Groq does not say how many allowed values or how large an answer format strict mode accepts. Ours carries 586 allowed values; one request is about 13,000 characters.
+- Groq does not say how many allowed values or how large an answer format strict mode accepts. Since PF-4 ours carries only the short lists; one request is about 3,700 characters.
+- Groq's pages as read do not say whether strict mode accepts `anyOf` with a `null` branch, which our answer format uses for "no role" and for the "any industry" note.
 
 - PDL says Search returns 200 for any valid request, even with no records (reference page), and also that 404 means no records (errors page). Pipefinch handles both.
 - PDL does not say in one place which field bundle the free plan gets; the fields page only says contact fields appear as true/false.

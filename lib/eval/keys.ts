@@ -14,6 +14,8 @@ export type AnswerKey = {
   levels: Column<JobLevel>;
   /** When set (T4, "any industry"), the industry rule is: all of these appear as exclusions. */
   mustExclude?: Industry[];
+  /** When set (T1, owners), a buyer without a role counts as a core role if its levels include one of these. */
+  noRoleCountsAt?: JobLevel[];
 };
 
 const NO_BEGINNERS: JobLevel[] = ["entry", "training", "unpaid"];
@@ -25,6 +27,7 @@ export const ANSWER_KEYS: Record<string, AnswerKey> = {
     hqCountries: column<Country>(["germany", "austria"], ["switzerland"]),
     roles: column<JobRole>(["operations"], [], ["engineering"]),
     levels: column<JobLevel>(["owner"], ["cxo", "manager"], NO_BEGINNERS),
+    noRoleCountsAt: ["owner"],
   },
   T2: {
     industries: column<Industry>(["logistics and supply chain", "warehousing"], ["machinery", "mechanical or industrial engineering", "package/freight delivery"], ["restaurants", "computer software"]),

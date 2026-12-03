@@ -15,6 +15,7 @@ export const CLEARED_VARIABLES = [
   "PIPEFINCH_ACCESS_CODE",
   "PDL_DAILY_RECORD_CAP",
   "HUNTER_DAILY_LOOKUP_CAP",
+  "AI_DAILY_CALL_CAP",
 ] as const;
 
 function clear() {

@@ -21,7 +21,10 @@ type Shown = { source: "ai" | "example"; proposal: Proposal; form: Form };
 type Found = Ranking & { mode: LeadList["mode"] };
 type Problem = { kind: string; message: string };
 
-const FIELD_NAME: Record<RequiredField, string> = { industries: UI.profileIndustries, sizeBands: UI.profileSizes, hqCountries: UI.profileCountries, buyers: UI.profileBuyers };
+const FIELD_NAME: Record<RequiredField, string> = { industries: UI.profileIndustries, sizeBands: UI.profileSizes, hqCountries: UI.profileCountries, buyers: UI.profileBuyers, openBuyerLevels: UI.openBuyerNeeds };
+
+/** Answers after which only the examples are left to try. */
+const OFFERS_EXAMPLES = ["ai_off", "access", "daily_cap"];
 
 async function post<T>(url: string, body: unknown): Promise<({ ok: true } & T) | { ok: false; error: Problem }> {
   try {
@@ -153,7 +156,7 @@ export function ProfileBuilder() {
           <p role="alert" className="font-medium">
             {problem.message}
           </p>
-          {problem.kind === "ai_off" && (
+          {OFFERS_EXAMPLES.includes(problem.kind) && (
             <ul aria-label={UI.examplesOffered} className="mt-2 flex flex-wrap gap-2">
               {EXAMPLES.map((example) => (
                 <li key={example.id}>
@@ -178,7 +181,7 @@ export function ProfileBuilder() {
           </h2>
           <p className="mt-1 text-sm">{shown.source === "ai" ? UI.sourceAi : UI.sourceExample}</p>
           {shown.proposal.notes && (
-            <p className="mt-1 text-sm break-words">
+            <p className="mt-1 text-sm break-words whitespace-pre-line">
               <span className="font-medium">{UI.aiNotes}: </span>
               {shown.proposal.notes}
             </p>
