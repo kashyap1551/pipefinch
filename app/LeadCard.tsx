@@ -1,3 +1,4 @@
+import { emailLookupFor } from "@/lib/email/lookup";
 import type { LeadFieldPath, LeadFieldValue } from "@/lib/leads/types";
 import { shownValue } from "@/lib/ranking/display";
 import type { Criterion, Fit, Outcome, RankedLead } from "@/lib/ranking/rank";
@@ -31,6 +32,7 @@ export function Field({ path, value }: { path: LeadFieldPath; value: LeadFieldVa
 }
 
 export function LeadCard({ ranked: { lead, fit, reasons } }: { ranked: RankedLead }) {
+  const lookup = emailLookupFor(lead);
   return (
     <li className="bg-white px-4 py-3">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -52,6 +54,7 @@ export function LeadCard({ ranked: { lead, fit, reasons } }: { ranked: RankedLea
           </li>
         ))}
       </ul>
+      {!lookup.offered && <p className="mt-2 text-sm">{lookup.message}</p>}
     </li>
   );
 }

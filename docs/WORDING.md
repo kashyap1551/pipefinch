@@ -85,6 +85,8 @@ Sent by the API; no page shows them yet.
 | DRAFT | email_not_set_up | The shared email service key is not set up. |
 | DRAFT | email_data_off | Email lookup is switched off in this demo. |
 | DRAFT | email_needs_access | Email lookup needs the access code. |
+| DRAFT | lookup_needs_two_names | No email lookup for this lead: it needs a first and a last name. A full name is split only when it is exactly two words. |
+| DRAFT | lookup_needs_domain | No email lookup for this lead: the company's web address is missing. |
 
 ## CSV import (lib/csv/messages.ts)
 

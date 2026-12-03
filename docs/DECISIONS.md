@@ -67,6 +67,8 @@ Made by the builder without the owner; each is open to change.
 - 2026-12-03 — Builder: with data on and own keys off, a request that sends an own key is refused (kind `own_keys_off`, 403), not ignored, so the shared key is never spent in its place. With data off nothing changes. Three DRAFT messages no longer suggest using an own key.
 - 2026-12-03 — Reviewer: the access code needs at least 24 characters. The server refuses to start with a shorter one (instrumentation.ts), naming the variable and never the value; builder: a short code also opens nothing if it gets through. Use a long random code. Unset stays allowed: then the shared keys are never used.
 
+- 2026-12-03 — Reviewer: an imported lead with only a full name is split into first and last name only when it is exactly two words; otherwise no lookup is offered and the page says why (lib/email/lookup.ts). Builder: a "word" is letters with hyphens or apostrophes; a form of address (Dr, Prof, Mr, Mrs, Ms, Herr, Frau) does not count; half a name is not completed; only imported (csv) records are split; the record itself is not changed. A lead without a company web address gets its own sentence. No lookup button exists yet, so today the sentence appears on a lead card only.
+
 ## People Data Labs: facts and sources
 
 | Taken | Source |
