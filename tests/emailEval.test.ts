@@ -46,6 +46,58 @@ describe("the email eval command", () => {
     expect(out.text()).toContain("AI_ENABLED");
   });
 
+  describe("--only", () => {
+    it("asks for the case of one saved answer, once, without waiting", async () => {
+      const events: string[] = [];
+      const model = () =>
+        new MockLanguageModelV4({
+          doGenerate: async () => {
+            events.push("call");
+            return fixture("groq/email-good-de.json") as never;
+          },
+        });
+      const pause = vi.fn();
+      await expect(runEmailEval(["--only", "email-good-de"], { EMAIL_EVAL_GO: "yes", AI_ENABLED: "true" }, { log: (line) => void events.push(line), model, pause })).resolves.toBe(0);
+      expect(events.filter((e) => e === "call")).toHaveLength(1);
+      expect(pause).not.toHaveBeenCalled();
+      expect(events.join("\n")).toMatch(/\| bakery-de \| de \| accepted \|/);
+      expect(events.join("\n")).toContain("1 of 1 accepted by our checks");
+      expect(events[0]).toContain("1 draft)");
+    });
+
+    it("sends exactly one request, even when the service says to try again, and says why it failed", async () => {
+      const out = collect();
+      const fetch = vi.fn(async () => Response.json({ error: { message: "Invented: busy.", type: "api_error" } }, { status: 503 }));
+      vi.stubGlobal("fetch", fetch);
+      await runEmailEval(["--only", "email-good-en"], { EMAIL_EVAL_GO: "yes", AI_ENABLED: "true", GROQ_API_KEY: "invented-not-a-key" }, { log: out.log });
+      expect(fetch).toHaveBeenCalledTimes(1);
+      expect(out.text()).toContain("warehouse-en: AI call failed: error AI_APICallError | HTTP 503 | type api_error");
+    });
+
+    it("scores that saved answer alone with --dry", async () => {
+      const out = collect();
+      await expect(runEmailEval(["--dry", "--only", "email-made-up-fact"], {}, { log: out.log })).resolves.toBe(0);
+      expect(out.text()).toContain("1 of 1 as expected");
+      expect(out.text()).not.toContain("| email-good-en |");
+    });
+
+    it("has its own request hash: that one request", async () => {
+      const one = collect();
+      const all = collect();
+      await runEmailEval(["--dry", "--only", "email-good-en"], {}, { log: one.log });
+      await runEmailEval(["--dry"], {}, { log: all.log });
+      expect(one.lines[0].split(" (")[0]).not.toBe(all.lines[0].split(" (")[0]);
+    });
+
+    it.each([["--only"], ["--only", "warehouse-en"]])("refuses %s %s without a call", async (...argv) => {
+      const out = collect();
+      const model = vi.fn();
+      await expect(runEmailEval(argv, { EMAIL_EVAL_GO: "yes", AI_ENABLED: "true" }, { log: out.log, model })).resolves.toBe(1);
+      expect(model).not.toHaveBeenCalled();
+      expect(out.text()).toContain("--only needs one of: email-good-en, email-good-de, email-made-up-fact, email-banned-phrase");
+    });
+  });
+
   it("with the go asks once per case, waiting between two calls, and says what was rejected", async () => {
     const events: string[] = [];
     const model = () =>

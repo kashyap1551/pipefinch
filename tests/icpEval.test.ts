@@ -228,6 +228,61 @@ describe("the eval command", () => {
     expect(out.text()).toContain("bad_response");
   });
 
+  describe("--only", () => {
+    const answering = (events: string[], file: string) => () =>
+      new MockLanguageModelV4({
+        doGenerate: async () => {
+          events.push("call");
+          return fixture(`groq/${file}.json`) as never;
+        },
+      });
+
+    it("asks about one business, once, without waiting", async () => {
+      const events: string[] = [];
+      const pause = vi.fn();
+      await expect(runEval(["--only", "T2"], { ICP_EVAL_GO: "yes", AI_ENABLED: "true" }, { log: (line) => void events.push(line), model: answering(events, "T2"), pause })).resolves.toBe(0);
+      expect(events.filter((e) => e === "call")).toHaveLength(1);
+      expect(pause).not.toHaveBeenCalled();
+      expect(events.join("\n")).toMatch(/^\| T2 .*\| yes \|$/m);
+      expect(events.join("\n")).not.toContain("| T1 |");
+      expect(events.join("\n")).toContain("1 of 1 match");
+      expect(events.join("\n")).toContain("1 description)");
+    });
+
+    it("sends exactly one request, even when the service says to try again", async () => {
+      const out = collect();
+      const fetch = vi.fn(async () => Response.json({ error: { message: "Invented: busy.", type: "api_error" } }, { status: 503 }));
+      vi.stubGlobal("fetch", fetch);
+      await runEval(["--only", "T1"], { ICP_EVAL_GO: "yes", AI_ENABLED: "true", GROQ_API_KEY: "invented-not-a-key" }, { log: out.log });
+      expect(fetch).toHaveBeenCalledTimes(1);
+      expect(out.text()).toContain("T1: no answer (unreachable)");
+      expect(out.text()).toContain("T1: AI call failed: error AI_APICallError | HTTP 503 | type api_error | code none | finish reason none | message: Invented: busy.");
+    });
+
+    it("has its own request hash: that one request", async () => {
+      const out = collect();
+      await runEval(["--dry", "--only", "T1"], {}, { log: out.log });
+      expect(out.lines[0]).toContain(icpRequestHash([EXAMPLES[0].description], "openai/gpt-oss-20b"));
+      expect(out.text()).toContain("1 of 1 match");
+    });
+
+    it.each([["--only"], ["--only", "T9"], ["--only", "t1"]])("refuses %s %s without a call", async (...argv) => {
+      const out = collect();
+      const model = vi.fn();
+      await expect(runEval(argv, { ICP_EVAL_GO: "yes", AI_ENABLED: "true" }, { log: out.log, model })).resolves.toBe(1);
+      expect(model).not.toHaveBeenCalled();
+      expect(out.text()).toContain("--only needs one of: T1, T2, T3, T4, T5");
+    });
+  });
+
+  it("says why a call failed, under the table", async () => {
+    const out = collect();
+    const model = () => new MockLanguageModelV4({ doGenerate: async () => ({ ...(fixture("groq/T1.json") as object), content: [], finishReason: { unified: "length", raw: "length" } }) as never });
+    await runEval(["--only", "T1"], { ICP_EVAL_GO: "yes", AI_ENABLED: "true" }, { log: out.log, model });
+    expect(out.text()).toContain("T1: AI call failed: error AI_NoOutputGeneratedError");
+    expect(out.text()).toContain("finish reason length");
+  });
+
   it("changes the request hash when a description or the model changes", () => {
     const descriptions = EXAMPLES.map((e) => e.description);
     const hash = icpRequestHash(descriptions, "openai/gpt-oss-20b");

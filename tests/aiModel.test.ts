@@ -12,10 +12,11 @@ import { fixture } from "./helpers";
 const KEY = "invented-not-a-key";
 
 describe("model settings", () => {
-  it("lives in one object: temperature 0, a fixed seed, medium reasoning, strict structured output", () => {
+  it("lives in one object: temperature 0, a fixed seed, room for the answer, medium reasoning, strict structured output", () => {
     expect(GENERATION_SETTINGS).toEqual({
       temperature: 0,
       seed: 20261203,
+      maxOutputTokens: 4096,
       providerOptions: { groq: { reasoningEffort: "medium", structuredOutputs: true, strictJsonSchema: true } },
     });
   });
@@ -92,7 +93,7 @@ describe("the request to the model", () => {
     expect(result.ok).toBe(true);
     expect(calls).toBe(1);
     expect(url).toBe("https://api.groq.com/openai/v1/chat/completions");
-    expect(body).toMatchObject({ model: "openai/gpt-oss-20b", temperature: 0, seed: 20261203, reasoning_effort: "medium" });
+    expect(body).toMatchObject({ model: "openai/gpt-oss-20b", temperature: 0, seed: 20261203, max_tokens: 4096, reasoning_effort: "medium" });
     expect(body.messages).toEqual([
       { role: "system", content: readInstructions() },
       { role: "user", content: buildPrompt(T2) },

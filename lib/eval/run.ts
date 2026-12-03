@@ -2,16 +2,19 @@ import { readFileSync } from "node:fs";
 import type { LanguageModel } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { OWNER_RUN } from "../ai/allowance";
+import { aiReport } from "../ai/failure";
 import { modelName } from "../ai/model";
 import { EXAMPLES, type Example } from "../demo/examples";
 import { readInstructions } from "../icp/instructions";
 import { proposeIcp, serverProposeDeps, type ProposeDeps } from "../icp/propose";
 import { icpRequestHash } from "../icp/requestHash";
 import { ANSWER_KEYS } from "./keys";
+import { onlyOf } from "./only";
 import { RULES, scoreProposal } from "./score";
 
 // `npm run eval:icp`. With --dry: the saved, invented answers of fixtures/groq, no call at all. Without: a REAL run, which needs
-// ICP_EVAL_GO=yes (the owner sets it, for that run only) and AI_ENABLED=true.
+// ICP_EVAL_GO=yes (the owner sets it, for that run only) and AI_ENABLED=true. `--only T1` takes one business alone: with a real
+// run, exactly one request.
 
 const TARGET = 4;
 /** Between two real calls: the plan limits tokens per minute (docs/DECISIONS.md, "Groq"). */
@@ -34,19 +37,22 @@ function savedModel(example: Example): LanguageModel {
 
 const yes = (ok: boolean) => (ok ? "yes" : "no");
 
-type TableOptions = { log: EvalOptions["log"]; showProfiles: boolean; between?: () => Promise<unknown> };
+/** `key`: the AI key in use, to blank it out of a line about a failed call. */
+type TableOptions = { log: EvalOptions["log"]; examples: readonly Example[]; showProfiles: boolean; key?: string; between?: () => Promise<unknown> };
 
-async function table(deps: (example: Example) => ProposeDeps, { log, showProfiles, between }: TableOptions) {
+async function table(deps: (example: Example) => ProposeDeps, { log, examples, showProfiles, key, between }: TableOptions) {
   log(`| Business | ${RULES.join(" | ")} | match |`);
   log(`| - |${" - |".repeat(RULES.length)} - |`);
   let matches = 0;
   const details: string[] = [];
-  for (const [index, example] of EXAMPLES.entries()) {
+  for (const [index, example] of examples.entries()) {
     if (index > 0) await between?.();
-    const result = await proposeIcp(example.description, deps(example));
+    const failures: string[] = [];
+    const report = aiReport((line) => failures.push(`${example.id}: ${line}`), key);
+    const result = await proposeIcp(example.description, { ...deps(example), report });
     if (!result.ok) {
       log(`| ${example.id} |${" - |".repeat(RULES.length)} no |`);
-      details.push(`${example.id}: no answer (${result.error.kind})`);
+      details.push(`${example.id}: no answer (${result.error.kind})`, ...failures);
       continue;
     }
     const score = scoreProposal(result.proposal, result.unsupported, ANSWER_KEYS[example.id]);
@@ -54,13 +60,20 @@ async function table(deps: (example: Example) => ProposeDeps, { log, showProfile
     log(`| ${example.id} | ${RULES.map((rule) => yes(score.rules[rule])).join(" | ")} | ${yes(score.matches)} |`);
     if (showProfiles) details.push(`${example.id}: ${JSON.stringify(result.proposal)}`);
   }
-  log(`${matches} of ${EXAMPLES.length} match (target: ${TARGET} of ${EXAMPLES.length})`);
+  const target = examples.length === EXAMPLES.length ? ` (target: ${TARGET} of ${EXAMPLES.length})` : "";
+  log(`${matches} of ${examples.length} match${target}`);
   details.forEach(log);
 }
 
 export async function runEval(argv: readonly string[], env: Record<string, string | undefined>, { log, model, pause = wait }: EvalOptions): Promise<number> {
-  const descriptions = EXAMPLES.map((e) => e.description);
-  log(`Request hash: ${icpRequestHash(descriptions, modelName(env))} (model ${modelName(env)}, ${descriptions.length} descriptions)`);
+  const only = onlyOf(argv, EXAMPLES, (example) => example.id);
+  if (!only.ok) {
+    log(`No call was made. ${only.message}`);
+    return 1;
+  }
+  const examples = only.one ? [only.one] : EXAMPLES;
+  const descriptions = examples.map((e) => e.description);
+  log(`Request hash: ${icpRequestHash(descriptions, modelName(env))} (model ${modelName(env)}, ${descriptions.length} ${descriptions.length === 1 ? "description" : "descriptions"})`);
 
   if (argv.includes("--dry")) {
     log("Saved answers only (invented, fixtures/groq). No call was made. They say nothing about how good the model is.");
@@ -70,7 +83,7 @@ export async function runEval(argv: readonly string[], env: Record<string, strin
       model: () => savedModel(example),
       instructions: readInstructions,
     });
-    await table(dry, { log, showProfiles: false });
+    await table(dry, { log, examples, showProfiles: false });
     return 0;
   }
 
@@ -83,7 +96,8 @@ export async function runEval(argv: readonly string[], env: Record<string, strin
     log("No call was made. AI is switched off: a real run also needs AI_ENABLED=true.");
     return 1;
   }
-  log("A real run takes a little over four minutes: it waits a minute between two calls.");
-  await table(() => (model ? { ...real, model } : real), { log, showProfiles: true, between: () => pause(PAUSE_MS) });
+  log(only.one ? "One business: one request, not sent again if it fails." : "A real run takes a little over four minutes: it waits a minute between two calls.");
+  const asked = { ...real, ...(model ? { model } : {}), ...(only.one ? { maxRetries: 0 } : {}) };
+  await table(() => asked, { log, examples, showProfiles: true, key: env.GROQ_API_KEY, between: () => pause(PAUSE_MS) });
   return 0;
 }

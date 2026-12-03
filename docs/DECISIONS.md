@@ -118,6 +118,16 @@ Made by the builder without the owner; each is open to change.
 - 2026-12-03 — Builder: with an access code typed, a search asks for 1, 5, 10 or 20 leads, 5 to start with, because each lead of a live search costs a credit. Without a code it asks for 20 (demo).
 - 2026-12-03 — Builder: the browser test server has an invented access code, with data and AI off, to try a right and a wrong code.
 
+## First real AI run failed (PF-5a)
+
+- 2026-12-03 — Owner: first real profile run (request hash 3f8ecc3401, openai/gpt-oss-20b) gave `bad_response` for all five businesses; no detail was printed. Builder, no call made: neither answer format breaks a strict-mode rule Groq documents. **Likeliest cause, not proven:** we sent no length limit, and Groq's reasoning page gives 1024 as the default, with reasoning part of the output; at medium effort the answer would not fit.
+- 2026-12-03 — Builder: every AI request now sets a length limit of 4096 (lib/ai/settings.ts), the figure in the reasoning page's curl example. The AI library sends it as `max_tokens`, which Groq's API reference calls deprecated in favor of `max_completion_tokens`. Reasoning effort stays medium.
+- 2026-12-03 — Builder: `$schema` is no longer sent in either answer format: it is not among the keywords Groq lists (lib/ai/answerFormat.ts). Both formats stay strict; no field needed the non-strict fallback. `anyOf` with `null` stays, as the page lists `anyOf`.
+- 2026-12-03 — Builder: tests/answerFormat.test.ts allows only `type`, `properties`, `required`, `additionalProperties`, `items`, `enum`, `anyOf`. It is deliberately narrower than Groq may be (`$ref`, `$defs` and `description` are not used, so not allowed): add one only with its source.
+- 2026-12-03 — Reviewer: a failed AI call prints the SDK error class, HTTP status, Groq's error type, code and message (300 characters) and the finish reason, in the evals and the server log (lib/ai/failure.ts). Builder: never the key, the answer or `failed_generation`; a stretch of 24 characters or more that repeats what was sent is blanked, and in a draft the person's and company's names. A shorter echo of the description could remain. Replaces "nothing is logged" for failed AI calls.
+- 2026-12-03 — Reviewer: `--only <id>` for both evals (`eval:icp`: T1–T5; `eval:email`: a saved answer's name, which picks its case). Builder: a real `--only` run sends exactly one request (no retries); an unknown id calls nothing.
+- 2026-12-03 — Builder: the pinned settings test (tests/aiModel.test.ts) was changed to name the new length limit, as the decided setting.
+
 ## Groq and AI SDK: facts and sources
 
 Read on 2026-12-03. No Groq call was made. The long structured-outputs page was only partly returned word for word by the reading tool.
@@ -130,6 +140,12 @@ Read on 2026-12-03. No Groq call was made. The long structured-outputs page was 
 | Errors 400, 413, 429, 498, 500, 502, 503 | https://console.groq.com/docs/errors |
 | For `openai/gpt-oss-20b`: 30 requests and 8,000 tokens a minute, 1,000 requests and 200,000 tokens a day. **The page did not show clearly that these are the free plan's numbers** | https://console.groq.com/docs/rate-limits |
 | `createGroq`, key sent in the `Authorization` header, provider options `reasoningEffort`, `structuredOutputs`, `strictJsonSchema` | bundled with the installed package: node_modules/@ai-sdk/groq/docs/09-groq.mdx |
+| Strict mode: every property `required`, `additionalProperties: false`; types string, number, boolean, integer, object, array, enum; `anyOf`; "no value" as a union with `null`. No other keyword rule and no size or depth limit is stated (PF-5a, the page's text read in full) | https://console.groq.com/docs/structured-outputs.md |
+| `max_completion_tokens` default 1024, "may be too low for complex reasoning"; reasoning is part of the token output; `reasoning_format` not supported for gpt-oss (PF-5a) | https://console.groq.com/docs/reasoning.md |
+| `max_tokens` "Deprecated in favor of `max_completion_tokens`"; values of `reasoning_effort` outside a model's set are refused with 400 (PF-5a) | https://console.groq.com/docs/api-reference |
+| `openai/gpt-oss-20b` max output 65,536 tokens (PF-5a) | https://console.groq.com/docs/model/openai/gpt-oss-20b |
+| Error body `error.message`, `error.type` (no `code` or `failed_generation` on the page; we print `code` when one comes) (PF-5a) | https://console.groq.com/docs/errors |
+| The Groq provider sends `maxOutputTokens` as `max_tokens` and no limit when unset; `jsonSchema()` and `Output.object` | bundled with the installed packages: node_modules/@ai-sdk/groq/src/groq-chat-language-model.ts, node_modules/ai/src |
 | `generateText` with `instructions`, `Output.object`, `timeout`; `MockLanguageModelV4` from `ai/test` | bundled with the installed package: node_modules/ai/docs (testing, structured data, generate-text reference) |
 | `outputFileTracingIncludes`, so the instruction files ship with the profile and draft routes | bundled with Next.js: node_modules/next/dist/docs/app/api-reference/config/next-config-js/output.md |
 
@@ -195,7 +211,8 @@ Not settled by the pages: which header spellings Pipedrive maps by itself (inclu
 ## Unclear in the docs (to settle on the first approved live call)
 
 - Groq does not say how many allowed values or how large an answer format strict mode accepts. Since PF-4 ours carries only the short lists; one request is about 3,700 characters.
-- Groq's pages as read do not say whether strict mode accepts `anyOf` with a `null` branch, which our answer format uses for "no role" and for the "any industry" note.
+- Groq's structured-outputs page lists `anyOf` and shows "no value" as a union with `null` (read in full in PF-5a), which settles the earlier line about our "no role" and "any industry" fields.
+- Groq does not say what happens when a strict answer reaches the length limit, whether `max_tokens` still sets that limit for gpt-oss, or whether the requested limit counts against the 8,000 tokens a minute.
 
 - PDL says Search returns 200 for any valid request, even with no records (reference page), and also that 404 means no records (errors page). Pipefinch handles both.
 - PDL does not say in one place which field bundle the free plan gets; the fields page only says contact fields appear as true/false.
