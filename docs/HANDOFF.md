@@ -2,9 +2,9 @@
 
 ## START HERE
 
-- **Branch:** `pf-14-launch-records`, made from `main` at 871fd2a. Not merged; see docs/rounds/PF-14-REPORT.md.
-- **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PRs #8 (PF-9) to #12 (PF-13) are merged into `main`, which deploys the demo at https://pipefinch.vercel.app. The reviewer looked at the live address on 2026-12-05, before PF-13 was deployed (PF-13 changes nothing the demo shows). **Launch target: 10 December 2026.**
-- **State on 2026-12-05:** round PF-14 done, records and tests only: the owner's run with rules 14 and 16 recorded, two PF-10 sentences approved, docs/LAUNCH-CHECKLIST.md brought up to date. `npm run verify` (1530 tests) and `npm run e2e` (87, 5 skipped by design) green on the Mac. Claude Code has never called a lead, email or AI provider.
+- **Branch:** `pf-15-polish`, made from `main` at 0f7a414. Not merged; see docs/rounds/PF-15-REPORT.md.
+- **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PRs #8 (PF-9) to #13 (PF-14) are merged into `main`, which deploys the demo at https://pipefinch.vercel.app. The reviewer looked at the live address on 2026-12-05 (main 4121d79), the CSV export included. **Launch target: 10 December 2026.**
+- **State on 2026-12-05:** round PF-15 done: the downloaded CSV files write a city with capitals (lib/leads/display.ts `cityName`; the record is unchanged), one stale line of docs/CASE-STUDY.md fixed, the CSV check ticked in docs/LAUNCH-CHECKLIST.md. `npm run verify` (1578 tests) and `npm run e2e` (87, 5 skipped by design) green on the Mac. Claude Code has never called a lead, email or AI provider.
 - **Owner's decision (2026-12-05):** no further change to the email instructions or checks before the launch.
 - **Last measured runs (owner; console output not in the repo):** email, 2026-12-05 about 00:10 Berlin time, with rules 14 and 16: **3 of 4 accepted** (request `7b874ff92b`); warehouse-de rejected for the English word "motion-sensing". Known limits for the launch: "more efficiently" in the accepted English bakery draft (a claim no listed word catches), "POS" and "Supply‑Chain" in German, a capital after the greeting's comma. Profile, after PF-6b (date not recorded): T1 to T5 3 of 5, held-out 3 of 3, 46 of 48 checks (request `4aee38700a`); target 4 of 5 not reached, accepted by the owner.
 - **Next:** the owner's list below, then the reviewer's next round. Never tune the instructions to H1 to H3. Rounds are run with `/next-round`.
@@ -26,7 +26,7 @@
 - Look: tokens and shared classes in app/globals.css, light and dark; Inter via next/font (app/layout.tsx); contrast checked by tests/theme.test.ts.
 - Webhook (lib/crm/webhook.ts, docs/CRM-WEBHOOK.md): from the browser, after a confirm step; no email addresses, keys or access code. https only, except `http://localhost` or `127.0.0.1` from a page that itself runs there (PF-10; app/useOwnComputer.ts).
 - README.md (DRAFT) shows three pictures from docs/img/; to take them again: `npx playwright test e2e/readme.e2e.ts --project=desktop --update-snapshots=all`.
-- Downloads: a lead with only a full name is split (lib/leads/names.ts) and marked in "Pipefinch name split".
+- Downloads: a lead with only a full name is split (lib/leads/names.ts) and marked in "Pipefinch name split". A city the record holds in small letters is written with capitals (`cityName`, lib/leads/display.ts).
 - Documents: README.md, docs/CASE-STUDY.md (DRAFT), docs/LAUNCH-CHECKLIST.md.
 - Demo data: five examples in five markets with 8 invented leads each (lib/demo/examples.ts, exampleLeads.ts); a demo search with the user's own profile ranks all 40. The older 20 leads (lib/demo/leads.ts) are for tests. T1 to T5 are in lib/eval/businesses.ts.
 - Eval: `npm run eval:icp -- --dry` and `npm run eval:email -- --dry` on saved answers (fixtures/groq). The profile eval asks about T1 to T5 and the held-out H1 to H3 (lib/eval/cases.ts) and counts them apart. Real runs need `ICP_EVAL_GO=yes` / `EMAIL_EVAL_GO=yes` from the owner. `--only <id>` runs one item (a real run: exactly one request). Under the profile table: the two match counts, the field score (checks passed), then one line for why each rule failed (lib/eval/explain.ts).
@@ -44,8 +44,9 @@ The reviewer writes the next round.
 
 ## Waiting for the owner
 
-- Merge `pf-14-launch-records` once its checks are green.
-- The open boxes in docs/LAUNCH-CHECKLIST.md: rotate the access code; renew the GitHub token before 15 December 2026; "Export CSV" on the live address; everything on a real phone.
+- Merge `pf-15-polish` once its checks are green.
+- The open boxes in docs/LAUNCH-CHECKLIST.md: rotate the access code; renew the GitHub token before 15 December 2026; everything on a real phone.
+- Approve or change, in chat, the PF-10 addition to step 2 of docs/CRM-WEBHOOK.md (printed in docs/rounds/PF-15-REPORT.md).
 - Try "Send to my CRM" with n8n on your own computer (docs/CRM-WEBHOOK.md).
 - In the example env file (the builder may not open it): check that it names `AI_DAILY_CALL_CAP`. The model comment of PF-9 part F is done (c6c06bb).
 - Read, then approve or change, what is still DRAFT from PF-10: README.md and the n8n steps in docs/CRM-WEBHOOK.md. Also the rules and word table in docs/RANKING.md.

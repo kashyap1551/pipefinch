@@ -1,4 +1,4 @@
-import { countryName } from "../leads/display";
+import { cityName, countryName } from "../leads/display";
 import { NAME_SPLIT_NOTE, namesForExport } from "../leads/names";
 import type { Lead } from "../leads/types";
 import type { Fit, Reason } from "../ranking/rank";
@@ -29,7 +29,7 @@ const OWN_COLUMNS: Column[] = [
   ["Pipefinch company size", ({ lead }) => lead.company.sizeRange && `${lead.company.sizeRange} people`],
   // Not "Country/Region": on a contact that means where the person lives.
   ["Pipefinch company HQ country", ({ lead }) => lead.company.hqCountry && countryName(lead.company.hqCountry)],
-  ["Pipefinch company HQ city", ({ lead }) => lead.company.hqCity],
+  ["Pipefinch company HQ city", ({ lead }) => lead.company.hqCity && cityName(lead.company.hqCity)],
   ["Pipefinch job start date", ({ lead }) => lead.jobStartDate],
   ["Pipefinch last verified", ({ lead }) => lead.lastVerified],
   ["Pipefinch fit", ({ fit }) => fit],
