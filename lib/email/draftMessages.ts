@@ -5,6 +5,7 @@ export const DRAFT_REASONS = {
   empty: "It has no subject or no text.",
   long: "Its text is longer than 120 words.",
   subject: "Its subject is longer than 100 characters.",
+  subjectCase: "Its subject has no capital letter.",
   fact: "It lists a fact that is not what the record says",
   company: "It names a company that is not in the record or your description",
   title: "It names a job title that is not in the record or your description",

@@ -153,6 +153,37 @@ test("the address can be set, checked and removed in Settings, and nothing is se
   expect(seen.problems, "console errors and page errors").toEqual([]);
 });
 
+// The server of these tests runs on this computer, so an http address on this computer is accepted. n8n is a MOCKED ROUTE here.
+test("on a page of this computer, an http://localhost address is explained, accepted and sent to", async ({ page, baseURL }) => {
+  const seen = watch(page, baseURL!);
+  await seen.start();
+  const arrived: string[] = [];
+  await page.route("http://localhost:5678/**", async (route: Route) => {
+    const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type", "Access-Control-Allow-Methods": "POST" };
+    if (route.request().method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
+    arrived.push(route.request().postData() ?? "");
+    return route.fulfill({ status: 200, headers: cors, body: "ok" });
+  });
+  await page.goto("/settings", { waitUntil: "networkidle" });
+  await expect(page.getByText(UI.crmLocalNote)).toBeVisible();
+  await accessible(page);
+
+  const { sendButton } = await pickTwo(page);
+  await sendButton.click();
+  await expect(page.getByText(UI.crmLocalNote)).toBeVisible();
+  await page.getByLabel(UI.crmAddressLabel).fill("http://localhost:5678/webhook-test/invented-path");
+  await page.getByRole("button", { name: UI.crmContinue }).click();
+  const question = page.getByRole("group", { name: UI.crmSend });
+  await expect(question).toContainText(fill(UI.crmAsk, { host: "localhost:5678", count: 2, drafts: 1 }));
+  await question.getByRole("button", { name: UI.crmYes }).click();
+  await expect(page.getByText(fill(UI.crmSent, { host: "localhost:5678", count: 2 }))).toBeVisible();
+  expect(arrived).toHaveLength(1);
+  expect(JSON.parse(arrived[0]).source).toBe("pipefinch");
+
+  expect(seen.outside, "requests to other hosts").toEqual([]);
+  expect(seen.problems, "console errors and page errors").toEqual([]);
+});
+
 test("'Cancel' sends nothing", async ({ page }) => {
   const arrived = await hook(page, () => 200);
   const { sendButton } = await pickTwo(page);

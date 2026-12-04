@@ -15,11 +15,23 @@ const TIMEOUT_MS = 20_000;
 export type AddressProblem = "invalid" | "not_https" | "credentials";
 export type CheckedAddress = { ok: true; url: string; host: string } | { ok: false; reason: AddressProblem };
 
-export function checkWebhookUrl(text: string): CheckedAddress {
+/** The names a computer calls itself by. */
+const OWN_COMPUTER: readonly string[] = ["localhost", "127.0.0.1"];
+export const isOwnComputer = (hostname: string) => OWN_COMPUTER.includes(hostname);
+
+/** The host name of the page that is asking. Outside a browser there is none. */
+const currentPage = () => (typeof location === "undefined" ? "" : location.hostname);
+
+/**
+ * https only, with one exception, for trying a webhook out: plain http to this computer, and only from a page that itself runs on
+ * this computer (the local dev server). On the live site, or any other, an http address is refused.
+ */
+export function checkWebhookUrl(text: string, page: string = currentPage()): CheckedAddress {
   const url = text.trim();
   if (url.length > MAX_ADDRESS || !URL.canParse(url)) return { ok: false, reason: "invalid" };
   const parsed = new URL(url);
-  if (parsed.protocol !== "https:") return { ok: false, reason: "not_https" };
+  const local = parsed.protocol === "http:" && isOwnComputer(parsed.hostname) && isOwnComputer(page);
+  if (parsed.protocol !== "https:" && !local) return { ok: false, reason: "not_https" };
   if (parsed.username || parsed.password) return { ok: false, reason: "credentials" };
   return { ok: true, url, host: parsed.host };
 }

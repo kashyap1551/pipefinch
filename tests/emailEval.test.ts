@@ -1,7 +1,8 @@
 import { MockLanguageModelV4 } from "ai/test";
 import { describe, expect, it, vi } from "vitest";
+import { DEFAULT_GROQ_MODEL } from "@/lib/ai/model";
 import { DRAFT_REASONS } from "@/lib/email/draftMessages";
-import { runEmailEval } from "@/lib/eval/emailRun";
+import { emailRequestHash, runEmailEval } from "@/lib/eval/emailRun";
 import { REAL_CASES } from "@/lib/eval/emailCases";
 import { fixture } from "./helpers";
 
@@ -11,6 +12,11 @@ const collect = () => {
 };
 
 describe("the email eval command", () => {
+  // Pinned: the owner compares this value with the first line of a real run, to know that the run asked what was reviewed.
+  it("has the pinned request hash for the four drafts with the default model", () => {
+    expect(emailRequestHash(DEFAULT_GROQ_MODEL)).toBe("d653919fb8"); // rules 1 to 15; with rules 1 to 14 it was 262b5e03ef
+  });
+
   it("--dry scores the saved answers without any call", async () => {
     const out = collect();
     const pause = vi.fn();

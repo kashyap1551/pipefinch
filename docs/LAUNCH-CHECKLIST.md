@@ -22,11 +22,15 @@ The daily-cap settings and `GROQ_MODEL` have no effect while the switches are of
 
 - [ ] Rotate the access code: make a new one and replace the old one in your local settings file. `openssl rand -base64 32` makes a suitable one.
 - [ ] Renew the GitHub token before **15 December 2026**.
-- [x] Approve the sentences in docs/WORDING.md: done on 2026-12-04. Sentences added since are marked DRAFT there (one, from PF-9).
+- [x] Approve the sentences in docs/WORDING.md: done on 2026-12-04, the PF-9 sentence too.
+- [ ] Approve the sentences of PF-10, marked DRAFT there: one reason for rejecting a draft, one line under the webhook address, the n8n steps in docs/CRM-WEBHOOK.md, and README.md.
 - [x] The contact address on the privacy page (/privacy): done on 2026-12-04 (PF-9). It is on the live address only after the next step.
 - [x] Bring the branch `pf-8-crm-ui` into the branch the host publishes: done (pull request #7).
-- [ ] Bring the branch `pf-9-launch-polish` into the branch the host publishes.
-- [ ] Look at the automatic check results on GitHub (Actions) for that push.
+- [ ] Bring the branch `pf-9-launch-polish` into the branch the host publishes (pull request #8, once its checks are green).
+- [ ] Then bring in `pf-10-emails-crm-readme`.
+- [ ] Look at the automatic check results on GitHub (Actions) for those pushes.
+- [ ] Try "Send to my CRM" once with n8n on your own computer: docs/CRM-WEBHOOK.md, "Try it with n8n on your own computer". Invented demo leads only.
+- [ ] Run the four-email test again (rule 15): `cd ~/Desktop/pipefinch && AI_ENABLED=true EMAIL_EVAL_GO=yes npm run eval:email`. Its first line should show request hash `d653919fb8`.
 
 ## What to check on the live address
 

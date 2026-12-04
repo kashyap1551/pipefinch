@@ -228,6 +228,7 @@ export const UI = {
   crmSend: "Send to my CRM",
   crmAddressLabel: "Webhook address (https)",
   crmAddressNote: "The address of a webhook you set up, for example in n8n. It is kept in this browser only.",
+  crmLocalNote: "On your own computer, an address starting with http://localhost works too.",
   crmContinue: "Continue",
   crmBadAddress: "That is not a web address. Paste the whole address, starting with https://.",
   crmNotHttps: "Only addresses that start with https:// are accepted.",

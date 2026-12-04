@@ -332,3 +332,28 @@ Not settled by the pages: which header spellings Pipedrive maps by itself (inclu
 - 2026-12-04 — Recorded from the round file PF-9: the owner's profile run after PF-6b (`openai/gpt-oss-120b`, all-eight request `4aee38700a`, T1 alone `6d156bc977`): **T1 to T5 3 of 5, held-out 3 of 3, 46 of 48 checks**. The 4-of-5 target was not reached; the owner accepted it and moved on. The date of the run and of the acceptance is not recorded, and the console output is not in the repo. This replaces the PF-7N note that the figure was only a projection.
 - 2026-12-04 — Builder: docs/CASE-STUDY.md (still DRAFT) links two light screenshots from docs/rounds/pf-9/, because the earlier browser-test screenshots are not kept in git. The reviewer's check of the live demo is recorded in docs/LAUNCH-CHECKLIST.md.
 - 2026-12-04 — PF-9 fix (round file PF-10, part 0): on CI's Linux a searched list's first row was too low on a phone (429.5px, limit 422). Builder: below 640px the "{shown} of {total} leads" count stands beside the list's name, and the notice and spacing above the table are tighter. No word and no test limit changed. On the Mac the first row now starts at 357.5px (example) and 373.5px (searched and saved lists). The two phone pictures in docs/rounds/pf-9/ were taken again.
+
+## Email subjects, a local CRM try, the README (PF-10)
+
+- 2026-12-04 — **Owner approved** (in chat, as the round file PF-10 reports it): rule 15 of the email instructions as written ("Write the subject like a normal sentence: start with a capital letter. In German, also capitalise nouns and the polite Sie, Ihnen, Ihr and Ihre."); a code check for all-lowercase subjects; a try of "Send to my CRM" with n8n on the owner's own computer; a README for the portfolio.
+- 2026-12-04 — **Owner approved the sentence** "LinkedIn: invented, no link" (round file PF-10).
+- 2026-12-04 — Email instructions with rule 15, SHA-256 first 10 hex: what is sent `d8012d1038` (was `2b0a7ba0c9`), the file `adef1d2615` (was `f9016cf9e7`). Request hash of the eval's four drafts with `openai/gpt-oss-120b`: `d653919fb8`. Builder: that hash is now pinned in tests/emailEval.test.ts; the same test first reproduced the owner's earlier `262b5e03ef`. The customer-profile text, its hashes and the test businesses did not change. No AI or provider call was made.
+- 2026-12-04 — Round file PF-10: a draft whose subject holds letters but no capital letter is rejected (`subjectCase`, "Its subject has no capital letter.", DRAFT). The text of the email is not checked for a lower-case "ihre": it can be correct ("Bäckereien und ihre Kunden").
+- 2026-12-04 — Round file PF-10: "Send to my CRM" also accepts `http://localhost…` and `http://127.0.0.1…`, only when the page itself runs on localhost or 127.0.0.1; everywhere else https only, and an address with a user name or password stays refused. Builder: the port may be any, or left out; on such a page one DRAFT sentence is added under the address field, in the send box and in Settings.
+- 2026-12-04 — Builder, differing from the round file's words: "nothing goes to n8n's cloud" is not true of a plain `npx n8n`. n8n's documentation says a self-hosted n8n sends data to n8n's servers by default (telemetry, version notices, templates). The start line in docs/CRM-WEBHOOK.md therefore sets the six settings of n8n's "isolate n8n" page. Whether they have that effect was not tried.
+- 2026-12-04 — Builder: README rewritten (DRAFT) with three pictures in docs/img/, taken by e2e/readme.e2e.ts. The repository has no licence file and the old README named none; none was added. One bullet of docs/CASE-STUDY.md was brought up to date with the new subject check.
+
+### n8n: facts and sources
+
+Read on 2026-12-04. Nothing was tried against a running n8n.
+
+| Taken | Source |
+| - | - |
+| "Webhook" node: field "HTTP Method" (POST among the values); "Add Option" → "Allowed Origins (CORS)", a comma-separated list, `*` by default, for "cross-origin non-preflight requests"; "Test URL" and "Production URL"; "Listen for test event" shows the incoming data in the editor | https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook |
+| The test webhook stays active for 120 seconds | https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/workflow-development |
+| Default path segments `webhook` and `webhook-test` (`N8N_ENDPOINT_WEBHOOK`, `N8N_ENDPOINT_WEBHOOK_TEST`) | https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/endpoints |
+| `npx n8n`; http://localhost:5678; Node.js 20.19 to 24.x; n8n 3.0 and later is not published to npm, so this installs 2.x | https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm, https://docs.n8n.io/changelog/v30-breaking-changes |
+| Telemetry is on by default | https://docs.n8n.io/deploy/host-n8n/configure-n8n/security/control-telemetry |
+| To stop an instance connecting to n8n's servers: `N8N_DIAGNOSTICS_ENABLED=false`, `N8N_VERSION_NOTIFICATIONS_ENABLED=false`, `N8N_TEMPLATES_ENABLED=false`, and empty `EXTERNAL_FRONTEND_HOOKS_URLS`, `N8N_DIAGNOSTICS_CONFIG_FRONTEND`, `N8N_DIAGNOSTICS_CONFIG_BACKEND` | https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/isolate-n8n |
+
+Not said on the pages read: how the Webhook node answers the browser's preflight (OPTIONS) request, and what a first start of a self-hosted n8n asks for.

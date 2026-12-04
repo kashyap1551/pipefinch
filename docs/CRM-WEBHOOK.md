@@ -5,7 +5,7 @@
 ## What happens
 
 1. You tick leads and press "Send to my CRM".
-2. The first time, you paste your webhook address (you can also set it in Settings). It must start with `https://`. It is kept in this browser only.
+2. The first time, you paste your webhook address (you can also set it in Settings). It must start with `https://` (when Pipefinch runs on your own computer, an address starting with `http://localhost` or `http://127.0.0.1` works too). It is kept in this browser only.
 3. Pipefinch shows how many leads would go, and to which host. Nothing is sent until you press "Yes, send".
 4. The leads are sent once, as JSON, in one request.
 
@@ -60,6 +60,54 @@ These steps are written in general terms. They have **not** been tried against a
 7. Switch the workflow on. In Pipefinch, pick one invented demo lead and send it first.
 
 A CRM that offers its own incoming webhook works the same way, if it accepts a request from a web page. Many services meant for server-to-server use do not; n8n (or something like it) can stand in between.
+
+## Try it with n8n on your own computer
+
+**DRAFT (PF-10).** Written from n8n's documentation, read on 2026-12-04. **Not yet tried against a running n8n.**
+
+n8n is a workflow tool that can receive webhooks. In this try it runs only on your computer, and it receives only two invented demo leads. Nothing goes to n8n's cloud service: you do not sign up for it, and the leads travel from your browser to the n8n on your own computer. By itself, an n8n you run yourself does send usage data to n8n's servers; the long start line in step 2 switches that off, as n8n's documentation describes. (Installing it downloads the package from the internet.)
+
+You need Node.js 20.19 to 24. n8n 3.0 and later is no longer installed this way: `npx n8n` gets the last 2.x version.
+
+1. Open a second Terminal window.
+2. Paste this whole line into it and press Enter:
+
+   ```
+   N8N_DIAGNOSTICS_ENABLED=false N8N_VERSION_NOTIFICATIONS_ENABLED=false N8N_TEMPLATES_ENABLED=false EXTERNAL_FRONTEND_HOOKS_URLS= N8N_DIAGNOSTICS_CONFIG_FRONTEND= N8N_DIAGNOSTICS_CONFIG_BACKEND= npx n8n
+   ```
+
+3. If it asks to install the package, type `y` and press Enter. The first start takes a while.
+4. Open http://localhost:5678 in your browser. If n8n shows a set-up screen first, fill it in.
+5. Create a new workflow.
+6. Add one node: "Webhook".
+7. In the node, set "HTTP Method" to `POST`.
+8. In the node, press "Add Option" and choose "Allowed Origins (CORS)".
+9. Type `http://localhost:3000` into that option.
+10. Press "Listen for test event".
+11. Copy the **Test URL**. It starts with `http://localhost:5678/webhook-test/`.
+12. In your first Terminal window, run `cd ~/Desktop/pipefinch && npm run dev`.
+13. Open http://localhost:3000/results in your browser. Do not search: the list shown at first is invented.
+14. Tick two leads.
+15. Press "Send to my CRM".
+16. Paste the Test URL and press "Continue". If Pipefinch asks before you pasted anything, it remembers an older address: press "Change address".
+17. n8n listens for 120 seconds only. If it has stopped, press "Listen for test event" again.
+18. In Pipefinch, press "Yes, send".
+19. Back in n8n, the Webhook node shows the JSON that arrived.
+20. Check that it says `"source": "pipefinch"`.
+21. Check that there are two leads under `leads`.
+22. Check that there is no email address anywhere in what arrived.
+23. When you are done, press Control and C in the second Terminal window to stop n8n.
+24. In Pipefinch, open Settings and press "Remove address".
+
+If Pipefinch says "Sending to localhost:5678 failed": check that n8n is still running and listening, that you copied the Test URL, and that the allowed origin is exactly `http://localhost:3000`. n8n's documentation does not say how the node answers the browser's question that comes before the request (the "preflight"), so this try is the first proof that it does.
+
+Where this was checked (n8n's documentation):
+
+- The "Webhook" node, "HTTP Method", "Add Option", "Allowed Origins (CORS)" (comma-separated addresses, `*` unless set), "Test URL" and "Listen for test event": https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook
+- The test webhook listens for 120 seconds: https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/workflow-development
+- The path of a test address is `webhook-test` unless changed: https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/use-environment-variables/endpoints
+- `npx n8n`, http://localhost:5678, Node.js 20.19 to 24, 2.x only: https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm
+- The settings in step 2 that stop n8n from connecting to n8n's servers: https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/isolate-n8n
 
 ## If sending fails
 

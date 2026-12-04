@@ -127,7 +127,7 @@ The PF-8 report then named what was still awkward: on a phone the leads table st
 - No live search or email lookup through the app is recorded. Some provider behaviour that the documents leave open is waiting for the first approved one (docs/DECISIONS.md, "Unclear in the docs").
 - CSV files have not been test-imported into HubSpot, Pipedrive or Apollo. HubSpot's own industry column is almost always empty, because its list of values could not be verified.
 - "Send to my CRM" has been tried against a stand-in in the browser tests. No try against a real n8n or CRM is recorded.
-- A possible next step for the drafts: a check for subject case and the formal Ihre/Ihnen.
+- The all-lowercase subjects: since PF-10 a new instruction (rule 15) asks for capitals and a check refuses a subject without any capital letter. No run since is recorded. A check for the formal Ihre/Ihnen in the text was left out, because a lower-case "ihre" can be right.
 - The public demo (pipefinch.vercel.app) has no settings and invented data. Parts of its checklist are still open (docs/LAUNCH-CHECKLIST.md), and the PF-9 changes reach it only once they are merged.
 - The browser tests run in Chromium only. No test on Safari, Firefox, a real phone or a screen reader is recorded.
 - Not built: sending to HubSpot directly, Gmail drafts, a dashboard, a place to enter a user's own provider keys, Apollo, a lasting store for the daily caps.

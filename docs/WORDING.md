@@ -174,7 +174,7 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | APPROVED (2026-12-04) | after an address | not checked |
 | APPROVED (2026-12-04) | under a demo result | Invented demo result. No lookup was made. |
 | APPROVED (2026-12-04) | link, shown when the record has a LinkedIn address | Open on LinkedIn |
-| DRAFT | in place of that link for a demo lead, whose invented address does not load (PF-9) | LinkedIn: invented, no link |
+| APPROVED (2026-12-04) | in place of that link for a demo lead, whose invented address does not load (PF-9) | LinkedIn: invented, no link |
 
 ## Working screens: email draft (app/wording.ts)
 
@@ -354,7 +354,7 @@ A saved profile's first name is made by code from its first industry and first h
 
 ## Send to my CRM (app/results/CrmSend.tsx, app/wording.ts)
 
-{host}, {count}, {drafts} and {status} are filled in by code. docs/CRM-WEBHOOK.md is APPROVED (2026-12-04) too.
+{host}, {count}, {drafts} and {status} are filled in by code. docs/CRM-WEBHOOK.md is APPROVED (2026-12-04) too, except what PF-10 added to it, which is DRAFT: the words in brackets in step 2 of "What happens" and the section "Try it with n8n on your own computer".
 
 | Status | Where | Sentence |
 | - | - | - |
@@ -362,6 +362,7 @@ A saved profile's first name is made by code from its first industry and first h
 | APPROVED (2026-12-04) | button | Send to my CRM |
 | APPROVED (2026-12-04) | field name | Webhook address (https) |
 | APPROVED (2026-12-04) | under the field | The address of a webhook you set up, for example in n8n. It is kept in this browser only. |
+| DRAFT | added under the field, only on a page that runs on your own computer (localhost) (PF-10) | On your own computer, an address starting with http://localhost works too. |
 | APPROVED (2026-12-04) | button | Continue |
 | APPROVED (2026-12-04) | not an address | That is not a web address. Paste the whole address, starting with https://. |
 | APPROVED (2026-12-04) | not https | Only addresses that start with https:// are accepted. |
@@ -483,6 +484,7 @@ Shown after the "rejected" sentence, at most four. Where a thing was found, it f
 | APPROVED (2026-12-04) | empty | It has no subject or no text. |
 | APPROVED (2026-12-04) | long | Its text is longer than 120 words. |
 | APPROVED (2026-12-04) | subject | Its subject is longer than 100 characters. |
+| DRAFT | subjectCase (PF-10) | Its subject has no capital letter. |
 | APPROVED (2026-12-04) | fact | It lists a fact that is not what the record says |
 | APPROVED (2026-12-04) | company | It names a company that is not in the record or your description |
 | APPROVED (2026-12-04) | title | It names a job title that is not in the record or your description |
@@ -552,6 +554,14 @@ Seen by whoever starts the server, in its log. The value of the code is never sh
 | - | - | - |
 | APPROVED (2026-12-04) | access code too short | PIPEFINCH_ACCESS_CODE is too short: it needs at least 24 characters. Use a long random code, or leave it unset. |
 
+## README.md (PF-10)
+
+Read on GitHub; not shown by the app.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | README.md, the whole file, with the descriptions of its three pictures | The README is DRAFT for the owner. |
+
 ## AI instruction texts
 
 **No real run until the owner approves the text.** Approval is one dated line in docs/DECISIONS.md.
@@ -561,6 +571,6 @@ Seen by whoever starts the server, in its log. The value of the code is never sh
 | APPROVED (2026-12-04, second version) | Customer-profile instructions. The body is sent, with the industry list of lib/leads/vocab.ts put in its place; the title line is not sent. SHA-256, first 10 hex: `e51de7b701` for what is sent, `1070d2a3b4` for the file (both pinned in tests/aiModel.test.ts) | docs/wording/ICP-INSTRUCTIONS.md |
 | APPROVED (2026-12-04) | The description is sent after it, between a line `<description>` and a line `</description>`, with nothing else added | lib/icp/propose.ts |
 | APPROVED (2026-12-04) | The answer format: our field names and allowed values, no sentences | lib/icp/proposal.ts |
-| APPROVED (rules 1 to 12 on 2026-12-03, rules 13 and 14 on 2026-12-04) | First-email instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `2b0a7ba0c9` for what is sent, `f9016cf9e7` for the file (both pinned in tests/draft.test.ts) | docs/wording/EMAIL-INSTRUCTIONS.md |
+| APPROVED (rules 1 to 12 on 2026-12-03, 13 and 14 on 2026-12-04, 15 on 2026-12-04) | First-email instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `d8012d1038` for what is sent, `adef1d2615` for the file (both pinned in tests/draft.test.ts). Request hash of the eval's four drafts with `openai/gpt-oss-120b`: `d653919fb8` (pinned in tests/emailEval.test.ts) | docs/wording/EMAIL-INSTRUCTIONS.md |
 | APPROVED (2026-12-04) | After it: the lead's facts between `<facts>` lines, the seller's description between `<seller>` lines, the buyers between `<buyers>` lines, and the language between `<language>` tags | lib/email/draft.ts |
 | APPROVED (2026-12-04) | The email answer format: subject, body, factsUsed with a fixed list of field names, no sentences | lib/email/draft.ts |

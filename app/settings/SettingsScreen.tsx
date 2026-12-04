@@ -7,6 +7,7 @@ import { Consent } from "../Consent";
 import { ADDRESS_PROBLEM } from "../results/CrmSend";
 import { useSession } from "../session";
 import { forgetTheme, ThemeSwitch } from "../ThemeSwitch";
+import { useOwnComputer } from "../useOwnComputer";
 import { UI } from "../wording";
 import { eraseWorkspace } from "../workspace/useWorkspace";
 
@@ -23,6 +24,7 @@ const savedAddress = () => readWebhook(browserStorage()) ?? "";
 export function SettingsScreen() {
   const { reset } = useSession();
   const saved = useSyncExternalStore(subscribe, savedAddress, () => "");
+  const ownComputer = useOwnComputer();
   // Null: the box shows what is saved.
   const [typed, setTyped] = useState<string | null>(null);
   const [problem, setProblem] = useState("");
@@ -94,6 +96,7 @@ export function SettingsScreen() {
           />
           <p id="webhook-note" className="mt-1 text-muted">
             {UI.crmAddressNote}
+            {ownComputer && ` ${UI.crmLocalNote}`}
           </p>
           {problem && (
             <p role="alert" className="mt-1 font-medium">
