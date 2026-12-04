@@ -2,7 +2,7 @@
 
 ## START HERE
 
-- **Branch:** `pf-8-crm-ui` (made from `main` at 6d63825). To be pushed and brought into `main`; see docs/rounds/PF-8-REPORT.md.
+- **Branch:** `pf-8-crm-ui` (made from `main` at 6d63825). Pushed on 2026-12-04. Not yet merged into `main`; see docs/rounds/PF-8-REPORT.md.
 - **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PR #6 (PF-6c and PF-7N) is merged into `main`, which is live as the demo at pipefinch.vercel.app (round file PF-8).
 - **State on 2026-12-04:** round PF-8 done: CRM-like frame (sidebar, top bar), leads table with a details panel and a bar for ticked leads, one blue accent and Inter, new Find leads, Saved lists, Settings and landing pages, and a demo in five markets (docs/rounds/PF-8-REPORT.md). `npm run verify` (1250 tests) and `npm run e2e` (62, 2 skipped by design) green. Claude Code has never called a lead, email or AI provider.
 - **Last measured runs (owner, 2026-12-04):** email, about 04:10, before PF-6c: 1 of 4 accepted (hash `fe5398b835`). Profile, about 03:20, before PF-6b: T1 to T5 2 of 5, held-out 2 of 3, 43 of 48 checks.
