@@ -42,6 +42,12 @@ function corpusOf({ lead, sellerDescription }: DraftInput): Corpus {
   return { text: words(raw), numbers: new Set(digits(raw).map(([n]) => plainNumber(n))) };
 }
 
+/**
+ * For the checks that read two words with a space or "-" between them: no-break spaces become plain ones, and the other hyphens
+ * (U+2010 to U+2012) become "-". En and em dashes stay: they are punctuation, and the words on both sides are not one word.
+ */
+const plainJoins = (text: string) => text.replace(/\p{Zs}/gu, " ").replace(/[\u2010-\u2012]/g, "-");
+
 const named = (reason: string, found: string) => `${reason}: “${found}”.`;
 
 /** Every country with the other ways of writing it. Short ones ("us", "uk") are everyday words and are left out. */
@@ -127,6 +133,7 @@ export function checkDraft(draft: Draft, input: DraftInput): string[] {
   const text = `${subject}\n${body}`;
   const said = words(text);
   const german = input.language === "de";
+  const joined = plainJoins(text);
 
   const reasons = [
     ...(body.split(/\s+/).length > MAX_WORDS ? [DRAFT_REASONS.long] : []),
@@ -135,13 +142,13 @@ export function checkDraft(draft: Draft, input: DraftInput): string[] {
     ...(LINK.test(text) ? [DRAFT_REASONS.link] : []),
     ...BANNED_PHRASES.filter((phrase) => said.includes(words(phrase)) || said.includes(`${words(phrase).trimEnd()}s `)).map((phrase) => named(DRAFT_REASONS.banned, phrase)),
     ...matches(text, ADDRESS, corpus, DRAFT_REASONS.address),
-    ...companies(text, corpus),
-    ...TITLE_PATTERNS.flatMap((pattern) => matches(text, pattern, corpus, DRAFT_REASONS.title)),
+    ...companies(joined, corpus),
+    ...TITLE_PATTERNS.flatMap((pattern) => matches(joined, pattern, corpus, DRAFT_REASONS.title)),
     ...places(text, corpus, CITIES, DRAFT_REASONS.city),
     ...places(text, corpus, COUNTRY_NAMES, DRAFT_REASONS.country),
     ...industries(text, corpus, input.lead.company.industry),
-    ...greeting(body, corpus),
-    ...(german ? germanEmployer(text, corpus) : [...englishNames(subject, corpus), ...englishNames(body, corpus)]),
+    ...greeting(plainJoins(body), corpus),
+    ...(german ? germanEmployer(joined, corpus) : [...englishNames(subject, corpus), ...englishNames(body, corpus)]),
     ...numbers(text, corpus),
     ...(german && INFORMAL.test(text) ? [DRAFT_REASONS.informal] : []),
     ...(german && !FORMAL.test(body) ? [DRAFT_REASONS.noSie] : []),
