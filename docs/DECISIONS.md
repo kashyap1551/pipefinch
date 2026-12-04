@@ -157,6 +157,16 @@ Made by the builder without the owner; each is open to change.
 - 2026-12-04 — **Owner decided: three held-out businesses, H1 to H3**, keys fixed by the reviewer before any run (docs/quality/TEST-BUSINESSES.md). Never used to tune the instructions; reported apart from T1 to T5, whose keys did not change. The 4-of-5 target stays on T1 to T5.
 - 2026-12-04 — Builder: H1 to H3 are only in the eval (lib/eval/cases.ts), not examples on any page. Their saved answers (fixtures/groq/H1.json to H3.json) are invented, so the dry run covers all eight. One run is eight calls, a minute apart.
 
+## Users choose industries themselves (PF-6a)
+
+- 2026-12-04 — **Owner decided in chat, all four:** an empty profile form without the AI ("Fill it in myself"); a searchable picker over the 147 industries, grouped; up to **5** industries instead of 3; industries picked before the AI win over the AI's. No change to the instruction text, the request or any answer key.
+- 2026-12-04 — Builder: the confirmed profile and the form allow 5 (`MAX_INDUSTRIES`); the AI's proposal is still cut at 3 (`MAX_PROPOSED_INDUSTRIES`, new). The test that said "at most three industries" now says five, because the owner changed the rule.
+- 2026-12-04 — Builder: the groups are Pipefinch's own (lib/leads/industryGroups.ts), only shown in the picker. Eleven: the ten of the round file plus "Arts, sport and leisure". Their names are DRAFT.
+- 2026-12-04 — Builder: the picks replace the industries of an AI proposal and of the empty form, at the moment the form opens. They do not change a fixed example, or a form already open. A picked industry that the AI also lists under "never sell to" is left in both lists: the round file says everything else stays.
+- 2026-12-04 — Builder: the picker follows the WAI-ARIA combobox pattern (https://www.w3.org/WAI/ARIA/apg/patterns/combobox/, read 2026-12-04): `combobox` on the text box with `aria-controls`, `aria-expanded`, `aria-activedescendant`, `aria-autocomplete="list"`; `aria-selected` on the highlighted option; Down, Up, Alt+Down, Enter, Escape (closes, then clears). While there is text the first match is highlighted, but unlike the page's "automatic selection" leaving the box does not choose it. The page says nothing about groups inside the list; the axe scan of the grouped list found no violation.
+- 2026-12-04 — Builder: the form's "never sell to" list now stops at 100, the profile's own limit.
+- 2026-12-04 — PDL credits with more industries (docs read 2026-12-04): "We charge **per record retrieved**. Each person record in the `data` array of the response counts as a single credit against your total package." (https://docs.peopledatalabs.com/docs/reference-person-search-api); "Search APIs (Person, Company): 1 credit per profile returned" (https://docs.peopledatalabs.com/support/billing/how-credits-work); "Any array in a query (such as a `terms` array) will have a hard limit of 1000 elements." (https://docs.peopledatalabs.com/docs/input-parameters-person-search-api). No page read links the number of filter values to the cost.
+
 ## Groq and AI SDK: facts and sources
 
 Read on 2026-12-03. No Groq call was made. The long structured-outputs page was only partly returned word for word by the reading tool.
