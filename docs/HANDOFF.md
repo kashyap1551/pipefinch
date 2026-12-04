@@ -2,10 +2,11 @@
 
 ## START HERE
 
-- **Branch:** `pf-13-claims`, made from `main` at 4121d79. Not merged; see docs/rounds/PF-13-REPORT.md.
-- **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PRs #8 (PF-9) to #11 (PF-12) are merged into `main`, which deploys the demo at https://pipefinch.vercel.app (the new deployment was not looked at here). **Launch target: 10 December 2026.**
-- **State on 2026-12-04:** round PF-13 done: more claim words, a new check for English words in German drafts, rule 14 of the email instructions changed and rule 16 added (request `7b874ff92b`). `npm run verify` (1525 tests) and `npm run e2e` (87, 5 skipped by design) green on the Mac. **No real run with the new text yet.** Claude Code has never called a lead, email or AI provider.
-- **Last measured runs (owner; console output not in the repo):** email, 2026-12-04 about 22:00 Berlin time, after the claims check of PF-11: **3 of 4 accepted** (request `d653919fb8`); bakery-de rejected for the invented claim "Echtzeit". Today's checks would reject both German drafts of that run. Still open: a capital after the greeting's comma. Profile, after PF-6b (date not recorded): T1 to T5 3 of 5, held-out 3 of 3, 46 of 48 checks (request `4aee38700a`); target 4 of 5 not reached, accepted by the owner.
+- **Branch:** `pf-14-launch-records`, made from `main` at 871fd2a. Not merged; see docs/rounds/PF-14-REPORT.md.
+- **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PRs #8 (PF-9) to #12 (PF-13) are merged into `main`, which deploys the demo at https://pipefinch.vercel.app. The reviewer looked at the live address on 2026-12-05, before PF-13 was deployed (PF-13 changes nothing the demo shows). **Launch target: 10 December 2026.**
+- **State on 2026-12-05:** round PF-14 done, records and tests only: the owner's run with rules 14 and 16 recorded, two PF-10 sentences approved, docs/LAUNCH-CHECKLIST.md brought up to date. `npm run verify` (1530 tests) and `npm run e2e` (87, 5 skipped by design) green on the Mac. Claude Code has never called a lead, email or AI provider.
+- **Owner's decision (2026-12-05):** no further change to the email instructions or checks before the launch.
+- **Last measured runs (owner; console output not in the repo):** email, 2026-12-05 about 00:10 Berlin time, with rules 14 and 16: **3 of 4 accepted** (request `7b874ff92b`); warehouse-de rejected for the English word "motion-sensing". Known limits for the launch: "more efficiently" in the accepted English bakery draft (a claim no listed word catches), "POS" and "Supply‑Chain" in German, a capital after the greeting's comma. Profile, after PF-6b (date not recorded): T1 to T5 3 of 5, held-out 3 of 3, 46 of 48 checks (request `4aee38700a`); target 4 of 5 not reached, accepted by the owner.
 - **Next:** the owner's list below, then the reviewer's next round. Never tune the instructions to H1 to H3. Rounds are run with `/next-round`.
 
 ## Done
@@ -43,15 +44,14 @@ The reviewer writes the next round.
 
 ## Waiting for the owner
 
-- Run the four-email test on `pf-13-claims`: `AI_ENABLED=true EMAIL_EVAL_GO=yes npm run eval:email` (first line: request hash `7b874ff92b`).
-- Merge `pf-13-claims` once its checks are green; then the open boxes in docs/LAUNCH-CHECKLIST.md: a real phone, light theme, owner mode with a wrong code, the CSV download.
+- Merge `pf-14-launch-records` once its checks are green.
+- The open boxes in docs/LAUNCH-CHECKLIST.md: rotate the access code; renew the GitHub token before 15 December 2026; "Export CSV" on the live address; everything on a real phone.
 - Try "Send to my CRM" with n8n on your own computer (docs/CRM-WEBHOOK.md).
 - In the example env file (the builder may not open it): check that it names `AI_DAILY_CALL_CAP`. The model comment of PF-9 part F is done (c6c06bb).
-- Approve or change the PF-10 DRAFT wording (docs/WORDING.md: one reject reason, one line under the webhook address, the n8n steps, the README), and the rules and word table in docs/RANKING.md.
+- Read, then approve or change, what is still DRAFT from PF-10: README.md and the n8n steps in docs/CRM-WEBHOOK.md. Also the rules and word table in docs/RANKING.md.
 - Read docs/CASE-STUDY.md and add the part about the problem.
 - Make sure the access code in `.env.local`, if set, has at least 24 characters.
 - Send HubSpot's list of Industry options; until then HubSpot's "Industry" column is almost always empty.
-- Look at the first automatic check results (GitHub → Actions).
 - Points to settle on the first approved live call: docs/DECISIONS.md, "Unclear in the docs". CSV imports are untested in HubSpot, Pipedrive and Apollo.
 
 ## Good to know

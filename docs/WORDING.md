@@ -362,7 +362,7 @@ A saved profile's first name is made by code from its first industry and first h
 | APPROVED (2026-12-04) | button | Send to my CRM |
 | APPROVED (2026-12-04) | field name | Webhook address (https) |
 | APPROVED (2026-12-04) | under the field | The address of a webhook you set up, for example in n8n. It is kept in this browser only. |
-| DRAFT | added under the field, only on a page that runs on your own computer (localhost) (PF-10) | On your own computer, an address starting with http://localhost works too. |
+| APPROVED (2026-12-05) | added under the field, only on a page that runs on your own computer (localhost) (PF-10) | On your own computer, an address starting with http://localhost works too. |
 | APPROVED (2026-12-04) | button | Continue |
 | APPROVED (2026-12-04) | not an address | That is not a web address. Paste the whole address, starting with https://. |
 | APPROVED (2026-12-04) | not https | Only addresses that start with https:// are accepted. |
@@ -484,7 +484,7 @@ Shown after the "rejected" sentence, at most four. Where a thing was found, it f
 | APPROVED (2026-12-04) | empty | It has no subject or no text. |
 | APPROVED (2026-12-04) | long | Its text is longer than 120 words. |
 | APPROVED (2026-12-04) | subject | Its subject is longer than 100 characters. |
-| DRAFT | subjectCase (PF-10) | Its subject has no capital letter. |
+| APPROVED (2026-12-05) | subjectCase (PF-10) | Its subject has no capital letter. |
 | APPROVED (2026-12-04) | fact | It lists a fact that is not what the record says |
 | APPROVED (2026-12-04) | company | It names a company that is not in the record or your description |
 | APPROVED (2026-12-04) | title | It names a job title that is not in the record or your description |
