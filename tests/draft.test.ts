@@ -210,6 +210,19 @@ describe("the email instruction text", () => {
   });
 });
 
+describe("the template for a company whose name ends with a full stop", () => {
+  const lead = { ...en.lead, company: { ...en.lead.company, name: "Sample Freight Inc." } };
+
+  it("does not write a second one", () => {
+    expect(templateDraft(lead, "en").body).toContain("Sample Freight Inc.\n");
+    expect(templateDraft(lead, "en").body).not.toContain("Inc..");
+  });
+
+  it("keeps the rest of a German sentence", () => {
+    expect(templateDraft(lead, "de").body).toContain("Sample Freight Inc. tätig sind.");
+  });
+});
+
 describe("POST /api/draft", () => {
   let POST: (request: Request) => Promise<Response>;
 

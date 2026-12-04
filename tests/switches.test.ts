@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { readSwitches } from "@/lib/config/switches";
-import { DEMO_LEADS } from "@/lib/demo/leads";
+import { ALL_EXAMPLE_LEADS } from "@/lib/demo/exampleLeads";
 import { loadLeads } from "@/lib/leads/source";
 import { exampleLead } from "./helpers";
 
@@ -21,7 +21,7 @@ describe("kill switches", () => {
 describe("where leads come from", () => {
   it("is demo data when DATA_ENABLED is off, and the live search is never touched", async () => {
     const live = vi.fn(async () => [exampleLead({ source: "pdl" })]);
-    await expect(loadLeads({ dataEnabled: false, aiEnabled: true, ownKeysEnabled: false }, live)).resolves.toEqual({ mode: "demo", leads: DEMO_LEADS });
+    await expect(loadLeads({ dataEnabled: false, aiEnabled: true, ownKeysEnabled: false }, live)).resolves.toEqual({ mode: "demo", leads: ALL_EXAMPLE_LEADS });
     expect(live).not.toHaveBeenCalled();
   });
 
@@ -31,6 +31,6 @@ describe("where leads come from", () => {
   });
 
   it("stays demo data when there is no live search yet", async () => {
-    await expect(loadLeads({ dataEnabled: true, aiEnabled: false, ownKeysEnabled: false })).resolves.toEqual({ mode: "demo", leads: DEMO_LEADS });
+    await expect(loadLeads({ dataEnabled: true, aiEnabled: false, ownKeysEnabled: false })).resolves.toEqual({ mode: "demo", leads: ALL_EXAMPLE_LEADS });
   });
 });

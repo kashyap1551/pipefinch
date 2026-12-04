@@ -1,6 +1,6 @@
 import { MockLanguageModelV4 } from "ai/test";
 import { describe, expect, it } from "vitest";
-import { EXAMPLES } from "@/lib/demo/examples";
+import { TEST_BUSINESSES as EXAMPLES } from "@/lib/eval/businesses";
 import { explainFailures } from "@/lib/eval/explain";
 import { ANSWER_KEYS } from "@/lib/eval/keys";
 import { runEval } from "@/lib/eval/run";

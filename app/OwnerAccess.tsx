@@ -1,7 +1,6 @@
 "use client";
 
 import { useSession } from "./session";
-import { control } from "./profile/ChipField";
 import { UI } from "./wording";
 
 // The owner's access code. Not in a form, so no browser offers to save it; kept in page memory only (session.tsx).
@@ -9,9 +8,9 @@ import { UI } from "./wording";
 export function OwnerAccess() {
   const { accessCode, setAccessCode } = useSession();
   return (
-    <details className="card mt-4 py-2">
-      <summary className="min-h-11 cursor-pointer content-center font-semibold">{UI.ownerHeading}</summary>
-      <label htmlFor="access-code" className="block text-sm font-semibold">
+    <details className="card py-1">
+      <summary className="min-h-9 cursor-pointer content-center font-semibold">{UI.ownerHeading}</summary>
+      <label htmlFor="access-code" className="mt-1 block font-semibold">
         {UI.ownerLabel}
       </label>
       <input
@@ -19,12 +18,12 @@ export function OwnerAccess() {
         type="password"
         autoComplete="off"
         spellCheck={false}
-        className={`${control} mt-1 w-full`}
+        className="input mt-1 w-full"
         aria-describedby="access-note"
         value={accessCode}
         onChange={(e) => setAccessCode(e.target.value)}
       />
-      <p id="access-note" className="mt-1 pb-2 text-sm">
+      <p id="access-note" className="mt-1 pb-2 text-muted">
         {UI.ownerNote}
       </p>
     </details>

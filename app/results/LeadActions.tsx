@@ -5,11 +5,11 @@ import { LANGUAGES, type Language } from "@/lib/email/draftTypes";
 import { emailLookupFor } from "@/lib/email/lookup";
 import { openableLinkedIn } from "@/lib/leads/linkedin";
 import type { EmailStatus, Lead, LeadEmail } from "@/lib/leads/types";
-import { button } from "../profile/ChipField";
+import { Consent } from "../Consent";
 import { UI } from "../wording";
 import { DraftPanel, type OpenDraft } from "./DraftPanel";
 
-// Under a lead: the tick box that picks it and, once picked, what can be done with that one person.
+// In the panel of one lead: what can be done with that one person.
 
 const STATUS: Record<EmailStatus, string> = { verified: UI.emailVerified, guessed: UI.emailGuessed, unknown: UI.emailUnknown };
 const LANGUAGE: Record<Language, string> = { en: UI.langEn, de: UI.langDe };
@@ -19,79 +19,71 @@ export type DraftState = { language: Language; busy: boolean; open?: OpenDraft; 
 
 type Props = {
   lead: Lead;
-  picked: boolean;
-  onPick: (picked: boolean) => void;
   lookup: LookupState;
   onFindEmail: () => void;
   draft: DraftState;
   onLanguage: (language: Language) => void;
   onDraft: () => void;
+  /** The draft saved in this browser for this lead in the chosen language. */
+  kept?: OpenDraft;
 };
 
 function Email({ label, email }: { label: string; email: LeadEmail }) {
   return (
-    <p className="mt-2 break-words">
+    <p className="break-words">
       <span className="font-medium">{label}: </span>
       {email.address} ({STATUS[email.status]})
     </p>
   );
 }
 
-export function LeadActions({ lead, picked, onPick, lookup, onFindEmail, draft, onLanguage, onDraft }: Props) {
+export function LeadActions({ lead, lookup, onFindEmail, draft, onLanguage, onDraft, kept }: Props) {
   const group = useId();
   const linkedIn = openableLinkedIn(lead);
   const canFind = !lead.email && !lookup.email && emailLookupFor(lead).offered;
 
   return (
-    <div className="mt-2 border-t border-line pt-2 text-sm">
-      <label className="flex min-h-11 items-center gap-2 font-semibold">
-        <input type="checkbox" className="size-5" checked={picked} onChange={(e) => onPick(e.target.checked)} />
-        <span>
-          {UI.pick}
-          <span className="sr-only"> {lead.person.fullName}</span>
-        </span>
-      </label>
-
-      {picked && (
-        <>
-          <div className="flex flex-wrap items-center gap-3">
-            {canFind && (
-              <button type="button" className={button} disabled={lookup.busy} onClick={onFindEmail}>
-                {lookup.busy ? UI.findingEmail : UI.findEmail}
-              </button>
-            )}
-            {linkedIn && (
-              <a href={linkedIn} target="_blank" rel="noopener noreferrer" className="text-link">
-                {UI.linkedin}
-              </a>
-            )}
-          </div>
-          {lead.email && <Email label={UI.emailInRecord} email={lead.email} />}
-          <div role="status">
-            {lookup.email && <Email label={UI.emailFound} email={lookup.email} />}
-            {lookup.message && <p className="mt-2 font-medium">{lookup.message}</p>}
-            {lookup.invented && <p className="italic">{UI.emailInvented}</p>}
-          </div>
-
-          <div className="mt-2 flex flex-wrap items-end gap-3">
-            <fieldset>
-              <legend className="font-semibold">{UI.language}</legend>
-              <div className="flex gap-4">
-                {LANGUAGES.map((language) => (
-                  <label key={language} className="flex min-h-11 items-center gap-2">
-                    <input type="radio" name={group} className="size-5" checked={draft.language === language} onChange={() => onLanguage(language)} />
-                    {LANGUAGE[language]}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-            <button type="button" className={button} disabled={draft.busy} onClick={onDraft}>
-              {draft.busy ? UI.drafting : UI.draftEmail}
-            </button>
-          </div>
-          {draft.open && <DraftPanel name={lead.person.fullName} shown={draft.open} saved={draft.saved} />}
-        </>
+    <div className="flex flex-col gap-3 border-t border-line pt-3">
+      {linkedIn && (
+        <a href={linkedIn} target="_blank" rel="noopener noreferrer" className="text-link self-start">
+          {UI.linkedin}
+        </a>
       )}
+      {lead.email && <Email label={UI.emailInRecord} email={lead.email} />}
+
+      {canFind && (
+        <div>
+          <button type="button" className="btn" aria-describedby={`${group}-lookup`} disabled={lookup.busy} onClick={onFindEmail}>
+            {lookup.busy ? UI.findingEmail : UI.findEmail}
+          </button>
+          <Consent id={`${group}-lookup`}>{UI.lookupNotice}</Consent>
+        </div>
+      )}
+      <div role="status">
+        {lookup.email && <Email label={UI.emailFound} email={lookup.email} />}
+        {lookup.message && <p className="font-medium">{lookup.message}</p>}
+        {lookup.invented && <p className="text-muted">{UI.emailInvented}</p>}
+      </div>
+
+      <div>
+        <div className="flex flex-wrap items-center gap-3">
+          <fieldset className="flex items-center gap-3">
+            <legend className="sr-only">{UI.language}</legend>
+            {LANGUAGES.map((language) => (
+              <label key={language} className="flex min-h-9 cursor-pointer items-center gap-1">
+                <input type="radio" name={group} className="size-4 accent-accent" checked={draft.language === language} onChange={() => onLanguage(language)} />
+                {LANGUAGE[language]}
+              </label>
+            ))}
+          </fieldset>
+          <button type="button" className="btn-primary" aria-describedby={`${group}-draft`} disabled={draft.busy} onClick={onDraft}>
+            {draft.busy ? UI.drafting : UI.draftEmail}
+          </button>
+        </div>
+        <Consent id={`${group}-draft`}>{UI.draftNotice}</Consent>
+      </div>
+
+      {draft.open ? <DraftPanel name={lead.person.fullName} shown={draft.open} saved={draft.saved} /> : kept && <DraftPanel name={lead.person.fullName} shown={kept} heading={UI.savedDraftFor} />}
     </div>
   );
 }

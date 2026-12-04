@@ -8,7 +8,7 @@ import { formToIcp, proposalToForm } from "../lib/icp/form";
 import { rankLeads } from "../lib/ranking/rank";
 import { PREFIX, WORKSPACE_KEY } from "../lib/workspace/store";
 import { E2E_ACCESS_CODE } from "../playwright.config";
-import { accessible, watch } from "./helpers";
+import { accessible, closeLead, confirmExample, goTo, names, openLead, rowsOf, watch } from "./helpers";
 
 // What is saved in the browser, with data and AI switched off in the server. Every person here is invented.
 
@@ -18,15 +18,9 @@ function ranking(id: ExampleId) {
   return rankLeads(EXAMPLE_LEADS[id], read.icp);
 }
 
-async function confirmExample(page: Page, id: ExampleId) {
-  await page.getByLabel(UI.exampleLabel).selectOption(id);
-  await page.getByRole("button", { name: UI.confirm }).click();
-}
-
-const cardsOf = (page: Page, list: string) => page.getByRole("list", { name: list }).locator(":scope > li");
-const profiles = (page: Page) => page.getByRole("list", { name: UI.savedProfiles }).locator(":scope > li");
+const profiles = (page: Page) => rowsOf(page, UI.savedProfiles);
 const stored = (page: Page) => page.evaluate(() => ({ ...localStorage }) as Record<string, string>);
-/** The quiet note itself: the sentence above the confirm button ends in the same words. */
+/** The quiet note itself: the line by the confirm button ends in the same words. */
 const savedNote = (scope: Page | Locator) => scope.getByText(UI.savedHere, { exact: true });
 
 test("save → reload → still there → delete everything", async ({ page, baseURL }) => {
@@ -39,23 +33,23 @@ test("save → reload → still there → delete everything", async ({ page, bas
   await accessible(page);
 
   // Owner mode on, so that the test can show that the code is never written.
-  await page.goto("/profile", { waitUntil: "networkidle" });
+  await page.goto("/start", { waitUntil: "networkidle" });
   await page.getByText(UI.ownerHeading, { exact: true }).click();
   await page.getByLabel(UI.ownerLabel, { exact: true }).fill(E2E_ACCESS_CODE);
-  await confirmExample(page, "T2");
-  const { ranked } = ranking("T2");
+  await confirmExample(page, "DE");
+  const { ranked } = ranking("DE");
   const shown = ranked.slice(0, 5); // an owner asks for five
-  const cards = cardsOf(page, UI.listName);
-  await expect(cards).toHaveCount(shown.length);
+  await expect(rowsOf(page, UI.listName)).toHaveCount(shown.length);
   await expect(savedNote(page)).toBeVisible();
 
   const { lead } = shown[0];
   const name = lead.person.fullName;
-  await cards.first().getByRole("checkbox", { name: `${UI.pick} ${name}` }).check();
-  await cards.first().getByRole("button", { name: UI.draftEmail }).click();
-  const panel = cards.first().getByRole("region", { name: `${UI.draftHeading} ${name}` });
-  await expect(savedNote(panel)).toBeVisible();
-  await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: UI.download }).click()]);
+  const open = await openLead(page, name);
+  await open.getByRole("button", { name: UI.draftEmail }).click();
+  await expect(savedNote(open.getByRole("region", { name: `${UI.draftHeading} ${name}` }))).toBeVisible();
+  await closeLead(page);
+  await page.getByRole("banner").getByText(UI.exportTop, { exact: true }).click();
+  await Promise.all([page.waitForEvent("download"), page.getByRole("banner").getByRole("button", { name: UI.hubspot }).click()]);
 
   await page.evaluate(() => localStorage.setItem("someone-elses-key", "stays"));
   const kept = await stored(page);
@@ -66,35 +60,50 @@ test("save → reload → still there → delete everything", async ({ page, bas
   await page.goto("/workspace", { waitUntil: "networkidle" });
   await page.reload({ waitUntil: "networkidle" });
   await expect(profiles(page)).toHaveCount(1);
+  await expect(profiles(page).first().getByRole("cell").nth(0)).toHaveText(String(shown.length));
   const template = templateDraft(leadForDraft(lead), "en");
-  await page.getByRole("button", { name: new RegExp(`^${UI.openProfile}: `) }).click();
-  await expect(cardsOf(page, UI.savedListName)).toHaveCount(shown.length);
-  await expect(page.getByText(UI.savedDemo)).toBeVisible();
-  const saved = page.getByRole("region", { name: `${UI.savedDraftFor} ${name} (${UI.langEn})` });
-  await expect(saved).toContainText(template.subject);
-  const log = page.getByRole("table", { name: UI.logHeading }).getByRole("row");
-  await expect(log).toHaveCount(2);
-  await expect(log.nth(1)).toContainText(UI.hubspot);
+  const savedDraft = page.getByRole("region", { name: `${UI.savedDraftFor} ${name} (${UI.langEn})` });
+  await expect(savedDraft).toContainText(template.subject);
+  const log = rowsOf(page, UI.logHeading);
+  await expect(log).toHaveCount(1);
+  await expect(log.first()).toContainText(UI.hubspot);
   await accessible(page);
 
+  // "Open" shows the list on the leads page, with the draft in the lead's panel.
+  await page.getByRole("button", { name: new RegExp(`^${UI.openProfile}: `) }).click();
+  await page.waitForURL("**/results");
+  await expect(rowsOf(page, UI.savedListName)).toHaveCount(shown.length);
+  await expect(page.getByText(UI.savedDemo)).toBeVisible();
+  await expect(page.getByText(UI.openedNote)).toBeVisible();
+  const again = await openLead(page, name);
+  await expect(again.getByRole("region", { name: `${UI.savedDraftFor} ${name}` })).toContainText(template.subject);
+  await accessible(page);
+  await closeLead(page);
+
+  await goTo(page, UI.navSaved);
   await page.getByRole("button", { name: new RegExp(`^${UI.renameProfile}: `) }).click();
   await page.getByLabel(UI.newName).fill("Warehouses first");
   await page.getByRole("button", { name: UI.saveName }).click();
   await page.reload({ waitUntil: "networkidle" });
-  await expect(profiles(page).getByRole("heading", { level: 3 })).toHaveText("Warehouses first");
+  await expect(profiles(page).getByRole("rowheader")).toHaveText("Warehouses first");
 
-  // Delete everything asks first, and "Cancel" keeps it all.
+  // Delete everything is in Settings. It asks first, and "Cancel" keeps it all.
+  await goTo(page, UI.navSettings);
   await page.getByRole("button", { name: UI.eraseEverything, exact: true }).click();
   await expect(page.getByText(UI.eraseAsk)).toBeVisible();
   await accessible(page);
   await page.getByRole("button", { name: UI.cancel }).click();
-  await expect(profiles(page)).toHaveCount(1);
+  expect(Object.keys(await stored(page))).toContain(WORKSPACE_KEY);
   await page.getByRole("button", { name: UI.eraseEverything, exact: true }).click();
   await page.getByRole("button", { name: UI.eraseYes }).click();
   await expect(page.getByText(UI.erased)).toBeVisible();
-  await expect(page.getByText(UI.workspaceEmpty)).toBeVisible();
   expect(await stored(page)).toEqual({ "someone-elses-key": "stays" });
-  await page.reload({ waitUntil: "networkidle" });
+  await goTo(page, UI.navSaved);
+  await expect(page.getByText(UI.workspaceEmpty)).toBeVisible();
+  // The page's memory does not bring it back: the leads page is as on a first visit.
+  await goTo(page, UI.navLeads);
+  await expect(page.getByRole("heading", { name: UI.profileHeading })).toBeVisible();
+  await page.goto("/workspace", { waitUntil: "networkidle" });
   await expect(page.getByText(UI.workspaceEmpty)).toBeVisible();
 
   expect(seen.outside, "requests to other hosts").toEqual([]);
@@ -102,18 +111,25 @@ test("save → reload → still there → delete everything", async ({ page, bas
 });
 
 test("one profile can be deleted, after a question", async ({ page }) => {
-  await page.goto("/profile", { waitUntil: "networkidle" });
-  await confirmExample(page, "T1");
+  await page.goto("/start", { waitUntil: "networkidle" });
+  await confirmExample(page, "UK");
   await expect(savedNote(page)).toBeVisible();
-  await confirmExample(page, "T3");
+  await goTo(page, UI.navFind);
+  await confirmExample(page, "SE");
   // The second search has answered and been saved.
-  await expect(cardsOf(page, UI.listName).first().getByRole("heading", { level: 3 })).toHaveText(ranking("T3").ranked[0].lead.person.fullName);
+  await expect(names(rowsOf(page, UI.listName)).first()).toHaveText(ranking("SE").ranked[0].lead.person.fullName);
   await expect(savedNote(page)).toBeVisible();
-  await page.getByRole("link", { name: UI.workspaceLink }).first().click();
+  expect(ranking("UK").ranked.length).toBe(EXAMPLE_LEADS.UK.length);
+  await goTo(page, UI.navSaved);
   await expect(profiles(page)).toHaveCount(2);
   await profiles(page).first().getByRole("button", { name: new RegExp(`^${UI.deleteProfile}: `) }).click();
   await expect(page.getByText(UI.deleteProfileAsk)).toBeVisible();
   await page.getByRole("button", { name: UI.deleteProfileYes }).click();
+  await expect(profiles(page)).toHaveCount(1);
+  // The deleted profile's list is gone from the leads page too, and does not come back into the browser.
+  await goTo(page, UI.navLeads);
+  await expect(page.getByRole("heading", { name: UI.noListHeading })).toBeVisible();
+  await goTo(page, UI.navSaved);
   await expect(profiles(page)).toHaveCount(1);
   await page.reload({ waitUntil: "networkidle" });
   await expect(profiles(page)).toHaveCount(1);
@@ -130,18 +146,18 @@ test("with the browser's storage blocked, the tool still works and says that not
     });
   });
 
-  await page.goto("/profile", { waitUntil: "networkidle" });
-  await confirmExample(page, "T2");
-  const cards = cardsOf(page, UI.listName);
-  await expect(cards).toHaveCount(ranking("T2").ranked.length);
+  await page.goto("/start", { waitUntil: "networkidle" });
+  await confirmExample(page, "DE");
+  await expect(rowsOf(page, UI.listName)).toHaveCount(ranking("DE").ranked.length);
   await expect(page.getByText(UI.saveFailed)).toBeVisible();
-  const name = ranking("T2").ranked[0].lead.person.fullName;
-  await cards.first().getByRole("checkbox", { name: `${UI.pick} ${name}` }).check();
-  await cards.first().getByRole("button", { name: UI.draftEmail }).click();
-  await expect(cards.first().getByRole("region")).toContainText(UI.draftTemplate);
+  const name = ranking("DE").ranked[0].lead.person.fullName;
+  const open = await openLead(page, name);
+  await open.getByRole("button", { name: UI.draftEmail }).click();
+  await expect(open.getByRole("region", { name: `${UI.draftHeading} ${name}` })).toContainText(UI.draftTemplate);
   await expect(savedNote(page)).toHaveCount(0);
+  await closeLead(page);
 
-  await page.getByRole("link", { name: UI.workspaceLink }).first().click();
+  await goTo(page, UI.navSaved);
   await expect(page.getByText(UI.workspaceBlocked)).toBeVisible();
   await accessible(page);
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { buildPayload } from "@/lib/crm/webhook";
 import { EXPORT_TARGETS, exportCsv, type ExportTarget } from "@/lib/csv/export";
 import { demoEmail } from "@/lib/demo/emails";
@@ -9,64 +9,75 @@ import { leadForDraft } from "@/lib/email/draftRequest";
 import type { Language } from "@/lib/email/draftTypes";
 import { draftView, type DraftAnswer } from "@/lib/email/draftView";
 import { emailLookupFor } from "@/lib/email/lookup";
-import type { Icp } from "@/lib/icp/types";
 import type { LeadEmail } from "@/lib/leads/types";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
-import type { RankedLead, Ranking } from "@/lib/ranking/rank";
-import { exportRows, leadId } from "@/lib/results/rows";
-import { leadKey, logExport, profileIdOf, saveDraft, saveRanking, type ListSource } from "@/lib/workspace/store";
+import type { RankedLead } from "@/lib/ranking/rank";
+import { exportRows } from "@/lib/results/rows";
+import { ALL_FILTER, DEFAULT_SORT, filterChoices, filterRows, sortRows, tableRows, type Filters, type Sort, type TableRow } from "@/lib/results/table";
+import { leadKey, logExport, profileIdOf, saveDraft, saveRanking } from "@/lib/workspace/store";
+import { Drawer } from "../Drawer";
+import { fill } from "../fill";
+import { Icon } from "../icons";
+import { LeadCard } from "../LeadCard";
 import { post } from "../post";
-import { control, mainButton } from "../profile/ChipField";
-import { RankedList } from "../RankedList";
-import { useSession } from "../session";
+import { ExcludedList, LeadTable } from "../RankedList";
+import { useSession, type OpenList, type Work } from "../session";
+import { TopBar } from "../TopBar";
 import { UI } from "../wording";
 import { changeWorkspace, useWorkspace } from "../workspace/useWorkspace";
 import { CrmSend } from "./CrmSend";
+import { ExportMenu, TARGET_NAME } from "./ExportMenu";
 import { LeadActions, type DraftState, type LookupState } from "./LeadActions";
 
-// A ranked list to work with: pick leads, find one person's work email, draft a first email, download the picked leads.
-// A new list gets a new Results (by `key`), so nothing picked or found carries over to other people.
-// The list, its drafts and each download are saved in this browser (lib/workspace). What was picked or looked up is not.
+// A ranked list to work with: sort and filter it, open one lead to read why it fits, find that person's work email and draft a first
+// email, pick leads to download or send. A new list gets a new Results (by `key`); what was picked, looked up or drafted is held
+// for that list while the page stays open (app/session.tsx). The list, its drafts and each download are saved in this browser
+// (lib/workspace); picks and lookups are not.
 
-const TARGET: Record<ExportTarget, string> = { hubspot: UI.hubspot, pipedrive: UI.pipedrive };
+const NO_DRAFT: DraftState = { language: "en", busy: false };
 
-type Props = Ranking & {
-  listName: string;
-  excludedName: string;
-  icp: Icp;
-  description: string;
-  /** Saves this list as the profile's latest, saying where it came from. Not set for a list shown from the workspace. */
-  keepAs?: ListSource;
+type Props = {
+  list: OpenList;
+  /** With a title this is a whole screen: a top bar with "Export", and `children` above the table. */
+  title?: string;
+  children?: ReactNode;
 };
 
-export function Results({ ranked, excluded, listName, excludedName, icp, description, keepAs }: Props) {
-  const { accessCode } = useSession();
+export function Results({ list, title, children }: Props) {
+  const { accessCode, workOf, changeWork } = useSession();
   const saved = useWorkspace();
+  const { key, ranked, excluded, icp, description, keepAs } = list;
   const profileId = profileIdOf(icp, description);
+  const { picked, lookups, drafts } = workOf(key);
 
   useEffect(() => {
     if (keepAs) changeWorkspace((workspace) => saveRanking(workspace, { icp, description, source: keepAs, ranked, excluded }, new Date()));
   }, [keepAs, icp, description, ranked, excluded]);
 
-  const notKept = saved && (saved.failed || !saved.available);
-  const listKept = Boolean(saved?.workspace.lists[profileId]);
-  const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
-  const [lookups, setLookups] = useState<Record<string, LookupState>>({});
-  const [drafts, setDrafts] = useState<Record<string, DraftState>>({});
+  const [sort, setSort] = useState<Sort>(DEFAULT_SORT);
+  const [filters, setFilters] = useState<Filters>(ALL_FILTER);
+  const [openId, setOpenId] = useState<string | null>(null);
   const [target, setTarget] = useState<ExportTarget>("hubspot");
 
-  const setLookup = (id: string, next: LookupState) => setLookups((all) => ({ ...all, [id]: next }));
-  const setDraft = (id: string, change: Partial<DraftState>) => setDrafts((all) => ({ ...all, [id]: { ...(all[id] ?? { language: "en", busy: false }), ...change } }));
+  const all = tableRows(ranked);
+  const rows = sortRows(filterRows(all, filters), sort);
+  const openRow = all.find((r) => r.id === openId);
+  const hidden = picked.size - rows.filter((r) => picked.has(r.id)).length;
 
-  const pick = (id: string, on: boolean) =>
-    setPicked((before) => {
-      const next = new Set(before);
-      if (on) next.add(id);
-      else next.delete(id);
-      return next;
+  const set = (change: (work: Work) => Partial<Work>) => changeWork(key, (work) => ({ ...work, ...change(work) }));
+  const setLookup = (id: string, next: LookupState) => set((work) => ({ lookups: { ...work.lookups, [id]: next } }));
+  const setDraft = (id: string, change: Partial<DraftState>) => set((work) => ({ drafts: { ...work.drafts, [id]: { ...(work.drafts[id] ?? NO_DRAFT), ...change } } }));
+  const pick = (ids: string[], on: boolean) =>
+    set((work) => {
+      const next = new Set(work.picked);
+      for (const id of ids) {
+        if (on) next.add(id);
+        else next.delete(id);
+      }
+      return { picked: next };
     });
 
-  async function findEmail(id: string, { lead }: RankedLead) {
+  async function findEmail({ id, item: { lead } }: TableRow) {
     // A demo lead's result is invented here: nothing is sent, and no lookup is spent on people who do not exist.
     const invented = demoEmail(lead);
     if (invented) return setLookup(id, invented.found ? { busy: false, email: invented.email, invented: true } : { busy: false, message: PROVIDER_MESSAGES.hunter.no_match, invented: true });
@@ -77,7 +88,7 @@ export function Results({ ranked, excluded, listName, excludedName, icp, descrip
     setLookup(id, result.ok ? { busy: false, email: result.email } : { busy: false, message: result.error.message });
   }
 
-  async function draft(id: string, { lead }: RankedLead, language: Language) {
+  async function draft({ id, item: { lead } }: TableRow, language: Language) {
     setDraft(id, { busy: true });
     const answer: DraftAnswer = await post<DraftAnswer>("/api/draft", { lead: leadForDraft(lead), icp, sellerDescription: description, language }, accessCode);
     const view = draftView(answer, lead, language);
@@ -90,39 +101,60 @@ export function Results({ ranked, excluded, listName, excludedName, icp, descrip
     setDraft(id, { busy: false, open: { ...view, language }, saved: written && taken });
   }
 
-  function download() {
+  const draftOf = (item: RankedLead, language?: Language) =>
+    saved?.workspace.drafts.find((d) => d.profileId === profileId && d.leadKey === leadKey(item.lead) && (!language || d.language === language));
+
+  /** A file of the leads named, in the ranking's order. */
+  function download(to: ExportTarget, ids: ReadonlySet<string>) {
     const found = Object.fromEntries(Object.entries(lookups).flatMap(([id, { email }]) => (email ? [[id, email]] : [])));
-    const rows = exportRows(ranked, picked, found);
-    const file = new Blob([exportCsv(rows, target)], { type: "text/csv;charset=utf-8" });
+    const exported = exportRows(ranked, ids, found);
+    if (exported.length === 0) return;
+    const file = new Blob([exportCsv(exported, to)], { type: "text/csv;charset=utf-8" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(file);
-    link.download = `pipefinch-${target}.csv`;
+    link.download = `pipefinch-${to}.csv`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    changeWorkspace((workspace) => logExport(workspace, { format: target, count: rows.length }, new Date()));
+    changeWorkspace((workspace) => logExport(workspace, { format: to, count: exported.length }, new Date()));
   }
 
   /** The picked leads for the user's webhook, each with the draft shown for it, or else its newest saved one. */
-  function crmPayload() {
-    return buildPayload(
-      ranked.flatMap((item, index) => {
-        const id = leadId(item, index);
-        if (!picked.has(id)) return [];
-        const kept = saved?.workspace.drafts.find((d) => d.profileId === profileId && d.leadKey === leadKey(item.lead));
-        return [{ item, draft: drafts[id]?.open?.draft ?? kept?.draft }];
-      }),
+  const crmPayload = () => buildPayload(all.filter((r) => picked.has(r.id)).map(({ id, item }) => ({ item, draft: drafts[id]?.open?.draft ?? draftOf(item)?.draft })));
+
+  const exportMenu = <ExportMenu picked={picked.size > 0} count={picked.size || rows.length} onExport={(to) => download(to, picked.size ? picked : new Set(rows.map((r) => r.id)))} />;
+  const notKept = saved && (saved.failed || !saved.available);
+  const listKept = Boolean(saved?.workspace.lists[profileId]);
+
+  function panel(row: TableRow) {
+    const { id, item } = row;
+    const state = drafts[id] ?? NO_DRAFT;
+    const kept = draftOf(item, state.language);
+    return (
+      <div className="px-4 pt-2 pb-6">
+        <div className="flex justify-end">
+          <button type="button" className="icon-btn" aria-label={UI.closePanel} onClick={() => setOpenId(null)}>
+            <Icon name="close" />
+          </button>
+        </div>
+        <LeadCard key={id} ranked={item}>
+          <LeadActions
+            lead={item.lead}
+            lookup={lookups[id] ?? { busy: false }}
+            onFindEmail={() => void findEmail(row)}
+            draft={state}
+            onLanguage={(language) => setDraft(id, { language })}
+            onDraft={() => void draft(row, state.language)}
+            kept={kept && { source: kept.source, draft: kept.draft, language: kept.language }}
+          />
+        </LeadCard>
+      </div>
     );
   }
 
-  return (
+  const body = (
     <>
-      <div className="notice mt-6 text-sm">
-        <p>{UI.lookupNotice}</p>
-        <p className="mt-2">{UI.draftNotice}</p>
-      </div>
-
       {(notKept || (keepAs && listKept)) && (
-        <p className="mt-3 flex flex-wrap items-center gap-x-3 text-sm">
+        <p className="mt-3 flex flex-wrap items-center gap-x-3">
           <span>{notKept ? UI.saveFailed : UI.savedHere}</span>
           <Link href="/workspace" className="text-link">
             {UI.workspaceLink}
@@ -130,54 +162,71 @@ export function Results({ ranked, excluded, listName, excludedName, icp, descrip
         </p>
       )}
 
-      <section aria-labelledby="export-heading" className="card mt-4">
-        <h2 id="export-heading" className="font-semibold">
-          {UI.exportHeading}
-        </h2>
-        <p className="text-sm">
-          {picked.size} {UI.pickedCount}
-          {picked.size === 0 && `. ${UI.exportNone}`}
-        </p>
-        <div className="mt-2 flex flex-wrap items-end gap-3">
-          <label className="text-sm font-semibold">
-            {UI.exportTarget}
-            <select className={`${control} mt-1 block`} value={target} onChange={(e) => setTarget(e.target.value as ExportTarget)}>
+      <LeadTable
+        listName={list.listName}
+        rows={rows}
+        total={all.length}
+        sort={sort}
+        onSort={setSort}
+        filters={filters}
+        onFilters={setFilters}
+        choices={filterChoices(ranked)}
+        picked={picked}
+        onPick={pick}
+        openId={openId}
+        onOpen={setOpenId}
+      />
+
+      {picked.size > 0 && (
+        <div role="region" aria-label={UI.bulkName} className="card sticky bottom-2 z-10 mt-2 flex max-h-[70dvh] flex-wrap items-start gap-2 overflow-y-auto border-accent shadow-lg">
+          <p className="flex min-h-9 items-center gap-1">
+            <strong>
+              {picked.size} {UI.pickedCount}
+            </strong>
+            {hidden > 0 && <span className="text-muted">({fill(UI.pickedHidden, { count: hidden })})</span>}
+          </p>
+          <div className="flex gap-2">
+            <select aria-label={UI.exportTarget} className="input" value={target} onChange={(e) => setTarget(e.target.value as ExportTarget)}>
               {EXPORT_TARGETS.map((value) => (
                 <option key={value} value={value}>
-                  {TARGET[value]}
+                  {TARGET_NAME[value]}
                 </option>
               ))}
             </select>
-          </label>
-          <button type="button" className={mainButton} disabled={picked.size === 0} onClick={download}>
-            {UI.download}
+            <button type="button" className="btn-primary" onClick={() => download(target, picked)}>
+              {UI.download}
+            </button>
+          </div>
+          <CrmSend payload={crmPayload} disabled={picked.size === 0} onSent={(count) => changeWorkspace((workspace) => logExport(workspace, { format: "webhook", count }, new Date()))} />
+          <button type="button" className="btn" onClick={() => set(() => ({ picked: new Set() }))}>
+            {UI.clearPicks}
           </button>
         </div>
-        <CrmSend payload={crmPayload} disabled={picked.size === 0} onSent={(count) => changeWorkspace((workspace) => logExport(workspace, { format: "webhook", count }, new Date()))} />
-      </section>
+      )}
 
-      <RankedList
-        ranked={ranked}
-        excluded={excluded}
-        listName={listName}
-        excludedName={excludedName}
-        actions={(item, index) => {
-          const id = leadId(item, index);
-          const state = drafts[id] ?? { language: "en", busy: false };
-          return (
-            <LeadActions
-              lead={item.lead}
-              picked={picked.has(id)}
-              onPick={(on) => pick(id, on)}
-              lookup={lookups[id] ?? { busy: false }}
-              onFindEmail={() => void findEmail(id, item)}
-              draft={state}
-              onLanguage={(language) => setDraft(id, { language })}
-              onDraft={() => void draft(id, item, state.language)}
-            />
-          );
-        }}
-      />
+      <ExcludedList excluded={excluded} name={list.excludedName} />
+
+      <Drawer open={Boolean(openRow)} onClose={() => setOpenId(null)} label={UI.panelName}>
+        {openRow && panel(openRow)}
+      </Drawer>
+    </>
+  );
+
+  if (!title) {
+    return (
+      <>
+        <div className="mt-4 flex justify-end">{exportMenu}</div>
+        {body}
+      </>
+    );
+  }
+  return (
+    <>
+      <TopBar title={title}>{exportMenu}</TopBar>
+      <main className="page">
+        {children}
+        {body}
+      </main>
     </>
   );
 }

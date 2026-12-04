@@ -305,3 +305,16 @@ Not settled by the pages: which header spellings Pipedrive maps by itself (inclu
 - Hunter shows no example of an Email Finder answer with no address. Pipefinch reads 200 with `data.email` null as "no match".
 - Hunter does not list the error `id` values for 401, 403 and 429.
 - Hunter counts a lookup differently from a verification (1 and 0.5 credits). Our Hunter cap counts lookups; how a verification counts against it is not decided.
+
+## PF-8: a CRM-like interface and an international demo
+
+- 2026-12-04 — Owner (round file PF-8): the interface looks and works like a familiar CRM or sales tool (sidebar, leads table, details panel, one accent colour, Inter), and the demo is no longer mostly German companies.
+- 2026-12-04 — Builder: the five demo examples are now five markets (United States first, United Kingdom, India, Sweden, Germany; lib/demo/examples.ts), with 8 invented leads each. T1 to T5, which were also the examples, moved unchanged to lib/eval/businesses.ts: they are eval data. Instruction texts, request hashes and answer keys did not change.
+- 2026-12-04 — Builder, beyond the round's words: a demo search with no example (a profile the user filled in) now ranks the 40 leads of all five markets, not the older set of 20 mostly German-speaking ones. That older set stays in lib/demo/leads.ts for the tests only.
+- 2026-12-04 — Builder (PF-8): "Find email" and "Draft first email" sit in a lead's panel and need no tick; opening the lead is the choice of that one person. A lookup still sends one lead only, marked as picked. Ticking is for export and "Send to my CRM".
+- 2026-12-04 — Builder (PF-8): the leads have their own page, /results; /settings is new; /profile redirects to /start. "Export" takes the ticked leads, or the shown ones when nothing is ticked, in the ranking's order (not the table's current sort). Filters and sorting stay in the browser.
+- 2026-12-04 — Builder (PF-8): the list on screen, with its ticks, lookups and drafts, is held in page memory, so moving between pages keeps it. Changing the profile drops a searched list.
+- 2026-12-04 — Builder (PF-8): the consent notes by the buttons are one short line each with "What is sent?". So that no fact is lost, /privacy gained the lines about "Send to my CRM", what to leave out of a description, demo lookups and "View on GitHub". No sentence was removed; one was reworded because deleting moved to Settings.
+- 2026-12-04 — Builder (PF-8): the "Demo data" badge reflects the data switch at the time the page was made; for prebuilt pages that is the time of the build. On the public host, with no settings, it shows.
+- 2026-12-04 — Builder (PF-8): font Inter through `next/font/google`, downloaded at build time and served by the site (node_modules/next/dist/docs/app/getting-started/fonts.md). A browser test checks that no other host is asked.
+- 2026-12-04 — Builder (PF-8): the template email no longer writes a second full stop after a company name that ends in one ("… Inc.").

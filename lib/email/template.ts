@@ -40,10 +40,12 @@ export function templateDraft(lead: Lead, language: Language): Draft {
   const company = lead.company.name;
   const job = jobTitle ? `${t.as} ${jobTitle} ${t.at}` : t.at;
   const subject = `${t.subject} ${company}`;
+  // A name such as "… Inc." already ends the sentence.
+  const end = company.endsWith(".") && t.end === "." ? "" : t.end;
   const used: DraftField[] = ["person.fullName", ...(jobTitle ? (["person.jobTitle"] as const) : []), "company.name"];
   return {
     subject: subject.length > MAX_SUBJECT ? t.short : subject,
-    body: [`${t.greeting} ${fullName},`, `${t.why} ${job} ${company}${t.end}`, t.gap, t.ask, `${t.closing}\n${t.sign}`].join("\n\n"),
+    body: [`${t.greeting} ${fullName},`, `${t.why} ${job} ${company}${end}`, t.gap, t.ask, `${t.closing}\n${t.sign}`].join("\n\n"),
     factsUsed: used.map((fieldPath) => ({ fieldPath, value: factValue(lead, fieldPath) ?? "" })),
   };
 }

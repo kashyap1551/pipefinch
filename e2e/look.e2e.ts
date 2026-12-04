@@ -1,59 +1,138 @@
 import { expect, test, type Page } from "@playwright/test";
+import { PRIVACY } from "../app/privacy/text";
 import { UI } from "../app/wording";
+import { EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
 import { EXAMPLES } from "../lib/demo/examples";
 import { THEME_KEY } from "../lib/theme";
-import { accessible, apiRequests, watch } from "./helpers";
+import { accessible, apiRequests, closeLead, confirmExample, goTo, names, openLead, panel, rowsOf, sidebar, watch } from "./helpers";
 
-// The landing page, the top bar and the theme. Screenshots go to e2e/screenshots/pf-7n/ (not kept in git).
+// The first page, the frame of the app (sidebar, phone drawer, top bar), the theme and the font. Screenshots go to
+// e2e/screenshots/pf-8/ (not kept in git).
 
-const PAGES = ["/", "/start", "/profile", "/import", "/workspace", "/privacy"];
-const LIGHT = "rgb(246, 244, 238)";
-const DARK = "rgb(17, 23, 21)";
+const SCREENS: [path: string, heading: string][] = [
+  ["/start", UI.findHeading],
+  ["/results", UI.leadsHeading],
+  ["/workspace", UI.workspaceHeading],
+  ["/import", UI.importHeading],
+  ["/settings", UI.settingsHeading],
+  ["/privacy", PRIVACY.heading],
+];
+const PLACES: [path: string, label: string][] = [
+  ["/start", UI.navFind],
+  ["/results", UI.navLeads],
+  ["/workspace", UI.navSaved],
+  ["/import", UI.navImport],
+  ["/settings", UI.navSettings],
+  ["/privacy", UI.navPrivacy],
+];
+const LIGHT = "rgb(246, 247, 249)";
+const DARK = "rgb(14, 16, 20)";
 
-const bar = (page: Page) => page.getByRole("navigation", { name: UI.navName });
 const background = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+const drawer = (page: Page) => page.getByRole("dialog", { name: UI.menuName });
+const themeButton = (page: Page, theme: string) => page.getByRole("button", { name: UI.themeChange.replace("{theme}", theme) });
 
-test("the landing page: promise, three steps, honest note, and 'Try the demo' opens the tool with an example", async ({ page, baseURL }) => {
+test("the first page: promise, two buttons, a small table of invented leads, three steps; 'Try the demo' opens an example", async ({ page, baseURL }) => {
   const seen = watch(page, baseURL!);
   await seen.start();
   const asked = apiRequests(page);
 
   await page.goto("/", { waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { level: 1, name: UI.landingPromise })).toBeVisible();
+  await expect(page.getByText(UI.landingLine)).toBeVisible();
+  await expect(page.getByRole("link", { name: UI.viewGitHub })).toHaveAttribute("href", "https://github.com/kashyap1551/pipefinch");
+  const preview = page.getByRole("figure", { name: UI.previewName });
+  await expect(preview.locator("tbody > tr")).toHaveCount(6);
+  await expect(preview.locator("tbody > tr").first()).toContainText(UI.bandHigh);
+  await expect(preview.locator("img")).toHaveCount(0);
   await expect(page.getByRole("list", { name: UI.stepsHeading }).getByRole("heading", { level: 3 })).toHaveText([UI.stepDescribe, UI.stepCheck, UI.stepRank]);
   await expect(page.getByText(UI.landingNote)).toBeVisible();
+  // The first page stands outside the app's frame.
+  await expect(sidebar(page)).toHaveCount(0);
+  await expect(page.getByRole("button", { name: UI.openMenu })).toHaveCount(0);
   await accessible(page);
 
   await page.getByRole("link", { name: UI.tryDemo }).click();
-  const example = EXAMPLES.find((e) => e.id === "T1")!;
+  const example = EXAMPLES[0];
   await expect(page.getByLabel(UI.descriptionLabel)).toHaveValue(example.description);
   await expect(page.getByText(UI.sourceExample)).toBeVisible();
   expect(asked, "opening an example sends nothing").toEqual([]);
   await page.getByRole("button", { name: UI.confirm }).click();
-  await expect(page.getByRole("list", { name: UI.listName }).locator(":scope > li").first()).toBeVisible();
+  await expect(rowsOf(page, UI.listName)).toHaveCount(EXAMPLE_LEADS[example.id].length);
 
   expect(seen.outside, "requests to other hosts").toEqual([]);
   expect(seen.problems, "console errors and page errors").toEqual([]);
 });
 
-test("an example that does not exist in the address changes nothing", async ({ page }) => {
-  await page.goto("/profile?example=T99", { waitUntil: "networkidle" });
+test("an example that does not exist in the address changes nothing, and the old profile address still arrives", async ({ page }) => {
+  await page.goto("/start?example=T99", { waitUntil: "networkidle" });
   await expect(page.getByLabel(UI.descriptionLabel)).toHaveValue("");
   await expect(page.getByRole("button", { name: UI.confirm })).toHaveCount(0);
+
+  await page.goto("/profile?example=SE", { waitUntil: "networkidle" });
+  await expect(page).toHaveURL(/\/start\?example=SE$/);
+  await expect(page.getByLabel(UI.descriptionLabel)).toHaveValue(EXAMPLES.find((e) => e.id === "SE")!.description);
 });
 
-test("every page has the top bar, in one row, with the three places and the theme", async ({ page }) => {
-  for (const path of PAGES) {
+test("on a wide screen every screen of the app has the sidebar, with the present place marked", async ({ page, baseURL }, info) => {
+  test.skip(info.project.name !== "desktop", "the phone has a drawer instead");
+  const seen = watch(page, baseURL!);
+  await seen.start();
+  for (const [path, heading] of SCREENS) {
     await page.goto(path, { waitUntil: "networkidle" });
-    const parts = [bar(page).getByRole("link", { name: UI.brand, exact: true })];
-    for (const name of [UI.navStart, UI.navWorkspace, UI.navPrivacy]) parts.push(bar(page).getByRole("link", { name, exact: true }));
-    const boxes = await Promise.all([...parts, bar(page).getByRole("combobox", { name: UI.themeLabel })].map((part) => part.boundingBox()));
-    const middles = boxes.map((box) => box!.y + box!.height / 2);
-    expect(Math.max(...middles) - Math.min(...middles), `${path}: one row`).toBeLessThan(4);
-    for (const box of boxes) expect(box!.x + box!.width, `${path}: nothing off the screen`).toBeLessThanOrEqual(page.viewportSize()!.width);
+    await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+    for (const [, label] of PLACES) await expect(sidebar(page).getByRole("link", { name: label, exact: true })).toBeVisible();
+    await expect(sidebar(page).getByRole("link", { name: UI.brand, exact: true })).toHaveAttribute("href", "/");
+    await expect(sidebar(page).getByText(UI.demoBadge)).toBeVisible();
+    await expect(sidebar(page).locator('[aria-current="page"]')).toHaveText(PLACES.find(([p]) => p === path)![1]);
+    await expect(page.getByRole("button", { name: UI.openMenu })).toBeHidden();
+    const box = (await sidebar(page).boundingBox())!;
+    expect(box.x, `${path}: on the left`).toBe(0);
+    expect(Math.round(box.width), `${path}: about 232px`).toBeGreaterThanOrEqual(230);
+    expect(Math.round(box.width)).toBeLessThanOrEqual(233);
+    await accessible(page);
   }
-  await bar(page).getByRole("link", { name: UI.navStart, exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1, name: UI.title })).toBeVisible();
+  // From place to place by the sidebar.
+  for (const [path, label] of PLACES) {
+    await sidebar(page).getByRole("link", { name: label, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+  }
+  expect(seen.outside, "requests to other hosts").toEqual([]);
+  expect(seen.problems, "console errors and page errors").toEqual([]);
+});
+
+test("on a phone the sidebar is a drawer behind the menu button, and everything fits", async ({ page, baseURL }, info) => {
+  test.skip(info.project.name !== "phone", "a wide screen shows the sidebar");
+  const seen = watch(page, baseURL!);
+  await seen.start();
+  for (const [path, heading] of SCREENS) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+    await expect(sidebar(page)).toHaveCount(0);
+    await accessible(page); // and no sideways scroll at 390px
+  }
+
+  const menu = page.getByRole("button", { name: UI.openMenu });
+  await menu.click();
+  await expect(drawer(page)).toBeVisible();
+  for (const [, label] of PLACES) await expect(drawer(page).getByRole("link", { name: label, exact: true })).toBeVisible();
+  await expect(drawer(page).getByText(UI.demoBadge)).toBeVisible();
+  await accessible(page);
+  await page.keyboard.press("Escape");
+  await expect(drawer(page)).toHaveCount(0);
+  await expect(menu).toBeFocused();
+
+  await menu.click();
+  await drawer(page).getByRole("button", { name: UI.closeMenu }).click();
+  await expect(drawer(page)).toHaveCount(0);
+
+  await menu.click();
+  await drawer(page).getByRole("link", { name: UI.navSaved, exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: UI.workspaceHeading })).toBeVisible();
+  await expect(drawer(page)).toHaveCount(0);
+
+  expect(seen.outside, "requests to other hosts").toEqual([]);
+  expect(seen.problems, "console errors and page errors").toEqual([]);
 });
 
 test("the theme follows the system until one is chosen; the choice is kept and set before the page is drawn", async ({ page }) => {
@@ -63,9 +142,10 @@ test("the theme follows the system until one is chosen; the choice is kept and s
   await page.emulateMedia({ colorScheme: "light" });
   expect(await background(page)).toBe(LIGHT);
 
-  const choice = bar(page).getByRole("combobox", { name: UI.themeLabel });
-  await expect(choice).toHaveValue("system");
-  await choice.selectOption("dark");
+  // The button goes round: system, light, dark.
+  await themeButton(page, UI.themeSystem).click();
+  await themeButton(page, UI.themeLight).click();
+  await expect(themeButton(page, UI.themeDark)).toBeVisible();
   expect(await background(page)).toBe(DARK);
 
   // The attribute is there as soon as the head has run, before any of the app's own code: no flash of the other theme.
@@ -78,55 +158,77 @@ test("the theme follows the system until one is chosen; the choice is kept and s
   });
   await page.reload({ waitUntil: "networkidle" });
   expect(await page.evaluate(() => (window as unknown as { themeAtFirstBody: string | null }).themeAtFirstBody)).toBe("dark");
+  await expect(themeButton(page, UI.themeDark)).toBeVisible();
+
+  // The same choice, as a list, in Settings.
+  await page.goto("/settings", { waitUntil: "networkidle" });
+  const choice = page.getByRole("combobox", { name: UI.themeLabel });
   await expect(choice).toHaveValue("dark");
-
-  await bar(page).getByRole("link", { name: UI.navPrivacy, exact: true }).click();
-  await expect(bar(page).getByRole("combobox", { name: UI.themeLabel })).toHaveValue("dark");
+  await goTo(page, UI.navPrivacy);
   expect(await background(page)).toBe(DARK);
-
-  await bar(page).getByRole("combobox", { name: UI.themeLabel }).selectOption("system");
+  await goTo(page, UI.navSettings);
+  await choice.selectOption("system");
   expect(await background(page)).toBe(LIGHT);
   expect(await page.evaluate((key) => localStorage.getItem(key), THEME_KEY)).toBeNull();
+});
+
+test("the font is Inter, from this site, at 14px", async ({ page, baseURL }) => {
+  const seen = watch(page, baseURL!);
+  await seen.start();
+  await page.goto("/results", { waitUntil: "networkidle" });
+  const look = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const style = getComputedStyle(document.body);
+    return { family: style.fontFamily, size: style.fontSize, loaded: [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family) };
+  });
+  expect(look.family).toMatch(/^["']?[^,]*Inter/);
+  expect(look.size).toBe("14px");
+  expect(look.loaded.some((family) => family.includes("Inter"))).toBe(true);
+  expect(seen.outside, "no font from another host").toEqual([]);
 });
 
 for (const theme of ["light", "dark"] as const) {
   test(`${theme}: each screen passes the accessibility scan, and is photographed`, async ({ page }, info) => {
     await page.emulateMedia({ colorScheme: theme });
-    const shot = (name: string) => page.screenshot({ path: `e2e/screenshots/pf-7n/${name}-${info.project.name}-${theme}.png`, fullPage: true });
+    const shot = (name: string, whole = true) => page.screenshot({ path: `e2e/screenshots/pf-8/${name}-${info.project.name}-${theme}.png`, fullPage: whole });
 
     await page.goto("/", { waitUntil: "networkidle" });
     await accessible(page);
     await shot("landing");
 
-    await page.goto("/profile?example=T2", { waitUntil: "networkidle" });
+    await page.goto("/start?example=US", { waitUntil: "networkidle" });
     await accessible(page);
-    await shot("profile");
+    await shot("find-leads", false);
 
-    await page.getByRole("button", { name: UI.confirm }).click();
-    const cards = page.getByRole("list", { name: UI.listName }).locator(":scope > li");
-    await expect(cards.first()).toBeVisible();
+    await confirmExample(page, "US");
+    const rows = rowsOf(page, UI.listName);
+    await expect(rows.first()).toBeVisible();
     await accessible(page);
-    await shot("results");
+    await shot("leads");
 
-    await cards.first().getByRole("checkbox").check();
-    await cards.first().getByRole("button", { name: UI.draftEmail }).click();
-    await expect(cards.first().getByRole("region")).toBeVisible();
+    const name = (await names(rows).first().textContent())!;
+    await openLead(page, name);
+    await panel(page).getByRole("button", { name: UI.draftEmail }).click();
+    await expect(panel(page).getByRole("region", { name: `${UI.draftHeading} ${name}` })).toBeVisible();
     await accessible(page);
-    await cards.first().screenshot({ path: `e2e/screenshots/pf-7n/draft-${info.project.name}-${theme}.png` });
+    await panel(page).evaluate((el) => el.scrollTo(0, 0));
+    await shot("leads-panel", false);
+    await closeLead(page);
 
-    await bar(page).getByRole("link", { name: UI.navWorkspace, exact: true }).click();
-    await page.getByRole("button", { name: new RegExp(`^${UI.openProfile}: `) }).click();
-    await expect(page.getByRole("list", { name: UI.savedListName })).toBeVisible();
+    await goTo(page, UI.navSaved);
+    await expect(rowsOf(page, UI.savedProfiles)).toHaveCount(1);
     await accessible(page);
-    await shot("workspace");
+    await shot("saved-lists");
 
-    await page.goto("/privacy", { waitUntil: "networkidle" });
+    await goTo(page, UI.navSettings);
+    await accessible(page);
+    await shot("settings");
+
+    await goTo(page, UI.navPrivacy);
     await accessible(page);
     await shot("privacy");
 
-    await page.goto("/start", { waitUntil: "networkidle" });
-    await accessible(page);
-    await page.goto("/import", { waitUntil: "networkidle" });
+    await goTo(page, UI.navImport);
     await accessible(page);
   });
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { EXAMPLE_LEADS } from "@/lib/demo/exampleLeads";
+import { ALL_EXAMPLE_LEADS, EXAMPLE_LEADS } from "@/lib/demo/exampleLeads";
 import { EXAMPLES, type Example } from "@/lib/demo/examples";
 import { DEMO_LEADS } from "@/lib/demo/leads";
 import { formToIcp, proposalToForm } from "@/lib/icp/form";
@@ -9,7 +9,7 @@ import { COUNTRIES, INDUSTRIES } from "@/lib/leads/vocab";
 import { rankLeads, type Fit } from "@/lib/ranking/rank";
 import { exampleIcp } from "./helpers";
 
-// The invented leads made for each of the five examples, ranked against that example's fixed profile.
+// The invented leads made for each of the five demo examples, one market each, ranked against that example's fixed profile.
 
 const profileOf = (id: Example["id"]) => {
   const read = formToIcp(proposalToForm(EXAMPLES.find((e) => e.id === id)!.proposal));
@@ -21,30 +21,40 @@ const ids = EXAMPLES.map((e) => e.id);
 const EXAMPLE_DOMAIN = /(^|\.)example\.(com|org|net)$/;
 
 const BANDS: Record<Example["id"], Record<string, Fit>> = {
-  T1: { "Anja Muster": "high", "Bruno Probe": "high", "Clara Sample": "medium", "Dario Esempio": "medium", "Emil Testmann": "medium", "Frieda Beispiel": "low", "Gustav Musterbach": "low", "Hanna Samplemann": "low" },
-  T2: { "Ida Beispiel": "high", "Jakob Muster": "high", "Klara Sample": "medium", "Lorenz Probe": "medium", "Marta Testfeld": "medium", "Nils Beispielmann": "low", "Oda Musterfrau": "low", "Piet Voorbeeld": "low" },
-  T3: { "Quentin Exemple": "high", "Rocío Ejemplo": "high", "Stefan Muster": "medium", "Théa Exemple": "medium", "Ugo Esempio": "medium", "Vera Beispiel": "low", "Willi Testmann": "low", "Xaver Sample": "low" },
-  T4: { "Yara Beispiel": "high", "Anders Exempel": "high", "Birte Eksempel": "medium", "Casper Voorbeeld": "medium", "Dörte Muster": "medium", "Erik Exempel": "low", "Fanny Sample": "low", "Gilles Exemple": "low" },
-  T5: { "Henrik Beispiel": "high", "Imogen Sample": "high", "Janusz Przykład": "medium", "Kasia Przykład": "medium", "Lotte Voorbeeld": "medium", "Mats Muster": "low", "Nora Testfeld": "low", "Oskar Probe": "low" },
+  US: { "Alex Sample": "high", "Taylor Example": "high", "Casey Demo": "medium", "Morgan Test": "medium", "Jamie Sample": "medium", "Riley Example": "low", "Drew Sample": "low", "Avery Test": "low" },
+  UK: { "Jordan Example": "high", "Sam Sample": "high", "Charlie Test": "medium", "Ellis Example": "medium", "Frankie Sample": "medium", "Harper Demo": "low", "Kit Example": "low", "Rowan Test": "low" },
+  IN: { "Riya Sample": "high", "Arjun Example": "high", "Priya Test": "medium", "Vikram Sample": "medium", "Neha Example": "medium", "Karan Demo": "low", "Anika Sample": "low", "Rohan Test": "low" },
+  SE: { "Lars Exempel": "high", "Astrid Test": "high", "Nils Exempel": "medium", "Karin Sample": "medium", "Johan Exempel": "medium", "Sofia Test": "low", "Erik Demo": "low", "Linnea Sample": "low" },
+  DE: { "Max Muster": "high", "Lena Beispiel": "high", "Tom Muster": "medium", "Paula Beispiel": "medium", "Jonas Muster": "medium", "Sarah Beispiel": "low", "Leon Muster": "low", "Emma Beispiel": "low" },
 };
 
-/** In each set one person works in another country than the company's headquarters; only the job title can say so. */
-const ELSEWHERE: Record<Example["id"], { name: string; titleSays: string; hq: string; fit: Fit }> = {
-  T1: { name: "Dario Esempio", titleSays: "Austria", hq: "italy", fit: "medium" },
-  T2: { name: "Lorenz Probe", titleSays: "Austria", hq: "netherlands", fit: "medium" },
-  T3: { name: "Stefan Muster", titleSays: "Italy", hq: "austria", fit: "medium" },
-  T4: { name: "Casper Voorbeeld", titleSays: "Norway", hq: "netherlands", fit: "medium" },
-  T5: { name: "Kasia Przykład", titleSays: "Poland", hq: "belgium", fit: "medium" },
+/** In each set one person's job title names a country the profile asks for, while the company's headquarters are elsewhere. */
+const ELSEWHERE: Record<Example["id"], { name: string; titleSays: string; hq: string }> = {
+  US: { name: "Morgan Test", titleSays: "United States", hq: "canada" },
+  UK: { name: "Ellis Example", titleSays: "Ireland", hq: "france" },
+  IN: { name: "Vikram Sample", titleSays: "India", hq: "singapore" },
+  SE: { name: "Karin Sample", titleSays: "Sweden", hq: "finland" },
+  DE: { name: "Paula Beispiel", titleSays: "Austria", hq: "italy" },
 };
 
 /** In each set one record states no role and no level: both are read from the job title. */
-const TITLE_ONLY: Record<Example["id"], string> = { T1: "Bruno Probe", T2: "Jakob Muster", T3: "Rocío Ejemplo", T4: "Anders Exempel", T5: "Imogen Sample" };
+const TITLE_ONLY: Record<Example["id"], string> = { US: "Taylor Example", UK: "Sam Sample", IN: "Arjun Example", SE: "Astrid Test", DE: "Lena Beispiel" };
+
+/** The pairs of a person and a company the round names, one per market. */
+const NAMED: Record<Example["id"], [person: string, company: string]> = {
+  US: ["Alex Sample", "Sample Freight Inc."],
+  UK: ["Jordan Example", "Example Foods Ltd"],
+  IN: ["Riya Sample", "Demo Fintech Pvt Ltd"],
+  SE: ["Lars Exempel", "Exempel Energi AB"],
+  DE: ["Max Muster", "Muster Maschinenbau GmbH"],
+};
 
 const byName = (leads: readonly Lead[], name: string) => leads.find((l) => l.person.fullName === name)!;
 
 describe.each(ids)("the invented leads for %s", (id) => {
   const leads = EXAMPLE_LEADS[id];
-  const ranking = rankLeads(leads, profileOf(id));
+  const profile = profileOf(id);
+  const ranking = rankLeads(leads, profile);
   const ranked = (name: string) => ranking.ranked.find((r) => r.lead.person.fullName === name)!;
 
   it("are 8 valid demo leads at invented companies on example domains", () => {
@@ -60,18 +70,29 @@ describe.each(ids)("the invented leads for %s", (id) => {
     }
   });
 
+  it("are mostly in the example's own market", () => {
+    const home = leads.filter((l) => (profile.hqCountries as string[]).includes(l.company.hqCountry!));
+    expect(home.length).toBeGreaterThanOrEqual(6);
+  });
+
+  it("hold the person and company named for this market, as a High fit", () => {
+    const [person, company] = NAMED[id];
+    expect(byName(leads, person).company.name).toBe(company);
+    expect(ranked(person).fit).toBe("high");
+  });
+
   it("land in the expected bands: 2 High, 3 Medium, 3 Low, none left out", () => {
     expect(ranking.excluded).toEqual([]);
     expect(Object.fromEntries(ranking.ranked.map((r) => [r.lead.person.fullName, r.fit]))).toEqual(BANDS[id]);
     expect(ranking.ranked.map((r) => r.fit)).toEqual(["high", "high", "medium", "medium", "medium", "low", "low", "low"]);
   });
 
-  it("have one person whose job is in another country than the headquarters, judged by the headquarters", () => {
-    const { name, titleSays, hq, fit } = ELSEWHERE[id];
+  it("have one person whose title names a country the headquarters are not in, judged by the headquarters", () => {
+    const { name, titleSays, hq } = ELSEWHERE[id];
     const lead = byName(leads, name);
     expect(lead.person.jobTitle).toContain(titleSays);
     expect(lead.company.hqCountry).toBe(hq);
-    expect(ranked(name).fit).toBe(fit);
+    expect(ranked(name).fit).toBe("medium");
     expect(ranked(name).reasons.find((r) => r.criterion === "hqCountry")).toEqual({ criterion: "hqCountry", outcome: "not met", fieldPath: "company.hqCountry", value: hq });
   });
 
@@ -84,36 +105,41 @@ describe.each(ids)("the invented leads for %s", (id) => {
 });
 
 describe("all invented leads together", () => {
+  it("are the five sets, 40 people", () => {
+    expect(ALL_EXAMPLE_LEADS).toEqual(ids.flatMap((id) => EXAMPLE_LEADS[id]));
+    expect(ALL_EXAMPLE_LEADS).toHaveLength(40);
+  });
+
   it("never share a name", () => {
-    const names = [...DEMO_LEADS, ...ids.flatMap((id) => EXAMPLE_LEADS[id])].map((l) => l.person.fullName);
+    const names = [...DEMO_LEADS, ...ALL_EXAMPLE_LEADS].map((l) => l.person.fullName);
     expect(new Set(names).size).toBe(names.length);
   });
 
   it("write profile addresses in plain letters", () => {
-    expect(byName(EXAMPLE_LEADS.T5, "Janusz Przykład").person.linkedinUrl).toBe("https://linkedin.example.com/in/demo-janusz-przyklad");
-    expect(byName(EXAMPLE_LEADS.T3, "Rocío Ejemplo").person.linkedinUrl).toBe("https://linkedin.example.com/in/demo-rocio-ejemplo");
+    expect(byName(EXAMPLE_LEADS.US, "Alex Sample").person.linkedinUrl).toBe("https://linkedin.example.com/in/demo-alex-sample");
+    expect(byName(EXAMPLE_LEADS.DE, "Max Muster").person.linkedinUrl).toBe("https://linkedin.example.com/in/demo-max-muster");
   });
 });
 
 describe("which demo leads are shown", () => {
   const off = { dataEnabled: false, aiEnabled: false, ownKeysEnabled: false };
 
-  it("is the example's own set when one is named, else the general 20", async () => {
-    expect(await loadLeads(off, undefined, "T3")).toEqual({ mode: "demo", leads: EXAMPLE_LEADS.T3 });
-    expect(await loadLeads(off)).toEqual({ mode: "demo", leads: DEMO_LEADS });
+  it("is the example's own set when one is named, else the leads of all five markets", async () => {
+    expect(await loadLeads(off, undefined, "SE")).toEqual({ mode: "demo", leads: EXAMPLE_LEADS.SE });
+    expect(await loadLeads(off)).toEqual({ mode: "demo", leads: ALL_EXAMPLE_LEADS });
   });
 
   it("never replaces a live search", async () => {
     const live = vi.fn(async () => [] as Lead[]);
-    expect(await loadLeads({ ...off, dataEnabled: true }, live, "T3")).toEqual({ mode: "live", leads: [] });
+    expect(await loadLeads({ ...off, dataEnabled: true }, live, "SE")).toEqual({ mode: "live", leads: [] });
   });
 
-  it("can be named to POST /api/search, and only T1 to T5", async () => {
+  it("can be named to POST /api/search, and only the five examples", async () => {
     const { POST } = await import("@/app/api/search/route");
     const ask = (body: unknown) => POST(new Request("http://localhost/api/search", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }));
-    const body = await (await ask({ icp: profileOf("T2"), size: 20, demoSet: "T2" })).json();
+    const body = await (await ask({ icp: profileOf("UK"), size: 20, demoSet: "UK" })).json();
     expect(body.mode).toBe("demo");
-    expect(body.ranked.map((r: { lead: Lead }) => r.lead.person.fullName).sort()).toEqual(Object.keys(BANDS.T2).sort());
-    expect((await ask({ icp: exampleIcp(), size: 20, demoSet: "T9" })).status).toBe(400);
+    expect(body.ranked.map((r: { lead: Lead }) => r.lead.person.fullName).sort()).toEqual(Object.keys(BANDS.UK).sort());
+    expect((await ask({ icp: exampleIcp(), size: 20, demoSet: "T2" })).status).toBe(400);
   });
 });

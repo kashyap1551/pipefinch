@@ -3,15 +3,15 @@
 import { useState } from "react";
 import { checkWebhookUrl, readWebhook, saveWebhook, sendToWebhook, type AddressProblem, type CrmPayload } from "@/lib/crm/webhook";
 import { browserStorage } from "@/lib/workspace/store";
-import { button, control, mainButton } from "../profile/ChipField";
+import { Consent } from "../Consent";
+import { fill } from "../fill";
 import { UI } from "../wording";
 
-// "Send to my CRM": the user's own webhook address (asked for once, kept in this browser), then a question that says how many
-// leads would go and to which host. Nothing is sent before "Yes, send". No key and no access code ever reaches this.
+// "Send to my CRM": the user's own webhook address (asked for once, kept in this browser, changeable in Settings), then a question
+// that says how many leads would go and to which host. Nothing is sent before "Yes, send". No key and no access code ever reaches
+// this.
 
-const PROBLEM: Record<AddressProblem, string> = { invalid: UI.crmBadAddress, not_https: UI.crmNotHttps, credentials: UI.crmHasCredentials };
-
-const fill = (sentence: string, values: Record<string, string | number>) => Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), sentence);
+export const ADDRESS_PROBLEM: Record<AddressProblem, string> = { invalid: UI.crmBadAddress, not_https: UI.crmNotHttps, credentials: UI.crmHasCredentials };
 
 type Step = { name: "closed" } | { name: "address"; text: string; problem?: string } | { name: "confirm"; url: string; host: string };
 
@@ -31,7 +31,7 @@ export function CrmSend({ payload, disabled, onSent }: Props) {
 
   function ask(address: string) {
     const checked = checkWebhookUrl(address);
-    setStep(checked.ok ? { name: "confirm", url: checked.url, host: checked.host } : { name: "address", text: address, problem: PROBLEM[checked.reason] });
+    setStep(checked.ok ? { name: "confirm", url: checked.url, host: checked.host } : { name: "address", text: address, problem: ADDRESS_PROBLEM[checked.reason] });
   }
 
   function start() {
@@ -68,10 +68,11 @@ export function CrmSend({ payload, disabled, onSent }: Props) {
   const count = step.name === "confirm" ? payload().leads : [];
 
   return (
-    <div className="mt-3">
-      <button type="button" className={button} disabled={disabled || sending} aria-expanded={step.name !== "closed"} onClick={start}>
+    <div className="flex min-w-0 flex-1 basis-72 flex-col">
+      <button type="button" className="btn self-start" aria-expanded={step.name !== "closed"} aria-describedby="crm-what" disabled={disabled || sending} onClick={start}>
         {UI.crmSend}
       </button>
+      <Consent id="crm-what">{UI.crmWhat}</Consent>
 
       {step.name === "address" && (
         <form
@@ -82,7 +83,7 @@ export function CrmSend({ payload, disabled, onSent }: Props) {
             keep(step.text);
           }}
         >
-          <label htmlFor="crm-address" className="block text-sm font-semibold">
+          <label htmlFor="crm-address" className="block font-semibold">
             {UI.crmAddressLabel}
           </label>
           <input
@@ -93,23 +94,23 @@ export function CrmSend({ payload, disabled, onSent }: Props) {
             spellCheck={false}
             autoFocus
             aria-describedby="crm-address-note"
-            className={`${control} mt-1 w-full`}
+            className="input mt-1 w-full"
             value={step.text}
             onChange={(e) => setStep({ name: "address", text: e.target.value })}
           />
-          <p id="crm-address-note" className="mt-1 text-sm">
+          <p id="crm-address-note" className="mt-1 text-muted">
             {UI.crmAddressNote}
           </p>
           {step.problem && (
-            <p role="alert" className="mt-1 text-sm font-medium">
+            <p role="alert" className="mt-1 font-medium">
               {step.problem}
             </p>
           )}
           <div className="mt-2 flex flex-wrap gap-2">
-            <button type="submit" className={mainButton}>
+            <button type="submit" className="btn-primary">
               {UI.crmContinue}
             </button>
-            <button type="button" className={button} onClick={() => setStep({ name: "closed" })}>
+            <button type="button" className="btn" onClick={() => setStep({ name: "closed" })}>
               {UI.cancel}
             </button>
           </div>
@@ -117,24 +118,23 @@ export function CrmSend({ payload, disabled, onSent }: Props) {
       )}
 
       {step.name === "confirm" && (
-        <div role="group" aria-label={UI.crmSend} className="notice mt-2 text-sm">
+        <div role="group" aria-label={UI.crmSend} className="notice mt-2">
           <p className="font-medium break-words">{fill(UI.crmAsk, { host: step.host, count: count.length, drafts: count.filter((lead) => lead.draftBody !== null).length })}</p>
-          <p className="mt-1">{UI.crmWhat}</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            <button type="button" className={mainButton} disabled={sending || disabled} onClick={() => void send(step.url, step.host)}>
+            <button type="button" className="btn-primary" disabled={sending || disabled} onClick={() => void send(step.url, step.host)}>
               {sending ? UI.crmSending : UI.crmYes}
             </button>
-            <button type="button" className={button} disabled={sending} onClick={() => setStep({ name: "address", text: step.url })}>
+            <button type="button" className="btn" disabled={sending} onClick={() => setStep({ name: "address", text: step.url })}>
               {UI.crmChange}
             </button>
-            <button type="button" className={button} disabled={sending} onClick={() => setStep({ name: "closed" })}>
+            <button type="button" className="btn" disabled={sending} onClick={() => setStep({ name: "closed" })}>
               {UI.cancel}
             </button>
           </div>
         </div>
       )}
 
-      <p role="status" className="mt-2 text-sm font-medium break-words">
+      <p role="status" className="font-medium break-words">
         {message}
       </p>
     </div>

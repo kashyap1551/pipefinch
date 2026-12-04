@@ -117,7 +117,7 @@ describe("what the draft panel shows", () => {
 });
 
 describe("the rows of a download", () => {
-  const { ranked } = rankLeads([...EXAMPLE_LEADS.T2], exampleIcp());
+  const { ranked } = rankLeads([...EXAMPLE_LEADS.DE], exampleIcp());
   const ids = ranked.map(leadId);
   const found: LeadEmail = { address: "ida.beispiel@example.com", status: "guessed", source: "demo" };
 

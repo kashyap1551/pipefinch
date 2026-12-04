@@ -4,54 +4,93 @@ Every sentence a user can read, and every instruction text given to an AI, is a 
 
 `tests/repoRules.test.ts` fails when a sentence in the code is missing from this list.
 
-## Home page (app/wording.ts)
+## The frame of the app (app/Shell.tsx, app/TopBar.tsx, app/ThemeSwitch.tsx, app/Footer.tsx, app/wording.ts)
+
+On every screen but the first page: a sidebar (a drawer on a phone), a top bar with the screen's title, and the footer.
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT | title | Pipefinch — demo mode |
+| DRAFT | name of the sidebar's links, for screen readers | Main |
+| DRAFT | the name | Pipefinch |
+| DRAFT | sidebar links, also the screens' headings and top-bar actions | "Find leads", "Leads", "Saved lists", "Import CSV", "Settings", "Privacy" |
+| DRAFT | badge at the bottom of the sidebar while no live data is switched on | Demo data |
+| DRAFT | name of the phone's drawer, for screen readers | Menu |
+| DRAFT | phone menu button, and the button that closes the drawer (screen readers) | "Open menu", "Close menu" |
+| DRAFT | button that closes a lead's panel (screen readers) | Close |
+| DRAFT | theme list, and its name | "Theme", "System", "Light", "Dark" |
+| DRAFT | theme button in the top bar ({theme} is the present choice) | Change theme (now: {theme}) |
+| DRAFT | name of the footer's links, for screen readers | Footer |
+| DRAFT | footer link | Privacy |
+| DRAFT | link after each short line about what a button sends, to /privacy | What is sent? |
+
+## The leads page and a lead's panel (/results, app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | default tab title | Pipefinch — demo mode |
 | DRAFT | description | A B2B sales workspace. This version shows invented demo data only. |
+| DRAFT | tab title | Pipefinch — leads |
+| DRAFT | page heading | Leads |
 | DRAFT | notice | Every person and company below is invented. No lead database is searched and no email is sent. |
-| DRAFT | profile heading | Example profile (fixed for this demo) |
+| DRAFT | profile heading, the example list | Example profile (fixed for this demo) |
+| DRAFT | profile heading, a searched list | Your confirmed profile |
 | DRAFT | profile row | Industries |
 | DRAFT | profile row | Company size |
 | DRAFT | profile row | Company HQ country |
 | DRAFT | profile row | Buyers |
 | DRAFT | profile row | Left out: job titles containing |
-| DRAFT | rule heading | How fit is decided |
+| DRAFT | rule heading, opens the rule | How fit is decided |
 | DRAFT | rule | High: every point is met. |
 | DRAFT | rule | Medium: the buyer role is met, and exactly one other point is not met or has no evidence. A known buyer level that is not asked for is always Low. |
 | DRAFT | rule | Low: everything else. |
 | DRAFT | rule | “No evidence” means the record does not say. It never counts as met. |
-| DRAFT | list name | Demo leads (invented), best fit first |
-| DRAFT | list name | Reasons |
-| DRAFT | heading | Left out by the example profile |
-| DRAFT | fit badge | "High fit", "Medium fit", "Low fit" |
-| DRAFT | reason | "Industry", "Company size", "Company HQ country", "Buyer role", "Buyer level" |
-| DRAFT | reason answer | "met", "not met", "no evidence" |
-| DRAFT | reason, read from the title | "from job title" |
+| DRAFT | table name, demo leads | Demo leads (invented) |
+| DRAFT | table name, live data (not reachable from the public demo) | Leads |
+| DRAFT | heading under the table | Left out by the example profile |
+| DRAFT | name of the filters, for screen readers, and the filters | "Filters", "Fit", "Country", "Industry" |
+| DRAFT | a filter that shows everything | All |
+| DRAFT | how many the filters show | {shown} of {total} leads |
+| DRAFT | nothing passes | No lead passes these filters. |
+| DRAFT | columns | "Select", "Name", "Company", "Industry", "Size", "Country", "Fit" |
+| DRAFT | tick box over the column (screen readers) | Select all shown leads |
+| DRAFT | tick box of a row, followed by the person's name (screen readers) | Select |
+| DRAFT | fit badge in the table, and in the fit filter | "High", "Medium", "Low" |
+| DRAFT | fit badge in the panel | "High fit", "Medium fit", "Low fit" |
+| DRAFT | name of the panel, for screen readers | Lead details |
+| DRAFT | headings in the panel | "Person", "Company", "Why this fit" |
+| DRAFT | a reason's point | "Industry", "Company size", "Company HQ country", "Buyer role", "Buyer level" |
+| DRAFT | a reason that is met | {point} matches: {value} |
+| DRAFT | a reason that is not met | {point} does not match: {value} |
+| DRAFT | a reason where the record is silent | {point}: the record does not say |
+| DRAFT | a reason where the record's value proves nothing | {point}: cannot be judged from: {value} |
+| DRAFT | after a reason read from the title, in brackets | "from job title" |
+| DRAFT | reason, with a profile that accepts any industry | Any industry is accepted |
+| DRAFT | reason, with a buyer without a role | Any role is accepted at this level |
 | DRAFT | missing value (lib/leads/display.ts) | Not stated |
 | DRAFT | size (lib/leads/display.ts) | "1–10 people", "1,001–5,000 people", "10,001+ people" |
-| DRAFT | link to the profile page | Suggest a customer profile for your business |
+| DRAFT | nothing to show, after a profile was changed or deleted | No list yet |
+| DRAFT | under that | Confirm a customer profile and its ranked leads appear here. |
 
-A reason on the page reads "Industry: met — company.industry = computer software": the field name of the lead record is shown as it is. A reason read from the title reads "Buyer level: met — person.jobTitle = Vertriebsleiter (from job title)". With a profile that accepts any industry it reads "Industry: met — company.industry = banking (any industry accepted)".
+A reason in the panel reads "Industry matches: computer software", and under it the field name of the lead record as it is: "company.industry = computer software". A reason read from the title reads "Buyer level matches: Vertriebsleiter (from job title)" over "person.jobTitle = Vertriebsleiter".
 
-## Profile page (/profile, app/wording.ts)
+## Find leads (/start, app/wording.ts)
 
-Role, level and industry values are shown as our lists write them (an underscore becomes a space). The "demo leads" notice above the results is the home page's notice followed by "demo caveat", or by "demo leads of an example" when an example's description was used.
+Role, level and industry values are shown as our lists write them (an underscore becomes a space). The "demo leads" notice above a searched list is the leads page's notice followed by "demo caveat", or by "demo leads of an example" when an example's description was used. /profile now leads here.
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT | title | Pipefinch — customer profile |
-| DRAFT | heading | Your customer profile, from two sentences |
-| DRAFT | link back | Back to the demo page |
+| DRAFT | tab title | Pipefinch — find leads |
+| DRAFT | page heading | Find leads |
+| DRAFT | in the empty right column | Your customer profile appears here. Suggest it from your description, choose an example, or fill it in yourself. |
 | DRAFT | text box label | What does your business sell, and to whom? |
 | DRAFT | counter, after the numbers | "characters" |
 | DRAFT | example menu | Try an example |
 | DRAFT | example menu, first entry | Choose an example |
-| DRAFT | **notice: what is sent where** | When you press the button below, your text goes to Pipefinch's server. If AI is switched on there, it is sent on to Groq, an AI service, which suggests the profile. Pipefinch's server does not store it. Leave out names and contact details of people. Choosing an example sends nothing. |
+| DRAFT | **by the suggest button: what is sent** | Sends your text to Pipefinch's server, and to Groq if AI is on. Leave out names and contact details. |
 | DRAFT | button | Suggest my customer profile |
 | DRAFT | button while waiting | Suggesting a profile… |
 | DRAFT | list under "AI is switched off" | Examples you can try |
+| DRAFT | demo examples in the menu (lib/demo/examples.ts, PF-8) | "Sample Dispatch (United States)", "Example Chill (United Kingdom)", "Demo Ledger (India)", "Exempel Mätning (Sweden)", "Muster Sensorik (Germany)", with their invented descriptions |
 | DRAFT | no answer from the server | The server could not be reached. Try again. |
 | DRAFT | heading | Check and change the profile |
 | DRAFT | screen readers only | A profile is ready to check. |
@@ -68,19 +107,15 @@ Role, level and industry values are shown as our lists write them (an underscore
 | DRAFT | buttons | "Add", "Remove" |
 | DRAFT | lists | "Add an industry", "Add a company size", "Add a country", "Add a buyer role", "Add a level", "Add an industry to leave out" |
 | DRAFT | screen readers only, before a number | "Buyer" |
-| DRAFT | above the confirm button | Confirming sends the profile, not your text, to Pipefinch's server, which ranks leads against it. The profile, your text and the list are then saved in this browser. |
-| DRAFT | button | Confirm profile |
+| DRAFT | **by the confirm button: what is sent** | Sends the profile, not your text, to Pipefinch's server. Saved in this browser. |
+| DRAFT | button, in the bar at the bottom | Confirm profile and find leads |
 | DRAFT | button while waiting | Searching… |
 | DRAFT | before the empty fields | Fill these before you confirm |
-| DRAFT | screen readers only | The ranked leads are below. |
-| DRAFT | list name, live data (not reachable from this page yet) | Leads, best fit first |
 | DRAFT | demo caveat | The demo leads were not made for your profile, so many may fit poorly. |
 | DRAFT | demo leads of an example | These demo leads were invented to go with the example you chose. |
-| DRAFT | heading | Left out by your profile |
-| DRAFT | reason, with any industry | "any industry accepted" |
+| DRAFT | heading under a searched table | Left out by your profile |
 | DRAFT | a buyer without a role: its name in the profile | any role (owners and top managers) |
 | DRAFT | a buyer without a role that has neither owner nor cxo | a buyer without a role needs the level owner or cxo |
-| DRAFT | reason, with a buyer without a role | "any role accepted at this level" |
 | DRAFT | button that opens an empty profile form | Fill it in myself |
 | DRAFT | where a profile came from | Filled in by you. No AI was used. |
 | DRAFT | screen readers only | A form is ready to fill in. |
@@ -112,13 +147,6 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | DRAFT | Energy, farming and materials |
 | DRAFT | Arts, sport and leisure |
 
-## Working screens: Pages and links (app/wording.ts)
-
-| Status | Where | Sentence |
-| - | - | - |
-| DRAFT | link to the import page | Rank your own list (CSV) |
-| DRAFT | link back to the profile page | Set up a customer profile |
-
 ## Working screens: Owner mode (app/wording.ts)
 
 | Status | Where | Sentence |
@@ -128,13 +156,15 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | DRAFT | under the field | Unlocks live search, email lookup and AI drafts where the server allows them. The code is kept only in this page's memory and is forgotten when you reload. |
 | DRAFT | how many leads a search asks for, shown once a code is typed | Leads to ask for (a live search costs one credit per lead) |
 
-## Working screens: Results: picking and email lookup (app/wording.ts)
+## Working screens: picking and email lookup (app/wording.ts)
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT | tick box, followed by the person's name | Pick |
-| DRAFT | after the number of picked leads | picked |
-| DRAFT | above the list | Find email sends this person's first name, last name and company web address to Pipefinch's server, which asks the email service if lookup is switched on there and your access code is right. Demo leads get invented results, and nothing is sent for them. |
+| DRAFT | bar over the table while leads are ticked, its name (screen readers) | Selected leads |
+| DRAFT | in that bar, after the number | selected |
+| DRAFT | in that bar, when a filter hides some of them | {count} not shown by the filters |
+| DRAFT | button that unticks everything | Clear |
+| DRAFT | **by the button in the panel: what is sent** | Sends first name, last name and company web address to Pipefinch's server. Nothing is sent for demo leads. |
 | DRAFT | button | Find email |
 | DRAFT | button while waiting | Looking up… |
 | DRAFT | before an address | Work email |
@@ -145,15 +175,15 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | DRAFT | under a demo result | Invented demo result. No lookup was made. |
 | DRAFT | link, shown when the record has a LinkedIn address | Open on LinkedIn |
 
-## Working screens: Results: email draft (app/wording.ts)
+## Working screens: email draft (app/wording.ts)
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT | above the list | Draft email sends this lead's name, job title, role, level, company name, size, industry and headquarters, with your business description and buyers, to Pipefinch's server. If AI is switched on there and your access code is right, they are sent on to Groq, an AI service. |
-| DRAFT | field name | Language |
+| DRAFT | **by the button in the panel: what is sent** | Sends this lead's details and your description and buyers to Pipefinch's server, and to Groq if AI is on and your code is right. |
+| DRAFT | field name (screen readers) | Language |
 | DRAFT | choice | English |
 | DRAFT | choice | German |
-| DRAFT | button | Draft email |
+| DRAFT | button | Draft first email |
 | DRAFT | button while waiting | Drafting… |
 | DRAFT | heading, followed by the person's name | Email draft for |
 | DRAFT | above an AI draft | Drafted by AI and checked by code. The checks can miss things: read it before you use it. |
@@ -168,24 +198,27 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | DRAFT | after copying | Copied. |
 | DRAFT | when copying is refused | Copying did not work. Select the text and copy it yourself. |
 
-## Working screens: Results: download (app/wording.ts)
+## Working screens: download (app/wording.ts)
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT | heading | Download the picked leads |
-| DRAFT | field name | File for |
+| DRAFT | button in the top bar, opens the two choices | Export |
+| DRAFT | over the choices, with nothing ticked | All shown leads: {count} |
+| DRAFT | over the choices, with leads ticked | Selected leads: {count} |
+| DRAFT | field name in the bar of selected leads (screen readers) | File for |
 | DRAFT | choice | HubSpot |
 | DRAFT | choice | Pipedrive |
-| DRAFT | button | Download CSV |
-| DRAFT | while nothing is picked | Pick at least one lead. |
+| DRAFT | button in the bar of selected leads | Export CSV |
 
 ## Working screens: Import page (/import) (app/wording.ts)
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT | title | Pipefinch — import |
-| DRAFT | heading | Rank your own list |
-| DRAFT | **notice: what is sent where** | Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in your workspace. Finding or drafting an email for a lead sends that lead's details, as said above the list. |
+| DRAFT | tab title | Pipefinch — import |
+| DRAFT | page heading | Import CSV |
+| DRAFT | heading over the file field | Rank your own list |
+| DRAFT | **notice: what is sent where** | Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. |
+| DRAFT | link to "Find leads" without a confirmed profile | Set up a customer profile |
 | DRAFT | field name | CSV file |
 | DRAFT | file over the limit | That file is too large. The limit is 2 MB. |
 | DRAFT | file that cannot be opened | The file could not be read. |
@@ -198,29 +231,9 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | DRAFT | without a confirmed profile | Confirm a customer profile first. Your imported leads are then ranked against it. |
 | DRAFT | when no row could be used | No leads could be read from this file. |
 | DRAFT | heading | Ranked against your confirmed profile |
-| DRAFT | list name | Imported leads, best fit first |
+| DRAFT | table name | Imported leads |
 | DRAFT | screen readers only | The file has been read. |
 | DRAFT | a buyer with no level chosen | any level |
-
-## Footer (app/Footer.tsx, app/wording.ts)
-
-| Status | Where | Sentence |
-| - | - | - |
-| DRAFT | name of the footer's links, for screen readers | Footer |
-| DRAFT | link | Privacy |
-
-## Top bar and theme (app/TopBar.tsx, app/ThemeSwitch.tsx, app/wording.ts)
-
-| Status | Where | Sentence |
-| - | - | - |
-| DRAFT | name of the bar's links, for screen readers | Main |
-| DRAFT | the name | Pipefinch |
-| DRAFT | links | "Start", "Workspace", "Privacy" |
-| DRAFT | theme list, name for screen readers | Theme |
-| DRAFT | theme choices | "System", "Light", "Dark" |
-| DRAFT | name of the links under the bar, for screen readers | More ways in |
-
-The "Home page" section above is now the start page (/start).
 
 ## Landing page (/, app/wording.ts)
 
@@ -228,6 +241,10 @@ The "Home page" section above is now the start page (/start).
 | - | - | - |
 | DRAFT | page title | Pipefinch — know who to sell to |
 | DRAFT | **the one-line promise** | Know who to sell to this week, and why. |
+| DRAFT | the line under it | Describe your business, check the customer profile, and get ranked leads with reasons you can check. |
+| DRAFT | second button, to the public repository | View on GitHub |
+| DRAFT | name of the small table beside the headline (screen readers) | Preview of the leads table |
+| DRAFT | under that table | Invented leads. |
 | DRAFT | heading over the three steps | How it works |
 | DRAFT | step 1 | Describe your business |
 | DRAFT | under step 1 | Say in two sentences what you sell, and to whom. |
@@ -252,7 +269,10 @@ The "Home page" section above is now the start page (/start).
 | DRAFT | The public demo | Every person and company the demo shows is invented. |
 | DRAFT | The public demo | AI and live lead search are switched off. No lead database, email service or AI is called. Pipefinch sends nothing on to any other company. |
 | DRAFT | The public demo | 'Send to my CRM' is the one way leads leave for another address: your browser posts the leads you picked to the webhook address you gave, only after you confirm. Pipefinch's server takes no part in it. |
+| DRAFT | The public demo (new, PF-8) | 'Send to my CRM' sends, for each lead you picked: full name, first and last name, job title, company name, company web address, company country, LinkedIn link, the reasons, and the draft if there is one. Email addresses are not sent. |
 | DRAFT | The public demo | Some buttons send what you typed to Pipefinch's own server, which answers and does not store it: your business description when you ask for a profile, the confirmed profile when you rank leads, and one lead's details with your profile and description when you ask for an email draft. |
+| DRAFT | The public demo (new, PF-8) | Leave out names and contact details of people from your description. Choosing an example sends nothing. |
+| DRAFT | The public demo (new, PF-8) | 'Find email' on a demo lead shows an invented result made in your browser, and nothing is sent for it. |
 | DRAFT | The public demo | A CSV file you load is read in your browser and is not uploaded. Asking for an email address or a draft for one of its leads sends that lead's details to Pipefinch's server. |
 | DRAFT | section heading | Owner mode, with live features |
 | DRAFT | Owner mode | Live features work only where they are switched on and only with the owner's access code. They are meant for the owner's own computer. |
@@ -269,32 +289,31 @@ The "Home page" section above is now the start page (/start).
 | DRAFT | What is kept | Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts, a log of downloads and sends, and the webhook address you gave. Anyone who can use this browser can see them. |
 | DRAFT | What is kept | A list ranked from your own CSV file, or from a live search, is saved there too, with the people in it. |
 | DRAFT | What is kept | A light or dark theme you choose is saved there as well. |
-| DRAFT | What is kept | You can delete one profile, or everything, on the workspace page. |
+| DRAFT | What is kept (reworded, PF-8) | You can delete one profile on the Saved lists page, or everything on the Settings page. |
 | DRAFT | What is kept | The access code and the keys for other services are never saved. |
 | DRAFT | What is kept | Pipefinch sets no cookies and uses no analytics. |
 | DRAFT | section heading | Email |
 | DRAFT | Email | Pipefinch never sends emails. You copy a draft and send it yourself. |
 | DRAFT | Email | 'Open on LinkedIn' opens LinkedIn in a new tab, only when you press it. |
+| DRAFT | Email (new, PF-8) | 'View on GitHub' on the first page opens GitHub, only when you press it. |
 
-## Workspace (/workspace) and saving in the browser (app/wording.ts)
+## Saved lists (/workspace) and saving in the browser (app/wording.ts)
 
 A saved profile's first name is made by code from its industries and headquarters countries, for example "restaurants · Germany, Austria" ("any industry" where any will do). The user can rename it.
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT | link | Your workspace |
-| DRAFT | page title | Pipefinch — workspace |
-| DRAFT | page heading | Your workspace |
-| DRAFT | top of the page | Saved in this browser only. Anyone who can use this browser can see it. |
+| DRAFT | link, page heading | Saved lists |
+| DRAFT | tab title | Pipefinch — saved lists |
+| DRAFT | top of the page, and in Settings | Saved in this browser only. Anyone who can use this browser can see it. |
 | DRAFT | for a moment, before the browser has read | Reading what this browser has saved… |
 | DRAFT | storage blocked | This browser does not allow saving, so nothing is kept. |
 | DRAFT | nothing saved | Nothing is saved yet. Confirm a customer profile and it appears here. |
-| DRAFT | link under that | Go to the start |
+| DRAFT | link under that | Find leads |
 | DRAFT | quiet note by a list or a draft | Saved in this browser. |
 | DRAFT | a save that failed | This could not be saved in this browser. |
-| DRAFT | section heading | Saved profiles |
-| DRAFT | before the date | Saved |
-| DRAFT | after the number of leads | "leads" |
+| DRAFT | section heading | Saved profiles and lists |
+| DRAFT | columns | "Name", "Leads", "Saved on (UTC)", "Actions" |
 | DRAFT | buttons | "Open", "Rename", "Delete", "Cancel" |
 | DRAFT | field name | New name |
 | DRAFT | button | Save name |
@@ -304,13 +323,28 @@ A saved profile's first name is made by code from its industries and headquarter
 | DRAFT | above an opened profile | This is now your confirmed profile: your own CSV list is ranked against it too. |
 | DRAFT | section heading | Saved drafts |
 | DRAFT | before a lead's name | Saved draft for |
-| DRAFT | no draft saved | No draft is saved for this profile yet. |
+| DRAFT | no draft saved | No draft is saved yet. |
 | DRAFT | above a saved demo list | These leads are invented. |
-| DRAFT | list name | Saved leads, best fit first |
+| DRAFT | table name of an opened list | Saved leads |
 | DRAFT | above a list that was cut | Only the first 200 leads of this list were saved. |
 | DRAFT | section heading | Downloads and sends |
 | DRAFT | nothing logged | Nothing has been downloaded or sent yet. |
 | DRAFT | columns | "Date (UTC)", "To", "Leads" |
+
+## Settings (/settings, app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | tab title | Pipefinch — settings |
+| DRAFT | page heading | Settings |
+| DRAFT | section heading | Your CRM webhook |
+| DRAFT | **under the address** | Nothing is sent until you confirm. |
+| DRAFT | button | Save address |
+| DRAFT | button | Remove address |
+| DRAFT | after saving | Address saved in this browser. |
+| DRAFT | after removing | Address removed from this browser. |
+| DRAFT | section heading | Appearance |
+| DRAFT | section heading | Your data |
 | DRAFT | button | Delete everything |
 | DRAFT | question before deleting everything | This deletes every saved profile, list, draft, the log and the webhook address from this browser. It cannot be undone. |
 | DRAFT | button | Yes, delete everything |
@@ -332,7 +366,7 @@ A saved profile's first name is made by code from its industries and headquarter
 | DRAFT | not https | Only addresses that start with https:// are accepted. |
 | DRAFT | user name or password in the address | An address with a user name or password in it is not accepted. |
 | DRAFT | **the question before sending** | Send to {host}? Leads: {count}, with an email draft: {drafts}. |
-| DRAFT | **what is sent** | Sent from your browser: names, job title, company, web address, company country, LinkedIn link, the reasons, and the draft if there is one. Email addresses are not sent. |
+| DRAFT | **by the button: what is sent** | Sends names, company details, reasons and drafts from your browser. No email addresses. |
 | DRAFT | buttons | "Yes, send", "Change address" |
 | DRAFT | button while waiting | Sending… |
 | DRAFT | success | Sent to {host}. Leads: {count}. |
@@ -361,17 +395,17 @@ What Pipefinch adds under the notes when a proposed value is not on its lists, f
 | DRAFT | before each value | "industry", "country", "industry to leave out" |
 | DRAFT | a dropped buyer | "buyer without a role (levels:" followed by its levels, or "none" |
 
-## The five examples (lib/demo/examples.ts)
+## The eval's five test businesses (lib/eval/businesses.ts)
 
-Invented businesses. The descriptions are the exact inputs of docs/quality/TEST-BUSINESSES.md (**DRAFT for the owner**, answer keys included). Each fixed profile is that key's "core" column; the quotes under its fields were chosen by hand by the builder.
+Until PF-8 these were the demo's example menu; they are test data now. Invented businesses. The descriptions are the exact inputs of docs/quality/TEST-BUSINESSES.md (**DRAFT for the owner**, answer keys included). Each fixed profile is that key's "core" column; the quotes under its fields were chosen by hand by the builder.
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT | menu entries | "Kassenwerk (10 people)", "Lagerlicht (60 people)", "Prüfwerk Analytics (300 people)", "Nordlohn (1,200 people)", "Atlas Freight Systems (5,000 people)" |
+| DRAFT | names | "Kassenwerk (10 people)", "Lagerlicht (60 people)", "Prüfwerk Analytics (300 people)", "Nordlohn (1,200 people)", "Atlas Freight Systems (5,000 people)" |
 
 ## Lead database errors (lib/providers/messages.ts, `pdl`)
 
-Shown on the profile page when a live search fails (owner mode only).
+Shown on "Find leads" when a live search fails (owner mode only).
 
 | Status | Kind | Sentence |
 | - | - | - |
@@ -387,7 +421,7 @@ Shown on the profile page when a live search fails (owner mode only).
 
 ## Email service errors (lib/providers/messages.ts, `hunter`)
 
-Shown under a picked lead after "Find email". For a demo lead only "no_match" appears, as an invented result.
+Shown in a lead's panel after "Find email". For a demo lead only "no_match" appears, as an invented result.
 
 | Status | Kind | Sentence |
 | - | - | - |
@@ -406,7 +440,7 @@ Shown under a picked lead after "Find email". For a demo lead only "no_match" ap
 
 ## Pipefinch's own answers: search and email lookup (lib/search/messages.ts)
 
-Sent by the API and shown by the working screens. The two "lookup_needs_…" sentences show on a lead's card.
+Sent by the API and shown by the working screens. The two "lookup_needs_…" sentences show in a lead's panel.
 
 | Status | Kind | Sentence |
 | - | - | - |
@@ -500,7 +534,7 @@ Shown on the import page.
 
 ## CSV export (lib/csv/export.ts)
 
-Column names in the downloaded file ("Download CSV" for the picked leads). A company size is written as for example "201-500 people"; the values of fit are "high", "medium", "low"; a reason reads "field: outcome (value)", or "field: outcome (title, role from job title)" and the same for level when it was read from the title.
+Column names in the downloaded file ("Export"). A company size is written as for example "201-500 people"; the values of fit are "high", "medium", "low"; a reason reads "field: outcome (value)", or "field: outcome (title, role from job title)" and the same for level when it was read from the title.
 
 | Status | File | Column names |
 | - | - | - |

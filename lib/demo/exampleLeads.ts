@@ -2,97 +2,102 @@ import type { Lead } from "../leads/types";
 import type { ExampleId } from "./examples";
 import { company, people } from "./leads";
 
-// INVENTED DATA. None of these people or companies exist. Names are built on words for "example", "sample" or "test" in several
-// languages, and every web address is on a reserved example domain. Never put a real person here.
+// INVENTED DATA. None of these people or companies exist. Surnames and company names are built on words for "example",
+// "sample", "demo" or "test", and every web address is on a reserved example domain. Never put a real person here.
 //
-// Eight leads for each of the five examples (docs/quality/TEST-BUSINESSES.md), made so that against the example's fixed profile
-// two are High, three Medium and three Low (pinned in tests/exampleLeads.test.ts). In each set:
-// - one person's job title names another country than the company's headquarters (the record has no country for a person);
-// - one record states no role and no level, so both are read from the job title.
+// Eight leads for each of the five examples (one market each), made so that against the example's fixed profile two are High,
+// three Medium and three Low (pinned in tests/exampleLeads.test.ts). In each set:
+// - one person's job title names a country the profile asks for, while the company's headquarters are elsewhere;
+// - one record states no role and no level, so both are read from the job title;
+// - one Low fit has no profile address, so the panel is also seen without "Open on LinkedIn".
 
-const cafe = company("Café Beispiel Morgenrot", "morgenrot.example.com", "1-10", "restaurants", "germany", "berlin");
-const bakery = company("Bäckerei Muster Kornfeld", "kornfeld.example.net", "11-50", "food & beverages", "austria", "graz");
-const gasthaus = company("Sample Gasthaus Gruppe", "gasthaus.example.org", "51-200", "restaurants", "germany", "cologne");
-const trattoria = company("Trattoria Esempio Alpina", "alpina.example.com", "11-50", "restaurants", "italy", "bolzano");
-const pension = company("Pension Beispiel Seeblick", "seeblick.example.net", "1-10", "hospitality", "germany", "lindau");
-const catering = company("Muster Catering Konzern", "catering.example.org", "201-500", "food & beverages", "france", "lyon");
+// United States.
+const freight = company("Sample Freight Inc.", "samplefreight.example.com", "201-500", "transportation/trucking/railroad", "united states", "columbus");
+const logistics = company("Example Logistics LLC", "examplelogistics.example.net", "501-1000", "logistics and supply chain", "united states", "memphis");
+const cartage = company("Test Cartage Co.", "testcartage.example.org", "1001-5000", "transportation/trucking/railroad", "united states", "dallas");
+const haulage = company("Demo Haulage Corp.", "demohaulage.example.com", "201-500", "transportation/trucking/railroad", "canada", "winnipeg");
+const dockside = company("Sample Dockside Software", "dockside.example.net", "11-50", "computer software", "united states", "austin");
 
-const kisten = company("Kistenwerk Beispiel Logistik", "kistenwerk.example.com", "501-1000", "logistics and supply chain", "germany", "duisburg");
-const hallen = company("Hallen Muster Lager", "hallen.example.net", "201-500", "warehousing", "austria", "linz");
-const grosslager = company("Großlager Sample AG", "grosslager.example.org", "1001-5000", "logistics and supply chain", "switzerland", "basel");
-const opslag = company("Voorbeeld Opslag", "opslag.example.com", "201-500", "warehousing", "netherlands", "venlo");
-const farben = company("Probe Farbenwerk", "farbenwerk.example.net", "1001-5000", "chemicals", "germany", "mannheim");
+// United Kingdom.
+const foods = company("Example Foods Ltd", "examplefoods.example.com", "201-500", "food production", "united kingdom", "manchester");
+const dairy = company("Sample Dairy Ltd", "sampledairy.example.net", "51-200", "food & beverages", "ireland", "cork");
+const bakehouse = company("Test Bakehouse plc", "testbakehouse.example.org", "1001-5000", "food production", "united kingdom", "bristol");
+const drinks = company("Demo Drinks SAS", "demodrinks.example.com", "201-500", "food & beverages", "france", "rennes");
+const rota = company("Sample Rota Software Ltd", "samplerota.example.net", "11-50", "computer software", "united kingdom", "york");
 
-const zahnrad = company("Zahnrad Beispiel Automotive", "zahnrad.example.com", "1001-5000", "automotive", "germany", "stuttgart");
-const componentes = company("Ejemplo Componentes Auto", "componentes.example.net", "501-1000", "automotive", "spain", "valencia");
-const guss = company("Muster Guss Steiermark", "guss.example.org", "1001-5000", "automotive", "austria", "steyr");
-const frankreich = company("Exemple Pièces Auto", "pieces.example.com", "201-500", "automotive", "france", "lille");
-const macchine = company("Esempio Macchine", "macchine.example.net", "1001-5000", "machinery", "italy", "turin");
-const pruefsoft = company("Sample Prüfsoftware", "pruefsoftware.example.org", "11-50", "computer software", "germany", "aachen");
+// India.
+const fintech = company("Demo Fintech Pvt Ltd", "demofintech.example.com", "201-500", "financial services", "india", "bengaluru");
+const lending = company("Example Lending Pvt Ltd", "examplelending.example.net", "501-1000", "banking", "india", "mumbai");
+const payments = company("Test Payments Pvt Ltd", "testpayments.example.org", "51-200", "financial services", "india", "pune");
+const remit = company("Sample Remit Pte Ltd", "sampleremit.example.com", "201-500", "financial services", "singapore", "singapore");
+const apps = company("Demo Apps Pvt Ltd", "demoapps.example.net", "11-50", "computer software", "india", "hyderabad");
 
-const handel = company("Beispiel Handelshaus", "handelshaus.example.com", "201-500", "retail", "germany", "hanover");
-const mjukvara = company("Exempel Mjukvara", "mjukvara.example.net", "51-200", "computer software", "sweden", "gothenburg");
-const foods = company("Eksempel Foods", "eksempel.example.org", "1001-5000", "food production", "denmark", "aarhus");
-const techniek = company("Voorbeeld Techniek", "techniek.example.com", "201-500", "machinery", "netherlands", "eindhoven");
-const energia = company("Esimerkki Energia", "esimerkki.example.net", "501-1000", "utilities", "finland", "tampere");
-const atelier = company("Exemple Atelier", "atelier.example.org", "1-10", "design", "france", "nantes");
+// Sweden and Norway.
+const energi = company("Exempel Energi AB", "exempelenergi.example.com", "201-500", "utilities", "sweden", "gothenburg");
+const vind = company("Test Vind AS", "testvind.example.net", "51-200", "renewables & environment", "norway", "bergen");
+const kraft = company("Exempel Kraft AB", "exempelkraft.example.org", "1001-5000", "utilities", "sweden", "umeå");
+const sol = company("Demo Sol Oy", "demosol.example.com", "201-500", "renewables & environment", "finland", "turku");
+const butik = company("Sample Butik AB", "samplebutik.example.net", "11-50", "retail", "sweden", "malmö");
 
-const fernfracht = company("Fernfracht Beispiel", "fernfracht.example.com", "5001-10000", "transportation/trucking/railroad", "germany", "bremen");
-const haulage = company("Sample Haulage Group", "haulage.example.net", "10001+", "logistics and supply chain", "united kingdom", "leeds");
-const przyklad = company("Przykład Transport", "przyklad.example.org", "501-1000", "transportation/trucking/railroad", "poland", "poznan");
-const vracht = company("Voorbeeld Vracht", "vracht.example.com", "1001-5000", "transportation/trucking/railroad", "belgium", "antwerp");
-const wagens = company("Voorbeeld Wagens", "wagens.example.net", "10001+", "automotive", "netherlands", "rotterdam");
-const routen = company("Probe Routensoftware", "routen.example.org", "11-50", "computer software", "germany", "bonn");
+// Germany and Austria.
+const maschinenbau = company("Muster Maschinenbau GmbH", "mustermaschinenbau.example.com", "501-1000", "machinery", "germany", "stuttgart");
+const automation = company("Beispiel Automation GmbH", "beispielautomation.example.net", "201-500", "industrial automation", "austria", "linz");
+const antriebe = company("Muster Antriebe GmbH", "musterantriebe.example.org", "51-200", "machinery", "germany", "ulm");
+const meccanica = company("Test Meccanica Srl", "testmeccanica.example.com", "501-1000", "machinery", "italy", "bologna");
+const handel = company("Beispiel Handel GmbH", "beispielhandel.example.net", "11-50", "retail", "germany", "mainz");
 
 export const EXAMPLE_LEADS: Record<ExampleId, Lead[]> = {
-  T1: [
-    ...people(cafe, [["Anja", "Muster", "Inhaberin & Operations", "operations", ["owner"], "2018-05"]]),
-    ...people(bakery, [["Bruno", "Probe", "Owner and Operations", null, []]], false),
-    ...people(gasthaus, [["Clara", "Sample", "Owner & Operations", "operations", ["owner"], "2022-02"]]),
-    ...people(trattoria, [["Dario", "Esempio", "Owner, Operations Austria", "operations", ["owner"]]]),
-    ...people(pension, [["Emil", "Testmann", "Inhaber, Operations", "operations", ["owner"], "2015"]], false),
-    ...people(cafe, [["Frieda", "Beispiel", "Marketing Manager", "marketing", ["manager"], "2025-03"]]),
-    ...people(bakery, [["Gustav", "Musterbach", "Operations Manager", "operations", ["manager"]]]),
-    ...people(catering, [["Hanna", "Samplemann", "Owner & Operations", "operations", ["owner"], "2012"]]),
+  US: [
+    ...people(freight, [["Alex", "Sample", "VP of Operations", "operations", ["vp"], "2022-04"]]),
+    ...people(logistics, [["Taylor", "Example", "Director of Operations", null, []]]),
+    ...people(cartage, [["Casey", "Demo", "Director of Operations", "operations", ["director"], "2019-09"]]),
+    ...people(haulage, [["Morgan", "Test", "Operations Director, United States", "operations", ["director"]]]),
+    ...people(freight, [["Jamie", "Sample", "Operations, Dispatch", "operations", [], "2024-11"]]),
+    ...people(logistics, [["Riley", "Example", "Marketing Director", "marketing", ["director"], "2023-06"]]),
+    ...people(freight, [["Drew", "Sample", "Operations Coordinator", "operations", ["entry"], "2026-04"]], false),
+    ...people(dockside, [["Avery", "Test", "Director of Operations", "operations", ["director"]]]),
   ],
-  T2: [
-    ...people(kisten, [["Ida", "Beispiel", "Head of Operations", "operations", ["director"], "2021-08"]]),
-    ...people(hallen, [["Jakob", "Muster", "Operations Manager Lager", null, []]], false),
-    ...people(grosslager, [["Klara", "Sample", "Director of Operations", "operations", ["director"], "2019-01"]]),
-    ...people(opslag, [["Lorenz", "Probe", "Site Operations Manager Austria", "operations", ["manager"]]]),
-    ...people(kisten, [["Marta", "Testfeld", "Operations, Wareneingang", "operations", [], "2024-11"]]),
-    ...people(kisten, [["Nils", "Beispielmann", "Head of Sales", "sales", ["director"], "2023-06"]]),
-    ...people(hallen, [["Oda", "Musterfrau", "Junior Operations Coordinator", "operations", ["entry"], "2026-04"]]),
-    ...people(farben, [["Piet", "Voorbeeld", "Head of Operations", "operations", ["director"]]]),
+  UK: [
+    ...people(foods, [["Jordan", "Example", "Operations Director", "operations", ["director"], "2021-08"]]),
+    ...people(dairy, [["Sam", "Sample", "Operations Manager", null, []]]),
+    ...people(bakehouse, [["Charlie", "Test", "Operations Director", "operations", ["director"], "2018-02"]]),
+    ...people(drinks, [["Ellis", "Example", "Operations Manager, Ireland", "operations", ["manager"]]]),
+    ...people(foods, [["Frankie", "Sample", "Operations, Cold Rooms", "operations", [], "2025-01"]]),
+    ...people(dairy, [["Harper", "Demo", "Head of Marketing", "marketing", ["director"], "2023-05"]]),
+    ...people(foods, [["Kit", "Example", "Operations Apprentice", "operations", ["training"], "2026-09"]], false),
+    ...people(rota, [["Rowan", "Test", "Operations Director", "operations", ["director"]]]),
   ],
-  T3: [
-    ...people(zahnrad, [["Quentin", "Exemple", "VP Quality and Production", "operations", ["vp"], "2020-09"]]),
-    ...people(componentes, [["Rocío", "Ejemplo", "Director of Engineering", null, []]]),
-    ...people(guss, [["Stefan", "Muster", "Head of Operations, Plant Italy", "operations", ["director"], "2017"]]),
-    ...people(frankreich, [["Théa", "Exemple", "Director of Operations", "operations", ["director"]]]),
-    ...people(macchine, [["Ugo", "Esempio", "Engineering Director", "engineering", ["director"], "2023-04"]]),
-    ...people(zahnrad, [["Vera", "Beispiel", "HR Director", "human_resources", ["director"]]]),
-    ...people(zahnrad, [["Willi", "Testmann", "Quality Manager", "operations", ["manager"], "2022-12"]], false),
-    ...people(pruefsoft, [["Xaver", "Sample", "VP Engineering", "engineering", ["vp"], "2025-07"]]),
+  IN: [
+    ...people(fintech, [["Riya", "Sample", "Chief Financial Officer", "finance", ["cxo"], "2020-07"]]),
+    ...people(lending, [["Arjun", "Example", "Finance Director", null, []]]),
+    ...people(payments, [["Priya", "Test", "Finance Director", "finance", ["director"], "2022-10"]]),
+    ...people(remit, [["Vikram", "Sample", "Finance Director, India", "finance", ["director"]]]),
+    ...people(fintech, [["Neha", "Example", "Finance, Treasury", "finance", [], "2024-03"]]),
+    ...people(lending, [["Karan", "Demo", "Marketing Director", "marketing", ["director"]]]),
+    ...people(fintech, [["Anika", "Sample", "Junior Finance Associate", "finance", ["entry"], "2026-06"]], false),
+    ...people(apps, [["Rohan", "Test", "Finance Director", "finance", ["director"], "2023-12"]]),
   ],
-  T4: [
-    ...people(handel, [["Yara", "Beispiel", "HR Director", "human_resources", ["director"], "2022-03"]]),
-    ...people(mjukvara, [["Anders", "Exempel", "Finance Director", null, []]]),
-    ...people(foods, [["Birte", "Eksempel", "VP Finance", "finance", ["vp"], "2018-06"]]),
-    ...people(techniek, [["Casper", "Voorbeeld", "HR Director Norway", "human_resources", ["director"]]]),
-    ...people(energia, [["Dörte", "Muster", "Finance, Payroll", "finance", [], "2020-10"]], false),
-    ...people(mjukvara, [["Erik", "Exempel", "Marketing Director", "marketing", ["director"]]]),
-    ...people(handel, [["Fanny", "Sample", "HR Manager", "human_resources", ["manager"], "2025-01"]]),
-    ...people(atelier, [["Gilles", "Exemple", "Finance Director", "finance", ["director"]]]),
+  SE: [
+    ...people(energi, [["Lars", "Exempel", "Head of Operations", "operations", ["director"], "2021-03"]]),
+    ...people(vind, [["Astrid", "Test", "Engineering Director", null, []]]),
+    ...people(kraft, [["Nils", "Exempel", "Engineering Director", "engineering", ["director"], "2017"]]),
+    ...people(sol, [["Karin", "Sample", "Head of Operations, Sweden", "operations", ["director"]]]),
+    ...people(energi, [["Johan", "Exempel", "Operations, Grid", "operations", [], "2024-08"]]),
+    ...people(vind, [["Sofia", "Test", "Marketing Manager", "marketing", ["manager"], "2025-02"]]),
+    ...people(energi, [["Erik", "Demo", "Engineering Intern", "engineering", ["training"], "2026-10"]], false),
+    ...people(butik, [["Linnea", "Sample", "Head of Operations", "operations", ["director"]]]),
   ],
-  T5: [
-    ...people(fernfracht, [["Henrik", "Beispiel", "VP Fleet Operations", "operations", ["vp"], "2021-02"]]),
-    ...people(haulage, [["Imogen", "Sample", "Chief Operating Officer", null, []]]),
-    ...people(przyklad, [["Janusz", "Przykład", "VP Operations", "operations", ["vp"], "2024-05"]]),
-    ...people(vracht, [["Kasia", "Przykład", "VP Operations Poland", "operations", ["vp"]]]),
-    ...people(wagens, [["Lotte", "Voorbeeld", "Chief Information Officer", "engineering", ["cxo"], "2019-11"]]),
-    ...people(fernfracht, [["Mats", "Muster", "VP Finance", "finance", ["vp"]]], false),
-    ...people(haulage, [["Nora", "Testfeld", "Director of Fleet Operations", "operations", ["director"], "2023-09"]]),
-    ...people(routen, [["Oskar", "Probe", "CTO", "engineering", ["cxo"], "2026-02"]]),
+  DE: [
+    ...people(maschinenbau, [["Max", "Muster", "Head of Operations", "operations", ["director"], "2020-05"]]),
+    ...people(automation, [["Lena", "Beispiel", "Leiterin Engineering", null, []]]),
+    ...people(antriebe, [["Tom", "Muster", "Director of Engineering", "engineering", ["director"], "2019-01"]]),
+    ...people(meccanica, [["Paula", "Beispiel", "Head of Operations, Austria", "operations", ["director"]]]),
+    ...people(maschinenbau, [["Jonas", "Muster", "Operations, Instandhaltung", "operations", [], "2024-11"]]),
+    ...people(automation, [["Sarah", "Beispiel", "Marketing Managerin", "marketing", ["manager"], "2023-09"]]),
+    ...people(maschinenbau, [["Leon", "Muster", "Werkstudent Engineering", "engineering", ["training"], "2026-10"]], false),
+    ...people(handel, [["Emma", "Beispiel", "Head of Operations", "operations", ["director"]]]),
   ],
 };
+
+/** What a demo search ranks when no example is named (a profile the user filled in): the leads of all five markets. */
+export const ALL_EXAMPLE_LEADS: Lead[] = Object.values(EXAMPLE_LEADS).flat();

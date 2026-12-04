@@ -3,6 +3,8 @@ import type { JobLevel, JobRole } from "../leads/vocab";
 
 // INVENTED DATA. None of these people or companies exist. The surnames are German and English words for "example" or "test",
 // and every web address is on a reserved example domain. Never put a real person here.
+// Since PF-8 the screens no longer show DEMO_LEADS (they show lib/demo/exampleLeads.ts); the tests still use them as a fixed
+// invented set. company() and people() build both.
 
 export type Company = Lead["company"];
 

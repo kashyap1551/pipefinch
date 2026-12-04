@@ -1,5 +1,45 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, type Page } from "@playwright/test";
+import { expect, type Locator, type Page } from "@playwright/test";
+import { UI } from "../app/wording";
+import type { ExampleId } from "../lib/demo/examples";
+
+// The frame of the app: on a phone the sidebar is behind the menu button.
+
+export const sidebar = (page: Page) => page.getByRole("navigation", { name: UI.navName });
+
+/** Goes to a screen by the sidebar, so that the page's memory stays. */
+export async function goTo(page: Page, place: string) {
+  const menu = page.getByRole("button", { name: UI.openMenu });
+  if (await menu.isVisible()) await menu.click();
+  await sidebar(page).getByRole("link", { name: place, exact: true }).click();
+  await expect(page.getByRole("heading", { level: 1, name: place, exact: true })).toBeVisible();
+}
+
+/** On "Find leads": takes an example, confirms it and arrives at the leads. */
+export async function confirmExample(page: Page, id: ExampleId) {
+  await page.getByLabel(UI.exampleLabel).selectOption(id);
+  await page.getByRole("button", { name: UI.confirm }).click();
+  await page.waitForURL("**/results");
+}
+
+// The leads table and the panel of one lead.
+
+export const rowsOf = (page: Page, table: string) => page.getByRole("table", { name: table }).locator("tbody > tr");
+export const names = (rows: Locator) => rows.locator("button[data-name]");
+export const panel = (page: Page) => page.getByRole("dialog", { name: UI.panelName });
+export const tick = (page: Page, name: string) => page.getByRole("checkbox", { name: `${UI.pick} ${name}`, exact: true });
+export const bulkBar = (page: Page) => page.getByRole("region", { name: UI.bulkName });
+
+export async function openLead(page: Page, name: string) {
+  await page.getByRole("button", { name, exact: true }).click();
+  await expect(panel(page).getByRole("heading", { level: 2, name })).toBeVisible();
+  return panel(page);
+}
+
+export async function closeLead(page: Page) {
+  await panel(page).getByRole("button", { name: UI.closePanel }).click();
+  await expect(panel(page)).toHaveCount(0);
+}
 
 /** Collects what must stay empty: requests to other hosts, and console and page errors. */
 export function watch(page: Page, baseURL: string) {

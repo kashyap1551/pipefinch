@@ -84,7 +84,7 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
       id={optionId(index)}
       role="option"
       aria-selected={index === highlighted}
-      className={`flex min-h-11 cursor-pointer items-center px-3 py-1 break-words ${underName ? "scroll-mt-12" : ""} ${index === highlighted ? "bg-teal text-on-teal" : "hover:bg-paper"}`}
+      className={`flex min-h-9 cursor-pointer items-center px-3 py-1 break-words ${underName ? "scroll-mt-10" : ""} ${index === highlighted ? "bg-accent text-on-accent" : "hover:bg-accent-soft"}`}
       onClick={() => choose(industry)}
     >
       {show(industry)}
@@ -93,11 +93,11 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
 
   return (
     <div className="mt-2 min-w-0">
-      <label id={`${id}-label`} htmlFor={`${id}-input`} className="block text-sm font-semibold">
+      <label id={`${id}-label`} htmlFor={`${id}-input`} className="block font-semibold">
         {label}
       </label>
       {hint && (
-        <p id={`${id}-hint`} className="text-sm">
+        <p id={`${id}-hint`} className="text-muted">
           {hint}
         </p>
       )}
@@ -133,7 +133,7 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
           role="listbox"
           aria-labelledby={`${id}-label`}
           hidden={!expanded}
-          className="absolute inset-x-0 z-10 mt-1 max-h-72 overflow-y-auto rounded-control border border-edge bg-surface text-sm shadow-lg"
+          className="absolute inset-x-0 z-10 mt-1 max-h-72 overflow-y-auto rounded-control border border-edge bg-surface shadow-lg"
           onMouseDown={(e) => e.preventDefault()}
         >
           {sections.map((section, number) =>
@@ -141,7 +141,7 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
               section.industries.map((industry, index) => option(industry, startOf(number) + index))
             ) : (
               <div key={section.label} role="group" aria-labelledby={`${id}-group-${number}`}>
-                <div id={`${id}-group-${number}`} role="presentation" className="border-t border-line bg-paper px-3 py-2 font-semibold text-teal">
+                <div id={`${id}-group-${number}`} role="presentation" className="border-t border-line bg-paper px-3 py-1.5 text-xs font-semibold text-muted">
                   {section.label}
                 </div>
                 {section.industries.map((industry, index) => option(industry, startOf(number) + index, index === 0))}
@@ -150,15 +150,15 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
           )}
         </div>
       </div>
-      <p role="status" className="text-sm">
+      <p role="status" className="text-muted">
         {listing && !expanded ? UI.pickerEmpty : ""}
       </p>
       {full && (
-        <p id={`${id}-full`} className="text-sm">
+        <p id={`${id}-full`} className="text-muted">
           {UI.pickerFull}
         </p>
       )}
-      {chosen.length > 0 ? <Chips name={name} chosen={chosen} onChange={onChange} show={show} /> : empty && <p className="mt-1 text-sm">{empty}</p>}
+      {chosen.length > 0 ? <Chips name={name} chosen={chosen} onChange={onChange} show={show} /> : empty && <p className="mt-1 text-muted">{empty}</p>}
     </div>
   );
 }

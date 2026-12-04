@@ -1,15 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { decodeCsv } from "@/lib/csv/decode";
 import { importCsv } from "@/lib/csv/import";
 import { rankLeads } from "@/lib/ranking/rank";
+import { profileIdOf } from "@/lib/workspace/store";
 import { OwnerAccess } from "../OwnerAccess";
-import { control } from "../profile/ChipField";
 import { ProfileSummary } from "../ProfileSummary";
 import { Results } from "../results/Results";
-import { useSession } from "../session";
+import { nextSerial, useSession, type OpenList } from "../session";
 import { UI } from "../wording";
 
 // A CSV file read in the browser: what was skipped and why, and the rest ranked against the confirmed profile. Nothing is uploaded.
@@ -17,12 +17,13 @@ import { UI } from "../wording";
 const MAX_BYTES = 2_000_000;
 
 export function ImportScreen() {
-  const { confirmed, imported, setImported } = useSession();
+  const { confirmed, imported, setImported, setList } = useSession();
   const [problem, setProblem] = useState("");
-  const run = useRef(imported?.run ?? 0);
+  const run = useRef(0);
 
   async function read(file: File | undefined) {
-    const ticket = ++run.current;
+    const ticket = nextSerial();
+    run.current = ticket;
     setImported(null);
     setProblem("");
     if (!file) return;
@@ -39,29 +40,55 @@ export function ImportScreen() {
     setImported({ leads: result.leads, skipped: result.skipped, ignored: result.columns.ignored, run: ticket });
   }
 
-  const ranking = imported && confirmed ? rankLeads(imported.leads, confirmed.icp) : null;
+  const ranked = useMemo<OpenList | null>(() => {
+    if (!imported || !confirmed || imported.leads.length === 0) return null;
+    return {
+      ...rankLeads(imported.leads, confirmed.icp),
+      key: `import-${imported.run}-${profileIdOf(confirmed.icp, confirmed.description)}`,
+      from: "import",
+      icp: confirmed.icp,
+      description: confirmed.description,
+      listName: UI.importListName,
+      excludedName: UI.excludedByYours,
+      profileHeading: UI.importProfile,
+      notes: [],
+      keepAs: "import",
+    };
+  }, [imported, confirmed]);
+
+  // The leads page shows the same list.
+  useEffect(() => {
+    if (ranked) setList(ranked);
+  }, [ranked, setList]);
 
   return (
     <>
-      <p id="import-note" className="notice mt-4 text-sm">
-        {UI.importNote}
-      </p>
-      <OwnerAccess />
-      <label htmlFor="csv" className="mt-4 block font-semibold">
-        {UI.importFile}
-      </label>
-      <input id="csv" type="file" accept=".csv,text/csv" aria-describedby="import-note" className={`${control} mt-1 w-full py-2`} onChange={(e) => void read(e.target.files?.[0])} />
-      {problem && (
-        <p role="alert" className="mt-2 font-medium">
-          {problem}
+      <section aria-labelledby="import-heading" className="card">
+        <h2 id="import-heading" className="card-heading">
+          {UI.importLead}
+        </h2>
+        <p id="import-note" className="mt-1 text-muted">
+          {UI.importNote}
         </p>
-      )}
+        <label htmlFor="csv" className="mt-3 block font-semibold">
+          {UI.importFile}
+        </label>
+        <input id="csv" type="file" accept=".csv,text/csv" aria-describedby="import-note" className="input mt-1 w-full max-w-md py-1.5" onChange={(e) => void read(e.target.files?.[0])} />
+        {problem && (
+          <p role="alert" className="mt-2 font-medium">
+            {problem}
+          </p>
+        )}
+      </section>
+      <div className="mt-2">
+        <OwnerAccess />
+      </div>
       <p role="status" className="sr-only">
         {imported ? UI.importReady : ""}
       </p>
 
       {imported && (
-        <div className="card mt-4 text-sm">
+        <div className="card mt-2">
           <p>
             {UI.importRead}: {imported.leads.length}. {UI.importSkipped}: {imported.skipped.length}.
           </p>
@@ -96,21 +123,21 @@ export function ImportScreen() {
         </div>
       )}
 
-      {imported && imported.leads.length === 0 && <p className="mt-4 font-medium">{UI.importNoLeads}</p>}
+      {imported && imported.leads.length === 0 && <p className="mt-3 font-medium">{UI.importNoLeads}</p>}
 
       {imported && imported.leads.length > 0 && !confirmed && (
-        <div className="notice mt-4">
+        <div className="notice mt-3">
           <p className="font-medium">{UI.importNeedsProfile}</p>
-          <Link href="/profile" className="text-link">
+          <Link href="/start" className="text-link">
             {UI.profileLink}
           </Link>
         </div>
       )}
 
-      {imported && imported.leads.length > 0 && confirmed && ranking && (
+      {ranked && (
         <>
-          <ProfileSummary icp={confirmed.icp} heading={UI.importProfile} />
-          <Results key={imported.run} {...ranking} listName={UI.importListName} excludedName={UI.excludedByYours} icp={confirmed.icp} description={confirmed.description} keepAs="import" />
+          <ProfileSummary icp={ranked.icp} heading={ranked.profileHeading} />
+          <Results key={ranked.key} list={ranked} />
         </>
       )}
     </>

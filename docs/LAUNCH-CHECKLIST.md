@@ -24,21 +24,21 @@ The daily-cap settings and `GROQ_MODEL` have no effect while the switches are of
 - [ ] Renew the GitHub token before **15 December 2026**.
 - [ ] Approve or change the DRAFT sentences in docs/WORDING.md. Everything a visitor reads is still a draft unless it is marked approved there.
 - [ ] Read the privacy page (/privacy). It shows your full name and has no contact address yet: add one, or decide that it stays without.
-- [ ] Push the night's branch and bring it into the branch the host publishes.
+- [ ] Bring the branch `pf-8-crm-ui` into the branch the host publishes.
 - [ ] Look at the automatic check results on GitHub (Actions) for that push.
 
 ## What to check on the live address
 
 Do this once on a computer and once on a phone.
 
-- [ ] The first page shows the promise and "Try the demo". The button opens the profile page with an example filled in.
-- [ ] Confirm the example: ranked leads appear, each with reasons. The names are invented.
+- [ ] The first page shows the promise, a small table of invented leads and "Try the demo". The button opens "Find leads" with the United States example filled in.
+- [ ] "Confirm profile and find leads": a table of ranked leads appears. The names are invented. The sidebar shows "Demo data".
 - [ ] Type your own description and ask for a suggestion: the page says that AI is switched off. No error page.
-- [ ] Open "Owner mode" on the profile page, type any code, confirm a profile again: still invented leads.
-- [ ] Pick a lead. "Find email" says the result is invented. "Draft email" says the draft is a template and AI is switched off.
-- [ ] Download the CSV and open it.
-- [ ] Open each page from the top bar and the footer: Start, Workspace, Privacy, and the pages for your own CSV list. None shows an error.
-- [ ] The workspace shows what you just did. "Delete everything" empties it.
+- [ ] Open "Owner mode" on "Find leads", type any code, confirm a profile again: still invented leads.
+- [ ] Open a lead: a panel shows why it fits. "Find email" says the result is invented. "Draft first email" says the draft is a template and AI is switched off.
+- [ ] Tick two leads, "Export CSV", and open the file.
+- [ ] Open each page from the sidebar (on a phone: the menu button): Find leads, Leads, Saved lists, Import CSV, Settings, Privacy. None shows an error.
+- [ ] "Saved lists" shows what you just did. "Delete everything" in Settings empties it.
 - [ ] Light and dark both read well.
 - [ ] The address starts with `https://`.
 

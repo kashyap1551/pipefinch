@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { MockLanguageModelV4 } from "ai/test";
 import { describe, expect, it, vi } from "vitest";
-import { EXAMPLES } from "@/lib/demo/examples";
+import { TEST_BUSINESSES as EXAMPLES } from "@/lib/eval/businesses";
 import { EVAL_CASES, HELD_OUT } from "@/lib/eval/cases";
 import { ANSWER_KEYS } from "@/lib/eval/keys";
 import { runEval } from "@/lib/eval/run";

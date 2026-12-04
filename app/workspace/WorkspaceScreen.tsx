@@ -1,21 +1,17 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { Language } from "@/lib/email/draftTypes";
-import type { SavedList, SavedProfile, SentFormat, Workspace } from "@/lib/workspace/store";
-import { deleteProfile, profileIdOf, renameProfile } from "@/lib/workspace/store";
-import { button, control, mainButton } from "../profile/ChipField";
-import { ProfileSummary } from "../ProfileSummary";
+import { deleteProfile, profileIdOf, renameProfile, type SavedList, type SavedProfile, type SentFormat } from "@/lib/workspace/store";
 import { DraftPanel } from "../results/DraftPanel";
-import { Results } from "../results/Results";
 import { useSession } from "../session";
-import { forgetTheme } from "../ThemeSwitch";
 import { UI } from "../wording";
-import { changeWorkspace, eraseWorkspace, useWorkspace } from "./useWorkspace";
+import { changeWorkspace, useWorkspace } from "./useWorkspace";
 
-// Everything saved in this browser: profiles (open, rename, delete), the last list and the drafts of the opened one, and the log of
-// downloads. "Delete everything" asks first. Nothing here is on a server.
+// "Saved lists": what is saved in this browser. Each profile with its latest list (open, rename, delete), the saved drafts, and the
+// log of downloads and sends. Opening one shows it on the leads page. Nothing here is on a server.
 
 const LANGUAGE: Record<Language, string> = { en: UI.langEn, de: UI.langDe };
 const FORMAT: Record<SentFormat, string> = { hubspot: UI.hubspot, pipedrive: UI.pipedrive, webhook: UI.webhook };
@@ -23,121 +19,117 @@ const FORMAT: Record<SentFormat, string> = { hubspot: UI.hubspot, pipedrive: UI.
 /** A saved moment, to the minute, in UTC. */
 const moment = (at: string) => `${at.slice(0, 10)} ${at.slice(11, 16)}`;
 
-type RowProps = { profile: SavedProfile; list?: SavedList; open: boolean; onOpen: () => void; onDelete: () => void };
+type RowProps = { profile: SavedProfile; list?: SavedList; onOpen: () => void; onDelete: () => void };
 
-function ProfileRow({ profile, list, open, onOpen, onDelete }: RowProps) {
+function ProfileRow({ profile, list, onOpen, onDelete }: RowProps) {
   const [step, setStep] = useState<"rest" | "rename" | "delete">("rest");
   const [name, setName] = useState(profile.name);
 
   return (
-    <li className="card">
-      <h3 className="font-semibold break-words">{profile.name}</h3>
-      <p className="text-sm">
-        {UI.savedOn} {moment(profile.savedAt)} UTC{list && ` · ${list.total} ${UI.leadsCount}`}
-      </p>
-      {step === "rest" && (
-        <div className="mt-2 flex flex-wrap gap-2">
-          <button type="button" className={mainButton} aria-label={`${UI.openProfile}: ${profile.name}`} aria-pressed={open} onClick={onOpen}>
-            {UI.openProfile}
-          </button>
-          <button
-            type="button"
-            className={button}
-            aria-label={`${UI.renameProfile}: ${profile.name}`}
-            onClick={() => {
-              setName(profile.name);
-              setStep("rename");
+    <tr>
+      <th scope="row" className="border-t border-line py-2 align-middle text-sm font-medium whitespace-normal text-ink break-words">
+        {step !== "rename" ? (
+          profile.name
+        ) : (
+          <form
+            className="flex flex-wrap items-end gap-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              changeWorkspace((workspace) => renameProfile(workspace, profile.id, name));
+              setStep("rest");
             }}
           >
-            {UI.renameProfile}
-          </button>
-          <button type="button" className={button} aria-label={`${UI.deleteProfile}: ${profile.name}`} onClick={() => setStep("delete")}>
-            {UI.deleteProfile}
-          </button>
-        </div>
-      )}
-      {step === "rename" && (
-        <form
-          className="mt-2 flex flex-wrap items-end gap-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            changeWorkspace((workspace) => renameProfile(workspace, profile.id, name));
-            setStep("rest");
-          }}
-        >
-          <label className="text-sm font-semibold">
-            {UI.newName}
-            <input className={`${control} mt-1 block`} value={name} maxLength={80} autoFocus onChange={(e) => setName(e.target.value)} />
-          </label>
-          <button type="submit" className={mainButton}>
-            {UI.saveName}
-          </button>
-          <button type="button" className={button} onClick={() => setStep("rest")}>
-            {UI.cancel}
-          </button>
-        </form>
-      )}
-      {step === "delete" && (
-        <div className="mt-2">
-          <p className="font-medium">{UI.deleteProfileAsk}</p>
-          <div className="mt-2 flex flex-wrap gap-2">
-            <button type="button" className={mainButton} onClick={onDelete}>
+            <label className="font-semibold">
+              {UI.newName}
+              <input className="input mt-1 block w-full" value={name} maxLength={80} autoFocus onChange={(e) => setName(e.target.value)} />
+            </label>
+            <button type="submit" className="btn-primary">
+              {UI.saveName}
+            </button>
+            <button type="button" className="btn" onClick={() => setStep("rest")}>
+              {UI.cancel}
+            </button>
+          </form>
+        )}
+      </th>
+      <td>{list ? list.total : 0}</td>
+      <td>{moment(profile.savedAt)}</td>
+      <td>
+        {step === "delete" ? (
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="w-full font-medium">{UI.deleteProfileAsk}</p>
+            <button type="button" className="btn-primary" onClick={onDelete}>
               {UI.deleteProfileYes}
             </button>
-            <button type="button" className={button} autoFocus onClick={() => setStep("rest")}>
+            <button type="button" className="btn" autoFocus onClick={() => setStep("rest")}>
               {UI.cancel}
             </button>
           </div>
-        </div>
-      )}
-    </li>
+        ) : (
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className="btn" aria-label={`${UI.openProfile}: ${profile.name}`} onClick={onOpen}>
+              {UI.openProfile}
+            </button>
+            <button
+              type="button"
+              className="btn"
+              aria-label={`${UI.renameProfile}: ${profile.name}`}
+              onClick={() => {
+                setName(profile.name);
+                setStep("rename");
+              }}
+            >
+              {UI.renameProfile}
+            </button>
+            <button type="button" className="btn" aria-label={`${UI.deleteProfile}: ${profile.name}`} onClick={() => setStep("delete")}>
+              {UI.deleteProfile}
+            </button>
+          </div>
+        )}
+      </td>
+    </tr>
   );
 }
 
-function Opened({ profile, workspace }: { profile: SavedProfile; workspace: Workspace }) {
-  const list = workspace.lists[profile.id];
-  const drafts = workspace.drafts.filter((d) => d.profileId === profile.id);
+function Headings({ names }: { names: string[] }) {
   return (
-    <>
-      <p className="note mt-6 text-sm">{UI.openedNote}</p>
-      <ProfileSummary icp={profile.icp} heading={`${UI.openedHeading}: ${profile.name}`} />
-
-      <section aria-labelledby="drafts-heading" className="mt-6 text-sm">
-        <h2 id="drafts-heading" className="section-heading">
-          {UI.savedDrafts}
-        </h2>
-        {drafts.length === 0 && <p className="mt-2">{UI.noSavedDrafts}</p>}
-        {drafts.map((d) => (
-          <DraftPanel key={`${d.leadKey}|${d.language}`} level={3} heading={UI.savedDraftFor} name={`${d.leadName} (${LANGUAGE[d.language]})`} shown={{ source: d.source, draft: d.draft, language: d.language }} />
+    <thead>
+      <tr>
+        {names.map((name) => (
+          <th key={name} scope="col">
+            {name}
+          </th>
         ))}
-      </section>
-
-      {list && (
-        <>
-          {list.source === "demo" && <p className="notice mt-6 text-sm">{UI.savedDemo}</p>}
-          {list.total > list.ranked.length && <p className="mt-2 text-sm">{UI.savedListCut}</p>}
-          <Results key={`${profile.id}|${list.savedAt}`} ranked={list.ranked} excluded={list.excluded} listName={UI.savedListName} excludedName={UI.excludedByYours} icp={profile.icp} description={profile.description} />
-        </>
-      )}
-    </>
+      </tr>
+    </thead>
   );
 }
 
 export function WorkspaceScreen() {
+  const router = useRouter();
   const snapshot = useWorkspace();
-  const { confirmed, setConfirmed, setImported } = useSession();
-  const [openId, setOpenId] = useState<string | null>(null);
-  const [erasing, setErasing] = useState(false);
-  const [message, setMessage] = useState("");
+  const { confirmed, setConfirmed, setImported, setList, builder, setBuilder } = useSession();
 
-  if (!snapshot) return <p className="mt-4">{UI.workspaceReading}</p>;
+  if (!snapshot) return <p>{UI.workspaceReading}</p>;
   const { workspace, available, failed } = snapshot;
-  const opened = workspace.profiles.find((p) => p.id === openId);
+  const nameOf = (id: string) => workspace.profiles.find((p) => p.id === id)?.name ?? "";
 
   function open(profile: SavedProfile) {
-    setMessage("");
-    setOpenId(profile.id);
+    const list = workspace.lists[profile.id];
     setConfirmed({ icp: profile.icp, description: profile.description });
+    setList({
+      key: `saved-${profile.id}-${list?.savedAt ?? ""}`,
+      from: "saved",
+      ranked: list?.ranked ?? [],
+      excluded: list?.excluded ?? [],
+      icp: profile.icp,
+      description: profile.description,
+      listName: UI.savedListName,
+      excludedName: UI.excludedByYours,
+      profileHeading: `${UI.openedHeading}: ${profile.name}`,
+      notes: [UI.openedNote, ...(list?.source === "demo" ? [UI.savedDemo] : []), ...(list && list.total > list.ranked.length ? [UI.savedListCut] : [])],
+    });
+    router.push("/results");
   }
 
   function remove(profile: SavedProfile) {
@@ -147,26 +139,16 @@ export function WorkspaceScreen() {
       setConfirmed(null);
       setImported(null);
     }
-  }
-
-  function erase() {
-    const done = eraseWorkspace();
-    setErasing(false);
-    setOpenId(null);
-    if (done) {
-      setConfirmed(null);
-      setImported(null);
-      forgetTheme();
-    }
-    setMessage(done ? UI.erased : UI.eraseFailed);
+    setList((list) => (list && profileIdOf(list.icp, list.description) === profile.id ? null : list));
+    if (builder && builder.description.trim() === profile.description) setBuilder(null);
   }
 
   return (
     <>
-      <p className="notice mt-4 text-sm">{UI.workspaceNote}</p>
-      {(!available || failed) && <p className="mt-3 font-medium">{available ? UI.saveFailed : UI.workspaceBlocked}</p>}
+      <p className="notice">{UI.workspaceNote}</p>
+      {(!available || failed) && <p className="mt-2 font-medium">{available ? UI.saveFailed : UI.workspaceBlocked}</p>}
 
-      <section aria-labelledby="profiles-heading" className="mt-6">
+      <section aria-labelledby="profiles-heading" className="mt-4">
         <h2 id="profiles-heading" className="section-heading">
           {UI.savedProfiles}
         </h2>
@@ -178,75 +160,57 @@ export function WorkspaceScreen() {
             </Link>
           </div>
         ) : (
-          <ul aria-labelledby="profiles-heading" className="mt-2 flex flex-col gap-3">
-            {workspace.profiles.map((profile) => (
-              <ProfileRow key={profile.id} profile={profile} list={workspace.lists[profile.id]} open={profile.id === openId} onOpen={() => open(profile)} onDelete={() => remove(profile)} />
-            ))}
-          </ul>
+          <div className="table-box mt-2">
+            <table aria-labelledby="profiles-heading" className="data-table">
+              <Headings names={[UI.savedColName, UI.savedColLeads, UI.savedColOn, UI.savedColActions]} />
+              <tbody>
+                {workspace.profiles.map((profile) => (
+                  <ProfileRow key={profile.id} profile={profile} list={workspace.lists[profile.id]} onOpen={() => open(profile)} onDelete={() => remove(profile)} />
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </section>
 
-      {opened && <Opened profile={opened} workspace={workspace} />}
+      <section aria-labelledby="drafts-heading" className="mt-6">
+        <h2 id="drafts-heading" className="section-heading">
+          {UI.savedDrafts}
+        </h2>
+        {workspace.drafts.length === 0 && <p className="mt-2 text-muted">{UI.noSavedDrafts}</p>}
+        <div className="mt-2 grid gap-2 lg:grid-cols-2 lg:items-start">
+          {workspace.drafts.map((d) => (
+            <div key={`${d.profileId}|${d.leadKey}|${d.language}`} className="min-w-0">
+              <p className="text-xs text-muted">{nameOf(d.profileId)}</p>
+              <DraftPanel heading={UI.savedDraftFor} name={`${d.leadName} (${LANGUAGE[d.language]}), ${nameOf(d.profileId)}`} shown={{ source: d.source, draft: d.draft, language: d.language }} />
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <section aria-labelledby="log-heading" className="mt-8">
+      <section aria-labelledby="log-heading" className="mt-6">
         <h2 id="log-heading" className="section-heading">
           {UI.logHeading}
         </h2>
         {workspace.exports.length === 0 ? (
-          <p className="mt-2 text-sm">{UI.logEmpty}</p>
+          <p className="mt-2 text-muted">{UI.logEmpty}</p>
         ) : (
-          <table aria-labelledby="log-heading" className="mt-2 w-full bg-surface text-left text-sm">
-            <thead>
-              <tr>
-                {[UI.logDate, UI.logFormat, UI.logCount].map((column) => (
-                  <th key={column} scope="col" className="px-4 py-2">
-                    {column}
-                  </th>
+          <div className="table-box mt-2">
+            <table aria-labelledby="log-heading" className="data-table">
+              <Headings names={[UI.logDate, UI.logFormat, UI.logCount]} />
+              <tbody>
+                {workspace.exports.map((entry, index) => (
+                  <tr key={`${entry.at}|${index}`}>
+                    <td>{moment(entry.at)}</td>
+                    <td>{FORMAT[entry.format]}</td>
+                    <td>{entry.count}</td>
+                  </tr>
                 ))}
-              </tr>
-            </thead>
-            <tbody>
-              {workspace.exports.map((entry, index) => (
-                <tr key={`${entry.at}|${index}`} className="border-t border-line">
-                  <td className="px-4 py-2">{moment(entry.at)}</td>
-                  <td className="px-4 py-2">{FORMAT[entry.format]}</td>
-                  <td className="px-4 py-2">{entry.count}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        )}
-      </section>
-
-      <div className="mt-8">
-        {!erasing ? (
-          <button
-            type="button"
-            className={button}
-            onClick={() => {
-              setMessage("");
-              setErasing(true);
-            }}
-          >
-            {UI.eraseEverything}
-          </button>
-        ) : (
-          <div role="group" aria-label={UI.eraseEverything} className="notice">
-            <p className="font-medium">{UI.eraseAsk}</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              <button type="button" className={mainButton} onClick={erase}>
-                {UI.eraseYes}
-              </button>
-              <button type="button" className={button} autoFocus onClick={() => setErasing(false)}>
-                {UI.cancel}
-              </button>
-            </div>
+              </tbody>
+            </table>
           </div>
         )}
-        <p role="status" className="mt-2 font-medium">
-          {message}
-        </p>
-      </div>
+      </section>
     </>
   );
 }

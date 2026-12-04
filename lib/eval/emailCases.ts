@@ -1,12 +1,12 @@
-import { EXAMPLES } from "../demo/examples";
 import type { DraftInput } from "../email/draftTypes";
 import { formToIcp, proposalToForm } from "../icp/form";
 import type { Lead } from "../leads/types";
+import { TEST_BUSINESSES } from "./businesses";
 
-// INVENTED CASES for the email eval: two invented people, each with one of the example businesses as the seller.
+// INVENTED CASES for the email eval: two invented people, each with one of the test businesses as the seller.
 
 function seller(id: "T1" | "T2"): Pick<DraftInput, "icp" | "sellerDescription"> {
-  const example = EXAMPLES.find((e) => e.id === id)!;
+  const example = TEST_BUSINESSES.find((e) => e.id === id)!;
   const read = formToIcp(proposalToForm(example.proposal));
   if (!read.ok) throw new Error(`the example ${id} is incomplete`);
   return { icp: read.icp, sellerDescription: example.description };

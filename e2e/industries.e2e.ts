@@ -1,15 +1,18 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { UI } from "../app/wording";
-import { DEMO_LEADS } from "../lib/demo/leads";
-import { EXAMPLES } from "../lib/demo/examples";
+import { ALL_EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
+import { TEST_BUSINESSES } from "../lib/eval/businesses";
 import { PROFILE_MESSAGES } from "../lib/icp/messages";
 import { checkProposal } from "../lib/icp/proposal";
 import type { Icp } from "../lib/icp/types";
 import { INDUSTRY_GROUPS } from "../lib/leads/industryGroups";
 import { INDUSTRIES, type Industry } from "../lib/leads/vocab";
 import { rankLeads } from "../lib/ranking/rank";
-import { accessible, apiRequests, watch } from "./helpers";
+import { accessible, apiRequests, goTo, names, rowsOf, watch } from "./helpers";
+
+/** A demo search that no example's own leads belong to ranks the invented leads of all five markets, and gives twenty. */
+const demoSearch = (icp: Icp) => rankLeads(ALL_EXAMPLE_LEADS, icp).ranked.slice(0, 20);
 
 // Choosing industries oneself (PF-6a), with AI and data off in the server. Every person and company here is invented.
 
@@ -51,7 +54,7 @@ test("fill it in myself → the same form, empty → search (demo), with no AI c
   const seen = watch(page, baseURL!);
   await seen.start();
   const asked = apiRequests(page);
-  await page.goto("/profile", { waitUntil: "networkidle" });
+  await page.goto("/start", { waitUntil: "networkidle" });
 
   await page.getByRole("button", { name: UI.fillMyself }).click();
   await expect(page.getByRole("heading", { name: UI.proposalHeading })).toBeVisible();
@@ -72,10 +75,9 @@ test("fill it in myself → the same form, empty → search (demo), with no AI c
   await fillTheRest(page);
   await page.getByRole("button", { name: UI.confirm }).click();
 
-  const { ranked } = rankLeads(DEMO_LEADS, theRest(["industrial automation"]));
-  const cards = page.getByRole("list", { name: UI.listName }).locator(":scope > li");
-  await expect(cards).toHaveCount(ranked.length);
-  await expect(cards.first().getByRole("heading", { level: 3 })).toHaveText(ranked[0].lead.person.fullName);
+  const ranked = demoSearch(theRest(["industrial automation"]));
+  await page.waitForURL("**/results");
+  await expect(names(rowsOf(page, UI.listName))).toHaveText(ranked.map((r) => r.lead.person.fullName));
   await expect(page.getByText(`${UI.notice} ${UI.demoFit}`)).toBeVisible();
   await accessible(page);
 
@@ -92,7 +94,7 @@ test("the industry picker by keyboard: groups, filter, arrows, Enter, Escape, ch
   const seen = watch(page, baseURL!);
   await seen.start();
   const asked = apiRequests(page);
-  await page.goto("/profile", { waitUntil: "networkidle" });
+  await page.goto("/start", { waitUntil: "networkidle" });
   // A description is there, so that an Enter that got through to the form would send it.
   await page.getByLabel(UI.descriptionLabel).fill("We sell invented lighting to invented warehouses in Germany.");
 
@@ -182,13 +184,13 @@ test("pick before the AI: the picks win over a saved fake AI answer, and are not
   await seen.start();
   const asked = apiRequests(page);
   // The saved invented answer for example T4, which says "any industry", checked by our code as the server would. No AI is asked.
-  const { description } = EXAMPLES.find((e) => e.id === "T4")!;
+  const { description } = TEST_BUSINESSES.find((e) => e.id === "T4")!;
   const saved = JSON.parse(readFileSync("fixtures/groq/T4.json", "utf8")) as { content: { text: string }[] };
   const checked = checkProposal(JSON.parse(saved.content[0].text), description);
   expect(checked.proposal.industriesNote).toBe("any industry");
   await page.route("**/api/profile", (route) => route.fulfill({ json: { ok: true, ...checked } }));
 
-  await page.goto("/profile", { waitUntil: "networkidle" });
+  await page.goto("/start", { waitUntil: "networkidle" });
   await page.getByLabel(UI.descriptionLabel).fill(description);
   const box = picker(page, UI.knownIndustries);
   await choose(box, "banking");
@@ -213,7 +215,8 @@ test("pick before the AI: the picks win over a saved fake AI answer, and are not
   expect(asked[0].body, "the request holds the description and nothing else").toBe(JSON.stringify({ description }));
 
   await page.getByRole("button", { name: UI.confirm }).click();
-  await expect(page.getByRole("list", { name: UI.listName })).toBeVisible();
+  await page.waitForURL("**/results");
+  await expect(page.getByRole("table", { name: UI.listName })).toBeVisible();
   const { icp } = JSON.parse(asked[1].body) as { icp: Icp };
   expect(icp.industries).toEqual(["banking", "retail"]);
   expect(icp.industriesNote).toBeUndefined();
@@ -226,7 +229,7 @@ test("with AI off, the picks carry into the form filled in by hand; five industr
   const seen = watch(page, baseURL!);
   await seen.start();
   const asked = apiRequests(page);
-  await page.goto("/profile", { waitUntil: "networkidle" });
+  await page.goto("/start", { waitUntil: "networkidle" });
   await page.getByLabel(UI.descriptionLabel).fill("We sell invented lighting to invented warehouses in Germany.");
   await choose(picker(page, UI.knownIndustries), "industrial automation");
   await choose(picker(page, UI.knownIndustries), "logistics and supply chain");
@@ -259,12 +262,11 @@ test("with AI off, the picks carry into the form filled in by hand; five industr
   await shot(page, "five-industries", testInfo.project.name);
   await page.getByRole("button", { name: UI.confirm }).click();
 
+  await page.waitForURL("**/results");
   const sent = (JSON.parse(asked.at(-1)!.body) as { icp: Icp }).icp;
   expect([...sent.industries].sort()).toEqual([...five].sort());
-  const { ranked } = rankLeads(DEMO_LEADS, theRest(sent.industries));
-  const cards = page.getByRole("list", { name: UI.listName }).locator(":scope > li");
-  await expect(cards).toHaveCount(ranked.length);
-  await expect(cards.first().getByRole("heading", { level: 3 })).toHaveText(ranked[0].lead.person.fullName);
+  const ranked = demoSearch(theRest(sent.industries));
+  await expect(names(rowsOf(page, UI.listName))).toHaveText(ranked.map((r) => r.lead.person.fullName));
   await accessible(page);
 
   expect(asked.map((r) => r.path)).toEqual(["/api/profile", "/api/search"]);
@@ -276,11 +278,11 @@ test("with AI off, the picks carry into the form filled in by hand; five industr
 test("an industry both chosen and never sold to: a warning by both fields, and the search still runs", async ({ page, baseURL }, testInfo) => {
   const seen = watch(page, baseURL!);
   await seen.start();
-  await page.goto("/profile", { waitUntil: "networkidle" });
+  await page.goto("/start", { waitUntil: "networkidle" });
   await page.getByRole("button", { name: UI.fillMyself }).click();
   const industries = group(page, UI.profileIndustries);
   const never = group(page, UI.excludedIndustries);
-  const clashing = DEMO_LEADS.find((lead) => lead.company.industry)!.company.industry as Industry;
+  const clashing: Industry = "logistics and supply chain";
   const warning = UI.industryClash.replaceAll("{industry}", clashing);
 
   await choose(picker(industries, UI.addIndustry), clashing);
@@ -296,11 +298,17 @@ test("an industry both chosen and never sold to: a warning by both fields, and t
   await fillTheRest(page);
   await page.getByRole("button", { name: UI.confirm }).click();
   const icp = { ...theRest([clashing]), exclusions: { companyDomains: [], industries: [clashing], titleKeywords: [] } };
-  const { excluded } = rankLeads(DEMO_LEADS, icp);
+  const { excluded } = rankLeads(ALL_EXAMPLE_LEADS, icp);
   expect(excluded.length).toBeGreaterThan(0);
-  await expect(page.getByRole("list", { name: UI.excludedByYours }).locator(":scope > li")).toHaveCount(excluded.length);
+  await page.waitForURL("**/results");
+  // Below the table, the leads the profile leaves out, each with the field of the record that did it.
+  const left = page.getByRole("list", { name: UI.excludedByYours }).locator(":scope > li");
+  await expect(left).toHaveCount(excluded.length);
+  await expect(left.first()).toContainText(excluded[0].lead.person.fullName);
+  await expect(left.first()).toContainText(excluded[0].field);
 
-  // Taken out of one list, the warning goes from both.
+  // Taken out of one list, the warning goes from both. The form is as it was left.
+  await goTo(page, UI.navFind);
   await never.getByRole("button", { name: `${UI.remove} ${clashing}` }).click();
   await expect(page.getByText(warning)).toHaveCount(0);
   expect(seen.outside, "requests to other hosts").toEqual([]);

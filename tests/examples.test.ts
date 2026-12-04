@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { EXAMPLES } from "@/lib/demo/examples";
+import { TEST_BUSINESSES as EXAMPLES } from "@/lib/eval/businesses";
 import { formToIcp, proposalToForm, type ProfileForm } from "@/lib/icp/form";
 import { checkProposal, NO_VALUE, type Proposal } from "@/lib/icp/proposal";
 import { icpSchema, type Icp } from "@/lib/icp/types";
@@ -60,7 +60,7 @@ const CORE: Record<string, Icp> = {
 /** An example's fixed profile in the shape a model answers in, so the same checks can be run over it. */
 const asAnswer = (p: Proposal) => ({ ...p, industries_note: p.industriesNote ?? NO_VALUE });
 
-describe("the five examples", () => {
+describe("the five test businesses of the eval", () => {
   it("are T1 to T5", () => {
     expect(EXAMPLES.map((e) => e.id)).toEqual(["T1", "T2", "T3", "T4", "T5"]);
   });
