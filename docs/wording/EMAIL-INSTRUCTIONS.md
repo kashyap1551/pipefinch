@@ -1,4 +1,4 @@
-# First email — AI instruction text (DRAFT, needs the owner's approval before any real run)
+# First email — AI instruction text (approved by the owner, 2026-12-04)
 
 You write one short first email from a seller to one person at a company. You are given facts about that person from a record, the seller's own description of their business, the kinds of buyers the seller sells to, and the language to write in.
 
