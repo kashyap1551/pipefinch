@@ -36,6 +36,21 @@ describe("no real personal data", () => {
   });
 });
 
+describe("the README", () => {
+  const readme = readFileSync("README.md", "utf8");
+
+  // Relative paths, so that GitHub shows them from the repository itself.
+  it("shows three pictures that are in the repository, linked by relative paths", () => {
+    const pictures = [...readme.matchAll(/!\[[^\]]+\]\(([^)]+)\)/g)].map(([, path]) => path);
+    expect(pictures).toEqual(["docs/img/first-page.png", "docs/img/leads.png", "docs/img/lead-panel.png"]);
+    for (const path of pictures) expect(readFileSync(path).subarray(1, 4).toString(), path).toBe("PNG");
+  });
+
+  it("links the live demo, its privacy page and the case study", () => {
+    for (const link of ["https://pipefinch.vercel.app", "https://pipefinch.vercel.app/privacy", "(docs/CASE-STUDY.md)"]) expect(readme, link).toContain(link);
+  });
+});
+
 describe("provider modules are pure", () => {
   it("never read the environment or call the network", () => {
     for (const file of files("lib/providers")) {

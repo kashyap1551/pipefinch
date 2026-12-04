@@ -123,6 +123,9 @@ const LINK = /https?:\/\/|\bwww\.|[\p{L}\p{N}-]+\.(com|org|net|de|io|co|ai|at|ch
 const INFORMAL = /(?<!\p{L})(du|dich|dir|dein|deine|deinem|deinen|deiner|deines|euch|euer|eure|eurem|euren|eurer)(?!\p{L})/iu;
 const FORMAL = /(?<!\p{L})(Sie|Ihnen|Ihr|Ihre|Ihrem|Ihren|Ihrer|Ihres)(?!\p{L})/u;
 
+/** Letters, and not one of them a capital: a subject typed all in lower case. Only the subject: in the text, "ihre" can be right. */
+const noCapital = (subject: string) => /\p{L}/u.test(subject) && !/[\p{Lu}\p{Lt}]/u.test(subject);
+
 /** Every reason against a draft, in plain words; none means it may be shown. */
 export function checkDraft(draft: Draft, input: DraftInput): string[] {
   const subject = draft.subject.trim();
@@ -138,6 +141,7 @@ export function checkDraft(draft: Draft, input: DraftInput): string[] {
   const reasons = [
     ...(body.split(/\s+/).length > MAX_WORDS ? [DRAFT_REASONS.long] : []),
     ...(subject.length > MAX_SUBJECT ? [DRAFT_REASONS.subject] : []),
+    ...(noCapital(subject) ? [DRAFT_REASONS.subjectCase] : []),
     ...draft.factsUsed.flatMap(({ fieldPath, value }) => (factValue(input.lead, fieldPath) === value ? [] : [`${DRAFT_REASONS.fact}: ${fieldPath}.`])),
     ...(LINK.test(text) ? [DRAFT_REASONS.link] : []),
     ...BANNED_PHRASES.filter((phrase) => said.includes(words(phrase)) || said.includes(`${words(phrase).trimEnd()}s `)).map((phrase) => named(DRAFT_REASONS.banned, phrase)),

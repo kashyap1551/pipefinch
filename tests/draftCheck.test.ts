@@ -235,13 +235,38 @@ describe("tone and form", () => {
   });
 
   it("limits the subject, and wants both parts", () => {
-    expect(against(draft("shall we talk?", "word ".repeat(30)))).toEqual([DRAFT_REASONS.subject]);
+    expect(against(draft("shall we talk?", `Word ${"word ".repeat(29)}`))).toEqual([DRAFT_REASONS.subject]);
     expect(against(draft("  ", "A question"))).toEqual([DRAFT_REASONS.empty]);
     expect(against(draft("shall we talk?", ""))).toEqual([DRAFT_REASONS.empty]);
   });
 
   it("checks the subject like the text", () => {
     expect(against({ ...english("We help."), subject: "A question about Munich" }).join("\n")).toContain(DRAFT_REASONS.city);
+  });
+});
+
+describe("a subject written without any capital letter", () => {
+  const withSubject = (subject: string) => against({ ...english("We help."), subject });
+
+  it("is rejected, with that one reason", () => {
+    expect(DRAFT_REASONS.subjectCase).toBe("Its subject has no capital letter.");
+    expect(withSubject("tablet till app for your bakery")).toEqual([DRAFT_REASONS.subjectCase]);
+    expect(against({ ...german("Wir helfen."), subject: "kurze frage an ihre bäckerei" }, de)).toEqual([DRAFT_REASONS.subjectCase]);
+  });
+
+  it("lets a subject that starts with a capital letter pass", () => {
+    expect(withSubject("Tablet till app for your bakery")).toEqual([]);
+    expect(against({ ...german("Wir helfen."), subject: "LED-Beleuchtung für Ihre Lagerhalle" }, de)).toEqual([]);
+    expect(against({ ...german("Wir helfen."), subject: "Über Ihre Kasse" }, de)).toEqual([]);
+  });
+
+  it.each(["15", "15 – 20?", "???"])("says nothing of a subject without letters: %j", (subject) => {
+    expect(withSubject(subject)).not.toContain(DRAFT_REASONS.subjectCase);
+  });
+
+  // "ihre" in lower case can be right in the text ("Bäckereien und ihre Kunden"), so the text is not checked for it.
+  it("looks at the subject only", () => {
+    expect(against(german("Wir kennen Bäckereien und ihre Kunden."), de)).toEqual([]);
   });
 });
 

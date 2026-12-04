@@ -5,6 +5,7 @@ import { checkWebhookUrl, readWebhook, saveWebhook, sendToWebhook, type AddressP
 import { browserStorage } from "@/lib/workspace/store";
 import { Consent } from "../Consent";
 import { fill } from "../fill";
+import { useOwnComputer } from "../useOwnComputer";
 import { UI } from "../wording";
 
 // "Send to my CRM": the user's own webhook address (asked for once, kept in this browser, changeable in Settings), then a question
@@ -28,6 +29,7 @@ export function CrmSend({ payload, disabled, onSent }: Props) {
   const [message, setMessage] = useState("");
   // The address as given on this page, for a browser that keeps nothing.
   const [typed, setTyped] = useState<string | null>(null);
+  const ownComputer = useOwnComputer();
 
   function ask(address: string) {
     const checked = checkWebhookUrl(address);
@@ -100,6 +102,7 @@ export function CrmSend({ payload, disabled, onSent }: Props) {
           />
           <p id="crm-address-note" className="mt-1 text-muted">
             {UI.crmAddressNote}
+            {ownComputer && ` ${UI.crmLocalNote}`}
           </p>
           {step.problem && (
             <p role="alert" className="mt-1 font-medium">

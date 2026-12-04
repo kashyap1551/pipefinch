@@ -57,6 +57,57 @@ describe("the webhook address", () => {
   });
 });
 
+// For trying a webhook on one's own computer (n8n, docs/CRM-WEBHOOK.md): http, only to this computer, only from a page of this computer.
+describe("an http address on one's own computer", () => {
+  const LOCAL = ["http://localhost:5678/webhook-test/invented", "http://127.0.0.1:5678/webhook-test/invented"];
+  const OWN_PAGES = ["localhost", "127.0.0.1"];
+  const OTHER_PAGES = ["pipefinch.example.com", "pipefinch.vercel.app", "localhost.example.com", "127.0.0.1.example.com", "192.168.1.20", ""];
+  const refused = { ok: false, reason: "not_https" };
+
+  it.each(LOCAL)("is accepted on a page that runs on this computer: %s", (address) => {
+    for (const page of OWN_PAGES) expect(checkWebhookUrl(address, page), page).toEqual({ ok: true, url: address, host: new URL(address).host });
+  });
+
+  it.each(LOCAL)("is refused on any other page, such as the live site: %s", (address) => {
+    for (const page of OTHER_PAGES) expect(checkWebhookUrl(address, page), page).toEqual(refused);
+  });
+
+  it("is refused where there is no page at all", () => {
+    expect(checkWebhookUrl(LOCAL[0])).toEqual(refused);
+  });
+
+  it.each(["http://example.com/x", "http://hooks.example.com:5678/x", "http://localhost.example.com/x", "http://127.0.0.1.example.com/x", "http://192.168.1.20:5678/x", "http://0.0.0.0:5678/x", "ftp://localhost/x", "ws://localhost:5678/x"])(
+    "does not open the door to %s on any page",
+    (address) => {
+      for (const page of [...OWN_PAGES, "pipefinch.example.com", ""]) expect(checkWebhookUrl(address, page), page).toEqual(refused);
+    },
+  );
+
+  it("is not fooled by a user name that looks like this computer", () => {
+    expect(checkWebhookUrl("http://localhost@example.com/x", "localhost")).toEqual(refused);
+    expect(checkWebhookUrl("http://someone:secret@localhost:5678/x", "localhost")).toEqual({ ok: false, reason: "credentials" });
+  });
+
+  it("is kept and sent to on a local page, and neither elsewhere", async () => {
+    const kept = new Map<string, string>();
+    const store: KeyStore = { getItem: (key) => kept.get(key) ?? null, setItem: (key, value) => void kept.set(key, value), removeItem: (key) => void kept.delete(key), key: () => null, length: 0 };
+    const fetch = vi.fn(async () => new Response("ok"));
+    vi.stubGlobal("fetch", fetch);
+
+    vi.stubGlobal("location", { hostname: "localhost" });
+    expect(saveWebhook(store, LOCAL[0])).toBe(true);
+    expect(readWebhook(store)).toBe(LOCAL[0]);
+    expect(await sendToWebhook(LOCAL[0], buildPayload([{ item: jane }]))).toEqual({ ok: true });
+    expect(fetch).toHaveBeenCalledTimes(1);
+
+    vi.stubGlobal("location", { hostname: "pipefinch.example.com" });
+    expect(readWebhook(store)).toBeNull();
+    expect(saveWebhook(store, LOCAL[1])).toBe(false);
+    expect(await sendToWebhook(LOCAL[0], buildPayload([{ item: jane }]))).toEqual({ ok: false, status: null });
+    expect(fetch).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("what is sent", () => {
   it("has one shape: names, title, company, domain, country, LinkedIn, reasons, the draft, and the source", () => {
     expect(buildPayload([{ item: jane, draft }, { item: bare }])).toEqual({

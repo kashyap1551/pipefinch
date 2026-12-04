@@ -186,8 +186,8 @@ describe("the email instruction text", () => {
 
   // Pinned: any edit to the text shows up here. Changing the text needs a new hash AND the owner's approval (docs/WORDING.md).
   it("is the pinned approved text: the file, and what is sent of it", () => {
-    expect(hash10(readFileSync(EMAIL_INSTRUCTIONS_FILE))).toBe("f9016cf9e7");
-    expect(hash10(readEmailInstructions())).toBe("2b0a7ba0c9");
+    expect(hash10(readFileSync(EMAIL_INSTRUCTIONS_FILE))).toBe("adef1d2615");
+    expect(hash10(readEmailInstructions())).toBe("d8012d1038");
   });
 
   it("has rules 13 and 14 right after rule 12, word for word", () => {
@@ -197,6 +197,12 @@ describe("the email instruction text", () => {
       "13. Mention the person's job only by the job title exactly as given.",
       "14. In German, write natural business German: use a German word where a common one exists, not an English one.",
     ]);
+  });
+
+  it("has rule 15 right after rule 14, word for word, as the last rule", () => {
+    const lines = readEmailInstructions().split("\n");
+    const fourteenth = lines.findIndex((line) => line.startsWith("14. "));
+    expect(lines.slice(fourteenth + 1, fourteenth + 3)).toEqual(["15. Write the subject like a normal sentence: start with a capital letter. In German, also capitalise nouns and the polite Sie, Ihnen, Ihr and Ihre.", ""]);
   });
 
   it("is sent without its title line", () => {
