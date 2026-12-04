@@ -4,8 +4,8 @@
 
 ## What happens
 
-1. You pick leads and press "Send to my CRM".
-2. The first time, you paste your webhook address. It must start with `https://`. It is kept in this browser only.
+1. You tick leads and press "Send to my CRM".
+2. The first time, you paste your webhook address (you can also set it in Settings). It must start with `https://`. It is kept in this browser only.
 3. Pipefinch shows how many leads would go, and to which host. Nothing is sent until you press "Yes, send".
 4. The leads are sent once, as JSON, in one request.
 
@@ -69,5 +69,5 @@ A CRM that offers its own incoming webhook works the same way, if it accepts a r
 
 ## Keep in mind
 
-- A webhook address often contains a secret part. Anyone who can use your browser can read it. "Delete everything" in the workspace removes it.
+- A webhook address often contains a secret part. Anyone who can use your browser can read it. "Remove address" or "Delete everything" in Settings removes it.
 - The leads you send are personal data once they are real. What you may do with them is yours to check.

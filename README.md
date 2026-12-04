@@ -8,13 +8,17 @@ A personal portfolio project, in progress.
 
 ## How it works
 
-1. **Describe** what you sell and to whom. With AI switched on, it suggests a customer profile. Without it, pick one of five examples or fill the form in yourself.
+1. **Describe** what you sell and to whom. With AI switched on, it suggests a customer profile. Without it, pick one of five examples (United States, United Kingdom, India, Sweden, Germany) or fill the form in yourself.
 2. **Confirm** the profile after changing whatever is wrong. Nothing is searched before that.
-3. **Read the ranking.** A rule written in code orders the leads (high, medium, low fit). Each reason names a field of the lead record and says met, not met or no evidence ([docs/RANKING.md](docs/RANKING.md)).
-4. **Pick leads.** Look up a work email (invented for demo leads) and draft a first email in English or German. With AI off, the draft is a template made by code.
-5. **Take them with you:** a CSV file with HubSpot or Pipedrive column names, or a send to your own webhook after you confirm ([docs/CRM-WEBHOOK.md](docs/CRM-WEBHOOK.md)).
+3. **Read the ranking** in a table you can sort and filter. A rule written in code orders the leads (high, medium, low fit). Open a lead to see why: each reason is said in plain words, with the field of the lead record it rests on ([docs/RANKING.md](docs/RANKING.md)).
+4. **Work on a lead** in its panel: look up a work email (invented for demo leads) and draft a first email in English or German. With AI off, the draft is a template made by code.
+5. **Take them with you:** tick leads, then a CSV file with HubSpot or Pipedrive column names, or a send to your own webhook after you confirm ([docs/CRM-WEBHOOK.md](docs/CRM-WEBHOOK.md)).
 
 You can also rank your own CSV list. It is read in your browser.
+
+## Screens
+
+Find leads, Leads, Saved lists, Import CSV, Settings and Privacy, in a sidebar (a menu button on a phone). Light and dark.
 
 **AI does only two jobs:** suggesting the profile and drafting an email. Both answers are checked by code. Searching, ranking, import and export are plain code.
 
@@ -47,7 +51,7 @@ The unit tests run offline: a test that tries to reach the network fails.
 | `lib/leads/`, `lib/icp/` | The lead record and the confirmed customer profile |
 | `lib/ranking/` | The ranking rule |
 | `lib/email/` | Email lookup rules, drafts and the checks on them |
-| `lib/csv/`, `lib/crm/`, `lib/workspace/` | CSV in and out, the webhook send, what the browser saves |
+| `lib/csv/`, `lib/crm/`, `lib/workspace/`, `lib/results/` | CSV in and out, the webhook send, what the browser saves, sorting and filtering the table |
 | `lib/providers/` | Requests and answers of People Data Labs and Hunter (no keys, no network in here) |
 | `lib/ai/`, `lib/eval/` | How the AI is asked, and how its answers are scored |
 | `lib/limits/`, `lib/config/`, `lib/access/` | Daily caps, kill switches, the owner's access code |
