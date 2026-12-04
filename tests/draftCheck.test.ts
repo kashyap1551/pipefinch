@@ -116,6 +116,41 @@ describe("names that are neither in the record nor in the seller's description",
   );
 });
 
+// A model writes dashes and spaces that look like "-" and " " but are other characters. Between a call length and its word they
+// count the same. Written as escapes: on screen they cannot be told apart.
+describe("the length of a call, joined by any dash or space", () => {
+  const JOINERS = [
+    ["hyphen-minus", "-"],
+    ["space", " "],
+    ["U+2010 hyphen", "‐"],
+    ["U+2011 non-breaking hyphen", "‑"],
+    ["U+2012 figure dash", "‒"],
+    ["U+2013 en dash", "–"],
+    ["U+2014 em dash", "—"],
+    ["U+00A0 no-break space", " "],
+    ["U+202F narrow no-break space", " "],
+  ] as const;
+  const englishCall = (length: string) => draft(`Hello Jane Sample,\n\nwould a ${length} call next week be useful?\n\nKind regards`);
+  const germanCall = (length: string) => draft(`Guten Tag Max Muster,\n\nhaben Sie nächste Woche Zeit für ein ${length}?\n\nMit freundlichen Grüßen`, "Eine kurze Frage");
+
+  it.each(JOINERS)("takes 15 minutes across a %s", (_, joiner) => {
+    expect(against(englishCall(`15${joiner}minute`))).toEqual([]);
+    expect(against(englishCall(`15${joiner}min`))).toEqual([]);
+    expect(against(germanCall(`15${joiner}Minuten-Gespräch`), de)).toEqual([]);
+    expect(against(germanCall(`15${joiner}minütiges Gespräch`), de)).toEqual([]);
+  });
+
+  it.each(JOINERS)("still refuses more than 60 minutes across a %s", (_, joiner) => {
+    expect(against(englishCall(`90${joiner}minute`))).toEqual([`${DRAFT_REASONS.number}: “90”.`]);
+    expect(against(germanCall(`90${joiner}Minuten-Gespräch`), de)).toEqual([`${DRAFT_REASONS.number}: “90”.`]);
+  });
+
+  it.each(JOINERS)("still refuses a number before any other word across a %s", (_, joiner) => {
+    expect(against(englishCall(`15${joiner}percent cheaper`))).toEqual([`${DRAFT_REASONS.number}: “15”.`]);
+    expect(against(germanCall(`15${joiner}Prozent günstigeres Gespräch`), de)).toEqual([`${DRAFT_REASONS.number}: “15”.`]);
+  });
+});
+
 describe("tone and form", () => {
   it.each([
     "I saw your post about lighting.",

@@ -107,7 +107,8 @@ function numbers(text: string, corpus: Corpus): string[] {
   return digits(text).flatMap((match) => {
     const [found] = match;
     if (corpus.numbers.has(plainNumber(found))) return [];
-    const aboutMinutes = /^[\s-]*(minutes?|mins?|minuten|minüt)/iu.test(text.slice(match.index + found.length));
+    // Any dash (\p{Pd}) or space (\s, the no-break ones too) may join the number and the word.
+    const aboutMinutes = /^[\s\p{Pd}]*(minutes?|mins?|minuten|minüt)/iu.test(text.slice(match.index + found.length));
     return aboutMinutes && Number(found) <= MAX_MINUTES ? [] : [named(DRAFT_REASONS.number, found)];
   });
 }
