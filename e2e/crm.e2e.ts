@@ -18,9 +18,9 @@ const HOST = "hooks.example.com";
 const fill = (sentence: string, values: Record<string, string | number>) => Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, String(value)), sentence);
 
 function ranking() {
-  const read = formToIcp(proposalToForm(EXAMPLES.find((e) => e.id === "T2")!.proposal));
+  const read = formToIcp(proposalToForm(EXAMPLES.find((e) => e.id === "DE")!.proposal));
   if (!read.ok) throw new Error("the example should be complete");
-  return rankLeads(EXAMPLE_LEADS.T2, read.icp);
+  return rankLeads(EXAMPLE_LEADS.DE, read.icp);
 }
 
 /** Answers for the invented address, and keeps what arrived. */
@@ -37,7 +37,7 @@ async function hook(page: Page, status: () => number) {
 }
 
 async function pickTwo(page: Page) {
-  await page.goto("/profile?example=T2", { waitUntil: "networkidle" });
+  await page.goto("/profile?example=DE", { waitUntil: "networkidle" });
   await page.getByText(UI.ownerHeading, { exact: true }).click();
   await page.getByLabel(UI.ownerLabel, { exact: true }).fill(E2E_ACCESS_CODE);
   await page.getByRole("button", { name: UI.confirm }).click();

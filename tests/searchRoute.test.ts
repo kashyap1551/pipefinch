@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { DEMO_LEADS } from "@/lib/demo/leads";
+import { ALL_EXAMPLE_LEADS } from "@/lib/demo/exampleLeads";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import { PDL_SEARCH_URL } from "@/lib/providers/pdl";
 import { APP_MESSAGES } from "@/lib/search/messages";
@@ -53,7 +53,7 @@ describe("POST /api/search", () => {
     const body = await response.json();
     expect(body.mode).toBe("demo");
     expect(body.ranked).toHaveLength(10);
-    expect(DEMO_LEADS.map((l) => l.person.fullName)).toContain(body.ranked[0].lead.person.fullName);
+    expect(ALL_EXAMPLE_LEADS.map((l) => l.person.fullName)).toContain(body.ranked[0].lead.person.fullName);
     expect(response.headers.get("cache-control")).toBe("no-store");
   });
 

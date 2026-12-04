@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EXAMPLES } from "@/lib/demo/examples";
+import { TEST_BUSINESSES as EXAMPLES } from "@/lib/eval/businesses";
 import { HELD_OUT } from "@/lib/eval/cases";
 import { checkProposal, NOT_ENOUGH } from "@/lib/icp/proposal";
 

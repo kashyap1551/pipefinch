@@ -11,7 +11,7 @@ const STEPS: [title: string, text: string][] = [
 ];
 
 /** "Try the demo" opens the tool with this example filled in (lib/demo/examples.ts). */
-const DEMO_EXAMPLE = "T1";
+const DEMO_EXAMPLE = "US";
 
 // The landing page: what it is, in one line and three steps. The tool itself is at /start and /profile.
 export default function Landing() {

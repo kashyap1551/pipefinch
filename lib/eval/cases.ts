@@ -1,6 +1,6 @@
-import { EXAMPLES } from "../demo/examples";
+import { TEST_BUSINESSES } from "./businesses";
 
-// What the profile eval asks about: the five test businesses (also the examples on the profile page), then three HELD-OUT ones.
+// What the profile eval asks about: the five test businesses (lib/eval/businesses.ts), then three HELD-OUT ones.
 // The held-out three are INVENTED, with keys fixed before any run (docs/quality/TEST-BUSINESSES.md). Never tune the instructions
 // to them. They are not shown on any page.
 
@@ -27,4 +27,4 @@ export const HELD_OUT: readonly EvalCase[] = [
   },
 ];
 
-export const EVAL_CASES: readonly EvalCase[] = [...EXAMPLES, ...HELD_OUT];
+export const EVAL_CASES: readonly EvalCase[] = [...TEST_BUSINESSES, ...HELD_OUT];

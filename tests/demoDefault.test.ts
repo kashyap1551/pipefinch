@@ -8,8 +8,7 @@ import { checkAccess } from "@/lib/access/check";
 import { ACCESS_HEADER } from "@/lib/access/header";
 import { accessCodeProblem } from "@/lib/access/codeRule";
 import { readSwitches } from "@/lib/config/switches";
-import { EXAMPLE_LEADS } from "@/lib/demo/exampleLeads";
-import { DEMO_LEADS } from "@/lib/demo/leads";
+import { ALL_EXAMPLE_LEADS } from "@/lib/demo/exampleLeads";
 import { PROFILE_MESSAGES } from "@/lib/icp/messages";
 import { DEFAULT_CAPS, readCaps } from "@/lib/limits/caps";
 import { APP_MESSAGES } from "@/lib/search/messages";
@@ -66,7 +65,7 @@ describe.each(TRIES)("the routes with no environment variables, sent %s", (_, he
     expect(response.status).toBe(200);
     const body = await response.json();
     expect(body.mode).toBe("demo");
-    const invented = [...DEMO_LEADS, ...Object.values(EXAMPLE_LEADS).flat()].map((l) => l.person.fullName);
+    const invented = ALL_EXAMPLE_LEADS.map((l) => l.person.fullName);
     for (const { lead } of body.ranked) expect(invented).toContain(lead.person.fullName);
   });
 
@@ -106,7 +105,7 @@ describe("pages", () => {
   it("show invented leads on the start page with nothing set", async () => {
     const { default: Start } = await import("@/app/start/page");
     const html = renderToStaticMarkup(await Start());
-    expect(html).toContain(DEMO_LEADS[0].person.fullName);
+    expect(html).toContain(ALL_EXAMPLE_LEADS[0].person.fullName);
     expect(html).toContain(UI.notice);
   });
 });

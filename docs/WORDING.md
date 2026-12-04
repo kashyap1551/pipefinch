@@ -52,6 +52,7 @@ Role, level and industry values are shown as our lists write them (an underscore
 | DRAFT | button | Suggest my customer profile |
 | DRAFT | button while waiting | Suggesting a profile… |
 | DRAFT | list under "AI is switched off" | Examples you can try |
+| DRAFT | demo examples in the menu (lib/demo/examples.ts, PF-8) | "Sample Dispatch (United States)", "Example Chill (United Kingdom)", "Demo Ledger (India)", "Exempel Mätning (Sweden)", "Muster Sensorik (Germany)", with their invented descriptions |
 | DRAFT | no answer from the server | The server could not be reached. Try again. |
 | DRAFT | heading | Check and change the profile |
 | DRAFT | screen readers only | A profile is ready to check. |

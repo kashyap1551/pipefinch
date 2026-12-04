@@ -42,8 +42,8 @@ test("save → reload → still there → delete everything", async ({ page, bas
   await page.goto("/profile", { waitUntil: "networkidle" });
   await page.getByText(UI.ownerHeading, { exact: true }).click();
   await page.getByLabel(UI.ownerLabel, { exact: true }).fill(E2E_ACCESS_CODE);
-  await confirmExample(page, "T2");
-  const { ranked } = ranking("T2");
+  await confirmExample(page, "DE");
+  const { ranked } = ranking("DE");
   const shown = ranked.slice(0, 5); // an owner asks for five
   const cards = cardsOf(page, UI.listName);
   await expect(cards).toHaveCount(shown.length);
@@ -103,11 +103,11 @@ test("save → reload → still there → delete everything", async ({ page, bas
 
 test("one profile can be deleted, after a question", async ({ page }) => {
   await page.goto("/profile", { waitUntil: "networkidle" });
-  await confirmExample(page, "T1");
+  await confirmExample(page, "UK");
   await expect(savedNote(page)).toBeVisible();
-  await confirmExample(page, "T3");
+  await confirmExample(page, "SE");
   // The second search has answered and been saved.
-  await expect(cardsOf(page, UI.listName).first().getByRole("heading", { level: 3 })).toHaveText(ranking("T3").ranked[0].lead.person.fullName);
+  await expect(cardsOf(page, UI.listName).first().getByRole("heading", { level: 3 })).toHaveText(ranking("SE").ranked[0].lead.person.fullName);
   await expect(savedNote(page)).toBeVisible();
   await page.getByRole("link", { name: UI.workspaceLink }).first().click();
   await expect(profiles(page)).toHaveCount(2);
@@ -131,11 +131,11 @@ test("with the browser's storage blocked, the tool still works and says that not
   });
 
   await page.goto("/profile", { waitUntil: "networkidle" });
-  await confirmExample(page, "T2");
+  await confirmExample(page, "DE");
   const cards = cardsOf(page, UI.listName);
-  await expect(cards).toHaveCount(ranking("T2").ranked.length);
+  await expect(cards).toHaveCount(ranking("DE").ranked.length);
   await expect(page.getByText(UI.saveFailed)).toBeVisible();
-  const name = ranking("T2").ranked[0].lead.person.fullName;
+  const name = ranking("DE").ranked[0].lead.person.fullName;
   await cards.first().getByRole("checkbox", { name: `${UI.pick} ${name}` }).check();
   await cards.first().getByRole("button", { name: UI.draftEmail }).click();
   await expect(cards.first().getByRole("region")).toContainText(UI.draftTemplate);

@@ -36,7 +36,7 @@ test("example → profile → confirm → ranked leads with reasons, with AI and
   await readable(page, UI.suggest);
   await accessible(page);
 
-  const { example, ranked, excluded } = expected("T4");
+  const { example, ranked, excluded } = expected("IN");
   await page.getByLabel(UI.exampleLabel).selectOption(example.id);
   await expect(page.getByLabel(UI.descriptionLabel)).toHaveValue(example.description);
   await expect(page.getByText(`${example.description.length} / 2,000 ${UI.characters}`)).toBeVisible();
@@ -98,7 +98,7 @@ test("with AI off, own text is answered plainly and the examples are offered", a
   await expect(offered.getByRole("button")).toHaveCount(EXAMPLES.length);
   await accessible(page);
 
-  const { example, ranked } = expected("T2");
+  const { example, ranked } = expected("DE");
   await offered.getByRole("button", { name: example.name }).click();
   await expect(page.getByLabel(UI.descriptionLabel)).toHaveValue(example.description);
   await page.getByRole("button", { name: UI.confirm }).click();

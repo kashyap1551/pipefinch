@@ -25,7 +25,7 @@ test("the landing page: promise, three steps, honest note, and 'Try the demo' op
   await accessible(page);
 
   await page.getByRole("link", { name: UI.tryDemo }).click();
-  const example = EXAMPLES.find((e) => e.id === "T1")!;
+  const example = EXAMPLES.find((e) => e.id === "US")!;
   await expect(page.getByLabel(UI.descriptionLabel)).toHaveValue(example.description);
   await expect(page.getByText(UI.sourceExample)).toBeVisible();
   expect(asked, "opening an example sends nothing").toEqual([]);

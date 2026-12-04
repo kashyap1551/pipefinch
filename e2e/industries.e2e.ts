@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { UI } from "../app/wording";
 import { DEMO_LEADS } from "../lib/demo/leads";
-import { EXAMPLES } from "../lib/demo/examples";
+import { TEST_BUSINESSES } from "../lib/eval/businesses";
 import { PROFILE_MESSAGES } from "../lib/icp/messages";
 import { checkProposal } from "../lib/icp/proposal";
 import type { Icp } from "../lib/icp/types";
@@ -182,7 +182,7 @@ test("pick before the AI: the picks win over a saved fake AI answer, and are not
   await seen.start();
   const asked = apiRequests(page);
   // The saved invented answer for example T4, which says "any industry", checked by our code as the server would. No AI is asked.
-  const { description } = EXAMPLES.find((e) => e.id === "T4")!;
+  const { description } = TEST_BUSINESSES.find((e) => e.id === "T4")!;
   const saved = JSON.parse(readFileSync("fixtures/groq/T4.json", "utf8")) as { content: { text: string }[] };
   const checked = checkProposal(JSON.parse(saved.content[0].text), description);
   expect(checked.proposal.industriesNote).toBe("any industry");

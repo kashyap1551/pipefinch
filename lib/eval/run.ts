@@ -4,10 +4,10 @@ import { MockLanguageModelV4 } from "ai/test";
 import { OWNER_RUN } from "../ai/allowance";
 import { evalAiReport } from "../ai/failure";
 import { modelName } from "../ai/model";
-import { EXAMPLES } from "../demo/examples";
 import { readInstructions } from "../icp/instructions";
 import { proposeIcp, serverProposeDeps, type ProposeDeps } from "../icp/propose";
 import { icpRequestHash } from "../icp/requestHash";
+import { TEST_BUSINESSES } from "./businesses";
 import { EVAL_CASES, HELD_OUT, type EvalCase } from "./cases";
 import { explainFailures } from "./explain";
 import { ANSWER_KEYS } from "./keys";
@@ -51,9 +51,9 @@ function totals(asked: readonly EvalCase[], matched: ReadonlySet<string>, passed
   const checks = (group: readonly EvalCase[]) => `${group.reduce((sum, c) => sum + (passed.get(c.id) ?? 0), 0)} of ${group.length * RULES.length} checks passed`;
   if (asked.length === 1) return [`${count(asked)} of 1 match`, `Field score: ${checks(asked)}`];
   return [
-    `T1 to T5: ${count(EXAMPLES)} of ${EXAMPLES.length} match (target ${TARGET} of ${EXAMPLES.length})`,
+    `T1 to T5: ${count(TEST_BUSINESSES)} of ${TEST_BUSINESSES.length} match (target ${TARGET} of ${TEST_BUSINESSES.length})`,
     `Held-out H1 to H3: ${count(HELD_OUT)} of ${HELD_OUT.length} match (reported, not tuned)`,
-    `Field score, T1 to T5: ${checks(EXAMPLES)}`,
+    `Field score, T1 to T5: ${checks(TEST_BUSINESSES)}`,
     `Field score, held-out H1 to H3: ${checks(HELD_OUT)}`,
     `Field score, all ${asked.length}: ${checks(asked)}`,
   ];

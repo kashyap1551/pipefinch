@@ -1,10 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import { DEMO_LEADS } from "@/lib/demo/leads";
+import { ALL_EXAMPLE_LEADS } from "@/lib/demo/exampleLeads";
 import { emptyUsage, type Caps } from "@/lib/limits/caps";
 import { memoryUsageStore } from "@/lib/limits/memoryStore";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import { PDL_SEARCH_URL } from "@/lib/providers/pdl";
 import type { ProviderRequest } from "@/lib/providers/types";
+import { rankLeads } from "@/lib/ranking/rank";
 import { APP_MESSAGES } from "@/lib/search/messages";
 import { findLeads, type SearchDeps } from "@/lib/search/service";
 import { exampleIcp, fixture } from "./helpers";
@@ -41,15 +42,15 @@ describe("where leads come from", () => {
     const result = await findLeads({ icp, size: 100, ownKey: OWN_KEY }, d);
     expect(result).toMatchObject({ ok: true, mode: "demo" });
     if (!result.ok) return;
-    expect(result.ranked).toHaveLength(DEMO_LEADS.length);
-    expect(result.ranked[0].lead.person.fullName).toBe("Greta Musterfrau");
+    expect(result.ranked).toEqual(rankLeads(ALL_EXAMPLE_LEADS, icp).ranked);
+    expect(result.ranked).toHaveLength(40);
     expect(d.fetcher).not.toHaveBeenCalled();
     expect(await used(d)).toBe(0);
   });
 
   it("gives no more demo leads than asked for", async () => {
     const result = await findLeads({ icp, size: 3 }, deps({ switches: { dataEnabled: false, aiEnabled: false, ownKeysEnabled: false } }));
-    expect(result.ok && result.ranked.map((r) => r.lead.person.fullName)).toEqual(["Greta Musterfrau", "Hannes Sample", "Ines Beispielhuber"]);
+    expect(result.ok && result.ranked).toEqual(rankLeads(ALL_EXAMPLE_LEADS, icp).ranked.slice(0, 3));
   });
 
   it("gives demo leads without owner access and without an own key", async () => {

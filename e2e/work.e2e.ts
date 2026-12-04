@@ -43,9 +43,9 @@ test("example → profile → results → pick → draft (template) → download
   const asked = apiRequests(page);
 
   await page.goto("/profile", { waitUntil: "networkidle" });
-  await confirmExample(page, "T2");
+  await confirmExample(page, "DE");
 
-  const { ranked } = ranking("T2");
+  const { ranked } = ranking("DE");
   const cards = cardsOf(page, UI.listName);
   await expect(cards).toHaveCount(ranked.length);
   await expect(page.getByRole("button", { name: UI.download })).toBeDisabled();
@@ -131,8 +131,8 @@ test("import → skipped rows → ranked against the confirmed profile", async (
 
   // To the profile and back by the page's own links: the file is still there.
   await page.getByRole("link", { name: UI.profileLink }).last().click();
-  await confirmExample(page, "T1");
-  await expect(cardsOf(page, UI.listName)).toHaveCount(EXAMPLE_LEADS.T1.length);
+  await confirmExample(page, "UK");
+  await expect(cardsOf(page, UI.listName)).toHaveCount(EXAMPLE_LEADS.UK.length);
   await page.getByRole("link", { name: UI.importLink }).click();
 
   const cards = cardsOf(page, UI.importListName);
@@ -173,7 +173,7 @@ test("owner mode: the code stays in the page, goes with the requests, and a wron
   await expect(field).toHaveAttribute("type", "password");
   await field.fill("not-the-invented-code-000000");
   await accessible(page);
-  await confirmExample(page, "T3");
+  await confirmExample(page, "SE");
   await expect(page.getByRole("alert").filter({ hasText: APP_MESSAGES.wrong_access_code })).toBeVisible();
 
   await field.fill(E2E_ACCESS_CODE);
@@ -181,7 +181,7 @@ test("owner mode: the code stays in the page, goes with the requests, and a wron
   await page.getByRole("button", { name: UI.confirm }).click();
   const cards = cardsOf(page, UI.listName); // data is off in this server, so these are demo leads, as many as asked for
   await expect(cards).toHaveCount(5);
-  const { lead } = ranking("T3").ranked[0];
+  const { lead } = ranking("SE").ranked[0];
   await cards.first().getByRole("checkbox", { name: `${UI.pick} ${lead.person.fullName}` }).check();
   await cards.first().getByRole("button", { name: UI.draftEmail }).click();
   await expect(cards.first().getByRole("region")).toContainText(`${UI.draftTemplate} ${UI.draftAiOff}`);

@@ -1,6 +1,6 @@
 import { MockLanguageModelV4 } from "ai/test";
 import { describe, expect, it } from "vitest";
-import { EXAMPLES } from "@/lib/demo/examples";
+import { TEST_BUSINESSES as EXAMPLES } from "@/lib/eval/businesses";
 import { PROFILE_NOTES } from "@/lib/icp/messages";
 import { checkProposal, modelAnswerSchema, NO_VALUE } from "@/lib/icp/proposal";
 import { proposeIcp } from "@/lib/icp/propose";

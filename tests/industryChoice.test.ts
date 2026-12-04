@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { POST as profileRoute } from "@/app/api/profile/route";
 import { DEFAULT_GROQ_MODEL } from "@/lib/ai/model";
-import { EXAMPLES } from "@/lib/demo/examples";
+import { TEST_BUSINESSES as EXAMPLES } from "@/lib/eval/businesses";
 import { EVAL_CASES } from "@/lib/eval/cases";
 import { emptyForm, formToIcp, proposalToForm, withPickedIndustries } from "@/lib/icp/form";
 import { checkProposal, MAX_PROPOSED_INDUSTRIES, NOT_ENOUGH } from "@/lib/icp/proposal";
