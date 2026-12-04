@@ -3,7 +3,7 @@ import { COUNTRIES, INDUSTRIES } from "../leads/vocab";
 import { COUNTRY_ALIASES } from "../leads/vocabMap";
 import { DRAFT_REASONS } from "./draftMessages";
 import { DRAFT_FIELDS, factValue, type Draft, type DraftInput } from "./draftTypes";
-import { BANNED_PHRASES, CITIES, DEMONYMS, ENGLISH_CAPITALS, GERMAN_AFTER_BEI, GERMAN_INDUSTRY_WORDS, GREETING_WORDS, TITLE_PATTERNS } from "./draftWords";
+import { BANNED_PHRASES, CITIES, CLAIM_WORDS, DEMONYMS, ENGLISH_CAPITALS, GERMAN_AFTER_BEI, GERMAN_INDUSTRY_WORDS, GREETING_WORDS, TITLE_PATTERNS } from "./draftWords";
 
 // The checks our code runs on a draft after the model. The model is never trusted: one reason is enough to reject. Pure.
 //
@@ -126,6 +126,26 @@ const FORMAL = /(?<!\p{L})(Sie|Ihnen|Ihr|Ihre|Ihrem|Ihren|Ihrer|Ihres)(?!\p{L})/
 /** Letters, and not one of them a capital: a subject typed all in lower case. Only the subject: in the text, "ihre" can be right. */
 const noCapital = (subject: string) => /\p{L}/u.test(subject) && !/[\p{Lu}\p{Lt}]/u.test(subject);
 
+/** Each row of CLAIM_WORDS as patterns for whole words. Between the words of a phrase: spaces or dashes, never a full stop. */
+const CLAIMS: readonly (readonly RegExp[])[] = CLAIM_WORDS.map((spellings) =>
+  spellings.map((spelling) => new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${spelling.split(/[ -]/).join("[\\s\\p{Pd}]+")}s?(?![\\p{L}\\p{M}\\p{N}])`, "giu")),
+);
+
+/**
+ * Claims about the offer. Only the seller's description allows one, not the lead record. The record's company name and job title,
+ * written as the record writes them, are names and claim nothing: they are taken out first.
+ */
+function claims(text: string, { lead, sellerDescription }: DraftInput): string[] {
+  const folded = (value: string) => plainJoins(value.normalize("NFC"));
+  const own = [lead.company.name, lead.person.jobTitle].flatMap((name) => (name ? [folded(name)] : []));
+  const offer = own.reduce((rest, name) => rest.replaceAll(name, "|"), folded(text));
+  const described = folded(sellerDescription);
+  return CLAIMS.flatMap((patterns) => {
+    if (patterns.some((pattern) => described.search(pattern) >= 0)) return [];
+    return patterns.flatMap((pattern) => [...offer.matchAll(pattern)].map(([found]) => named(DRAFT_REASONS.claim, found)));
+  });
+}
+
 /** Every reason against a draft, in plain words; none means it may be shown. */
 export function checkDraft(draft: Draft, input: DraftInput): string[] {
   const subject = draft.subject.trim();
@@ -145,6 +165,7 @@ export function checkDraft(draft: Draft, input: DraftInput): string[] {
     ...draft.factsUsed.flatMap(({ fieldPath, value }) => (factValue(input.lead, fieldPath) === value ? [] : [`${DRAFT_REASONS.fact}: ${fieldPath}.`])),
     ...(LINK.test(text) ? [DRAFT_REASONS.link] : []),
     ...BANNED_PHRASES.filter((phrase) => said.includes(words(phrase)) || said.includes(`${words(phrase).trimEnd()}s `)).map((phrase) => named(DRAFT_REASONS.banned, phrase)),
+    ...claims(text, input),
     ...matches(text, ADDRESS, corpus, DRAFT_REASONS.address),
     ...companies(joined, corpus),
     ...TITLE_PATTERNS.flatMap((pattern) => matches(joined, pattern, corpus, DRAFT_REASONS.title)),

@@ -17,6 +17,7 @@ export const DRAFT_REASONS = {
   banned: "It uses a phrase Pipefinch does not allow",
   link: "It contains a link, a web address or an email address.",
   address: "It guesses a form of address, which the record does not state",
+  claim: "It claims something about your offer that your description does not say",
   informal: "The German text says “du”. It must use the formal “Sie”.",
   noSie: "The German text never uses the formal “Sie”.",
 } as const;

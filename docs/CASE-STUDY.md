@@ -86,7 +86,7 @@ The limit of this: one of the two code fixes was prompted by a held-out business
 
 ## The email drafts, measured
 
-The code checks every draft against the record and the seller's description. Two runs are recorded, both on 4 December with gpt-oss-120b, each of four drafts about invented leads (a warehouse case and a bakery case, in English and German).
+The code checks every draft against the record and the seller's description. Three runs are recorded, all on 4 December with gpt-oss-120b, each of four drafts about invented leads (a warehouse case and a bakery case, in English and German).
 
 **First run (about 04:10; docs/rounds/PF-6c.md): 1 of 4 accepted.**
 
@@ -106,9 +106,19 @@ The code checks every draft against the record and the seller's description. Two
 - Both bakery subjects are all lower case ("tablet-kassensystem für ihre bäckerei", "tablet till app for your bakery"). In German, a lower-case "ihre" reads as "her" or "their", not the formal "Ihre".
 - The German bakery draft reads stiff ("im Lebensmittel- und Getränkesektor tätig", "als Geschäftsführer mit operativem Fokus").
 
-So: from 1 of 4 to 4 of 4 on the checks, with German that still needs a human edit. Four drafts in one run is too few to call it a rate.
+**Third run (about 20:55 Berlin time, after rule 15): 4 of 4 accepted.** Request hash `d653919fb8`. It is the owner's run, as pasted to the reviewer (docs/rounds/PF-11.md); the console output was not saved in the repository.
 
-**What can still get through the checks:** in German an invented company without a legal form, a city that is not on our list, a person named outside the greeting, or a number written as a word; in English a single invented word at the start of a sentence. Every draft has to be read before it is used.
+The reviewer's reading:
+
+- Rule 15 worked: all four subjects start with a capital letter. The German bakery subject reads "Tablet‑Kasse mit Bestands‑Tracking für Ihre Bäckerei".
+- **Both bakery drafts claim things about the product that nobody said.** The seller's description says only "We sell a tablet till app with stock tracking to independent cafés, bakeries and small restaurants in Germany and Austria." The English draft added "real‑time stock visibility", "integrates sales and stock data in real time" and "without extra tools"; the German one "automatisches Bestands‑Tracking", "Echtzeit‑Übersicht" and "ohne zusätzliche Software". That breaks the instructions' rule 5, **and our checks accepted both drafts.**
+- Still open, and not changed in code: the German warehouse draft uses the English "motion‑sensing" (rule 14), has no blank line after the greeting and writes "Ich" with a capital after the comma; the German bakery draft says "stehen Sie täglich vor der Herausforderung", a guess about the person.
+
+**What followed (PF-11):** a check that refuses a draft using one of a list of common product claims, in English or German, unless the seller's own description uses that word (the list is a draft, docs/WORDING.md). So the next run is expected to refuse some drafts that would have passed before. That has not been measured: no run since the check is recorded, and the check was tested on invented drafts built around the quoted phrases, not on the run's full texts.
+
+So: on the checks, 1 of 4, then 4 of 4 twice. The third reading shows what "accepted" was worth: two of its four accepted drafts invented product claims. The German still needs a human edit, and four drafts in one run is too few to call anything a rate.
+
+**What can still get through the checks:** a claim in words that are not on the list, or in a German compound without a hyphen ("Echtzeitdaten"); in German an invented company without a legal form, a city that is not on our list, a person named outside the greeting, or a number written as a word; in English a single invented word at the start of a sentence. Every draft has to be read before it is used.
 
 ## Decisions that changed
 
@@ -127,7 +137,8 @@ The PF-8 report then named what was still awkward: on a phone the leads table st
 - No live search or email lookup through the app is recorded. Some provider behaviour that the documents leave open is waiting for the first approved one (docs/DECISIONS.md, "Unclear in the docs").
 - CSV files have not been test-imported into HubSpot, Pipedrive or Apollo. HubSpot's own industry column is almost always empty, because its list of values could not be verified.
 - "Send to my CRM" has been tried against a stand-in in the browser tests. No try against a real n8n or CRM is recorded.
-- The all-lowercase subjects: since PF-10 a new instruction (rule 15) asks for capitals and a check refuses a subject without any capital letter. No run since is recorded. A check for the formal Ihre/Ihnen in the text was left out, because a lower-case "ihre" can be right.
+- Subjects: since PF-10 an instruction (rule 15) asks for capitals and a check refuses a subject without any capital letter; in the run after it all four subjects had them. A check for the formal Ihre/Ihnen in the text was left out, because a lower-case "ihre" can be right.
+- Invented claims: the PF-11 check knows only the words on its list. No run since it was added is recorded.
 - The public demo (pipefinch.vercel.app) has no settings and invented data. Parts of its checklist are still open (docs/LAUNCH-CHECKLIST.md), and the PF-9 changes reach it only once they are merged.
 - The browser tests run in Chromium only. No test on Safari, Firefox, a real phone or a screen reader is recorded.
 - Not built: sending to HubSpot directly, Gmail drafts, a dashboard, a place to enter a user's own provider keys, Apollo, a lasting store for the daily caps.
