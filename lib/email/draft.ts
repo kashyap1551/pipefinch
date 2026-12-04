@@ -27,6 +27,8 @@ export type DraftDeps = AiAllowance & {
   report?: AiReport;
   /** How often the AI library may send a failed request again. Unset: its own default (2). */
   maxRetries?: number;
+  /** Told about every draft the model wrote, before our checks. For the eval's invented leads only: the app does not set it. */
+  seen?: (draft: Draft) => void;
 };
 
 export function serverDraftDeps(env: Record<string, string | undefined> = process.env, allowance: AiAllowance = NO_ALLOWANCE): DraftDeps {
@@ -102,6 +104,7 @@ export async function draftEmail(input: DraftInput, deps: DraftDeps = serverDraf
     });
     finishReason = result.finishReason;
     const { output } = result;
+    deps.seen?.(output);
     const reasons = checkDraft(output, input);
     return reasons.length ? rejected(reasons) : { ok: true, source: "ai", draft: output };
   } catch (error) {
