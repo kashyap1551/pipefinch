@@ -2,14 +2,15 @@ import { z } from "zod";
 import { COUNTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS, type Country, type Industry, type SizeBand } from "../leads/vocab";
 import { mapCountry, mapIndustry } from "../leads/vocabMap";
 import { PROFILE_NOTES } from "./messages";
-import { allowsNoRole, ANY_INDUSTRY, MAX_BUYERS, MAX_EXCLUSIONS, type Buyer } from "./types";
+import { namedIndustries } from "./ownWords";
+import { allowsNoRole, ANY_INDUSTRY, MAX_BUYERS, MAX_EXCLUSIONS, MAX_INDUSTRIES, type Buyer } from "./types";
 
 // A profile as PROPOSED by the AI, before the user confirms it: the shape the model must answer in, and the checks our code runs
 // on that answer. The model is never trusted. Pure; safe to load in the browser.
 
 export const DESCRIPTION_MIN = 20;
 export const DESCRIPTION_MAX = 2000;
-/** The approved instruction text asks for at most three industries. The user may go on to add more (MAX_INDUSTRIES). */
+/** The approved instruction text asks for at most three industries. Our code (lib/icp/ownWords.ts) and the user may go on to add more (MAX_INDUSTRIES). */
 export const MAX_PROPOSED_INDUSTRIES = 3;
 export const NOT_ENOUGH = "not enough information";
 const MAX_NOTES = 1000;
@@ -74,14 +75,36 @@ function isPiece(evidence: string, description: string): boolean {
   return /[\p{L}\p{N}]/u.test(quote) && quote !== NOT_ENOUGH && flat(description).includes(quote);
 }
 
-/**
- * The quote as an exact piece of the description, whatever the capitals and the white space: as given, or without what stands
- * around it. Null when its words are not there.
- */
-function asQuote(evidence: string, description: string): string | null {
-  if (isPiece(evidence, description)) return evidence;
-  const bare = evidence.replace(BEFORE_QUOTE, "").replace(AFTER_QUOTE, "");
+/** One piece of text as an exact piece of the description: as given, or without what stands around it. Null when its words are not there. */
+function asPiece(text: string, description: string): string | null {
+  if (isPiece(text, description)) return text;
+  const bare = text.replace(BEFORE_QUOTE, "").replace(AFTER_QUOTE, "");
   return isPiece(bare, description) ? bare : null;
+}
+
+/** Something in quotation marks. An apostrophe inside a word is not a quotation mark. */
+const IN_MARKS = /["“”„«»]([^"“”„«»]*)["“”„«»]|(?<![\p{L}\p{N}])['‘‚]((?:[^'‘’‚]|(?<=\p{L})['’](?=\p{L}))*)['’‘](?![\p{L}\p{N}])/gu;
+/** The only words a model may put between two quoted pieces: they join the pieces and claim nothing. */
+const JOINING = /(?<![\p{L}\p{N}])(?:and|or|und|oder)(?![\p{L}\p{N}])/giu;
+
+/** `quote`: what is shown to the user. `pieces`: the words of the description it holds, each on its own. */
+type Found = { quote: string; pieces: string[] };
+
+/** Several quoted pieces, each an exact piece of the description, with nothing but punctuation and joining words around them. */
+function asPieces(evidence: string, description: string): Found | null {
+  const quoted = [...evidence.matchAll(IN_MARKS)].map((m) => m[1] ?? m[2]);
+  if (quoted.length < 2 || /[\p{L}\p{N}]/u.test(evidence.replace(IN_MARKS, " ").replace(JOINING, " "))) return null;
+  const pieces = quoted.map((text) => asPiece(text, description));
+  return pieces.every((piece) => piece !== null) ? { quote: evidence, pieces } : null;
+}
+
+/**
+ * The model's quote, when its words are in the description, whatever the capitals and the white space: one piece, or several pieces
+ * each in quotation marks. Null when its words are not there.
+ */
+function asQuote(evidence: string, description: string): Found | null {
+  const one = asPiece(evidence, description);
+  return one !== null ? { quote: one, pieces: [one] } : asPieces(evidence, description);
 }
 
 const record = (value: unknown): Record<string, unknown> => (typeof value === "object" && value !== null ? (value as Record<string, unknown>) : {});
@@ -135,13 +158,18 @@ export function checkProposal(answer: unknown, description: string): Checked {
   const countries = (values: unknown) => placed(values, mapCountry, (written) => dropped.push(`${PROFILE_NOTES.country} "${shortened(written)}"`));
   const buyers = (values: unknown) => readBuyers(values, (levels) => dropped.push(`${PROFILE_NOTES.openBuyer} ${levels})`));
 
+  const saidAsQuote = (field: ProposalField) => {
+    const { evidence } = record(raw[field]);
+    return typeof evidence === "string" ? evidence.trim() : "";
+  };
+
   function check<T>(field: ProposalField, read: (values: unknown) => T[], max: number, claimsMore = false): Quoted<T> {
     const given = record(raw[field]);
-    const evidence = typeof given.evidence === "string" ? given.evidence.trim() : "";
+    const evidence = saidAsQuote(field);
     const values = read(given.values).slice(0, max);
     if (values.length === 0 && !claimsMore) return { values: [], evidence: NOT_ENOUGH };
-    const quote = asQuote(evidence, description);
-    if (quote !== null) return { values, evidence: quote };
+    const found = asQuote(evidence, description);
+    if (found) return { values, evidence: found.quote };
     unsupported.push(field);
     const said = evidence.replace(/\s+/g, " ");
     refused.push({ field, quote: said.length > MAX_REFUSED ? `${said.slice(0, MAX_REFUSED)}…` : said || NOT_ENOUGH });
@@ -157,6 +185,14 @@ export function checkProposal(answer: unknown, description: string): Checked {
   const wantedBuyers = check("buyers", buyers, MAX_BUYERS);
   const exclusions = check("exclusions", industry(PROFILE_NOTES.exclusion), MAX_EXCLUSIONS);
 
+  /** Industries named in the words of the industries quote join the model's own. Never one it says the seller never sells to. */
+  function withOwnWords(given: Quoted<Industry>): Quoted<Industry> {
+    const found = asQuote(saidAsQuote("industries"), description);
+    if (saysAny || !found) return given;
+    const named = namedIndustries(found.pieces).filter((i) => !given.values.includes(i) && !exclusions.values.includes(i));
+    return named.length ? { values: [...given.values, ...named].slice(0, MAX_INDUSTRIES), evidence: found.quote } : given;
+  }
+
   const said = typeof raw.notes === "string" ? raw.notes.trim() : "";
   // The answer format wants a note; a model with nothing to say may write the word for "no value".
   const theirs = said.toLowerCase() === NO_VALUE ? "" : said.slice(0, MAX_NOTES);
@@ -165,7 +201,7 @@ export function checkProposal(answer: unknown, description: string): Checked {
 
   return {
     proposal: {
-      industries,
+      industries: withOwnWords(industries),
       ...(saysAny && industries.evidence !== NOT_ENOUGH ? { industriesNote: ANY_INDUSTRY } : {}),
       sizeBands,
       hqCountries,

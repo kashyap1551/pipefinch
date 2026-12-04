@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { EXAMPLES } from "@/lib/demo/examples";
+import { HELD_OUT } from "@/lib/eval/cases";
 import { checkProposal, NOT_ENOUGH } from "@/lib/icp/proposal";
 
 // The quote check at the ends of a quote (PF-5c): punctuation or quotation marks the model put there are not words.
@@ -51,5 +52,47 @@ describe("a quote of the description", () => {
     const [{ quote }] = countries(`invented\n${"x".repeat(900)}`).refused!;
     expect(quote).not.toContain("\n");
     expect(quote.length).toBeLessThanOrEqual(201);
+  });
+});
+
+// A quote made of several quoted pieces (PF-6b): the owner's run refused H1's buyers although every piece was in the description.
+
+const H1 = HELD_OUT[0].description;
+const buyersOf = (evidence: string) =>
+  checkProposal(
+    { industries: nothing, industries_note: "none", sizeBands: nothing, hqCountries: nothing, buyers: { values: [{ role: "operations", levels: ["manager"] }], evidence }, exclusions: nothing, notes: "" },
+    H1,
+  );
+
+describe("a quote of several quoted pieces", () => {
+  it.each([
+    '"practice owners" and "practice managers"',
+    '"practice owners", "practice managers"',
+    '"practice owners" "practice managers".',
+    "“practice owners” and “practice managers”",
+    "„practice owners“ und „practice managers“",
+    "'practice owners' and 'practice managers'",
+    '"dental and medical practices"; "Practice Owners" & "practice managers."',
+    '"practice managers" or "practice owners"',
+  ])("is accepted, as the model wrote it, when every piece is in the description: %j", (evidence) => {
+    const { proposal, unsupported, refused } = buyersOf(evidence);
+    expect(proposal.buyers).toEqual({ values: [{ role: "operations", levels: ["manager"] }], evidence });
+    expect(unsupported).toEqual([]);
+    expect(refused).toBeUndefined();
+  });
+
+  it.each([
+    '"practice owners" and "clinic directors"',
+    '"clinic directors" and "practice managers"',
+    '"practice owners" and also dentists "practice managers"',
+    'our buyers: "practice owners" and "practice managers"',
+    '"practice owners" and "practice managers" in Austria',
+    '"practice owners" and "not enough information"',
+    '"practice owners" and "."',
+    '"practice owners" and ""',
+    '"practice owners" and "practice managers',
+    "practice owners and clinic directors",
+  ])("is refused when any of its words are not in the description: %j", (evidence) => {
+    expect(buyersOf(evidence)).toMatchObject({ proposal: { buyers: nothing }, unsupported: ["buyers"], refused: [{ field: "buyers", quote: evidence }] });
   });
 });
