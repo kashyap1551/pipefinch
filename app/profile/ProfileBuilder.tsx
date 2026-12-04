@@ -39,14 +39,18 @@ const FIELD_NAME: Record<RequiredField, string> = { industries: UI.profileIndust
 /** Answers after which only the examples are left to try. */
 const OFFERS_EXAMPLES = ["ai_off", "access", "daily_cap"];
 
-export function ProfileBuilder() {
+/** A fixed example as the form shows it. */
+const exampleShown = ({ id, proposal }: Example): Shown => ({ source: "example", proposal, form: proposalToForm(proposal), set: id });
+
+export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
   const { accessCode, confirmed, setConfirmed } = useSession();
-  const [description, setDescription] = useState(confirmed?.description ?? "");
+  const start = EXAMPLES.find((e) => e.id === startWith);
+  const [description, setDescription] = useState(start?.description ?? confirmed?.description ?? "");
   const [ownerSize, setOwnerSize] = useState<number>(5);
   const [picks, setPicks] = useState<Industry[]>([]);
   // The picks as they are when an answer arrives, not as they were when it was asked for.
   const picksNow = useRef<Industry[]>([]);
-  const [shown, setShown] = useState<Shown | null>(null);
+  const [shown, setShown] = useState<Shown | null>(() => (start ? exampleShown(start) : null));
   const [problem, setProblem] = useState<Problem | null>(null);
   const [searchProblem, setSearchProblem] = useState<Problem | null>(null);
   const [missing, setMissing] = useState<RequiredField[]>([]);
@@ -69,9 +73,9 @@ export function ProfileBuilder() {
     setShown(next);
   }
 
-  function chooseExample({ id, description: text, proposal }: Example) {
-    setDescription(text);
-    show({ source: "example", proposal, form: proposalToForm(proposal), set: id });
+  function chooseExample(example: Example) {
+    setDescription(example.description);
+    show(exampleShown(example));
   }
 
   function choosePicks(next: Industry[]) {
@@ -136,7 +140,7 @@ export function ProfileBuilder() {
         </label>
         <textarea
           id="description"
-          className="mt-1 w-full rounded border border-ink/40 bg-white p-3"
+          className="mt-1 w-full rounded-control border border-edge bg-surface p-3"
           rows={5}
           maxLength={DESCRIPTION_MAX}
           aria-describedby="count"
@@ -174,7 +178,7 @@ export function ProfileBuilder() {
           {UI.fillMyself}
         </button>
 
-        <p id="send-notice" className="mt-4 border-l-4 border-orange bg-white px-4 py-3 text-sm">
+        <p id="send-notice" className="notice mt-4 text-sm">
           {UI.sendNotice}
         </p>
         <button type="submit" aria-describedby="send-notice" disabled={busy === "suggest"} className={`${mainButton} mt-3`}>
@@ -183,7 +187,7 @@ export function ProfileBuilder() {
       </form>
 
       {problem && (
-        <div className="mt-4 border-l-4 border-orange bg-white px-4 py-3">
+        <div className="notice mt-4">
           <p role="alert" className="font-medium">
             {problem.message}
           </p>
@@ -207,7 +211,7 @@ export function ProfileBuilder() {
 
       {shown && (
         <section aria-labelledby="proposal-heading" className="mt-6">
-          <h2 id="proposal-heading" className="text-lg font-semibold text-teal">
+          <h2 id="proposal-heading" className="section-heading">
             {UI.proposalHeading}
           </h2>
           <p className="mt-1 text-sm">{{ ai: UI.sourceAi, example: UI.sourceExample, own: UI.sourceOwn }[shown.source]}</p>
@@ -250,7 +254,7 @@ export function ProfileBuilder() {
       {found && (
         <>
           {found.mode === "demo" && (
-            <p className="mt-6 border-l-4 border-orange bg-white px-4 py-3 text-sm">
+            <p className="notice mt-6 text-sm">
               {UI.notice} {found.set ? UI.demoForExample : UI.demoFit}
             </p>
           )}

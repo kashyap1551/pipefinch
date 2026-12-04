@@ -29,7 +29,7 @@ test("example → profile → confirm → ranked leads with reasons, with AI and
     if (r.url().includes("/api/")) asked.push(new URL(r.url()).pathname);
   });
 
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/start", { waitUntil: "networkidle" });
   await page.getByRole("link", { name: UI.builderLink }).click();
   await expect(page.getByRole("heading", { level: 1, name: UI.builderHeading })).toBeVisible();
   await expect(page.getByText(UI.sendNotice)).toBeVisible();

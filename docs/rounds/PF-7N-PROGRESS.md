@@ -7,6 +7,7 @@ Branch `pf-7n-night`, made from `pf-6c-email` at 9a34568. Started 2026-12-04, 04
 - **Reviewer note (email approval):** recorded. Title line, WORDING row, a DECISIONS line (as relayed by the reviewer) and the two pinned tests. What is sent to the AI is unchanged. Verify green, 1110 tests.
 - **A. Privacy page:** /privacy, footer link on every page, 7 new unit tests (1117 in all, verify green), 1 new browser test (passes, desktop and phone). At 04:28 a python3 script of mine raised a permission prompt; you refused it and I redid the edits with the Edit tool.
 - **B. Workspace:** /workspace (saved profiles: open, rename, delete; lists; drafts; download log; "Delete everything" with a confirm step), saved in this browser only. Verify green, 1134 tests; all 30 browser tests pass. An older repo test now skips image files (it tripped over random bytes in a screenshot).
+- **C. Look and landing page:** new landing page at `/` (the old home page is now `/start`), top bar on every page, light and dark with a saved choice, contrast checked by a test. Verify green, 1144 tests; all 42 browser tests pass; 24 screenshots in e2e/screenshots/pf-7n/.
 
 ## Left for the owner
 

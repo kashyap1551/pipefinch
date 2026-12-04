@@ -10,6 +10,7 @@ import { ProfileSummary } from "../ProfileSummary";
 import { DraftPanel } from "../results/DraftPanel";
 import { Results } from "../results/Results";
 import { useSession } from "../session";
+import { forgetTheme } from "../ThemeSwitch";
 import { UI } from "../wording";
 import { changeWorkspace, eraseWorkspace, useWorkspace } from "./useWorkspace";
 
@@ -22,8 +23,6 @@ const FORMAT: Record<SentFormat, string> = { hubspot: UI.hubspot, pipedrive: UI.
 /** A saved moment, to the minute, in UTC. */
 const moment = (at: string) => `${at.slice(0, 10)} ${at.slice(11, 16)}`;
 
-const textLink = "inline-flex min-h-11 items-center font-semibold text-teal underline";
-
 type RowProps = { profile: SavedProfile; list?: SavedList; open: boolean; onOpen: () => void; onDelete: () => void };
 
 function ProfileRow({ profile, list, open, onOpen, onDelete }: RowProps) {
@@ -31,7 +30,7 @@ function ProfileRow({ profile, list, open, onOpen, onDelete }: RowProps) {
   const [name, setName] = useState(profile.name);
 
   return (
-    <li className="bg-white px-4 py-3">
+    <li className="card">
       <h3 className="font-semibold break-words">{profile.name}</h3>
       <p className="text-sm">
         {UI.savedOn} {moment(profile.savedAt)} UTC{list && ` · ${list.total} ${UI.leadsCount}`}
@@ -100,11 +99,11 @@ function Opened({ profile, workspace }: { profile: SavedProfile; workspace: Work
   const drafts = workspace.drafts.filter((d) => d.profileId === profile.id);
   return (
     <>
-      <p className="mt-6 border-l-4 border-teal bg-white px-4 py-3 text-sm">{UI.openedNote}</p>
+      <p className="note mt-6 text-sm">{UI.openedNote}</p>
       <ProfileSummary icp={profile.icp} heading={`${UI.openedHeading}: ${profile.name}`} />
 
       <section aria-labelledby="drafts-heading" className="mt-6 text-sm">
-        <h2 id="drafts-heading" className="text-lg font-semibold text-teal">
+        <h2 id="drafts-heading" className="section-heading">
           {UI.savedDrafts}
         </h2>
         {drafts.length === 0 && <p className="mt-2">{UI.noSavedDrafts}</p>}
@@ -115,7 +114,7 @@ function Opened({ profile, workspace }: { profile: SavedProfile; workspace: Work
 
       {list && (
         <>
-          {list.source === "demo" && <p className="mt-6 border-l-4 border-orange bg-white px-4 py-3 text-sm">{UI.savedDemo}</p>}
+          {list.source === "demo" && <p className="notice mt-6 text-sm">{UI.savedDemo}</p>}
           {list.total > list.ranked.length && <p className="mt-2 text-sm">{UI.savedListCut}</p>}
           <Results key={`${profile.id}|${list.savedAt}`} ranked={list.ranked} excluded={list.excluded} listName={UI.savedListName} excludedName={UI.excludedByYours} icp={profile.icp} description={profile.description} />
         </>
@@ -157,23 +156,24 @@ export function WorkspaceScreen() {
     if (done) {
       setConfirmed(null);
       setImported(null);
+      forgetTheme();
     }
     setMessage(done ? UI.erased : UI.eraseFailed);
   }
 
   return (
     <>
-      <p className="mt-4 border-l-4 border-orange bg-white px-4 py-3 text-sm">{UI.workspaceNote}</p>
+      <p className="notice mt-4 text-sm">{UI.workspaceNote}</p>
       {(!available || failed) && <p className="mt-3 font-medium">{available ? UI.saveFailed : UI.workspaceBlocked}</p>}
 
       <section aria-labelledby="profiles-heading" className="mt-6">
-        <h2 id="profiles-heading" className="text-lg font-semibold text-teal">
+        <h2 id="profiles-heading" className="section-heading">
           {UI.savedProfiles}
         </h2>
         {workspace.profiles.length === 0 ? (
-          <div className="mt-2 bg-white px-4 py-3">
+          <div className="card mt-2">
             <p>{UI.workspaceEmpty}</p>
-            <Link href="/profile" className={textLink}>
+            <Link href="/start" className="text-link">
               {UI.workspaceStart}
             </Link>
           </div>
@@ -189,13 +189,13 @@ export function WorkspaceScreen() {
       {opened && <Opened profile={opened} workspace={workspace} />}
 
       <section aria-labelledby="log-heading" className="mt-8">
-        <h2 id="log-heading" className="text-lg font-semibold text-teal">
+        <h2 id="log-heading" className="section-heading">
           {UI.logHeading}
         </h2>
         {workspace.exports.length === 0 ? (
           <p className="mt-2 text-sm">{UI.logEmpty}</p>
         ) : (
-          <table aria-labelledby="log-heading" className="mt-2 w-full bg-white text-left text-sm">
+          <table aria-labelledby="log-heading" className="mt-2 w-full bg-surface text-left text-sm">
             <thead>
               <tr>
                 {[UI.logDate, UI.logFormat, UI.logCount].map((column) => (
@@ -207,7 +207,7 @@ export function WorkspaceScreen() {
             </thead>
             <tbody>
               {workspace.exports.map((entry, index) => (
-                <tr key={`${entry.at}|${index}`} className="border-t border-ink/15">
+                <tr key={`${entry.at}|${index}`} className="border-t border-line">
                   <td className="px-4 py-2">{moment(entry.at)}</td>
                   <td className="px-4 py-2">{FORMAT[entry.format]}</td>
                   <td className="px-4 py-2">{entry.count}</td>
@@ -231,7 +231,7 @@ export function WorkspaceScreen() {
             {UI.eraseEverything}
           </button>
         ) : (
-          <div role="group" aria-label={UI.eraseEverything} className="border-l-4 border-orange bg-white px-4 py-3">
+          <div role="group" aria-label={UI.eraseEverything} className="notice">
             <p className="font-medium">{UI.eraseAsk}</p>
             <div className="mt-2 flex flex-wrap gap-2">
               <button type="button" className={mainButton} onClick={erase}>

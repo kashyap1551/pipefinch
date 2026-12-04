@@ -9,7 +9,7 @@ import { UI } from "./wording";
 export function OwnerAccess() {
   const { accessCode, setAccessCode } = useSession();
   return (
-    <details className="mt-4 bg-white px-4 py-2">
+    <details className="card mt-4 py-2">
       <summary className="min-h-11 cursor-pointer content-center font-semibold">{UI.ownerHeading}</summary>
       <label htmlFor="access-code" className="block text-sm font-semibold">
         {UI.ownerLabel}

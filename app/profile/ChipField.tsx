@@ -7,10 +7,10 @@ import { UI } from "../wording";
 // Adding takes a button, so that moving through the list with the arrow keys adds nothing.
 
 // Each look names its colours once: two background classes on one element leave it to the style sheet which one wins.
-const shape = "min-h-11 rounded border px-3 text-sm";
-export const control = `${shape} border-ink/40 bg-white`;
+const shape = "min-h-11 rounded-control border px-3 text-sm";
+export const control = `${shape} border-edge bg-surface`;
 export const button = `${control} font-semibold disabled:opacity-60`;
-export const mainButton = `${shape} border-teal bg-teal font-semibold text-white disabled:opacity-60`;
+export const mainButton = `${shape} border-teal bg-teal font-semibold text-on-teal disabled:opacity-60`;
 
 export function AddOne<T extends string>({ label, options, show, onAdd }: { label: string; options: readonly T[]; show: (value: T) => string; onAdd: (value: T) => void }) {
   const [next, setNext] = useState("");

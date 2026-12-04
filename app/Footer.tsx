@@ -5,9 +5,9 @@ import { UI } from "./wording";
 
 export function Footer() {
   return (
-    <footer className="mx-auto mt-auto w-full max-w-3xl px-4 pb-8 text-sm">
-      <nav aria-label={UI.footerName} className="border-t border-ink/15 pt-3">
-        <Link href="/privacy" className="inline-flex min-h-11 items-center font-semibold text-teal underline">
+    <footer className="column mt-auto pb-8 text-sm">
+      <nav aria-label={UI.footerName} className="border-t border-line pt-3">
+        <Link href="/privacy" className="text-link">
           {UI.footerPrivacy}
         </Link>
       </nav>

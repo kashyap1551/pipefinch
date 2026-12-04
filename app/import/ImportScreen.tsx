@@ -43,7 +43,7 @@ export function ImportScreen() {
 
   return (
     <>
-      <p id="import-note" className="mt-4 border-l-4 border-orange bg-white px-4 py-3 text-sm">
+      <p id="import-note" className="notice mt-4 text-sm">
         {UI.importNote}
       </p>
       <OwnerAccess />
@@ -61,7 +61,7 @@ export function ImportScreen() {
       </p>
 
       {imported && (
-        <div className="mt-4 bg-white px-4 py-3 text-sm">
+        <div className="card mt-4 text-sm">
           <p>
             {UI.importRead}: {imported.leads.length}. {UI.importSkipped}: {imported.skipped.length}.
           </p>
@@ -85,7 +85,7 @@ export function ImportScreen() {
               </thead>
               <tbody>
                 {imported.skipped.map((row) => (
-                  <tr key={row.row} className="border-t border-ink/15 align-top">
+                  <tr key={row.row} className="border-t border-line align-top">
                     <td className="py-1 pr-4">{row.row}</td>
                     <td className="py-1">{row.message}</td>
                   </tr>
@@ -99,9 +99,9 @@ export function ImportScreen() {
       {imported && imported.leads.length === 0 && <p className="mt-4 font-medium">{UI.importNoLeads}</p>}
 
       {imported && imported.leads.length > 0 && !confirmed && (
-        <div className="mt-4 border-l-4 border-orange bg-white px-4 py-3">
+        <div className="notice mt-4">
           <p className="font-medium">{UI.importNeedsProfile}</p>
-          <Link href="/profile" className="inline-flex min-h-11 items-center font-semibold text-teal underline">
+          <Link href="/profile" className="text-link">
             {UI.profileLink}
           </Link>
         </div>

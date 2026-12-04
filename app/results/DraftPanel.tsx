@@ -37,7 +37,7 @@ export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, leve
   }
 
   return (
-    <section aria-label={`${heading} ${name}`} className="mt-3 rounded border border-teal bg-paper px-3 py-3">
+    <section aria-label={`${heading} ${name}`} className="mt-3 rounded-card border border-teal bg-paper px-3 py-3">
       <Heading className="font-semibold">
         {heading} {name}
       </Heading>
@@ -50,7 +50,7 @@ export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, leve
         {shown.source === "ai" ? UI.draftAi : UI.draftTemplate}
         {shown.source === "template" && shown.why && ` ${shown.why === "ai_off" ? UI.draftAiOff : UI.draftNoAccess}`}
       </p>
-      <div className="mt-2 rounded bg-white px-3 py-2">
+      <div className="mt-2 rounded-control bg-surface px-3 py-2">
         <p className="break-words">
           <span className="font-medium">{UI.draftSubject}: </span>
           <span lang={language}>{draft.subject}</span>
@@ -68,7 +68,7 @@ export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, leve
           </li>
         ))}
       </ul>
-      <p className="mt-2 border-l-4 border-orange bg-white px-3 py-2">{UI.consentNote}</p>
+      <p className="notice mt-2 px-3 py-2">{UI.consentNote}</p>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <button type="button" className={button} onClick={() => void copyText()}>
           {UI.copy}

@@ -43,7 +43,7 @@ export function LeadActions({ lead, picked, onPick, lookup, onFindEmail, draft, 
   const canFind = !lead.email && !lookup.email && emailLookupFor(lead).offered;
 
   return (
-    <div className="mt-2 border-t border-ink/15 pt-2 text-sm">
+    <div className="mt-2 border-t border-line pt-2 text-sm">
       <label className="flex min-h-11 items-center gap-2 font-semibold">
         <input type="checkbox" className="size-5" checked={picked} onChange={(e) => onPick(e.target.checked)} />
         <span>
@@ -61,7 +61,7 @@ export function LeadActions({ lead, picked, onPick, lookup, onFindEmail, draft, 
               </button>
             )}
             {linkedIn && (
-              <a href={linkedIn} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-teal underline">
+              <a href={linkedIn} target="_blank" rel="noopener noreferrer" className="text-link">
                 {UI.linkedin}
               </a>
             )}

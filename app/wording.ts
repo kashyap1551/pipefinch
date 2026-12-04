@@ -165,6 +165,29 @@ export const UI = {
   // On every page.
   footerName: "Footer",
   footerPrivacy: "Privacy",
+  navName: "Main",
+  brand: "Pipefinch",
+  navStart: "Start",
+  navWorkspace: "Workspace",
+  navPrivacy: "Privacy",
+  themeLabel: "Theme",
+  themeSystem: "System",
+  themeLight: "Light",
+  themeDark: "Dark",
+  moreWays: "More ways in",
+
+  // The landing page (/).
+  landingTitle: "Pipefinch — know who to sell to",
+  landingPromise: "Know who to sell to this week, and why.",
+  stepsHeading: "How it works",
+  stepDescribe: "Describe your business",
+  stepDescribeText: "Say in two sentences what you sell, and to whom.",
+  stepCheck: "Check the customer profile",
+  stepCheckText: "Change anything that is wrong, then confirm it. No leads are searched before that.",
+  stepRank: "Get ranked leads and a first email",
+  stepRankText: "Each lead comes with reasons you can check against its record. Draft a first email, then send it yourself.",
+  tryDemo: "Try the demo",
+  landingNote: "The demo uses invented people and companies. No lead database is searched and no email is sent.",
 
   // The workspace (/workspace) and saving in the browser.
   workspaceLink: "Your workspace",

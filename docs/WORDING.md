@@ -209,6 +209,35 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | DRAFT | name of the footer's links, for screen readers | Footer |
 | DRAFT | link | Privacy |
 
+## Top bar and theme (app/TopBar.tsx, app/ThemeSwitch.tsx, app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | name of the bar's links, for screen readers | Main |
+| DRAFT | the name | Pipefinch |
+| DRAFT | links | "Start", "Workspace", "Privacy" |
+| DRAFT | theme list, name for screen readers | Theme |
+| DRAFT | theme choices | "System", "Light", "Dark" |
+| DRAFT | name of the links under the bar, for screen readers | More ways in |
+
+The "Home page" section above is now the start page (/start).
+
+## Landing page (/, app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | page title | Pipefinch — know who to sell to |
+| DRAFT | **the one-line promise** | Know who to sell to this week, and why. |
+| DRAFT | heading over the three steps | How it works |
+| DRAFT | step 1 | Describe your business |
+| DRAFT | under step 1 | Say in two sentences what you sell, and to whom. |
+| DRAFT | step 2 | Check the customer profile |
+| DRAFT | under step 2 | Change anything that is wrong, then confirm it. No leads are searched before that. |
+| DRAFT | step 3 | Get ranked leads and a first email |
+| DRAFT | under step 3 | Each lead comes with reasons you can check against its record. Draft a first email, then send it yourself. |
+| DRAFT | button | Try the demo |
+| DRAFT | **the honest note** | The demo uses invented people and companies. No lead database is searched and no email is sent. |
+
 ## Privacy page (/privacy, app/privacy/text.ts)
 
 | Status | Where | Sentence |
@@ -238,6 +267,7 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | DRAFT | What is kept | The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those. |
 | DRAFT | What is kept | Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts and a log of downloads. Anyone who can use this browser can see them. |
 | DRAFT | What is kept | A list ranked from your own CSV file, or from a live search, is saved there too, with the people in it. |
+| DRAFT | What is kept | A light or dark theme you choose is saved there as well. |
 | DRAFT | What is kept | You can delete one profile, or everything, on the workspace page. |
 | DRAFT | What is kept | The access code and the keys for other services are never saved. |
 | DRAFT | What is kept | Pipefinch sets no cookies and uses no analytics. |

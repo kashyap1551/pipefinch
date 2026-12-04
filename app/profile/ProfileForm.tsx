@@ -20,12 +20,12 @@ const buyerName = (role: Buyer["role"]) => (role ? plain(role) : UI.openBuyer);
 /** `evidence` null: nothing is said under the field. */
 function Field({ legend, evidence, chosen, children }: { legend: string; evidence: string | null; chosen?: boolean; children: ReactNode }) {
   return (
-    <fieldset className="min-w-0 bg-white px-4 py-3">
+    <fieldset className="card min-w-0">
       <legend className="float-left w-full font-semibold">{legend}</legend>
       <div className="clear-both pt-1">
         {children}
         {(chosen || evidence !== null) && (
-          <p className="mt-2 border-t border-ink/15 pt-2 text-sm">
+          <p className="mt-2 border-t border-line pt-2 text-sm">
             {chosen ? (
               <span className="italic">{UI.chosenByYou}</span>
             ) : evidence === NOT_ENOUGH ? (

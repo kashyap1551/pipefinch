@@ -41,6 +41,7 @@ export const PRIVACY: { title: string; heading: string; intro: string; sections:
         "The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those.",
         "Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts and a log of downloads. Anyone who can use this browser can see them.",
         "A list ranked from your own CSV file, or from a live search, is saved there too, with the people in it.",
+        "A light or dark theme you choose is saved there as well.",
         "You can delete one profile, or everything, on the workspace page.",
         "The access code and the keys for other services are never saved.",
         "Pipefinch sets no cookies and uses no analytics.",

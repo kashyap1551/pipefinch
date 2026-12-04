@@ -16,7 +16,7 @@ export function RankedList({ ranked, excluded, listName, excludedName, actions }
   return (
     <>
       <section aria-labelledby="leads-heading" className="mt-6">
-        <h2 id="leads-heading" className="text-lg font-semibold text-teal">
+        <h2 id="leads-heading" className="section-heading">
           {listName}
         </h2>
         <ol aria-labelledby="leads-heading" className="mt-2 flex flex-col gap-3">
@@ -30,10 +30,10 @@ export function RankedList({ ranked, excluded, listName, excludedName, actions }
 
       {excluded.length > 0 && (
         <section aria-labelledby="excluded-heading" className="mt-6">
-          <h2 id="excluded-heading" className="text-lg font-semibold text-teal">
+          <h2 id="excluded-heading" className="section-heading">
             {excludedName}
           </h2>
-          <ul aria-labelledby="excluded-heading" className="mt-2 bg-white px-4 py-3 text-sm">
+          <ul aria-labelledby="excluded-heading" className="card mt-2 text-sm">
             {excluded.map((e, index) => (
               <li key={`${index}|${e.lead.person.fullName}|${e.lead.company.name}`} className="py-0.5">
                 <span className="font-medium">{e.lead.person.fullName}</span>

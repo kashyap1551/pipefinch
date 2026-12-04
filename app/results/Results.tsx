@@ -102,7 +102,7 @@ export function Results({ ranked, excluded, listName, excludedName, icp, descrip
 
   return (
     <>
-      <div className="mt-6 border-l-4 border-orange bg-white px-4 py-3 text-sm">
+      <div className="notice mt-6 text-sm">
         <p>{UI.lookupNotice}</p>
         <p className="mt-2">{UI.draftNotice}</p>
       </div>
@@ -110,13 +110,13 @@ export function Results({ ranked, excluded, listName, excludedName, icp, descrip
       {(notKept || (keepAs && listKept)) && (
         <p className="mt-3 flex flex-wrap items-center gap-x-3 text-sm">
           <span>{notKept ? UI.saveFailed : UI.savedHere}</span>
-          <Link href="/workspace" className="inline-flex min-h-11 items-center font-semibold text-teal underline">
+          <Link href="/workspace" className="text-link">
             {UI.workspaceLink}
           </Link>
         </p>
       )}
 
-      <section aria-labelledby="export-heading" className="mt-4 bg-white px-4 py-3">
+      <section aria-labelledby="export-heading" className="card mt-4">
         <h2 id="export-heading" className="font-semibold">
           {UI.exportHeading}
         </h2>
