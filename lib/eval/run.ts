@@ -8,6 +8,7 @@ import { EXAMPLES, type Example } from "../demo/examples";
 import { readInstructions } from "../icp/instructions";
 import { proposeIcp, serverProposeDeps, type ProposeDeps } from "../icp/propose";
 import { icpRequestHash } from "../icp/requestHash";
+import { explainFailures } from "./explain";
 import { ANSWER_KEYS } from "./keys";
 import { onlyOf } from "./only";
 import { RULES, scoreProposal } from "./score";
@@ -44,6 +45,7 @@ async function table(deps: (example: Example) => ProposeDeps, { log, examples, s
   log(`| Business | ${RULES.join(" | ")} | match |`);
   log(`| - |${" - |".repeat(RULES.length)} - |`);
   let matches = 0;
+  const reasons: string[] = [];
   const details: string[] = [];
   for (const [index, example] of examples.entries()) {
     if (index > 0) await between?.();
@@ -57,11 +59,13 @@ async function table(deps: (example: Example) => ProposeDeps, { log, examples, s
     }
     const score = scoreProposal(result.proposal, result.unsupported, ANSWER_KEYS[example.id]);
     if (score.matches) matches++;
+    reasons.push(...explainFailures(example.id, result, ANSWER_KEYS[example.id]));
     log(`| ${example.id} | ${RULES.map((rule) => yes(score.rules[rule])).join(" | ")} | ${yes(score.matches)} |`);
     if (showProfiles) details.push(`${example.id}: ${JSON.stringify(result.proposal)}`);
   }
   const target = examples.length === EXAMPLES.length ? ` (target: ${TARGET} of ${EXAMPLES.length})` : "";
   log(`${matches} of ${examples.length} match${target}`);
+  reasons.forEach(log);
   details.forEach(log);
 }
 

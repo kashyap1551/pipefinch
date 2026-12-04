@@ -54,14 +54,32 @@ export type Checked = {
   proposal: Proposal;
   /** Fields where the model proposed something without a quote from the description. They were emptied. */
   unsupported: ProposalField[];
+  /** For those fields, what the model gave as its quote: so a failed run can be understood. Absent when nothing was emptied. */
+  refused?: { field: ProposalField; quote: string }[];
 };
+
+const MAX_REFUSED = 200;
 
 const flat = (text: string) => text.replace(/\s+/g, " ").trim().toLowerCase();
 
-/** An exact piece of the description, whatever the capitals and the white space. */
-function isQuote(evidence: string, description: string): boolean {
+/** What a model may put around a quote: quotation marks at either end, and punctuation after it. Neither is a word. */
+const BEFORE_QUOTE = /^[\s"'“”„‘’‚«»]+/;
+const AFTER_QUOTE = /[\s"'“”„‘’‚«».,;:!?…]+$/;
+
+function isPiece(evidence: string, description: string): boolean {
   const quote = flat(evidence);
-  return quote !== "" && quote !== NOT_ENOUGH && flat(description).includes(quote);
+  // A quote holds at least one letter or number: a full stop alone is a piece of every description.
+  return /[\p{L}\p{N}]/u.test(quote) && quote !== NOT_ENOUGH && flat(description).includes(quote);
+}
+
+/**
+ * The quote as an exact piece of the description, whatever the capitals and the white space: as given, or without what stands
+ * around it. Null when its words are not there.
+ */
+function asQuote(evidence: string, description: string): string | null {
+  if (isPiece(evidence, description)) return evidence;
+  const bare = evidence.replace(BEFORE_QUOTE, "").replace(AFTER_QUOTE, "");
+  return isPiece(bare, description) ? bare : null;
 }
 
 const record = (value: unknown): Record<string, unknown> => (typeof value === "object" && value !== null ? (value as Record<string, unknown>) : {});
@@ -109,6 +127,7 @@ function readBuyers(values: unknown, drop: (levels: string) => void): Buyer[] {
 export function checkProposal(answer: unknown, description: string): Checked {
   const raw = record(answer);
   const unsupported: ProposalField[] = [];
+  const refused: NonNullable<Checked["refused"]> = [];
   const dropped: string[] = [];
   const industry = (kind: string) => (values: unknown) => placed(values, mapIndustry, (written) => dropped.push(`${kind} "${shortened(written)}"`));
   const countries = (values: unknown) => placed(values, mapCountry, (written) => dropped.push(`${PROFILE_NOTES.country} "${shortened(written)}"`));
@@ -119,8 +138,11 @@ export function checkProposal(answer: unknown, description: string): Checked {
     const evidence = typeof given.evidence === "string" ? given.evidence.trim() : "";
     const values = read(given.values).slice(0, max);
     if (values.length === 0 && !claimsMore) return { values: [], evidence: NOT_ENOUGH };
-    if (isQuote(evidence, description)) return { values, evidence };
+    const quote = asQuote(evidence, description);
+    if (quote !== null) return { values, evidence: quote };
     unsupported.push(field);
+    const said = evidence.replace(/\s+/g, " ");
+    refused.push({ field, quote: said.length > MAX_REFUSED ? `${said.slice(0, MAX_REFUSED)}…` : said || NOT_ENOUGH });
     return { values: [], evidence: NOT_ENOUGH };
   }
 
@@ -148,5 +170,6 @@ export function checkProposal(answer: unknown, description: string): Checked {
       notes: [theirs, ours].filter(Boolean).join("\n"),
     },
     unsupported,
+    ...(refused.length ? { refused } : {}),
   };
 }

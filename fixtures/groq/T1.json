@@ -2,7 +2,7 @@
   "content": [
     {
       "type": "text",
-      "text": "{\"industries\": {\"values\": [\"restaurants\", \"food & beverages\", \"hospitality\"], \"evidence\": \"independent cafés, bakeries and small restaurants\"}, \"industries_note\": \"none\", \"sizeBands\": {\"values\": [\"1-10\", \"11-50\"], \"evidence\": \"small restaurants\"}, \"hqCountries\": {\"values\": [\"germany\", \"austria\"], \"evidence\": \"in Germany and Austria\"}, \"buyers\": {\"values\": [{\"role\": \"operations\", \"levels\": [\"owner\", \"manager\"]}], \"evidence\": \"independent cafés, bakeries and small restaurants\"}, \"exclusions\": {\"values\": [], \"evidence\": \"not enough information\"}, \"notes\": \"There is no allowed value for cafés or bakeries.\"}"
+      "text": "{\"industries\": {\"values\": [\"restaurants\", \"food & beverages\", \"hospitality\"], \"evidence\": \"independent cafés, bakeries and small restaurants\"}, \"industries_note\": \"none\", \"sizeBands\": {\"values\": [\"1-10\", \"11-50\"], \"evidence\": \"small restaurants\"}, \"hqCountries\": {\"values\": [\"germany\", \"austria\"], \"evidence\": \"in Germany and Austria\"}, \"buyers\": {\"values\": [{\"role\": \"none\", \"levels\": [\"owner\"]}], \"evidence\": \"independent cafés, bakeries and small restaurants\"}, \"exclusions\": {\"values\": [], \"evidence\": \"not enough information\"}, \"notes\": \"There is no allowed value for cafés or bakeries.\"}"
     }
   ],
   "finishReason": {

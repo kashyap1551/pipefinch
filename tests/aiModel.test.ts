@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from "vitest";
 import { OWNER_RUN } from "@/lib/ai/allowance";
 import { DEFAULT_GROQ_MODEL, getModel, MissingSettingError, modelName } from "@/lib/ai/model";
 import { GENERATION_SETTINGS } from "@/lib/ai/settings";
-import { INSTRUCTIONS_FILE, readInstructions } from "@/lib/icp/instructions";
+import { INSTRUCTIONS_FILE, readInstructions, withIndustryList } from "@/lib/icp/instructions";
 import { buildPrompt, proposeIcp, serverProposeDeps } from "@/lib/icp/propose";
 import { JOB_LEVELS, JOB_ROLES, SIZE_BANDS } from "@/lib/leads/vocab";
 import { fixture } from "./helpers";
@@ -43,25 +43,23 @@ describe("model settings", () => {
 const hash10 = (text: string | Buffer) => createHash("sha256").update(text).digest("hex").slice(0, 10);
 
 describe("the instruction text", () => {
-  // Pinned: any edit to the text shows up here. Changing the text needs a new hash AND the owner's approval (docs/WORDING.md).
-  it("is the pinned draft: the file, and what is sent of it", () => {
-    expect(hash10(readFileSync(INSTRUCTIONS_FILE))).toBe("4e244c5348");
-    expect(hash10(readInstructions())).toBe("77e56c9128");
+  // Pinned: any edit to the text, or to the industry list that goes into it, shows up here. A change needs the owner's approval (docs/WORDING.md).
+  it("is the pinned text: the file, and what is sent of it", () => {
+    expect(hash10(readFileSync(INSTRUCTIONS_FILE))).toBe("42b2cda609");
+    expect(hash10(readInstructions())).toBe("2bdd9405e9");
   });
 
-  it("is the reviewer's first draft with the two changes of PF-4, and no other", () => {
-    const decided = readFileSync("docs/drafts/ICP-INSTRUCTIONS.md", "utf8")
-      .replace("using only the allowed values given below", "using only the values the answer format allows")
-      .replace("Use only the allowed values listed for", "Use only the values the answer format allows for");
-    expect(readFileSync(INSTRUCTIONS_FILE, "utf8")).toBe(decided);
+  it("is the text the owner approved, word for word", () => {
+    const approved = readFileSync("docs/rounds/PF-5c.md", "utf8").split("## A. The instruction text")[1].split("\n```\n")[1];
+    expect(readFileSync(INSTRUCTIONS_FILE, "utf8")).toBe(`# ICP builder — AI instruction text (approved by the owner, 2026-12-04)\n\n${approved}\n`);
   });
 
-  it("is sent without its title line, and otherwise whole", () => {
+  it("is sent without its title line, and otherwise whole, with the industry list in its place", () => {
     const [title, blank, ...body] = readFileSync(INSTRUCTIONS_FILE, "utf8").split("\n");
-    expect(title).toMatch(/^# .*DRAFT/);
+    expect(title).toMatch(/^# .*approved by the owner/);
     expect(blank).toBe("");
-    expect(readInstructions()).toBe(body.join("\n"));
-    expect(readInstructions()).not.toContain("DRAFT");
+    expect(readInstructions()).toBe(withIndustryList(body.join("\n")));
+    expect(readInstructions()).not.toContain("approved by the owner");
     expect(readInstructions().startsWith("You turn")).toBe(true);
   });
 });
@@ -134,10 +132,10 @@ describe("the request to the model", () => {
     expect(properties.industries_note).toEqual({ type: "string", enum: ["any industry", "none"] });
   });
 
-  it("is small: no long list of values travels with it", async () => {
-    const { init } = await capturedRequest(T2);
-    expect(String(init.body).length).toBeLessThan(5000);
-    expect(String(init.body)).not.toContain("translation and localization");
+  it("stays small: the industry names travel in the instructions only, and no list of countries at all", async () => {
+    const { init, body } = await capturedRequest(T2);
+    expect(String(init.body).length).toBeLessThan(8500);
+    expect(JSON.stringify(body.response_format)).not.toContain("translation and localization");
     expect(String(init.body)).not.toContain("zimbabwe");
   });
 
