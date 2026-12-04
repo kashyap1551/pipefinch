@@ -1,4 +1,5 @@
 import { countryName } from "../leads/display";
+import { NAME_SPLIT_NOTE, namesForExport } from "../leads/names";
 import type { Lead } from "../leads/types";
 import type { Fit, Reason } from "../ranking/rank";
 import { neutralizeFormulas } from "./formulas";
@@ -34,12 +35,15 @@ const OWN_COLUMNS: Column[] = [
   ["Pipefinch fit", ({ fit }) => fit],
   ["Pipefinch reasons", ({ reasons }) => reasons?.map(reasonText).join("; ")],
   ["Pipefinch email status", ({ lead }) => lead.email?.status],
+  // Says that the first and last name in this row were not in the record: they were split off the full name (lib/leads/names.ts).
+  ["Pipefinch name split", ({ lead }) => (namesForExport(lead.person).split ? NAME_SPLIT_NOTE : null)],
 ];
 
 const COLUMNS = {
   hubspot: [
-    ["First name", ({ lead }) => lead.person.firstName],
-    ["Last name", ({ lead }) => lead.person.lastName],
+    // A record with only a full name is split for these two columns: first word, then the rest (lib/leads/names.ts).
+    ["First name", ({ lead }) => namesForExport(lead.person).firstName],
+    ["Last name", ({ lead }) => namesForExport(lead.person).lastName],
     ["Email", ({ lead }) => lead.email?.address],
     ["Job title", ({ lead }) => lead.person.jobTitle],
     ["LinkedIn URL", ({ lead }) => lead.person.linkedinUrl],
@@ -55,8 +59,8 @@ const COLUMNS = {
   // One row holds a person and their organization; the prefix says which "Name" is which.
   pipedrive: [
     ["Person - Name", ({ lead }) => lead.person.fullName],
-    ["Person - First name", ({ lead }) => lead.person.firstName],
-    ["Person - Last name", ({ lead }) => lead.person.lastName],
+    ["Person - First name", ({ lead }) => namesForExport(lead.person).firstName],
+    ["Person - Last name", ({ lead }) => namesForExport(lead.person).lastName],
     ["Person - Email", ({ lead }) => lead.email?.address],
     ["Person - Job title", ({ lead }) => lead.person.jobTitle],
     ["Person - LinkedIn URL", ({ lead }) => lead.person.linkedinUrl],

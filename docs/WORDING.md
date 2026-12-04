@@ -506,7 +506,8 @@ Column names in the downloaded file ("Download CSV" for the picked leads). A com
 | - | - | - |
 | DRAFT | HubSpot | "First name", "Last name", "Email", "Job title", "LinkedIn URL", "Company name", "Company domain name", "Industry", "LinkedIn company page", "Pipefinch industry", "Pipefinch full name" |
 | DRAFT | Pipedrive | "Person - Name", "Person - First name", "Person - Last name", "Person - Email", "Person - Job title", "Person - LinkedIn URL", "Organization - Name", "Organization - Website", "Organization - Industry", "Organization - LinkedIn profile" |
-| DRAFT | both | "Pipefinch role", "Pipefinch levels", "Pipefinch company size", "Pipefinch company HQ country", "Pipefinch company HQ city", "Pipefinch job start date", "Pipefinch last verified", "Pipefinch fit", "Pipefinch reasons", "Pipefinch email status" |
+| DRAFT | both | "Pipefinch role", "Pipefinch levels", "Pipefinch company size", "Pipefinch company HQ country", "Pipefinch company HQ city", "Pipefinch job start date", "Pipefinch last verified", "Pipefinch fit", "Pipefinch reasons", "Pipefinch email status", "Pipefinch name split" |
+| DRAFT | both, value | "from full name" (in "Pipefinch name split": the first and last name in that row were split off the full name) |
 
 ## Server start (lib/access/codeRule.ts)
 

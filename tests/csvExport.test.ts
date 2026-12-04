@@ -94,6 +94,48 @@ describe("columns", () => {
   });
 });
 
+describe.each(EXPORT_TARGETS)("a lead with only a full name, in a %s file", (target) => {
+  const [FIRST, LAST] = target === "hubspot" ? ["First name", "Last name"] : ["Person - First name", "Person - Last name"];
+  const FULL = target === "hubspot" ? "Pipefinch full name" : "Person - Name";
+  const named = (fullName: string, firstName: string | null = null, lastName: string | null = null) =>
+    exampleLead({ person: { ...exampleLead().person, fullName, firstName, lastName } });
+  const row = (lead: Lead) => table(exportCsv([{ lead }], target))[0];
+
+  it.each([
+    ["Jane Sample", "Jane", "Sample"],
+    ["Solo", "Solo", ""],
+    ["Ludwig van Beispiel", "Ludwig", "van Beispiel"],
+    ["Marie de la Probe", "Marie", "de la Probe"],
+    ["  Erika   Beispiel ", "Erika", "Beispiel"],
+  ])("splits %j into the first word and the rest", (fullName, first, last) => {
+    const written = row(named(fullName));
+    expect([written[FIRST], written[LAST], written["Pipefinch name split"]]).toEqual([first, last, "from full name"]);
+    expect(written[FULL]).toBe(fullName);
+  });
+
+  it.each([
+    ["Jane Sample", "Jane", "Sample"],
+    ["Jane Sample", "Jane", null],
+    ["Jane Sample", null, "Sample"],
+  ])("writes the names of a record that states any part of them, as they are (%j, %j, %j)", (fullName, first, last) => {
+    const written = row(named(fullName, first, last));
+    expect([written[FIRST], written[LAST], written["Pipefinch name split"]]).toEqual([first ?? "", last ?? "", ""]);
+  });
+
+  it("takes the split names out again on import", () => {
+    for (const fullName of ["Jane Sample", "Solo", "Ludwig van Beispiel"]) {
+      const back = importCsv(exportCsv([{ lead: named(fullName) }], target));
+      expect(back.ok && back.leads[0].person).toMatchObject({ fullName, firstName: null, lastName: null });
+    }
+  });
+
+  it("keeps names that were changed in the file after the download", () => {
+    const edited = exportCsv([{ lead: named("Ludwig van Beispiel") }], target).replace(",van Beispiel,", ",Beispiel,");
+    const back = importCsv(edited);
+    expect(back.ok && back.leads[0].person).toMatchObject({ fullName: "Ludwig van Beispiel", firstName: "Ludwig", lastName: "Beispiel" });
+  });
+});
+
 describe("HubSpot's fixed list of industries", () => {
   const inIndustry = (industry: string | null) => exampleLead({ company: { ...exampleLead().company, industry } });
   const row = (industry: string | null) => table(exportCsv([{ lead: inIndustry(industry) }], "hubspot"))[0];

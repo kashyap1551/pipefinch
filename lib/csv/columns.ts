@@ -27,6 +27,8 @@ export const COLUMN_ALIASES = {
   lastVerified: ["pipefinch last verified", "last verified"],
   // Only our own column: another tool's idea of "verified" is not ours.
   emailStatus: ["pipefinch email status"],
+  // Our own column: the first and last name in the row were split off the full name when the file was written.
+  nameSplit: ["pipefinch name split"],
 } as const satisfies Record<string, readonly string[]>;
 
 export type ImportField = keyof typeof COLUMN_ALIASES;

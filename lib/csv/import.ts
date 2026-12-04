@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { NAME_SPLIT_NOTE, splitFullName } from "../leads/names";
 import { httpsUrl, normalizeDomain } from "../leads/normalize";
 import { EMAIL_STATUSES, leadSchema, type EmailStatus, type Lead } from "../leads/types";
 import { SIZE_BANDS, type SizeBand } from "../leads/vocab";
@@ -8,7 +9,8 @@ import { IMPORT_MESSAGES } from "./messages";
 import { parseCsv } from "./parse";
 
 // Turns a CSV file into leads with source "csv". Pure. What the file does not say stays "not stated": nothing is worked out from
-// something else (no names split, no role guessed from a job title, no domain taken from an address).
+// something else (no names split, no role guessed from a job title, no domain taken from an address). Names that Pipefinch itself
+// split for a download are taken out again.
 
 type Refusal = "empty_file" | "no_name_column" | "no_company_column";
 export type SkipReason = "no_name" | "no_company" | "too_many_cells" | "broken_quotes" | "unclosed_quote" | "unreadable";
@@ -53,10 +55,15 @@ const date = (text: string) => (/^\d{4}(-\d{2}(-\d{2})?)?$/.test(text) ? text : 
 const optional = <K extends string, V>(key: K, value: V | null | undefined) => (value ? ({ [key]: value } as Record<K, V>) : {});
 
 function readLead(value: (field: ImportField) => string): Lead | SkipReason {
-  const firstName = value("firstName") || null;
-  const lastName = value("lastName") || null;
+  let firstName = value("firstName") || null;
+  let lastName = value("lastName") || null;
   const fullName = value("fullName") || [firstName, lastName].filter(Boolean).join(" ");
   if (!fullName) return "no_name";
+  // A row our own download marked as split goes back to a full name only, unless its names were changed since.
+  if (value("nameSplit") === NAME_SPLIT_NOTE) {
+    const split = splitFullName(fullName);
+    if (firstName === split.firstName && lastName === split.lastName) firstName = lastName = null;
+  }
   const companyName = value("companyName");
   if (!companyName) return "no_company";
 
