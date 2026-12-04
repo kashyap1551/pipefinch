@@ -10,7 +10,7 @@ import { leadForDraft } from "@/lib/email/draftRequest";
 import { DRAFT_FIELDS, factValue } from "@/lib/email/draftTypes";
 import { draftView } from "@/lib/email/draftView";
 import { templateDraft } from "@/lib/email/template";
-import { openableLinkedIn } from "@/lib/leads/linkedin";
+import { linkedInOf, openableLinkedIn } from "@/lib/leads/linkedin";
 import { leadSchema, type Lead, type LeadEmail } from "@/lib/leads/types";
 import { rankLeads } from "@/lib/ranking/rank";
 import { exportRows, leadId } from "@/lib/results/rows";
@@ -71,6 +71,22 @@ describe("opening a LinkedIn profile", () => {
   it("offers a demo lead's invented profile address, and only for a demo lead", () => {
     expect(openableLinkedIn(jane)).toBe(jane.person.linkedinUrl);
     expect(openableLinkedIn(at(jane.person.linkedinUrl, "csv"))).toBeNull();
+  });
+
+  // The invented address does not load, so a lead's panel shows words in its place (PF-9).
+  it("shows a demo lead's address as invented, never as a link", () => {
+    expect(linkedInOf(jane)).toEqual({ kind: "invented" });
+    for (const lead of ALL_DEMO.filter((l) => l.person.linkedinUrl)) expect(linkedInOf(lead), lead.person.fullName).toEqual({ kind: "invented" });
+  });
+
+  it.each(["csv", "pdl"] as const)("keeps the link of a real lead (%s)", (source) => {
+    expect(linkedInOf(at("https://www.linkedin.com/in/demo-nobody", source))).toEqual({ kind: "link", href: "https://www.linkedin.com/in/demo-nobody" });
+  });
+
+  it("shows nothing where there is no address that may be opened", () => {
+    expect(linkedInOf(at(undefined, "demo"))).toBeNull();
+    expect(linkedInOf(at("https://example.com/in/demo-nobody", "demo"))).toBeNull();
+    expect(linkedInOf(at(jane.person.linkedinUrl, "csv"))).toBeNull();
   });
 });
 

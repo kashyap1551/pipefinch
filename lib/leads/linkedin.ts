@@ -12,3 +12,10 @@ export function openableLinkedIn(lead: Lead): string | null {
   const invented = lead.source === "demo" && hostname === "linkedin.example.com";
   return protocol === "https:" && (real || invented) ? address : null;
 }
+
+/** What a lead's panel shows for the profile: a link, or for a demo lead only that the address is invented (it does not load). */
+export function linkedInOf(lead: Lead): { kind: "link"; href: string } | { kind: "invented" } | null {
+  const href = openableLinkedIn(lead);
+  if (!href) return null;
+  return lead.source === "demo" ? { kind: "invented" } : { kind: "link", href };
+}

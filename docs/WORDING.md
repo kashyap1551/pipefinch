@@ -174,6 +174,7 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | APPROVED (2026-12-04) | after an address | not checked |
 | APPROVED (2026-12-04) | under a demo result | Invented demo result. No lookup was made. |
 | APPROVED (2026-12-04) | link, shown when the record has a LinkedIn address | Open on LinkedIn |
+| DRAFT | in place of that link for a demo lead, whose invented address does not load (PF-9) | LinkedIn: invented, no link |
 
 ## Working screens: email draft (app/wording.ts)
 
@@ -264,7 +265,7 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | APPROVED (2026-12-04) | page intro | Plain facts about what this version of Pipefinch does with data. |
 | APPROVED (2026-12-04) | section heading | Who runs it |
 | APPROVED (2026-12-04) | Who runs it | Pipefinch is a personal portfolio project by Chinmay Ramesh Kashyap. |
-| APPROVED (2026-12-04) | Who runs it | There is no contact address yet. |
+| APPROVED (2026-12-04) | Who runs it | Contact: chinmay@chinmaykashyap.com |
 | APPROVED (2026-12-04) | section heading | The public demo |
 | APPROVED (2026-12-04) | The public demo | Every person and company the demo shows is invented. |
 | APPROVED (2026-12-04) | The public demo | AI and live lead search are switched off. No lead database, email service or AI is called. Pipefinch sends nothing on to any other company. |
@@ -299,7 +300,7 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 
 ## Saved lists (/workspace) and saving in the browser (app/wording.ts)
 
-A saved profile's first name is made by code from its industries and headquarters countries, for example "restaurants · Germany, Austria" ("any industry" where any will do). The user can rename it.
+A saved profile's first name is made by code from its first industry and first headquarters country, each with "+N" for the others, for example "restaurants +1 · Germany +1" ("any industry" where any will do). It has at most 48 characters; a long industry is cut with "…". The user can rename it; lists saved earlier keep their name.
 
 | Status | Where | Sentence |
 | - | - | - |

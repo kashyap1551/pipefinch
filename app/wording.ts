@@ -165,6 +165,7 @@ export const UI = {
   emailUnknown: "not checked",
   emailInvented: "Invented demo result. No lookup was made.",
   linkedin: "Open on LinkedIn",
+  linkedinInvented: "LinkedIn: invented, no link",
   lookupNotice: "Sends first name, last name and company web address to Pipefinch's server. Nothing is sent for demo leads.",
   draftNotice: "Sends this lead's details and your description and buyers to Pipefinch's server, and to Groq if AI is on and your code is right.",
   language: "Language",

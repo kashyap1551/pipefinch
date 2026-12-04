@@ -3,6 +3,9 @@
 
 export type PrivacySection = { heading: string; lines: readonly string[] };
 
+/** The owner's own contact address, published on the owner's decision (2026-12-04). The page shows it as a mail link. */
+export const CONTACT = "chinmay@chinmaykashyap.com";
+
 export const PRIVACY: { title: string; heading: string; intro: string; sections: readonly PrivacySection[] } = {
   title: "Pipefinch — privacy",
   heading: "Privacy",
@@ -10,7 +13,7 @@ export const PRIVACY: { title: string; heading: string; intro: string; sections:
   sections: [
     {
       heading: "Who runs it",
-      lines: ["Pipefinch is a personal portfolio project by Chinmay Ramesh Kashyap.", "There is no contact address yet."],
+      lines: ["Pipefinch is a personal portfolio project by Chinmay Ramesh Kashyap.", `Contact: ${CONTACT}`],
     },
     {
       heading: "The public demo",

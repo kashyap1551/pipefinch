@@ -3,7 +3,7 @@
 import { useId } from "react";
 import { LANGUAGES, type Language } from "@/lib/email/draftTypes";
 import { emailLookupFor } from "@/lib/email/lookup";
-import { openableLinkedIn } from "@/lib/leads/linkedin";
+import { linkedInOf } from "@/lib/leads/linkedin";
 import type { EmailStatus, Lead, LeadEmail } from "@/lib/leads/types";
 import { Consent } from "../Consent";
 import { UI } from "../wording";
@@ -39,16 +39,17 @@ function Email({ label, email }: { label: string; email: LeadEmail }) {
 
 export function LeadActions({ lead, lookup, onFindEmail, draft, onLanguage, onDraft, kept }: Props) {
   const group = useId();
-  const linkedIn = openableLinkedIn(lead);
+  const linkedIn = linkedInOf(lead);
   const canFind = !lead.email && !lookup.email && emailLookupFor(lead).offered;
 
   return (
     <div className="flex flex-col gap-3 border-t border-line pt-3">
-      {linkedIn && (
-        <a href={linkedIn} target="_blank" rel="noopener noreferrer" className="text-link self-start">
+      {linkedIn?.kind === "link" && (
+        <a href={linkedIn.href} target="_blank" rel="noopener noreferrer" className="text-link self-start">
           {UI.linkedin}
         </a>
       )}
+      {linkedIn?.kind === "invented" && <p className="text-muted">{UI.linkedinInvented}</p>}
       {lead.email && <Email label={UI.emailInRecord} email={lead.email} />}
 
       {canFind && (

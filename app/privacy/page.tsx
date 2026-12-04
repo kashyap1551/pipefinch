@@ -1,8 +1,23 @@
 import type { Metadata } from "next";
 import { TopBar } from "../TopBar";
-import { PRIVACY } from "./text";
+import { CONTACT, PRIVACY } from "./text";
 
 export const metadata: Metadata = { title: PRIVACY.title };
+
+/** A sentence of the page; the contact address in it is a mail link. */
+function Line({ text }: { text: string }) {
+  const [before, after] = text.split(CONTACT);
+  if (after === undefined) return text;
+  return (
+    <>
+      {before}
+      <a href={`mailto:${CONTACT}`} className="link">
+        {CONTACT}
+      </a>
+      {after}
+    </>
+  );
+}
 
 export default function PrivacyPage() {
   return (
@@ -17,7 +32,9 @@ export default function PrivacyPage() {
             </h2>
             <ul className="card mt-2 flex flex-col gap-2">
               {section.lines.map((line) => (
-                <li key={line}>{line}</li>
+                <li key={line} className="break-words">
+                  <Line text={line} />
+                </li>
               ))}
             </ul>
           </section>
