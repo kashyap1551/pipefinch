@@ -224,7 +224,7 @@ export function Results({ list, title, children }: Props) {
   return (
     <>
       <TopBar title={title}>{exportMenu}</TopBar>
-      <main className="page max-sm:pt-2">
+      <main className="page max-sm:pt-1.5">
         {children}
         {body}
       </main>

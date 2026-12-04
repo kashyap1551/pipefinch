@@ -13,7 +13,7 @@ import { accessible, closeLead, confirmExample, goTo, names, openLead, panel, ro
 // contact on the privacy page, in light and dark. Every person here is invented.
 //
 // The pictures of /results go to docs/rounds/pf-9/ (kept in git). They are taken when missing; to take them again:
-// npx playwright test e2e/polish.e2e.ts --update-snapshots
+// npx playwright test e2e/polish.e2e.ts --update-snapshots=all
 
 function ranking(id: ExampleId) {
   const read = formToIcp(proposalToForm(EXAMPLES.find((e) => e.id === id)!.proposal));
@@ -34,7 +34,9 @@ async function startsHigh(page: Page, table: string, info: TestInfo) {
   expect(await page.evaluate(() => window.scrollY), "nothing has been scrolled").toBe(0);
   if (onPhone(info)) {
     expect(page.viewportSize()).toEqual({ width: 390, height: 844 });
-    expect((await rows.first().boundingBox())!.y, `${table}: the first row starts in the upper half`).toBeLessThan(422);
+    const top = (await rows.first().boundingBox())!.y;
+    console.log(`${table}: the first row starts at ${top}px`); // CI's fonts differ from a Mac's: its log shows how much room is left
+    expect(top, `${table}: the first row starts in the upper half`).toBeLessThan(422);
     for (const row of await rows.all()) expect((await row.boundingBox())!.height, `${table}: a compact row`).toBeLessThanOrEqual(76);
     const box = page.getByRole("table", { name: table }).locator("..");
     expect(await box.evaluate((el) => el.scrollWidth - el.clientWidth), `${table}: nothing scrolls sideways`).toBe(0);

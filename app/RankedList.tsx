@@ -79,21 +79,22 @@ export function LeadTable({ listName, rows, total, sort, onSort, filters, onFilt
   }
 
   return (
-    <section aria-labelledby="leads-heading" className="mt-3">
-      <h2 id="leads-heading" className="section-heading">
+    <section aria-labelledby="leads-heading" className="relative mt-3 max-sm:mt-2">
+      <h2 id="leads-heading" className="section-heading max-sm:pr-28">
         {listName}
       </h2>
 
-      <div role="group" aria-label={UI.filtersName} className="mt-2 grid grid-cols-3 items-end gap-x-2 gap-y-1 sm:flex sm:flex-wrap sm:gap-2">
+      <div role="group" aria-label={UI.filtersName} className="mt-2 grid grid-cols-3 items-end gap-x-2 gap-y-1 max-sm:mt-1 sm:flex sm:flex-wrap sm:gap-2">
         <Filter label={UI.filterFit} value={filters.fit} choices={FIT_CHOICES} show={(fit) => BAND[fit as keyof typeof BAND]} onChange={(fit) => onFilters({ ...filters, fit: fit as Filters["fit"] })} />
         <Filter label={UI.filterCountry} value={filters.country} choices={choices.countries} show={countryName} onChange={(country) => onFilters({ ...filters, country })} />
         <Filter label={UI.filterIndustry} value={filters.industry} choices={choices.industries} show={(industry) => industry} onChange={(industry) => onFilters({ ...filters, industry })} />
-        <p role="status" className="col-span-3 text-right text-muted max-sm:text-xs sm:ml-auto sm:self-center">
+        {/* On a phone the count stands beside the list's name, so that it takes no line of its own. */}
+        <p role="status" className="text-muted max-sm:absolute max-sm:top-0 max-sm:right-0 max-sm:text-xs max-sm:leading-6 sm:ml-auto sm:self-center">
           {fill(UI.shownOf, { shown: rows.length, total })}
         </p>
       </div>
 
-      <div className="table-box mt-2">
+      <div className="table-box mt-2 max-sm:mt-1.5">
         <table aria-labelledby="leads-heading" className="data-table max-sm:table-fixed">
           <thead>
             <tr>

@@ -40,7 +40,7 @@ export function LeadsScreen({ example }: { example: OpenList }) {
   return (
     <Results key={shown.key} list={shown} title={UI.leadsHeading}>
       {shown.notes.length > 0 && (
-        <div className="notice mb-2 py-1.5 max-sm:text-xs">
+        <div className="notice mb-2 py-1.5 max-sm:mb-1 max-sm:px-2.5 max-sm:py-1 max-sm:text-xs">
           {shown.notes.map((note) => (
             <p key={note}>{note}</p>
           ))}
