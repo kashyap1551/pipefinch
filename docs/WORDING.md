@@ -202,6 +202,46 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | DRAFT | screen readers only | The file has been read. |
 | DRAFT | a buyer with no level chosen | any level |
 
+## Footer (app/Footer.tsx, app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | name of the footer's links, for screen readers | Footer |
+| DRAFT | link | Privacy |
+
+## Privacy page (/privacy, app/privacy/text.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | page title | Pipefinch — privacy |
+| DRAFT | page heading | Privacy |
+| DRAFT | page intro | Plain facts about what this version of Pipefinch does with data. |
+| DRAFT | section heading | Who runs it |
+| DRAFT | Who runs it | Pipefinch is a personal portfolio project by Chinmay Ramesh Kashyap. |
+| DRAFT | Who runs it | There is no contact address yet. |
+| DRAFT | section heading | The public demo |
+| DRAFT | The public demo | Every person and company the demo shows is invented. |
+| DRAFT | The public demo | AI and live lead search are switched off. No lead database, email service or AI is called, and nothing is sent on to any other company. |
+| DRAFT | The public demo | Some buttons send what you typed to Pipefinch's own server, which answers and does not store it: your business description when you ask for a profile, the confirmed profile when you rank leads, and one lead's details with your profile and description when you ask for an email draft. |
+| DRAFT | The public demo | A CSV file you load is read in your browser and is not uploaded. Asking for an email address or a draft for one of its leads sends that lead's details to Pipefinch's server. |
+| DRAFT | section heading | Owner mode, with live features |
+| DRAFT | Owner mode | Live features work only where they are switched on and only with the owner's access code. They are meant for the owner's own computer. |
+| DRAFT | Owner mode | Groq, an AI service, receives your business description when a profile is suggested. |
+| DRAFT | Owner mode | For an email draft, Groq receives the lead's name, job title, role, level, company name, company size, industry and headquarters, with your business description, your buyers and the language. Pipefinch's instructions to the AI go with each request. |
+| DRAFT | Owner mode | People Data Labs, a lead database, receives the search filters from your confirmed profile: industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out, with the number of leads asked for. It does not receive your description. |
+| DRAFT | Owner mode | Hunter, an email service, receives one picked person's first name, last name and company web address. |
+| DRAFT | Owner mode | The keys for these services are kept in the server's settings. They are never sent to your browser. |
+| DRAFT | Owner mode | The access code you type is sent with your requests to Pipefinch's server and is kept only in the open page. Reloading forgets it. |
+| DRAFT | section heading | What is kept |
+| DRAFT | What is kept | Pipefinch's server stores no descriptions, profiles, leads or email drafts. It keeps today's count of live calls in its memory, to hold daily limits. |
+| DRAFT | What is kept | If an AI call fails, the server writes one line of technical detail to its log. The code is made to leave keys, names and the text that was sent out of that line. |
+| DRAFT | What is kept | The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those. |
+| DRAFT | What is kept | Your browser keeps nothing yet: reloading the page forgets your profile, lists and drafts. |
+| DRAFT | What is kept | Pipefinch sets no cookies and uses no analytics. |
+| DRAFT | section heading | Email |
+| DRAFT | Email | Pipefinch never sends emails. You copy a draft and send it yourself. |
+| DRAFT | Email | 'Open on LinkedIn' opens LinkedIn in a new tab, only when you press it. |
+
 ## Profile suggestion: answers (lib/icp/messages.ts)
 
 | Status | Kind | Sentence |

@@ -187,6 +187,12 @@ Made by the builder without the owner; each is open to change.
 - 2026-12-04 — The email eval prints every draft, accepted or refused, with subject and text, a refused one under all its reasons (the table still names four). They are about invented leads only. The app still never hands out a refused draft.
 - 2026-12-04 — **Owner approved the first-email instruction text:** rules 1 to 12 on 2026-12-03 (answer "approve email text as is"), rules 13 and 14 on 2026-12-04. The builder did not hear this from the owner directly: it is recorded as the reviewer relayed it in docs/rounds/PF-7N.md (note of 04:25). The title line now says approved. New file hash `f9016cf9e7`; what is sent is unchanged (`2b0a7ba0c9`, request `262b5e03ef`). The two tests that pinned the old title line and file hash now expect the new ones. The lines above that call this text a draft are from before.
 
+## Night round (PF-7N)
+
+- 2026-12-04 — Round file: a privacy page at /privacy, linked in the footer of every page. Builder: its sentences live in app/privacy/text.ts and are all DRAFT. tests/privacy.test.ts fails when the code starts to call a service the page does not name.
+- 2026-12-04 — Builder: the round file words the public demo as "nothing sent anywhere". The code does send things to Pipefinch's own server (the description, the confirmed profile, a lead for a draft or an email lookup), so the page says "nothing is sent on to any other company" and lists what reaches our server. It also says a hosting company may keep its own technical logs, which no code of ours controls.
+- 2026-12-04 — The round file asks for the owner's full name on the page ("who runs it"). It is the only person's name in the app's own words; it is the author's, not lead data. There is no contact address yet.
+
 ## Groq and AI SDK: facts and sources
 
 Read on 2026-12-03. No Groq call was made. The long structured-outputs page was only partly returned word for word by the reading tool.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Footer } from "./Footer";
 import "./globals.css";
 import { SessionProvider } from "./session";
 import { UI } from "./wording";
@@ -13,6 +14,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
         <SessionProvider>{children}</SessionProvider>
+        <Footer />
       </body>
     </html>
   );

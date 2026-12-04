@@ -5,7 +5,10 @@ Branch `pf-7n-night`, made from `pf-6c-email` at 9a34568. Started 2026-12-04, 04
 ## Done
 
 - **Reviewer note (email approval):** recorded. Title line, WORDING row, a DECISIONS line (as relayed by the reviewer) and the two pinned tests. What is sent to the AI is unchanged. Verify green, 1110 tests.
+- **A. Privacy page:** /privacy, footer link on every page, 7 new unit tests (1117 in all, verify green), 1 new browser test (passes, desktop and phone). At 04:28 a python3 script of mine raised a permission prompt; you refused it and I redid the edits with the Edit tool.
 
 ## Left for the owner
+
+- Read /privacy. It puts your full name on a public page (the round asks for it), and it has no contact address yet: add one or say it stays without.
 
 - Confirm the email-text approval recorded tonight: the builder only has it from the reviewer's note in the round file (docs/DECISIONS.md, 2026-12-04).

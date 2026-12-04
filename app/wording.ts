@@ -161,4 +161,8 @@ export const UI = {
   importListName: "Imported leads, best fit first",
   importReady: "The file has been read.",
   profileBuyersAny: "any level",
+
+  // On every page.
+  footerName: "Footer",
+  footerPrivacy: "Privacy",
 } as const;
