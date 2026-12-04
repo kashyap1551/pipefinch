@@ -148,6 +148,18 @@ describe("the email eval command", () => {
       expect(block).toContain(`Subject: ${answered("email-made-up-fact").subject}`);
     });
 
+    it("prints a claim the description does not make like any other reason", async () => {
+      const saved = fixture("groq/email-good-de.json") as { content: { type: string; text: string }[] };
+      const written = JSON.parse(saved.content[0].text) as { body: string };
+      const claiming = { ...written, body: written.body.replace("eine Tablet-Kasse", "eine nahtlos integrierte Tablet-Kasse") };
+      const out = collect();
+      const model = () => new MockLanguageModelV4({ doGenerate: async () => ({ ...saved, content: [{ type: "text", text: JSON.stringify(claiming) }] }) as never });
+      await runEmailEval(["--only", "email-good-de"], GO, { log: out.log, model });
+      const reasons = `${DRAFT_REASONS.claim}: “nahtlos”. ${DRAFT_REASONS.claim}: “integrierte”.`;
+      expect(out.lines).toContain(`| bakery-de | de | rejected | ${reasons} |`);
+      expect(out.lines.find((line) => line.startsWith("\n--- bakery-de: rejected ---\n"))!.split("\n")[2]).toBe(`Reason: ${reasons}`);
+    });
+
     it("with --dry: the saved drafts too, and the table as before", async () => {
       const out = collect();
       await runEmailEval(["--dry"], {}, { log: out.log });

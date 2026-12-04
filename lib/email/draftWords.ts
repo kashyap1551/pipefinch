@@ -21,6 +21,24 @@ export const BANNED_PHRASES: readonly string[] = [
   "anhang", "im anhang", "anbei", "beigefügt", "angehängt", "klicken sie hier",
 ];
 
+/** A German adjective with its endings: "automatisch" → "automatische", "automatisches", … */
+const withEndings = (stem: string) => ["", "e", "em", "en", "er", "es"].map((ending) => stem + ending);
+
+/**
+ * DRAFT for the owner (docs/WORDING.md), and NOT complete. Product claims a model likes to add: a draft may use one only where the
+ * seller's own description does. One row per word or short phrase, with its spellings; a space and a "-" count the same, and a
+ * plural "s" may follow.
+ */
+export const CLAIM_WORDS: readonly (readonly string[])[] = [
+  // English
+  ["real-time", "realtime"], ["automatic"], ["automatically"], ["automated"], ["seamless"], ["seamlessly"], ["integrates"], ["integrated"],
+  ["AI-powered"], ["cloud-based", "cloudbased"], ["24/7"], ["without extra"], ["without additional"], ["no extra"], ["all-in-one"], ["effortless"], ["instant"], ["instantly"],
+  // German, and "integration", which both languages write
+  ["integration", "Integrationen"], ["Echtzeit"], withEndings("automatisch"), withEndings("automatisiert"), withEndings("nahtlos"), withEndings("integriert"),
+  withEndings("KI-gestützt"), withEndings("cloudbasiert"), ["rund um die Uhr"], withEndings("ohne zusätzlich"),
+  [...withEndings("keine zusätzlich"), ...withEndings("kein zusätzlich"), ...withEndings("keinen zusätzlich")], withEndings("mühelos"), ["sofort"],
+];
+
 /** Cities the check knows, each with its other spellings. */
 export const CITIES: readonly (readonly string[])[] = [
   ["berlin"], ["munich", "münchen", "muenchen"], ["hamburg"], ["cologne", "köln", "koeln"], ["frankfurt"], ["stuttgart"], ["düsseldorf", "dusseldorf", "duesseldorf"],
