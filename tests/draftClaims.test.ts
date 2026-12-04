@@ -1,9 +1,10 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { checkDraft } from "@/lib/email/draftCheck";
 import { DRAFT_REASONS } from "@/lib/email/draftMessages";
 import type { Draft, DraftInput } from "@/lib/email/draftTypes";
 import { CLAIM_WORDS } from "@/lib/email/draftWords";
-import { bakeryCase, warehouseCase } from "@/lib/eval/emailCases";
+import { bakeryCase, warehouseCase, type EmailCase } from "@/lib/eval/emailCases";
 
 // A draft may not claim something about the seller's offer that the seller's description does not say (PF-11).
 
@@ -209,5 +210,44 @@ describe("the list", () => {
     const all = CLAIM_WORDS.flat().map((word) => word.toLowerCase());
     expect(CLAIM_WORDS.every((group) => group.length > 0)).toBe(true);
     expect(new Set(all).size).toBe(all.length);
+  });
+});
+
+// The owner's run of 2026-12-04, about 22:00, on pf-11-claims-check (request d653919fb8, openai/gpt-oss-120b): its four drafts
+// about the invented companies, exactly as printed, copied from docs/rounds/PF-12.md. "‑" is U+2011.
+const PRINTED = {
+  warehouseEn: draft(
+    "Hi Jane,\n\nLagerlicht retrofits warehouses with motion‑sensing LED lighting that reduces energy consumption. For a logistics operation like Kestrel Sample Logistics in Hamburg, the system can lower electricity bills while maintaining illumination in large halls. I would like to discuss how this solution could fit your operational goals.\n\nCould we schedule a brief 15‑minute call next week?\n\nBest regards",
+    "Improve your warehouse energy efficiency",
+  ),
+  warehouseDe: draft(
+    "Guten Tag Jane Sample,\n\nAls Head of Operations bei Kestrel Sample Logistics in Hamburg wissen Sie, wie wichtig die Senkung von Energiekosten in großen Logistikhallen ist. Lagerlicht retrofitet Ihre Lager mit motion‑sensing LED‑Beleuchtung, die den Stromverbrauch deutlich reduziert. Ich würde gern in einem kurzen Telefonat erläutern, wie wir bei Lagerlicht speziell für Unternehmen Ihrer Größe in der Logistikbranche unterstützen können.\n\nKönnten wir einen 15‑minütigen Termin in den nächsten Tagen finden?\n\nMit freundlichen Grüßen",
+    "Energieeinsparungen im Lager mit LED‑Beleuchtung",
+  ),
+  bakeryDe: draft(
+    "Hallo Max Muster,\n\nAls Geschäftsführer der Bäckerei Beispiel in Leipzig wissen Sie, wie wichtig ein zuverlässiges Kassensystem und eine lückenlose Bestandskontrolle sind. Unsere Tablet‑Kasse kombiniert beides und ist speziell für unabhängige Bäckereien konzipiert. Sie ermöglicht schnelle Abwicklung von Zahlungen und überwacht den Warenbestand in Echtzeit.\n\nHätten Sie 15 Minuten für ein kurzes Telefonat, um zu prüfen, ob die Lösung zu Ihren Anforderungen passt?\n\nMit freundlichen Grüßen",
+    "Tablet‑Kasse mit Bestands‑Tracking für Ihre Bäckerei",
+  ),
+  bakeryEn: draft(
+    "Hi Max Muster,\n\nAs Geschäftsführer of Bäckerei Beispiel, you oversee operations for your bakery in Leipzig. Our tablet till app includes built‑in stock tracking, which can simplify inventory management for independent bakeries like yours. Could we schedule a 15‑minute call next week to see if it fits your needs?\n\nBest regards,",
+    "Tablet till app for Bäckerei Beispiel",
+  ),
+};
+
+describe("the owner's run after the claims check, as printed", () => {
+  const run: [Draft, EmailCase, string[]][] = [
+    [PRINTED.warehouseEn, warehouseEn, []],
+    [PRINTED.warehouseDe, warehouseDe, []],
+    [PRINTED.bakeryDe, bakeryDe, [claim("Echtzeit")]],
+    [PRINTED.bakeryEn, bakeryEn, []],
+  ];
+
+  it("holds the four drafts letter for letter as the round file prints them", () => {
+    const round = readFileSync("docs/rounds/PF-12.md", "utf8");
+    for (const [{ subject, body }, { id }] of run) expect(round, id).toContain(`${id}, subject: ${subject}\n\`\`\`\n${body}\n\`\`\``);
+  });
+
+  it.each(run.map(([made, input, reasons]) => [input.id, made, input, reasons] as const))("judges %s as the eval did", (_, made, input, reasons) => {
+    expect(checkDraft(made, input)).toEqual(reasons);
   });
 });

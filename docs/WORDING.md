@@ -496,20 +496,20 @@ Shown after the "rejected" sentence, at most four. Where a thing was found, it f
 | APPROVED (2026-12-04) | banned | It uses a phrase Pipefinch does not allow |
 | APPROVED (2026-12-04) | link | It contains a link, a web address or an email address. |
 | APPROVED (2026-12-04) | address | It guesses a form of address, which the record does not state |
-| DRAFT | claim (PF-11) | It claims something about your offer that your description does not say |
+| APPROVED (2026-12-04) | claim (PF-11) | It claims something about your offer that your description does not say |
 | APPROVED (2026-12-04) | informal | The German text says “du”. It must use the formal “Sie”. |
 | APPROVED (2026-12-04) | noSie | The German text never uses the formal “Sie”. |
 
 The banned phrases themselves (flattery, invented familiarity, English and German) are the list BANNED_PHRASES in lib/email/draftWords.ts. **APPROVED (2026-12-04)** by the owner.
 
-### Claim words (PF-11): **DRAFT**
+### Claim words (PF-11): **APPROVED (2026-12-04)**
 
-The list CLAIM_WORDS in lib/email/draftWords.ts. A draft may use one of these only if your business description uses the same word; the lead record does not count (its company name and job title may be written as they are).
+The list CLAIM_WORDS in lib/email/draftWords.ts, approved by the owner. A draft may use one of these only if your business description uses the same word; the lead record does not count (its company name and job title may be written as they are).
 
 | Status | Language | Words and phrases |
 | - | - | - |
-| DRAFT | English | "real-time" (also "real time", "realtime"), "automatic", "automatically", "automated", "seamless", "seamlessly", "integrates", "integrated", "integration", "AI-powered", "cloud-based" (also "cloudbased"), "24/7", "without extra", "without additional", "no extra", "all-in-one", "effortless", "instant", "instantly" |
-| DRAFT | German | "Echtzeit", "automatisch", "automatisiert", "nahtlos", "integriert", "Integration" (also "Integrationen"), "KI-gestützt", "cloudbasiert", "rund um die Uhr", "ohne zusätzliche", "keine zusätzliche" (also with "kein" and "keinen"), "mühelos", "sofort" |
+| APPROVED (2026-12-04) | English | "real-time" (also "real time", "realtime"), "automatic", "automatically", "automated", "seamless", "seamlessly", "integrates", "integrated", "integration", "AI-powered", "cloud-based" (also "cloudbased"), "24/7", "without extra", "without additional", "no extra", "all-in-one", "effortless", "instant", "instantly" |
+| APPROVED (2026-12-04) | German | "Echtzeit", "automatisch", "automatisiert", "nahtlos", "integriert", "Integration" (also "Integrationen"), "KI-gestützt", "cloudbasiert", "rund um die Uhr", "ohne zusätzliche", "keine zusätzliche" (also with "kein" and "keinen"), "mühelos", "sofort" |
 
 A space and a hyphen count the same, a plural "s" may follow, and the German adjectives count with their endings ("automatisches", "ohne zusätzlichen").
 
