@@ -155,7 +155,9 @@ export function checkProposal(answer: unknown, description: string): Checked {
   const wantedBuyers = check("buyers", buyers, MAX_BUYERS);
   const exclusions = check("exclusions", industry(PROFILE_NOTES.exclusion), MAX_EXCLUSIONS);
 
-  const theirs = typeof raw.notes === "string" ? raw.notes.trim().slice(0, MAX_NOTES) : "";
+  const said = typeof raw.notes === "string" ? raw.notes.trim() : "";
+  // The answer format wants a note; a model with nothing to say may write the word for "no value".
+  const theirs = said.toLowerCase() === NO_VALUE ? "" : said.slice(0, MAX_NOTES);
   const more = dropped.length > MAX_DROPPED ? ` (+${dropped.length - MAX_DROPPED})` : "";
   const ours = dropped.length ? `${PROFILE_NOTES.leftOut}: ${dropped.slice(0, MAX_DROPPED).join(", ")}${more}.` : "";
 

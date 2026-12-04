@@ -1,0 +1,23 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"industries\": {\"values\": [\"farming\", \"wine and spirits\"], \"evidence\": \"farms and vineyards\"}, \"industries_note\": \"none\", \"sizeBands\": {\"values\": [\"1-10\", \"11-50\"], \"evidence\": \"farms and vineyards\"}, \"hqCountries\": {\"values\": [\"spain\", \"portugal\", \"france\"], \"evidence\": \"in Spain, Portugal and southern France\"}, \"buyers\": {\"values\": [{\"role\": \"none\", \"levels\": [\"owner\"]}], \"evidence\": \"farms and vineyards\"}, \"exclusions\": {\"values\": [\"retail\"], \"evidence\": \"never sell to hobby gardeners or garden centres\"}, \"notes\": \"none\"}"
+    }
+  ],
+  "finishReason": {
+    "unified": "stop",
+    "raw": "stop"
+  },
+  "usage": {
+    "inputTokens": {
+      "total": 100,
+      "noCache": 100
+    },
+    "outputTokens": {
+      "total": 50,
+      "text": 50
+    }
+  },
+  "warnings": []
+}

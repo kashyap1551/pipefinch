@@ -82,6 +82,6 @@ describe("the eval command, after the table", () => {
   it("prints none when every business matches", async () => {
     const out: string[] = [];
     await runEval(["--dry"], {}, { log: (line) => void out.push(line) });
-    expect(out.at(-1)).toBe("5 of 5 match (target: 4 of 5)");
+    expect(out.slice(-2)).toEqual(["T1 to T5: 5 of 5 match (target 4 of 5)", "Held-out H1 to H3: 3 of 3 match (reported, not tuned)"]);
   });
 });

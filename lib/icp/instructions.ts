@@ -11,12 +11,12 @@ export const INDUSTRIES_PLACEHOLDER = "{INDUSTRY_LIST}";
 
 export const withoutTitle = (text: string) => text.replace(/^# [^\n]*\n(\r?\n)*/, "");
 
-/** The only place the list is put in: every name of lib/leads/vocab.ts as written, comma-separated, in the list's own order. */
+/** The only place the list is put in: every name of lib/leads/vocab.ts as written, in the list's own order, separated by semicolons (some names hold a comma). */
 export function withIndustryList(text: string): string {
   const parts = text.split(INDUSTRIES_PLACEHOLDER);
   // A text without the place would send no list, and nobody would notice.
   if (parts.length !== 2) throw new Error(`The instruction text needs ${INDUSTRIES_PLACEHOLDER} exactly once`);
-  return parts.join(INDUSTRIES.join(", "));
+  return parts.join(INDUSTRIES.join("; "));
 }
 
 export const readInstructions = (): string => withIndustryList(withoutTitle(readFileSync(join(process.cwd(), "docs", "wording", "ICP-INSTRUCTIONS.md"), "utf8")));

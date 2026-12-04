@@ -22,10 +22,10 @@ describe("model settings", () => {
   });
 
   it("uses the documented default model unless GROQ_MODEL says otherwise", () => {
-    expect(DEFAULT_GROQ_MODEL).toBe("openai/gpt-oss-20b");
-    expect(modelName({})).toBe("openai/gpt-oss-20b");
-    expect(modelName({ GROQ_MODEL: "  " })).toBe("openai/gpt-oss-20b");
-    expect(modelName({ GROQ_MODEL: "openai/gpt-oss-120b" })).toBe("openai/gpt-oss-120b");
+    expect(DEFAULT_GROQ_MODEL).toBe("openai/gpt-oss-120b");
+    expect(modelName({})).toBe("openai/gpt-oss-120b");
+    expect(modelName({ GROQ_MODEL: "  " })).toBe("openai/gpt-oss-120b");
+    expect(modelName({ GROQ_MODEL: "openai/gpt-oss-20b" })).toBe("openai/gpt-oss-20b");
   });
 
   it("names the missing variable and never a value", () => {
@@ -35,8 +35,8 @@ describe("model settings", () => {
 
   it("reads the settings when called", () => {
     vi.stubEnv("GROQ_API_KEY", KEY);
-    vi.stubEnv("GROQ_MODEL", "openai/gpt-oss-120b");
-    expect((getModel() as { modelId: string }).modelId).toBe("openai/gpt-oss-120b");
+    vi.stubEnv("GROQ_MODEL", "openai/gpt-oss-20b");
+    expect((getModel() as { modelId: string }).modelId).toBe("openai/gpt-oss-20b");
   });
 });
 
@@ -45,13 +45,13 @@ const hash10 = (text: string | Buffer) => createHash("sha256").update(text).dige
 describe("the instruction text", () => {
   // Pinned: any edit to the text, or to the industry list that goes into it, shows up here. A change needs the owner's approval (docs/WORDING.md).
   it("is the pinned text: the file, and what is sent of it", () => {
-    expect(hash10(readFileSync(INSTRUCTIONS_FILE))).toBe("42b2cda609");
-    expect(hash10(readInstructions())).toBe("2bdd9405e9");
+    expect(hash10(readFileSync(INSTRUCTIONS_FILE))).toBe("1070d2a3b4");
+    expect(hash10(readInstructions())).toBe("e51de7b701");
   });
 
   it("is the text the owner approved, word for word", () => {
-    const approved = readFileSync("docs/rounds/PF-5c.md", "utf8").split("## A. The instruction text")[1].split("\n```\n")[1];
-    expect(readFileSync(INSTRUCTIONS_FILE, "utf8")).toBe(`# ICP builder — AI instruction text (approved by the owner, 2026-12-04)\n\n${approved}\n`);
+    const approved = readFileSync("docs/rounds/PF-5d.md", "utf8").split("## B. Instruction text")[1].split("\n```\n")[1];
+    expect(readFileSync(INSTRUCTIONS_FILE, "utf8")).toBe(`# ICP builder — AI instruction text (approved by the owner, 2026-12-04, second version)\n\n${approved}\n`);
   });
 
   it("is sent without its title line, and otherwise whole, with the industry list in its place", () => {
@@ -91,7 +91,7 @@ describe("the request to the model", () => {
     expect(result.ok).toBe(true);
     expect(calls).toBe(1);
     expect(url).toBe("https://api.groq.com/openai/v1/chat/completions");
-    expect(body).toMatchObject({ model: "openai/gpt-oss-20b", temperature: 0, seed: 20261203, max_tokens: 4096, reasoning_effort: "medium" });
+    expect(body).toMatchObject({ model: "openai/gpt-oss-120b", temperature: 0, seed: 20261203, max_tokens: 4096, reasoning_effort: "medium" });
     expect(body.messages).toEqual([
       { role: "system", content: readInstructions() },
       { role: "user", content: buildPrompt(T2) },

@@ -11,7 +11,7 @@ import { fixture } from "./helpers";
 
 // The model is told our industry names: our code puts the list into the instruction text (PF-5c).
 
-const LIST = INDUSTRIES.join(", ");
+const LIST = INDUSTRIES.join("; ");
 const times = (text: string, piece: string) => text.split(piece).length - 1;
 
 describe("the industry list in the instructions", () => {
@@ -20,7 +20,7 @@ describe("the industry list in the instructions", () => {
     expect(times(readFileSync(INSTRUCTIONS_FILE, "utf8"), INDUSTRIES_PLACEHOLDER)).toBe(1);
   });
 
-  it("is our list as written, comma-separated on one line, in its own order", () => {
+  it("is our list as written, semicolon-separated on one line, in its own order", () => {
     const sent = readInstructions();
     expect(sent).not.toContain(INDUSTRIES_PLACEHOLDER);
     expect(sent.split("\n")[sent.split("\n").indexOf("Industry list:") + 1]).toBe(LIST);
@@ -53,10 +53,9 @@ describe("the industry list in the instructions", () => {
     const body = String((fetch.mock.calls[0] as unknown as [string, RequestInit])[1].body);
     expect(times(body, LIST)).toBe(1);
     expect(body).not.toContain(INDUSTRIES_PLACEHOLDER);
-    // Each name as one entry of the list: three names hold a comma of their own, so the list cannot simply be split.
-    const entries = `, ${LIST}, `;
+    // Each name is one entry of the list. Three names hold a comma of their own; none holds a semicolon, so the list splits cleanly.
     expect(new Set(INDUSTRIES).size).toBe(INDUSTRIES.length);
-    for (const name of INDUSTRIES) expect(times(entries, `, ${name}, `), name).toBe(1);
+    expect(LIST.split("; ")).toEqual([...INDUSTRIES]);
   });
 });
 

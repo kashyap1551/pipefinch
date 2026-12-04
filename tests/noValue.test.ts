@@ -1,6 +1,7 @@
 import { MockLanguageModelV4 } from "ai/test";
 import { describe, expect, it } from "vitest";
 import { EXAMPLES } from "@/lib/demo/examples";
+import { PROFILE_NOTES } from "@/lib/icp/messages";
 import { checkProposal, modelAnswerSchema, NO_VALUE } from "@/lib/icp/proposal";
 import { proposeIcp } from "@/lib/icp/propose";
 import { JOB_ROLES } from "@/lib/leads/vocab";
@@ -69,5 +70,23 @@ describe("no value, said without null", () => {
     expect(modelAnswerSchema.safeParse(answer()).success).toBe(true);
     expect(modelAnswerSchema.safeParse(withNull()).success).toBe(false);
     expect(modelAnswerSchema.safeParse({ ...answer(), industries_note: null }).success).toBe(false);
+  });
+});
+
+describe("notes that only say there is nothing to say", () => {
+  const nothing = { values: [], evidence: "not enough information" };
+  const answerWith = (notes: string, change: object = {}) => ({ industries: nothing, industries_note: NO_VALUE, sizeBands: nothing, hqCountries: nothing, buyers: nothing, exclusions: nothing, notes, ...change });
+
+  it.each(["none", "None", "NONE", "  none  ", "\nNone\n"])("%j is treated as empty", (notes) => {
+    expect(checkProposal(answerWith(notes), T1).proposal.notes).toBe("");
+  });
+
+  it.each(["None of the sizes fit.", "There is none.", "nonetheless"])("%j is kept", (notes) => {
+    expect(checkProposal(answerWith(notes), T1).proposal.notes).toBe(notes);
+  });
+
+  it("leaves our own line standing alone", () => {
+    const { proposal } = checkProposal(answerWith("none", { hqCountries: { values: ["Atlantis"], evidence: "Germany" } }), T1);
+    expect(proposal.notes.startsWith(PROFILE_NOTES.leftOut)).toBe(true);
   });
 });
