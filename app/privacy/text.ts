@@ -1,4 +1,4 @@
-// DRAFT wording: every sentence here is listed in docs/WORDING.md and waits for the owner's approval.
+// Every sentence here is listed in docs/WORDING.md with its status: approved by the owner, or DRAFT until then.
 // Plain facts about the code as it is. A change to what is sent or kept changes this file in the same commit. No legal claims.
 
 export type PrivacySection = { heading: string; lines: readonly string[] };

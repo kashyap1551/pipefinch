@@ -54,7 +54,7 @@ describe("draft wording", () => {
   });
 
   it("lists every industry group of the picker", () => {
-    for (const { name } of INDUSTRY_GROUPS) expect(list, name).toContain(`| DRAFT | ${name} |`);
+    for (const { name } of INDUSTRY_GROUPS) expect(list, name).toContain(`| APPROVED (2026-12-04) | ${name} |`);
   });
 
   it("lists every answer of our own", () => {

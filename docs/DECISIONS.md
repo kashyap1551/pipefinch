@@ -318,3 +318,7 @@ Not settled by the pages: which header spellings Pipedrive maps by itself (inclu
 - 2026-12-04 — Builder (PF-8): the "Demo data" badge reflects the data switch at the time the page was made; for prebuilt pages that is the time of the build. On the public host, with no settings, it shows.
 - 2026-12-04 — Builder (PF-8): font Inter through `next/font/google`, downloaded at build time and served by the site (node_modules/next/dist/docs/app/getting-started/fonts.md). A browser test checks that no other host is asked.
 - 2026-12-04 — Builder (PF-8): the template email no longer writes a second full stop after a company name that ends in one ("… Inc.").
+
+## Launch polish (PF-9)
+
+- 2026-12-04 — **Owner approved the words** (in chat, as the round file PF-9 reports it): every DRAFT sentence in docs/WORDING.md as it is, with docs/CRM-WEBHOOK.md, the banned phrases, the test businesses file and the three DRAFT rows under "AI instruction texts", and with one change, also approved: "{point}: cannot be judged from: {value}" is now "{point}: cannot be judged from “{value}”". One test of tests/repoRules.test.ts that pinned the word DRAFT for the industry groups now expects the approval.

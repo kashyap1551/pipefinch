@@ -1,4 +1,4 @@
-// DRAFT wording: every sentence here is listed in docs/WORDING.md and waits for the owner's approval.
+// Every sentence here is listed in docs/WORDING.md with its status: approved by the owner, or DRAFT until then.
 export const UI = {
   title: "Pipefinch — demo mode",
   description: "A B2B sales workspace. This version shows invented demo data only.",
@@ -38,7 +38,7 @@ export const UI = {
   reasonMatches: "{point} matches: {value}",
   reasonNoMatch: "{point} does not match: {value}",
   reasonNotSaid: "{point}: the record does not say",
-  reasonCannotJudge: "{point}: cannot be judged from: {value}",
+  reasonCannotJudge: "{point}: cannot be judged from “{value}”",
   fromJobTitle: "from job title",
   reasonAnyIndustry: "Any industry is accepted",
   reasonAnyRole: "Any role is accepted at this level",

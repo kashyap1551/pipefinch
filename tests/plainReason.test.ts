@@ -27,7 +27,7 @@ describe("a reason in plain words", () => {
   });
 
   it("says when what the record says cannot be judged", () => {
-    expect(plainReason(reason({ outcome: "no evidence", value: "invented industry" }))).toBe("Industry: cannot be judged from: invented industry");
+    expect(plainReason(reason({ outcome: "no evidence", value: "invented industry" }))).toBe("Industry: cannot be judged from “invented industry”");
   });
 
   it("says that a point was read from the job title, and shows the title as written", () => {

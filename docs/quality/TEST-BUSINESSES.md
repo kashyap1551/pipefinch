@@ -1,4 +1,4 @@
-# Test businesses and answer keys (D2) — DRAFT for the owner
+# Test businesses and answer keys (D2) — approved by the owner, 2026-12-04
 
 Five invented businesses, from 10 to 5,000 people. Each description is the exact input typed into Pipefinch. The answer key is what a good customer profile (ICP) looks like for that business's CUSTOMERS — not for the business itself. Keys are fixed before the first measured run and never edited to fit results (a change needs a dated decision).
 
