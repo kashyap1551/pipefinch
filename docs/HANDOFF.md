@@ -2,7 +2,7 @@
 
 ## START HERE
 
-- **Branch:** `pf-10-emails-crm-readme`, made from `pf-9-launch-polish` at db264b2. Push it and do not merge; see docs/rounds/PF-10-REPORT.md.
+- **Branch:** `pf-10-emails-crm-readme`, made from `pf-9-launch-polish` at db264b2. Pushed on 2026-12-04. Not merged; see docs/rounds/PF-10-REPORT.md.
 - **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PR #7 (PF-8) is merged into `main`, which is live as the demo at https://pipefinch.vercel.app. PR #8 (PF-9) failed 2 browser tests on GitHub; the fix (db264b2) is pushed to its branch, and its new result has not been read here. **Launch target: 10 December 2026.**
 - **State on 2026-12-04:** round PF-10 done: a leads page that starts higher on a phone (the PR #8 fix), email rule 15 with a check for subjects without a capital letter, "Send to my CRM" to `http://localhost` from a local page, steps to try it with n8n, a new README with pictures (docs/rounds/PF-10-REPORT.md). `npm run verify` (1285 tests) and `npm run e2e` (87, 5 skipped by design) green on the Mac. Claude Code has never called a lead, email or AI provider.
 - **Last measured runs (owner; console output not in the repo):** email, 2026-12-04 19:4x Berlin time, **before rule 15**: 4 of 4 accepted by the checks (request `262b5e03ef`); the German drafts still need a human edit. The next run should show request `d653919fb8`. Profile, after PF-6b (date not recorded): T1 to T5 3 of 5, held-out 3 of 3, 46 of 48 checks (request `4aee38700a`); target 4 of 5 not reached, accepted by the owner.
