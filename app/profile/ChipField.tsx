@@ -41,6 +41,22 @@ export function AddOne<T extends string>({ label, options, show, onAdd }: { labe
   );
 }
 
+/** The chosen values, each with a remove button. */
+export function Chips<T extends string>({ name, chosen, onChange, show }: { name: string; chosen: readonly T[]; onChange: (chosen: T[]) => void; show: (value: T) => string }) {
+  return (
+    <ul aria-label={name} className="mt-1 flex flex-wrap gap-2">
+      {chosen.map((value) => (
+        <li key={value} className="flex items-center rounded-full border border-teal bg-paper pl-3 text-sm">
+          <span className="break-words">{show(value)}</span>
+          <button type="button" className="min-h-9 min-w-9 rounded-full text-base" aria-label={`${UI.remove} ${show(value)}`} onClick={() => onChange(chosen.filter((v) => v !== value))}>
+            <span aria-hidden="true">×</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 type Props<T extends string> = {
   /** Names the list of chosen values for screen readers. */
   name: string;
@@ -51,29 +67,13 @@ type Props<T extends string> = {
   show: (value: T) => string;
   /** Said when nothing is chosen. */
   empty?: string;
-  max?: number;
 };
 
-export function ChipField<T extends string>({ name, options, chosen, onChange, addLabel, show, empty = UI.noneChosen, max }: Props<T>) {
+export function ChipField<T extends string>({ name, options, chosen, onChange, addLabel, show, empty = UI.noneChosen }: Props<T>) {
   return (
     <>
-      {chosen.length === 0 ? (
-        <p className="mt-1 text-sm">{empty}</p>
-      ) : (
-        <ul aria-label={name} className="mt-1 flex flex-wrap gap-2">
-          {chosen.map((value) => (
-            <li key={value} className="flex items-center rounded-full border border-teal bg-paper pl-3 text-sm">
-              <span className="break-words">{show(value)}</span>
-              <button type="button" className="min-h-9 min-w-9 rounded-full text-base" aria-label={`${UI.remove} ${show(value)}`} onClick={() => onChange(chosen.filter((v) => v !== value))}>
-                <span aria-hidden="true">×</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-      {(max === undefined || chosen.length < max) && (
-        <AddOne label={addLabel} options={options.filter((o) => !chosen.includes(o))} show={show} onAdd={(value) => onChange([...chosen, value])} />
-      )}
+      {chosen.length === 0 ? <p className="mt-1 text-sm">{empty}</p> : <Chips name={name} chosen={chosen} onChange={onChange} show={show} />}
+      <AddOne label={addLabel} options={options.filter((o) => !chosen.includes(o))} show={show} onAdd={(value) => onChange([...chosen, value])} />
     </>
   );
 }

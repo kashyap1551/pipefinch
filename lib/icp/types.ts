@@ -3,7 +3,8 @@ import { COUNTRIES, INDUSTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS } from "../lea
 
 // The ideal-customer profile AFTER the user has confirmed it. Only confirmed profiles reach a search.
 
-export const MAX_INDUSTRIES = 3;
+/** How many industries a confirmed profile may name. The AI proposes fewer (MAX_PROPOSED_INDUSTRIES, lib/icp/proposal.ts). */
+export const MAX_INDUSTRIES = 5;
 export const MAX_BUYERS = 3;
 export const MAX_EXCLUSIONS = 100;
 /** The one note a profile may carry in place of industries. */
@@ -43,7 +44,7 @@ const profile = z.strictObject({
   exclusions: exclusionsSchema.default({ companyDomains: [], industries: [], titleKeywords: [] }),
 });
 
-/** Either one to three industries, or none and the note "any industry": never both, never neither. */
+/** Either one to five industries, or none and the note "any industry": never both, never neither. */
 export const icpSchema = profile.refine((icp) => (icp.industries.length === 0) === (icp.industriesNote === ANY_INDUSTRY), {
   path: ["industries"],
   message: "Name at least one industry, or say that any industry will do",

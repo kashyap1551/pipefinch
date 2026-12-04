@@ -8,6 +8,7 @@ import { EXAMPLES } from "@/lib/demo/examples";
 import { DRAFT_MESSAGES, DRAFT_REASONS } from "@/lib/email/draftMessages";
 import { TEMPLATES } from "@/lib/email/template";
 import { PROFILE_MESSAGES, PROFILE_NOTES } from "@/lib/icp/messages";
+import { INDUSTRY_GROUPS } from "@/lib/leads/industryGroups";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import { APP_MESSAGES } from "@/lib/search/messages";
 
@@ -49,6 +50,10 @@ describe("draft wording", () => {
 
   it("lists every sentence on the page", () => {
     for (const sentence of Object.values(UI)) expect(list, sentence).toContain(sentence);
+  });
+
+  it("lists every industry group of the picker", () => {
+    for (const { name } of INDUSTRY_GROUPS) expect(list, name).toContain(`| DRAFT | ${name} |`);
   });
 
   it("lists every answer of our own", () => {

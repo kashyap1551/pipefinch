@@ -3,42 +3,56 @@
 import type { ReactNode } from "react";
 import type { ProfileForm as Form } from "@/lib/icp/form";
 import { NOT_ENOUGH, type Proposal, type ProposalField } from "@/lib/icp/proposal";
-import { MAX_BUYERS, MAX_INDUSTRIES, type Buyer } from "@/lib/icp/types";
-import { countryName, sizeName } from "@/lib/leads/display";
-import { COUNTRIES, INDUSTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS, type JobRole } from "@/lib/leads/vocab";
+import { MAX_BUYERS, MAX_EXCLUSIONS, MAX_INDUSTRIES, type Buyer } from "@/lib/icp/types";
+import { countryName, plainName as plain, sizeName } from "@/lib/leads/display";
+import { COUNTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS, type JobRole } from "@/lib/leads/vocab";
 import { UI } from "../wording";
 import { AddOne, button, ChipField } from "./ChipField";
+import { IndustryPicker } from "./IndustryPicker";
 
-// The proposed profile as a form. Under each field: the words of the description it rests on, or "not enough information".
-
-const plain = (value: string) => value.replaceAll("_", " ");
+// The profile as a form, proposed or empty. Under each field of a proposal: the words of the description it rests on, or
+// "not enough information"; under industries the user picked beforehand, that they chose them. A form the user fills in has neither.
 
 /** In the list of roles to add, the entry for a buyer without a role. */
 const NO_ROLE = "no role";
 const buyerName = (role: Buyer["role"]) => (role ? plain(role) : UI.openBuyer);
 
-function Field({ legend, evidence, children }: { legend: string; evidence: string; children: ReactNode }) {
+/** `evidence` null: nothing is said under the field. */
+function Field({ legend, evidence, chosen, children }: { legend: string; evidence: string | null; chosen?: boolean; children: ReactNode }) {
   return (
     <fieldset className="min-w-0 bg-white px-4 py-3">
       <legend className="float-left w-full font-semibold">{legend}</legend>
       <div className="clear-both pt-1">
         {children}
-        <p className="mt-2 border-t border-ink/15 pt-2 text-sm">
-          {evidence === NOT_ENOUGH ? (
-            <span className="italic">{UI.notEnough}</span>
-          ) : (
-            <>
-              {UI.fromText}: <q className="break-words">{evidence}</q>
-            </>
-          )}
-        </p>
+        {(chosen || evidence !== null) && (
+          <p className="mt-2 border-t border-ink/15 pt-2 text-sm">
+            {chosen ? (
+              <span className="italic">{UI.chosenByYou}</span>
+            ) : evidence === NOT_ENOUGH ? (
+              <span className="italic">{UI.notEnough}</span>
+            ) : (
+              <>
+                {UI.fromText}: <q className="break-words">{evidence}</q>
+              </>
+            )}
+          </p>
+        )}
       </div>
     </fieldset>
   );
 }
 
-export function ProfileForm({ proposal, form, onChange }: { proposal: Proposal; form: Form; onChange: (change: Partial<Form>) => void }) {
-  const evidence = (field: ProposalField) => proposal[field].evidence;
+type FormProps = {
+  /** Null for a form the user fills in themselves. */
+  proposal: Proposal | null;
+  /** The industries are the ones the user picked before the proposal came. */
+  industriesPicked: boolean;
+  form: Form;
+  onChange: (change: Partial<Form>) => void;
+};
+
+export function ProfileForm({ proposal, industriesPicked, form, onChange }: FormProps) {
+  const evidence = (field: ProposalField) => proposal?.[field].evidence ?? null;
   const setBuyer = (role: Buyer["role"], change: Partial<Buyer>) => onChange({ buyers: form.buyers.map((b) => (b.role === role ? { ...b, ...change } : b)) });
   const freeRoles = [...(form.buyers.some((b) => b.role === null) ? [] : [NO_ROLE]), ...JOB_ROLES.filter((role) => !form.buyers.some((b) => b.role === role))] as (JobRole | typeof NO_ROLE)[];
   // A buyer without a role starts as an owner: it needs owner or cxo.
@@ -46,13 +60,13 @@ export function ProfileForm({ proposal, form, onChange }: { proposal: Proposal; 
 
   return (
     <div className="mt-3 flex flex-col gap-3">
-      <Field legend={UI.profileIndustries} evidence={evidence("industries")}>
+      <Field legend={UI.profileIndustries} evidence={evidence("industries")} chosen={industriesPicked}>
         <label className="mt-1 flex min-h-11 items-center gap-2 text-sm">
           <input type="checkbox" className="size-5" checked={form.anyIndustry} onChange={(e) => onChange({ anyIndustry: e.target.checked, ...(e.target.checked ? { industries: [] } : {}) })} />
           {UI.anyIndustry}
         </label>
         {!form.anyIndustry && (
-          <ChipField name={UI.profileIndustries} options={INDUSTRIES} chosen={form.industries} onChange={(industries) => onChange({ industries })} addLabel={UI.addIndustry} show={plain} max={MAX_INDUSTRIES} />
+          <IndustryPicker label={UI.addIndustry} name={UI.profileIndustries} chosen={form.industries} onChange={(industries) => onChange({ industries })} show={plain} max={MAX_INDUSTRIES} empty={UI.noneChosen} />
         )}
       </Field>
 
@@ -89,7 +103,7 @@ export function ProfileForm({ proposal, form, onChange }: { proposal: Proposal; 
       </Field>
 
       <Field legend={UI.excludedIndustries} evidence={evidence("exclusions")}>
-        <ChipField name={UI.excludedIndustries} options={INDUSTRIES} chosen={form.excludedIndustries} onChange={(excludedIndustries) => onChange({ excludedIndustries })} addLabel={UI.addExcluded} show={plain} />
+        <IndustryPicker label={UI.addExcluded} name={UI.excludedIndustries} chosen={form.excludedIndustries} onChange={(excludedIndustries) => onChange({ excludedIndustries })} show={plain} max={MAX_EXCLUSIONS} empty={UI.noneChosen} />
       </Field>
     </div>
   );

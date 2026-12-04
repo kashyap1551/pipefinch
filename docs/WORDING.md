@@ -81,6 +81,35 @@ Role, level and industry values are shown as our lists write them (an underscore
 | DRAFT | a buyer without a role: its name in the profile | any role (owners and top managers) |
 | DRAFT | a buyer without a role that has neither owner nor cxo | a buyer without a role needs the level owner or cxo |
 | DRAFT | reason, with a buyer without a role | "any role accepted at this level" |
+| DRAFT | button that opens an empty profile form | Fill it in myself |
+| DRAFT | where a profile came from | Filled in by you. No AI was used. |
+| DRAFT | screen readers only | A form is ready to fill in. |
+| DRAFT | label of the picker on the description step, and name of its chosen list | Industries you already know |
+| DRAFT | under that label | Optional, up to 5. They replace the AI's industries and are not sent to the AI. |
+| DRAFT | industry picker: placeholder | Type to search industries |
+| DRAFT | industry picker: nothing matches | No industry matches your search. |
+| DRAFT | industry picker: the most are chosen | That is the most you can choose. Remove one to add another. |
+| DRAFT | under the industries the user picked before the AI, in place of a quote | "chosen by you" |
+
+The industry picker's labels in the profile form are "Add an industry" and "Add an industry to leave out", listed above.
+
+### Industry groups (lib/leads/industryGroups.ts)
+
+Pipefinch's own headings over the lead database's 147 industry names, shown in the picker while the search box is empty.
+
+| Status | Group |
+| - | - |
+| DRAFT | Health |
+| DRAFT | Finance and insurance |
+| DRAFT | Industry and manufacturing |
+| DRAFT | Transport and logistics |
+| DRAFT | Food, drink and hospitality |
+| DRAFT | Technology and media |
+| DRAFT | Retail and consumer |
+| DRAFT | Public sector and education |
+| DRAFT | Professional services |
+| DRAFT | Energy, farming and materials |
+| DRAFT | Arts, sport and leisure |
 
 ## Working screens: Pages and links (app/wording.ts)
 

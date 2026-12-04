@@ -83,6 +83,17 @@ export const UI = {
   demoForExample: "These demo leads were invented to go with the example you chose.",
   excludedByYours: "Left out by your profile",
 
+  // Choosing industries oneself.
+  fillMyself: "Fill it in myself",
+  sourceOwn: "Filled in by you. No AI was used.",
+  ownReady: "A form is ready to fill in.",
+  knownIndustries: "Industries you already know",
+  knownIndustriesNote: "Optional, up to 5. They replace the AI's industries and are not sent to the AI.",
+  pickerPlaceholder: "Type to search industries",
+  pickerEmpty: "No industry matches your search.",
+  pickerFull: "That is the most you can choose. Remove one to add another.",
+  chosenByYou: "chosen by you",
+
   // A buyer without a role.
   openBuyer: "any role (owners and top managers)",
   openBuyerNeeds: "a buyer without a role needs the level owner or cxo",

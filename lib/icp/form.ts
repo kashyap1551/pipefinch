@@ -16,6 +16,14 @@ export type ProfileForm = {
 /** The fields a search cannot do without. */
 export type RequiredField = "industries" | "sizeBands" | "hqCountries" | "buyers" | "openBuyerLevels";
 
+/** The form as "fill it in myself" opens it: nothing chosen, and "any industry" not ticked. */
+export const emptyForm = (): ProfileForm => ({ industries: [], anyIndustry: false, sizeBands: [], hqCountries: [], buyers: [], excludedIndustries: [] });
+
+/** Industries the user picked before a form was opened take the place of the form's own, and of "any industry". Nothing else changes. */
+export function withPickedIndustries(form: ProfileForm, picks: readonly Industry[]): ProfileForm {
+  return picks.length ? { ...form, industries: [...picks], anyIndustry: false } : form;
+}
+
 export function proposalToForm(p: Proposal): ProfileForm {
   return {
     industries: [...p.industries.values],

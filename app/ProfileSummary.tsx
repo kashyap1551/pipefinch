@@ -1,10 +1,8 @@
 import type { Icp } from "@/lib/icp/types";
-import { countryName, sizeName } from "@/lib/leads/display";
+import { countryName, plainName as plain, sizeName } from "@/lib/leads/display";
 import { UI } from "./wording";
 
 // A confirmed profile at a glance, so the user can see what a list is ranked against.
-
-const plain = (value: string) => value.replaceAll("_", " ");
 
 export function ProfileSummary({ icp, heading }: { icp: Icp; heading: string }) {
   const rows: [string, string][] = [

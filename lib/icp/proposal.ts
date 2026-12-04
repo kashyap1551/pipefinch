@@ -2,13 +2,15 @@ import { z } from "zod";
 import { COUNTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS, type Country, type Industry, type SizeBand } from "../leads/vocab";
 import { mapCountry, mapIndustry } from "../leads/vocabMap";
 import { PROFILE_NOTES } from "./messages";
-import { allowsNoRole, ANY_INDUSTRY, MAX_BUYERS, MAX_EXCLUSIONS, MAX_INDUSTRIES, type Buyer } from "./types";
+import { allowsNoRole, ANY_INDUSTRY, MAX_BUYERS, MAX_EXCLUSIONS, type Buyer } from "./types";
 
 // A profile as PROPOSED by the AI, before the user confirms it: the shape the model must answer in, and the checks our code runs
 // on that answer. The model is never trusted. Pure; safe to load in the browser.
 
 export const DESCRIPTION_MIN = 20;
 export const DESCRIPTION_MAX = 2000;
+/** The approved instruction text asks for at most three industries. The user may go on to add more (MAX_INDUSTRIES). */
+export const MAX_PROPOSED_INDUSTRIES = 3;
 export const NOT_ENOUGH = "not enough information";
 const MAX_NOTES = 1000;
 /** How much of the values we could not place is repeated in the notes. */
@@ -149,7 +151,7 @@ export function checkProposal(answer: unknown, description: string): Checked {
   // "Any industry" is a claim of its own and needs its quote too. Named industries are the narrower answer, so they win over it.
   // Anything else in the note, NO_VALUE included, means no note.
   const saysAny = raw.industries_note === ANY_INDUSTRY && !list(record(raw.industries).values).some((v) => typeof v === "string" && mapIndustry(v));
-  const industries = check("industries", industry(PROFILE_NOTES.industry), MAX_INDUSTRIES, saysAny);
+  const industries = check("industries", industry(PROFILE_NOTES.industry), MAX_PROPOSED_INDUSTRIES, saysAny);
   const sizeBands = check("sizeBands", (v) => allowed(v, SIZE_BANDS), SIZE_BANDS.length);
   const hqCountries = check("hqCountries", countries, COUNTRIES.length);
   const wantedBuyers = check("buyers", buyers, MAX_BUYERS);

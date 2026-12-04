@@ -1,0 +1,274 @@
+import { readFileSync } from "node:fs";
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { UI } from "../app/wording";
+import { DEMO_LEADS } from "../lib/demo/leads";
+import { EXAMPLES } from "../lib/demo/examples";
+import { PROFILE_MESSAGES } from "../lib/icp/messages";
+import { checkProposal } from "../lib/icp/proposal";
+import type { Icp } from "../lib/icp/types";
+import { INDUSTRY_GROUPS } from "../lib/leads/industryGroups";
+import { INDUSTRIES, type Industry } from "../lib/leads/vocab";
+import { rankLeads } from "../lib/ranking/rank";
+import { accessible, apiRequests, watch } from "./helpers";
+
+// Choosing industries oneself (PF-6a), with AI and data off in the server. Every person and company here is invented.
+
+const group = (page: Page, name: string) => page.getByRole("group", { name, exact: true });
+const picker = (scope: Page | Locator, name: string) => scope.getByRole("combobox", { name, exact: true });
+const chips = (scope: Page | Locator, name: string) => scope.getByRole("list", { name, exact: true }).getByRole("listitem");
+
+/** Chooses one industry by typing its whole name and pressing Enter; the name must come first in the filtered list. */
+async function choose(box: Locator, industry: Industry) {
+  expect(INDUSTRIES.filter((i) => i.includes(industry))[0], "the name typed must be the first match").toBe(industry);
+  await box.fill(industry);
+  await box.press("Enter");
+}
+
+async function addFrom(page: Page, field: string, list: string, value: string) {
+  await group(page, field).getByRole("combobox", { name: list }).selectOption(value);
+  await group(page, field).getByRole("button", { name: `${UI.add}: ${list}` }).click();
+}
+
+/** Sizes, countries and one buyer: what a search needs besides industries. */
+async function fillTheRest(page: Page) {
+  await addFrom(page, UI.profileSizes, UI.addSize, "201-500");
+  await addFrom(page, UI.profileCountries, UI.addCountry, "germany");
+  await addFrom(page, UI.profileBuyers, UI.addBuyer, "sales");
+}
+
+const theRest = (industries: Industry[]): Icp => ({
+  industries,
+  sizeBands: ["201-500"],
+  hqCountries: ["germany"],
+  buyers: [{ role: "sales", levels: [] }],
+  exclusions: { companyDomains: [], industries: [], titleKeywords: [] },
+});
+
+const shot = (page: Page, name: string, project: string) => page.screenshot({ path: `e2e/screenshots/pf-6a/${name}-${project}.png` });
+const toTop = (box: Locator) => box.evaluate((el) => window.scrollBy(0, el.getBoundingClientRect().top - 90));
+
+test("fill it in myself → the same form, empty → search (demo), with no AI call and no access code", async ({ page, baseURL }) => {
+  const seen = watch(page, baseURL!);
+  await seen.start();
+  const asked = apiRequests(page);
+  await page.goto("/profile", { waitUntil: "networkidle" });
+
+  await page.getByRole("button", { name: UI.fillMyself }).click();
+  await expect(page.getByRole("heading", { name: UI.proposalHeading })).toBeVisible();
+  await expect(page.getByText(UI.sourceOwn)).toBeVisible();
+  const industries = group(page, UI.profileIndustries);
+  await expect(industries.getByRole("checkbox", { name: UI.anyIndustry })).not.toBeChecked();
+  for (const field of [UI.profileIndustries, UI.profileSizes, UI.profileCountries, UI.excludedIndustries]) await expect(group(page, field)).toContainText(UI.noneChosen);
+  // Nothing was proposed, so nothing is quoted and nothing is called missing from a text.
+  await expect(page.getByText(UI.notEnough)).toHaveCount(0);
+  await expect(page.getByText(UI.fromText)).toHaveCount(0);
+  await accessible(page);
+
+  await page.getByRole("button", { name: UI.confirm }).click();
+  await expect(page.getByText(`${UI.missingIntro}: ${[UI.profileIndustries, UI.profileSizes, UI.profileCountries, UI.profileBuyers].join(", ")}`)).toBeVisible();
+  expect(asked, "nothing is searched with fields missing").toEqual([]);
+
+  await choose(picker(industries, UI.addIndustry), "industrial automation");
+  await fillTheRest(page);
+  await page.getByRole("button", { name: UI.confirm }).click();
+
+  const { ranked } = rankLeads(DEMO_LEADS, theRest(["industrial automation"]));
+  const cards = page.getByRole("list", { name: UI.listName }).locator(":scope > li");
+  await expect(cards).toHaveCount(ranked.length);
+  await expect(cards.first().getByRole("heading", { level: 3 })).toHaveText(ranked[0].lead.person.fullName);
+  await expect(page.getByText(`${UI.notice} ${UI.demoFit}`)).toBeVisible();
+  await accessible(page);
+
+  expect(
+    asked.map((r) => r.path),
+    "one search and nothing for the AI",
+  ).toEqual(["/api/search"]);
+  expect(JSON.parse(asked[0].body).icp).toEqual(theRest(["industrial automation"]));
+  expect(seen.outside, "requests to other hosts").toEqual([]);
+  expect(seen.problems, "console errors and page errors").toEqual([]);
+});
+
+test("the industry picker by keyboard: groups, filter, arrows, Enter, Escape, chips", async ({ page, baseURL }, testInfo) => {
+  const seen = watch(page, baseURL!);
+  await seen.start();
+  const asked = apiRequests(page);
+  await page.goto("/profile", { waitUntil: "networkidle" });
+  // A description is there, so that an Enter that got through to the form would send it.
+  await page.getByLabel(UI.descriptionLabel).fill("We sell invented lighting to invented warehouses in Germany.");
+
+  const box = picker(page, UI.knownIndustries);
+  const list = page.getByRole("listbox", { name: UI.knownIndustries });
+  const options = list.getByRole("option");
+  const highlighted = list.getByRole("option", { selected: true });
+  await expect(box).toHaveAttribute("aria-expanded", "false");
+
+  // Empty box: the groups with their names, every industry once.
+  await box.focus();
+  await box.press("ArrowDown");
+  await expect(box).toHaveAttribute("aria-expanded", "true");
+  await expect(options).toHaveCount(INDUSTRIES.length);
+  await expect(list.getByRole("group")).toHaveCount(INDUSTRY_GROUPS.length);
+  for (const { name } of INDUSTRY_GROUPS) await expect(list.getByRole("group", { name, exact: true })).toHaveCount(1);
+  const ordered = INDUSTRY_GROUPS.flatMap((g) => g.industries);
+  await expect(highlighted).toHaveText(ordered[0]);
+  await expect(box).toHaveAttribute("aria-activedescendant", (await highlighted.getAttribute("id"))!);
+  await box.press("ArrowDown");
+  await expect(highlighted).toHaveText(ordered[1]);
+  await box.press("ArrowUp");
+  await box.press("ArrowUp");
+  await expect(highlighted).toHaveText(ordered.at(-1)!);
+  await expect(highlighted).toBeInViewport();
+  await box.press("ArrowDown");
+  await toTop(box);
+  await expect(highlighted).toBeInViewport();
+  // Back at the first name, its group's name is in sight too.
+  await expect(list.getByText(INDUSTRY_GROUPS[0].name, { exact: true })).toBeInViewport({ ratio: 0.9 });
+  await accessible(page);
+  await shot(page, "picker-groups", testInfo.project.name);
+
+  // With text: one flat list, matched anywhere in the name.
+  await box.fill("BANK");
+  await expect(options).toHaveText(["banking", "investment banking"]);
+  await expect(list.getByRole("group")).toHaveCount(0);
+  await expect(highlighted).toHaveText("banking");
+  await accessible(page);
+  await shot(page, "picker-search", testInfo.project.name);
+  await box.press("ArrowDown");
+  await box.press("Enter");
+  await expect(chips(page, UI.knownIndustries)).toHaveText([/^investment banking/]);
+  await expect(box).toHaveValue("");
+  await expect(box).toHaveAttribute("aria-expanded", "false");
+  await expect(box).toBeFocused();
+
+  // What is chosen is not offered again.
+  await box.fill("bank");
+  await expect(options).toHaveText(["banking"]);
+  // Escape closes the list, and a second Escape empties the box.
+  await box.press("Escape");
+  await expect(box).toHaveAttribute("aria-expanded", "false");
+  await expect(box).toHaveValue("bank");
+  await box.press("Escape");
+  await expect(box).toHaveValue("");
+
+  await box.fill("zzz");
+  await expect(page.getByText(UI.pickerEmpty)).toBeVisible();
+  await expect(box).toHaveAttribute("aria-expanded", "false");
+  await box.press("Enter");
+  await box.fill("");
+  await box.press("Escape");
+  await box.press("Enter");
+
+  // A pointer works as well.
+  await box.fill("dairy");
+  await options.first().click();
+  await expect(chips(page, UI.knownIndustries)).toHaveCount(2);
+  await shot(page, "picker-chosen", testInfo.project.name);
+  await accessible(page);
+  await page.getByRole("button", { name: `${UI.remove} investment banking` }).click();
+  await expect(chips(page, UI.knownIndustries)).toHaveText([/^dairy/]);
+
+  // Leaving the box closes the list.
+  await box.fill("bank");
+  await box.press("Tab");
+  await expect(list).toBeHidden();
+
+  expect(asked, "Enter in the picker never sends the description").toEqual([]);
+  expect(seen.outside, "requests to other hosts").toEqual([]);
+  expect(seen.problems, "console errors and page errors").toEqual([]);
+});
+
+test("pick before the AI: the picks win over a saved fake AI answer, and are not part of the request", async ({ page, baseURL }, testInfo) => {
+  const seen = watch(page, baseURL!);
+  await seen.start();
+  const asked = apiRequests(page);
+  // The saved invented answer for example T4, which says "any industry", checked by our code as the server would. No AI is asked.
+  const { description } = EXAMPLES.find((e) => e.id === "T4")!;
+  const saved = JSON.parse(readFileSync("fixtures/groq/T4.json", "utf8")) as { content: { text: string }[] };
+  const checked = checkProposal(JSON.parse(saved.content[0].text), description);
+  expect(checked.proposal.industriesNote).toBe("any industry");
+  await page.route("**/api/profile", (route) => route.fulfill({ json: { ok: true, ...checked } }));
+
+  await page.goto("/profile", { waitUntil: "networkidle" });
+  await page.getByLabel(UI.descriptionLabel).fill(description);
+  const box = picker(page, UI.knownIndustries);
+  await choose(box, "banking");
+  await choose(box, "retail");
+  await page.getByRole("button", { name: UI.suggest }).click();
+
+  await expect(page.getByText(UI.sourceAi)).toBeVisible();
+  const industries = group(page, UI.profileIndustries);
+  await expect(industries.getByRole("checkbox", { name: UI.anyIndustry })).not.toBeChecked();
+  await expect(chips(industries, UI.profileIndustries)).toHaveText([/^banking/, /^retail/]);
+  await expect(industries).toContainText(UI.chosenByYou);
+  await expect(industries).not.toContainText(checked.proposal.industries.evidence);
+  // Everything else the AI proposed stays.
+  await expect(group(page, UI.profileSizes)).toContainText(checked.proposal.sizeBands.evidence);
+  await expect(chips(group(page, UI.profileSizes), UI.profileSizes)).toHaveCount(checked.proposal.sizeBands.values.length);
+  await expect(chips(group(page, UI.excludedIndustries), UI.excludedIndustries)).toHaveCount(checked.proposal.exclusions.values.length);
+  await accessible(page);
+  await toTop(industries);
+  await shot(page, "picked-before-ai", testInfo.project.name);
+
+  expect(asked.map((r) => r.path)).toEqual(["/api/profile"]);
+  expect(asked[0].body, "the request holds the description and nothing else").toBe(JSON.stringify({ description }));
+
+  await page.getByRole("button", { name: UI.confirm }).click();
+  await expect(page.getByRole("list", { name: UI.listName })).toBeVisible();
+  const { icp } = JSON.parse(asked[1].body) as { icp: Icp };
+  expect(icp.industries).toEqual(["banking", "retail"]);
+  expect(icp.industriesNote).toBeUndefined();
+
+  expect(seen.outside, "requests to other hosts").toEqual([]);
+  expect(seen.problems, "console errors and page errors").toEqual([]);
+});
+
+test("with AI off, the picks carry into the form filled in by hand; five industries, and no sixth", async ({ page, baseURL }, testInfo) => {
+  const seen = watch(page, baseURL!);
+  await seen.start();
+  const asked = apiRequests(page);
+  await page.goto("/profile", { waitUntil: "networkidle" });
+  await page.getByLabel(UI.descriptionLabel).fill("We sell invented lighting to invented warehouses in Germany.");
+  await choose(picker(page, UI.knownIndustries), "industrial automation");
+  await choose(picker(page, UI.knownIndustries), "logistics and supply chain");
+  await page.getByRole("button", { name: UI.suggest }).click();
+  await expect(page.getByRole("alert").filter({ hasText: PROFILE_MESSAGES.ai_off })).toBeVisible();
+
+  await page.getByRole("button", { name: UI.fillMyself }).click();
+  const industries = group(page, UI.profileIndustries);
+  await expect(chips(industries, UI.profileIndustries)).toHaveCount(2);
+  const box = picker(industries, UI.addIndustry);
+  const five: Industry[] = ["industrial automation", "logistics and supply chain", "computer software", "design", "mechanical or industrial engineering"];
+  for (const industry of five.slice(2)) await choose(box, industry);
+  await expect(chips(industries, UI.profileIndustries)).toHaveCount(5);
+
+  // Full: the box keeps the focus, says why, and offers nothing.
+  await expect(industries).toContainText(UI.pickerFull);
+  await expect(box).toHaveAttribute("readonly", "");
+  await expect(box).toBeFocused();
+  await box.press("ArrowDown");
+  await box.click();
+  await expect(box).toHaveAttribute("aria-expanded", "false");
+  await expect(industries.getByRole("option")).toHaveCount(0);
+  await industries.getByRole("button", { name: `${UI.remove} design` }).click();
+  await expect(industries).not.toContainText(UI.pickerFull);
+  await choose(box, "design");
+
+  await fillTheRest(page);
+  await accessible(page);
+  await toTop(industries);
+  await shot(page, "five-industries", testInfo.project.name);
+  await page.getByRole("button", { name: UI.confirm }).click();
+
+  const sent = (JSON.parse(asked.at(-1)!.body) as { icp: Icp }).icp;
+  expect([...sent.industries].sort()).toEqual([...five].sort());
+  const { ranked } = rankLeads(DEMO_LEADS, theRest(sent.industries));
+  const cards = page.getByRole("list", { name: UI.listName }).locator(":scope > li");
+  await expect(cards).toHaveCount(ranked.length);
+  await expect(cards.first().getByRole("heading", { level: 3 })).toHaveText(ranked[0].lead.person.fullName);
+  await accessible(page);
+
+  expect(asked.map((r) => r.path)).toEqual(["/api/profile", "/api/search"]);
+  expect(seen.outside, "requests to other hosts").toEqual([]);
+  // The one expected line: the browser notes that "AI is switched off" came with status 503.
+  expect(seen.problems.filter((p) => !p.includes("503"))).toEqual([]);
+});
