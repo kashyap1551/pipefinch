@@ -18,6 +18,7 @@ export const DRAFT_REASONS = {
   link: "It contains a link, a web address or an email address.",
   address: "It guesses a form of address, which the record does not state",
   claim: "It claims something about your offer that your description does not say",
+  english: "It uses an English word where German has a common one",
   informal: "The German text says “du”. It must use the formal “Sie”.",
   noSie: "The German text never uses the formal “Sie”.",
 } as const;

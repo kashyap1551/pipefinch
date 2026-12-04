@@ -3,7 +3,7 @@ import { COUNTRIES, INDUSTRIES } from "../leads/vocab";
 import { COUNTRY_ALIASES } from "../leads/vocabMap";
 import { DRAFT_REASONS } from "./draftMessages";
 import { DRAFT_FIELDS, factValue, type Draft, type DraftInput } from "./draftTypes";
-import { BANNED_PHRASES, CITIES, CLAIM_WORDS, DEMONYMS, ENGLISH_CAPITALS, GERMAN_AFTER_BEI, GERMAN_INDUSTRY_WORDS, GREETING_WORDS, TITLE_PATTERNS } from "./draftWords";
+import { BANNED_PHRASES, CITIES, CLAIM_WORDS, DEMONYMS, ENGLISH_CAPITALS, ENGLISH_IN_GERMAN, GERMAN_AFTER_BEI, GERMAN_INDUSTRY_WORDS, GREETING_WORDS, TITLE_PATTERNS } from "./draftWords";
 
 // The checks our code runs on a draft after the model. The model is never trusted: one reason is enough to reject. Pure.
 //
@@ -131,19 +131,41 @@ const CLAIMS: readonly (readonly RegExp[])[] = CLAIM_WORDS.map((spellings) =>
   spellings.map((spelling) => new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${spelling.split(/[ -]/).join("[\\s\\p{Pd}]+")}s?(?![\\p{L}\\p{M}\\p{N}])`, "giu")),
 );
 
+const folded = (value: string) => plainJoins(value.normalize("NFC"));
+
+/** The text without the lead's company name and job title, where it writes them as the record does. */
+function withoutOwnNames(text: string, { lead }: DraftInput): string {
+  const own = [lead.company.name, lead.person.jobTitle].flatMap((name) => (name ? [folded(name)] : []));
+  return own.reduce((rest, name) => rest.replaceAll(name, "|"), folded(text));
+}
+
 /**
  * Claims about the offer. Only the seller's description allows one, not the lead record. The record's company name and job title,
  * written as the record writes them, are names and claim nothing: they are taken out first.
  */
-function claims(text: string, { lead, sellerDescription }: DraftInput): string[] {
-  const folded = (value: string) => plainJoins(value.normalize("NFC"));
-  const own = [lead.company.name, lead.person.jobTitle].flatMap((name) => (name ? [folded(name)] : []));
-  const offer = own.reduce((rest, name) => rest.replaceAll(name, "|"), folded(text));
-  const described = folded(sellerDescription);
+function claims(text: string, input: DraftInput): string[] {
+  const offer = withoutOwnNames(text, input);
+  const described = folded(input.sellerDescription);
   return CLAIMS.flatMap((patterns) => {
     if (patterns.some((pattern) => described.search(pattern) >= 0)) return [];
     return patterns.flatMap((pattern) => [...offer.matchAll(pattern)].map(([found]) => named(DRAFT_REASONS.claim, found)));
   });
+}
+
+/** A word with the parts a "-" joins to it. */
+const COMPOUND = /[\p{L}\p{M}\p{N}]+(?:-[\p{L}\p{M}\p{N}]+)*/gu;
+
+function isEnglish(word: string): boolean {
+  const lower = word.toLowerCase();
+  return ENGLISH_IN_GERMAN.inside.some((stem) => lower.includes(stem)) || lower.split("-").some((part) => ENGLISH_IN_GERMAN.whole.includes(part));
+}
+
+/**
+ * English words in a German draft. The seller's description does not allow one: the point is the language of the draft, and the
+ * description is often in English. The record's company name and job title are taken out first, as in `claims`.
+ */
+function englishInGerman(text: string, input: DraftInput): string[] {
+  return [...withoutOwnNames(text, input).matchAll(COMPOUND)].flatMap(([word]) => (isEnglish(word) ? [named(DRAFT_REASONS.english, word)] : []));
 }
 
 /** Every reason against a draft, in plain words; none means it may be shown. */
@@ -166,6 +188,7 @@ export function checkDraft(draft: Draft, input: DraftInput): string[] {
     ...(LINK.test(text) ? [DRAFT_REASONS.link] : []),
     ...BANNED_PHRASES.filter((phrase) => said.includes(words(phrase)) || said.includes(`${words(phrase).trimEnd()}s `)).map((phrase) => named(DRAFT_REASONS.banned, phrase)),
     ...claims(text, input),
+    ...(german ? englishInGerman(text, input) : []),
     ...matches(text, ADDRESS, corpus, DRAFT_REASONS.address),
     ...companies(joined, corpus),
     ...TITLE_PATTERNS.flatMap((pattern) => matches(joined, pattern, corpus, DRAFT_REASONS.title)),

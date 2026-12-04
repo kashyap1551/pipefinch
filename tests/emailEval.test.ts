@@ -14,7 +14,7 @@ const collect = () => {
 describe("the email eval command", () => {
   // Pinned: the owner compares this value with the first line of a real run, to know that the run asked what was reviewed.
   it("has the pinned request hash for the four drafts with the default model", () => {
-    expect(emailRequestHash(DEFAULT_GROQ_MODEL)).toBe("d653919fb8"); // rules 1 to 15; with rules 1 to 14 it was 262b5e03ef
+    expect(emailRequestHash(DEFAULT_GROQ_MODEL)).toBe("7b874ff92b"); // rules 1 to 16; with rules 1 to 15 it was d653919fb8
   });
 
   it("--dry scores the saved answers without any call", async () => {
