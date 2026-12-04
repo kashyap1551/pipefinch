@@ -388,6 +388,6 @@ Seen by whoever starts the server, in its log. The value of the code is never sh
 | APPROVED (2026-12-04, second version) | Customer-profile instructions. The body is sent, with the industry list of lib/leads/vocab.ts put in its place; the title line is not sent. SHA-256, first 10 hex: `e51de7b701` for what is sent, `1070d2a3b4` for the file (both pinned in tests/aiModel.test.ts) | docs/wording/ICP-INSTRUCTIONS.md |
 | DRAFT | The description is sent after it, between a line `<description>` and a line `</description>`, with nothing else added | lib/icp/propose.ts |
 | DRAFT | The answer format: our field names and allowed values, no sentences | lib/icp/proposal.ts |
-| DRAFT | First-email instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `14c22cc8a5` for what is sent, `cf0cbc55c6` for the file (both pinned in tests/draft.test.ts) | docs/wording/EMAIL-INSTRUCTIONS.md |
+| DRAFT | First-email instructions, with rules 13 and 14 added in PF-6c. The body is sent, the title line is not. SHA-256, first 10 hex: `2b0a7ba0c9` for what is sent, `0cc71cd0a7` for the file (both pinned in tests/draft.test.ts) | docs/wording/EMAIL-INSTRUCTIONS.md |
 | DRAFT | After it: the lead's facts between `<facts>` lines, the seller's description between `<seller>` lines, the buyers between `<buyers>` lines, and the language between `<language>` tags | lib/email/draft.ts |
 | DRAFT | The email answer format: subject, body, factsUsed with a fixed list of field names, no sentences | lib/email/draft.ts |
