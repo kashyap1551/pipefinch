@@ -71,7 +71,8 @@ describe("the eval command, after the table", () => {
     const out: string[] = [];
     const model = () => new MockLanguageModelV4({ doGenerate: async () => fixture("groq/bad-quote.json") as never });
     await runEval(["--only", "T2"], go, { log: (line) => void out.push(line), model });
-    const total = out.indexOf("0 of 1 match");
+    const total = out.indexOf("0 of 1 match") + 1; // the field score stands between the count and the reasons (PF-6b)
+    expect(out[total]).toBe("Field score: 4 of 6 checks passed");
     expect(out.slice(total + 1, total + 3)).toEqual([
       "T2 industries: none proposed; key core logistics and supply chain, warehousing",
       "T2 quotes: industries emptied, its quote is not in the description: \"warehouses all over Europe\"",
@@ -82,6 +83,12 @@ describe("the eval command, after the table", () => {
   it("prints none when every business matches", async () => {
     const out: string[] = [];
     await runEval(["--dry"], {}, { log: (line) => void out.push(line) });
-    expect(out.slice(-2)).toEqual(["T1 to T5: 5 of 5 match (target 4 of 5)", "Held-out H1 to H3: 3 of 3 match (reported, not tuned)"]);
+    expect(out.slice(-5)).toEqual([
+      "T1 to T5: 5 of 5 match (target 4 of 5)",
+      "Held-out H1 to H3: 3 of 3 match (reported, not tuned)",
+      "Field score, T1 to T5: 30 of 30 checks passed",
+      "Field score, held-out H1 to H3: 18 of 18 checks passed",
+      "Field score, all 8: 48 of 48 checks passed",
+    ]);
   });
 });

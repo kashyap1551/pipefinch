@@ -42,13 +42,20 @@ const yes = (ok: boolean) => (ok ? "yes" : "no");
 /** `key`: the AI key in use, to blank it out of a line about a failed call. */
 type TableOptions = { log: EvalOptions["log"]; examples: readonly EvalCase[]; showProfiles: boolean; key?: string; between?: () => Promise<unknown> };
 
-/** The counts under the table: T1 to T5 against the target, the held-out ones apart. One business alone gets one count. */
-function totals(asked: readonly EvalCase[], matched: ReadonlySet<string>): string[] {
+/**
+ * The counts under the table: T1 to T5 against the target, the held-out ones apart; under them the finer field score, the checks
+ * passed out of one for each rule of each business. One business alone gets one count of each. A business without an answer passed none.
+ */
+function totals(asked: readonly EvalCase[], matched: ReadonlySet<string>, passed: ReadonlyMap<string, number>): string[] {
   const count = (group: readonly EvalCase[]) => group.filter((c) => matched.has(c.id)).length;
-  if (asked.length === 1) return [`${count(asked)} of 1 match`];
+  const checks = (group: readonly EvalCase[]) => `${group.reduce((sum, c) => sum + (passed.get(c.id) ?? 0), 0)} of ${group.length * RULES.length} checks passed`;
+  if (asked.length === 1) return [`${count(asked)} of 1 match`, `Field score: ${checks(asked)}`];
   return [
     `T1 to T5: ${count(EXAMPLES)} of ${EXAMPLES.length} match (target ${TARGET} of ${EXAMPLES.length})`,
     `Held-out H1 to H3: ${count(HELD_OUT)} of ${HELD_OUT.length} match (reported, not tuned)`,
+    `Field score, T1 to T5: ${checks(EXAMPLES)}`,
+    `Field score, held-out H1 to H3: ${checks(HELD_OUT)}`,
+    `Field score, all ${asked.length}: ${checks(asked)}`,
   ];
 }
 
@@ -56,6 +63,7 @@ async function table(deps: (example: EvalCase) => ProposeDeps, { log, examples, 
   log(`| Business | ${RULES.join(" | ")} | match |`);
   log(`| - |${" - |".repeat(RULES.length)} - |`);
   const matched = new Set<string>();
+  const passed = new Map<string, number>();
   const reasons: string[] = [];
   const details: string[] = [];
   for (const [index, example] of examples.entries()) {
@@ -70,11 +78,12 @@ async function table(deps: (example: EvalCase) => ProposeDeps, { log, examples, 
     }
     const score = scoreProposal(result.proposal, result.unsupported, ANSWER_KEYS[example.id]);
     if (score.matches) matched.add(example.id);
+    passed.set(example.id, RULES.filter((rule) => score.rules[rule]).length);
     reasons.push(...explainFailures(example.id, result, ANSWER_KEYS[example.id]));
     log(`| ${example.id} | ${RULES.map((rule) => yes(score.rules[rule])).join(" | ")} | ${yes(score.matches)} |`);
     if (showProfiles) details.push(`${example.id}: ${JSON.stringify(result.proposal)}`);
   }
-  totals(examples, matched).forEach(log);
+  totals(examples, matched, passed).forEach(log);
   reasons.forEach(log);
   details.forEach(log);
 }
