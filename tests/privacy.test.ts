@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Footer } from "@/app/Footer";
 import PrivacyPage from "@/app/privacy/page";
-import { PRIVACY } from "@/app/privacy/text";
+import { CONTACT, PRIVACY } from "@/app/privacy/text";
 import { UI } from "@/app/wording";
 import { DRAFT_FIELDS } from "@/lib/email/draftTypes";
 
@@ -38,7 +38,8 @@ describe("the privacy page", () => {
   });
 
   it("shows every one of its sentences", () => {
-    const html = renderToStaticMarkup(createElement(PrivacyPage)).replaceAll("&#x27;", "'").replaceAll("&quot;", '"');
+    // A link inside a sentence (the contact address) does not break the sentence.
+    const html = renderToStaticMarkup(createElement(PrivacyPage)).replaceAll("&#x27;", "'").replaceAll("&quot;", '"').replace(/<\/?a\b[^>]*>/g, "");
     for (const sentence of [PRIVACY.heading, PRIVACY.intro, ...PRIVACY.sections.flatMap((s) => [s.heading, ...s.lines])]) expect(html).toContain(sentence);
   });
 
@@ -67,6 +68,20 @@ describe("the privacy page", () => {
   it("is listed in docs/WORDING.md sentence by sentence", () => {
     const list = readFileSync("docs/WORDING.md", "utf8");
     for (const sentence of sentences) expect(list, sentence).toContain(sentence);
+  });
+
+  // The address itself stays out of the tests: they may hold example addresses only (tests/repoRules.test.ts). It is checked
+  // against the row the owner approved in docs/WORDING.md.
+  it("gives a contact address under 'Who runs it', as approved, and as a mail link", () => {
+    const [who] = PRIVACY.sections;
+    expect(who.heading).toBe("Who runs it");
+    expect(who.lines).toEqual(["Pipefinch is a personal portfolio project by Chinmay Ramesh Kashyap.", `Contact: ${CONTACT}`]);
+    expect(CONTACT.split("@")).toHaveLength(2);
+    expect(text).not.toContain("no contact address");
+    const approved = readFileSync("docs/WORDING.md", "utf8").split("\n").filter((row) => row.includes("| Contact: "));
+    expect(approved).toEqual([`| APPROVED (2026-12-04) | Who runs it | Contact: ${CONTACT} |`]);
+    const html = renderToStaticMarkup(createElement(PrivacyPage));
+    expect(html).toMatch(new RegExp(`Contact: <a[^>]*href="mailto:${CONTACT}"[^>]*>${CONTACT}</a>`));
   });
 });
 

@@ -5,6 +5,18 @@ import { UI } from "./wording";
 // A confirmed profile at a glance, so the user can see what a list is ranked against.
 
 export function ProfileSummary({ icp, heading }: { icp: Icp; heading: string }) {
+  return (
+    <section aria-labelledby="summary-heading" className="card mt-3">
+      <h2 id="summary-heading" className="card-heading">
+        {heading}
+      </h2>
+      <ProfileFacts icp={icp} className="mt-1 lg:grid-cols-2" />
+    </section>
+  );
+}
+
+/** The profile's points, one line each. */
+export function ProfileFacts({ icp, className }: { icp: Icp; className: string }) {
   const rows: [string, string][] = [
     [UI.profileIndustries, icp.industries.join(", ") || UI.anyIndustry],
     [UI.profileSizes, icp.sizeBands.map(sizeName).join(", ")],
@@ -14,18 +26,13 @@ export function ProfileSummary({ icp, heading }: { icp: Icp; heading: string }) 
     ...(icp.exclusions.titleKeywords.length ? [[UI.profileLeftOut, icp.exclusions.titleKeywords.join(", ")] as [string, string]] : []),
   ];
   return (
-    <section aria-labelledby="summary-heading" className="card mt-3">
-      <h2 id="summary-heading" className="card-heading">
-        {heading}
-      </h2>
-      <dl className="mt-1 grid gap-x-6 gap-y-0.5 lg:grid-cols-2">
-        {rows.map(([term, value]) => (
-          <div key={term}>
-            <dt className="inline text-muted">{term}: </dt>
-            <dd className="inline break-words">{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    <dl className={`grid gap-x-6 gap-y-0.5 ${className}`}>
+      {rows.map(([term, value]) => (
+        <div key={term}>
+          <dt className="inline text-muted">{term}: </dt>
+          <dd className="inline break-words">{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }

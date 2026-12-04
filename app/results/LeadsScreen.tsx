@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { OwnerAccess } from "../OwnerAccess";
-import { ProfileSummary } from "../ProfileSummary";
 import { useSession, type OpenList } from "../session";
 import { TopBar } from "../TopBar";
 import { UI } from "../wording";
+import { ProfileFold } from "./ProfileFold";
 import { Results } from "./Results";
 
 // The leads screen: the list that was chosen on this page (by a search, a saved list or a file), or the example until then.
@@ -39,14 +39,17 @@ export function LeadsScreen({ example }: { example: OpenList }) {
 
   return (
     <Results key={shown.key} list={shown} title={UI.leadsHeading}>
-      {shown.notes.map((note) => (
-        <p key={note} className="notice mb-2">
-          {note}
-        </p>
-      ))}
-      <div className="grid gap-2 md:grid-cols-2">
-        <details className="card py-1">
-          <summary className="min-h-9 cursor-pointer content-center font-semibold">{UI.ruleHeading}</summary>
+      {shown.notes.length > 0 && (
+        <div className="notice mb-2 py-1.5 max-sm:mb-1 max-sm:px-2.5 max-sm:py-1 max-sm:text-xs">
+          {shown.notes.map((note) => (
+            <p key={note}>{note}</p>
+          ))}
+        </div>
+      )}
+      <div className="grid gap-1 md:gap-2 lg:grid-cols-[minmax(0,1fr)_14rem_14rem] lg:items-start">
+        <ProfileFold icp={shown.icp} heading={shown.profileHeading} />
+        <details className="card py-0 md:py-1">
+          <summary className="min-h-8 cursor-pointer content-center font-semibold md:min-h-9">{UI.ruleHeading}</summary>
           <div className="pb-2">
             {[UI.ruleHigh, UI.ruleMedium, UI.ruleLow, UI.ruleEvidence].map((rule) => (
               <p key={rule} className="py-0.5">
@@ -57,7 +60,6 @@ export function LeadsScreen({ example }: { example: OpenList }) {
         </details>
         <OwnerAccess />
       </div>
-      <ProfileSummary icp={shown.icp} heading={shown.profileHeading} />
     </Results>
   );
 }

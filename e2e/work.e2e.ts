@@ -50,10 +50,9 @@ test("example → profile → leads → panel → email → draft (template) →
   const name = lead.person.fullName;
   const open = await openLead(page, name);
 
-  const linkedIn = open.getByRole("link", { name: UI.linkedin });
-  await expect(linkedIn).toHaveAttribute("href", lead.person.linkedinUrl!);
-  await expect(linkedIn).toHaveAttribute("target", "_blank");
-  await expect(linkedIn).toHaveAttribute("rel", "noopener noreferrer");
+  // A demo lead's address is invented and does not load: words, no link. (A real lead's link: below, and e2e/polish.e2e.ts.)
+  await expect(open.getByText(UI.linkedinInvented, { exact: true })).toBeVisible();
+  await expect(open.getByRole("link", { name: UI.linkedin })).toHaveCount(0);
 
   // By each button that sends data, one line that says what, with the way to the whole of it.
   await expect(open.getByText(UI.lookupNotice)).toBeVisible();

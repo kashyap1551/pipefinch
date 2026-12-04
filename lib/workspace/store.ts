@@ -18,7 +18,9 @@ export const MAX_PROFILES = 20;
 export const MAX_SAVED_LEADS = 200;
 export const MAX_DRAFTS = 100;
 export const MAX_EXPORTS = 100;
+/** The longest name of a list: one the user gives, and one code makes. */
 const MAX_NAME = 80;
+export const MAX_AUTO_NAME = 48;
 
 export type KeyStore = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key" | "length">;
 
@@ -166,9 +168,18 @@ export function profileIdOf(icp: Icp, description: string): string {
   return `${hash.toString(16).padStart(8, "0")}-${text.length}`;
 }
 
+const cut = (text: string, length: number) => (text.length <= length ? text : `${text.slice(0, length - 1).trimEnd()}…`);
+/** The fewest characters of an industry still worth showing beside the rest of a name. */
+const LEAST_INDUSTRY = 8;
+
+/** The name a new list gets: the first industry and the first country, each with "+N" for the others. */
 function profileName(icp: Icp): string {
-  const industries = icp.industries.slice(0, 2).map(plainName).join(", ") || ANY_INDUSTRY;
-  return `${industries} · ${icp.hqCountries.slice(0, 3).map(countryName).join(", ")}`.slice(0, MAX_NAME);
+  const others = (all: readonly string[]) => (all.length > 1 ? ` +${all.length - 1}` : "");
+  const industry = icp.industries.length ? plainName(icp.industries[0]) : ANY_INDUSTRY;
+  const rest = `${others(icp.industries)} · ${countryName(icp.hqCountries[0])}${others(icp.hqCountries)}`;
+  // A long industry is what gets cut, so that the numbers and the country can still be read; with no room for that, the end is.
+  const room = MAX_AUTO_NAME - rest.length;
+  return room >= LEAST_INDUSTRY ? cut(industry, room) + rest : cut(industry + rest, MAX_AUTO_NAME);
 }
 
 export type RankingToSave = { icp: Icp; description: string; source: ListSource; ranked: readonly RankedLead[]; excluded: readonly ExcludedLead[] };

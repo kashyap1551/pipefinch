@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { DEMO_ICP } from "@/lib/demo/icp";
 import { DEMO_LEADS } from "@/lib/demo/leads";
 import { templateDraft } from "@/lib/email/template";
+import type { Icp } from "@/lib/icp/types";
 import { rankLeads } from "@/lib/ranking/rank";
 import {
   deleteEverything,
@@ -9,6 +10,7 @@ import {
   emptyWorkspace,
   leadKey,
   logExport,
+  MAX_AUTO_NAME,
   MAX_DRAFTS,
   MAX_EXPORTS,
   MAX_PROFILES,
@@ -116,6 +118,37 @@ describe("saving a ranked list", () => {
     const ws = saveRanking(emptyWorkspace(), { ...input, ranked: long, excluded: [] }, now);
     expect(ws.lists[id].ranked).toHaveLength(MAX_SAVED_LEADS);
     expect(ws.lists[id].total).toBe(MAX_SAVED_LEADS + 5);
+  });
+});
+
+describe("the automatic name of a saved list", () => {
+  const named = (change: Partial<Icp>) => saveRanking(emptyWorkspace(), { ...input, icp: { ...DEMO_ICP, ...change } }, now).profiles[0].name;
+
+  it("is the first industry and the first country, with how many others there are", () => {
+    expect(named({ industries: ["restaurants"], hqCountries: ["germany"] })).toBe("restaurants · Germany");
+    expect(named({ industries: ["restaurants", "retail", "hospitality"], hqCountries: ["germany", "austria"] })).toBe("restaurants +2 · Germany +1");
+  });
+
+  it("says that any industry will do", () => {
+    expect(named({ industries: [], industriesNote: "any industry", hqCountries: ["germany", "austria"] })).toBe("any industry · Germany +1");
+  });
+
+  it(`is at most ${MAX_AUTO_NAME} characters: a long industry is cut with "…", and the numbers and the country stay`, () => {
+    const name = named({ industries: ["transportation/trucking/railroad", "logistics and supply chain"], hqCountries: ["united states"] });
+    expect(name).toBe("transportation/trucking/rail… +1 · United States");
+    expect(name).toHaveLength(48);
+    expect(MAX_AUTO_NAME).toBe(48);
+  });
+
+  it("is cut at its end when there is no room for the industry either", () => {
+    const name = named({ industries: ["transportation/trucking/railroad"], hqCountries: ["south georgia and the south sandwich islands"] });
+    expect(name.length).toBeLessThanOrEqual(MAX_AUTO_NAME);
+    expect(name).toMatch(/^transp.*…$/);
+  });
+
+  it("is not given again to a list that was saved before", () => {
+    const old = renameProfile(withList(), id, "invented old name, longer than the forty-eight of an automatic one");
+    expect(saveRanking(old, { ...input, ranked: ranking.ranked.slice(0, 2) }, later).profiles[0].name).toBe("invented old name, longer than the forty-eight of an automatic one");
   });
 });
 

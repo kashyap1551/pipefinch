@@ -1,4 +1,4 @@
-# Send to my CRM: the webhook (DRAFT)
+# Send to my CRM: the webhook (approved by the owner, 2026-12-04)
 
 "Send to my CRM" posts the leads you picked to a web address that you give. The request goes **from your browser** to that address. Pipefinch's server is not involved.
 

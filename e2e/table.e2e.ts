@@ -82,7 +82,7 @@ test("filtered by fit, country and industry, in the browser only", async ({ page
 
 test("a press on a row opens that lead's panel; the close button and a press beside the panel close it", async ({ page }) => {
   const { lead } = ranked[1];
-  await rowsOf(page, UI.listName).nth(1).getByRole("cell").nth(2).click(); // the company's cell
+  await rowsOf(page, UI.listName).nth(1).getByText(lead.company.name).filter({ visible: true }).click(); // a column of its own, or on a phone the second line
   await expect(panel(page).getByRole("heading", { level: 2, name: lead.person.fullName })).toBeVisible();
   await expect(panel(page)).toContainText(lead.company.name);
   await accessible(page);

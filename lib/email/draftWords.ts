@@ -1,6 +1,6 @@
 import type { Industry } from "../leads/vocab";
 
-// The word lists of the draft checks (lib/email/draftCheck.ts). Ours, DRAFT, and NOT complete: a name that is on no list can only
+// The word lists of the draft checks (lib/email/draftCheck.ts). Ours, and NOT complete: a name that is on no list can only
 // be caught where the language gives it away (in English: a capital letter). All words lowercase.
 
 /** Phrases no draft may use, whatever the language it was asked for in: flattery, invented familiarity, promises, attachments. */

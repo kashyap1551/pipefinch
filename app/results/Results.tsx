@@ -153,15 +153,6 @@ export function Results({ list, title, children }: Props) {
 
   const body = (
     <>
-      {(notKept || (keepAs && listKept)) && (
-        <p className="mt-3 flex flex-wrap items-center gap-x-3">
-          <span>{notKept ? UI.saveFailed : UI.savedHere}</span>
-          <Link href="/workspace" className="text-link">
-            {UI.workspaceLink}
-          </Link>
-        </p>
-      )}
-
       <LeadTable
         listName={list.listName}
         rows={rows}
@@ -176,6 +167,16 @@ export function Results({ list, title, children }: Props) {
         openId={openId}
         onOpen={setOpenId}
       />
+
+      {/* Under the table, so that the leads start higher. */}
+      {(notKept || (keepAs && listKept)) && (
+        <p className="mt-2 flex flex-wrap items-center gap-x-3">
+          <span>{notKept ? UI.saveFailed : UI.savedHere}</span>
+          <Link href="/workspace" className="text-link">
+            {UI.workspaceLink}
+          </Link>
+        </p>
+      )}
 
       {picked.size > 0 && (
         <div role="region" aria-label={UI.bulkName} className="card sticky bottom-2 z-10 mt-2 flex max-h-[70dvh] flex-wrap items-start gap-2 overflow-y-auto border-accent shadow-lg">
@@ -223,7 +224,7 @@ export function Results({ list, title, children }: Props) {
   return (
     <>
       <TopBar title={title}>{exportMenu}</TopBar>
-      <main className="page">
+      <main className="page max-sm:pt-1.5">
         {children}
         {body}
       </main>

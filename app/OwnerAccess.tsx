@@ -8,8 +8,8 @@ import { UI } from "./wording";
 export function OwnerAccess() {
   const { accessCode, setAccessCode } = useSession();
   return (
-    <details className="card py-1">
-      <summary className="min-h-9 cursor-pointer content-center font-semibold">{UI.ownerHeading}</summary>
+    <details className="card py-0 md:py-1">
+      <summary className="min-h-8 cursor-pointer content-center font-semibold md:min-h-9">{UI.ownerHeading}</summary>
       <label htmlFor="access-code" className="mt-1 block font-semibold">
         {UI.ownerLabel}
       </label>
