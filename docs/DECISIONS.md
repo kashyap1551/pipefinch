@@ -146,6 +146,17 @@ Made by the builder without the owner; each is open to change.
 - 2026-12-04 — Builder: under its table the profile eval prints one line for each failed rule; for `quotes` it names the emptied field and the model's quote (first 200 characters). `POST /api/profile` now returns those refused quotes too (`refused`); the page does not show them.
 - 2026-12-04 — Builder: the saved answer fixtures/groq/T1.json now follows rule 6 (owners: role "none", level owner).
 
+## Bigger model and held-out businesses (PF-5d)
+
+- 2026-12-04 — Owner's run, `openai/gpt-oss-20b` with the PF-5c text (request hash 7ddeb62576): **1 of 5**. T2 and T5 failed with `json_validate_failed`: `/buyers` came back as a list, not `{values, evidence}`. So Groq is not holding this model to the answer format, even with `strict: true`.
+- 2026-12-04 — Owner's run, `openai/gpt-oss-120b`, same text (request hash 5624f68416): **2 of 5** (T1, T5), all five answers in the right shape. Misses: no size where the description has no size words (T2, T3); no buyer where none is named (T2); "never sell to" written as "staffing agencies" and "HR firms", not names from our list (T4).
+- 2026-12-04 — **Owner decided:** the default model is `openai/gpt-oss-120b` (replaces "unset means `openai/gpt-oss-20b`", PF-3). `GROQ_MODEL` still overrides it. The length limit of 4096 and medium reasoning stay. The email drafts use the same default.
+- 2026-12-04 — **The owner approved the second profile instruction text** (docs/wording/ICP-INSTRUCTIONS.md): changed rules on company size (5), buyers when none is named (6) and exclusions (8), and a sentence saying the industry names are separated by semicolons (4).
+- 2026-12-04 — Owner: the industry names are joined with "; " (replaces the comma line of PF-5c; three names hold a comma themselves).
+- 2026-12-04 — Reviewer: a note from the model that is only "none" (any capitals) counts as empty. No synonym list for exclusions: that would be tuning to the test.
+- 2026-12-04 — **Owner decided: three held-out businesses, H1 to H3**, keys fixed by the reviewer before any run (docs/quality/TEST-BUSINESSES.md). Never used to tune the instructions; reported apart from T1 to T5, whose keys did not change. The 4-of-5 target stays on T1 to T5.
+- 2026-12-04 — Builder: H1 to H3 are only in the eval (lib/eval/cases.ts), not examples on any page. Their saved answers (fixtures/groq/H1.json to H3.json) are invented, so the dry run covers all eight. One run is eight calls, a minute apart.
+
 ## Groq and AI SDK: facts and sources
 
 Read on 2026-12-03. No Groq call was made. The long structured-outputs page was only partly returned word for word by the reading tool.
@@ -163,6 +174,10 @@ Read on 2026-12-03. No Groq call was made. The long structured-outputs page was 
 | `max_completion_tokens` default 1024, "may be too low for complex reasoning"; reasoning is part of the token output; `reasoning_format` not supported for gpt-oss (PF-5a) | https://console.groq.com/docs/reasoning.md |
 | `max_tokens` "Deprecated in favor of `max_completion_tokens`"; values of `reasoning_effort` outside a model's set are refused with 400 (PF-5a) | https://console.groq.com/docs/api-reference |
 | `openai/gpt-oss-20b` max output 65,536 tokens (PF-5a) | https://console.groq.com/docs/model/openai/gpt-oss-20b |
+| Model id `openai/gpt-oss-120b`; context window 131,072; max output 65,536 tokens (PF-5d, read 2026-12-04) | https://console.groq.com/docs/model/openai/gpt-oss-120b |
+| `strict: true` is listed as supported for `openai/gpt-oss-120b` and `openai/gpt-oss-20b` (PF-5d, read 2026-12-04; the reading tool returned only part of the page) | https://console.groq.com/docs/structured-outputs.md |
+| `reasoning_effort` low, medium, high for GPT-OSS 120B (PF-5d, read 2026-12-04) | https://console.groq.com/docs/reasoning.md |
+| `openai/gpt-oss-120b`: 30 requests and 8K tokens a minute, 1K requests and 200K tokens a day, the same as 20b. "Note that the limits shown below are the base limits for the Developer plan, and higher limits are available for select workloads and enterprise use cases." **The text read did not show the free plan's numbers** (PF-5d, read 2026-12-04) | https://console.groq.com/docs/rate-limits.md |
 | Error body `error.message`, `error.type` (no `code` or `failed_generation` on the page; we print `code` when one comes) (PF-5a) | https://console.groq.com/docs/errors |
 | The Groq provider sends `maxOutputTokens` as `max_tokens` and no limit when unset; `jsonSchema()` and `Output.object` | bundled with the installed packages: node_modules/@ai-sdk/groq/src/groq-chat-language-model.ts, node_modules/ai/src |
 | `generateText` with `instructions`, `Output.object`, `timeout`; `MockLanguageModelV4` from `ai/test` | bundled with the installed package: node_modules/ai/docs (testing, structured data, generate-text reference) |
@@ -229,9 +244,9 @@ Not settled by the pages: which header spellings Pipedrive maps by itself (inclu
 
 ## Unclear in the docs (to settle on the first approved live call)
 
-- Groq does not say how many allowed values or how large an answer format strict mode accepts. Since PF-4 ours carries only the short lists. Since PF-5c the instructions hold the industry names, and one request is about 7,700 characters.
+- Groq does not say how many allowed values or how large an answer format strict mode accepts. Since PF-4 ours carries only the short lists. Since PF-5c the instructions hold the industry names; since PF-5d one request is about 8,100 characters.
 - Settled on 2026-12-03 by a real call (PF-5b): do not use `anyOf` with `null` with Groq, although its page lists `anyOf`. "No role" and "no industry note" are the plain value `"none"`.
-- Groq does not say why a request sent with `strict: true` can still be refused as `json_validate_failed`, which its page describes for best-effort mode only.
+- Groq does not say why a request sent with `strict: true` can still be refused as `json_validate_failed`, which its page describes for best-effort mode only. Seen again on 2026-12-04 with `openai/gpt-oss-20b`; the owner's five `openai/gpt-oss-120b` answers all had the right shape.
 - `failed_generation` is on neither the structured-outputs nor the errors page. Pipefinch reads `error.failed_generation` only when it is there; the name rests on the round file and on developers' reports (for example https://github.com/mozilla-ai/otari/issues/3033), not on Groq's documentation.
 - Groq does not say what happens when a strict answer reaches the length limit, whether `max_tokens` still sets that limit for gpt-oss, or whether the requested limit counts against the 8,000 tokens a minute.
 
