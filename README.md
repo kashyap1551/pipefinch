@@ -27,7 +27,7 @@ Invented people and companies only. The demo calls no AI and no lead database.
 ## Measured
 
 - **Profile builder** (the owner's run on invented businesses): 3 of 5 test businesses and 3 of 3 held out, 46 of 48 field checks. The target of 4 of 5 was not reached.
-- **Email drafts** (the owner's run on invented leads, 4 December 2026, after rule 15 was added): 4 of 4 accepted by the checks. Reading them found invented product claims in 2, which led to [a new claims check](docs/CASE-STUDY.md#the-email-drafts-measured); no run since is on record. The checks do not judge quality.
+- **Email drafts** (the owner's run on invented leads, 4 December 2026, [after the claims check](docs/CASE-STUDY.md#the-email-drafts-measured)): 3 of 4 accepted; the one rejected draft had invented "Echtzeit" ("real time"). The checks do not judge quality.
 - How this was measured, and what failed on the way: [the case study](docs/CASE-STUDY.md) (a draft).
 
 ## Tech stack
