@@ -11,7 +11,8 @@ export type ExportRow = { lead: Lead; fit?: Fit; reasons?: Reason[] };
 
 type Column = [header: string, value: (row: ExportRow) => string | null | undefined];
 
-function reasonText({ criterion, fieldPath, outcome, value, inferred, anyIndustry, anyRole }: Reason): string {
+/** One reason as a line of text, in a download and in what is sent to a webhook. */
+export function reasonText({ criterion, fieldPath, outcome, value, inferred, anyIndustry, anyRole }: Reason): string {
   const stated = Array.isArray(value) ? value.join(", ") : (value ?? "");
   // Role and level read from a title both name person.jobTitle, so the note says which of the two it is.
   const notes = [inferred && `${criterion} from job title`, anyIndustry && "any industry accepted", anyRole && "any role accepted at this level"];

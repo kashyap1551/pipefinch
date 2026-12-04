@@ -23,7 +23,8 @@ const MAX_NAME = 80;
 export type KeyStore = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key" | "length">;
 
 export const LIST_SOURCES = ["demo", "live", "import"] as const;
-export const SENT_FORMATS = [...EXPORT_TARGETS] as const;
+/** Where picked leads went: a file for a CRM, or the user's own webhook. Its address is not logged. */
+export const SENT_FORMATS = [...EXPORT_TARGETS, "webhook"] as const;
 
 const when = z.iso.datetime();
 const value = z.union([z.string(), z.array(z.string()), z.null()]);

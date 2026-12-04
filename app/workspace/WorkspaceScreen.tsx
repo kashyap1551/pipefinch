@@ -18,7 +18,7 @@ import { changeWorkspace, eraseWorkspace, useWorkspace } from "./useWorkspace";
 // downloads. "Delete everything" asks first. Nothing here is on a server.
 
 const LANGUAGE: Record<Language, string> = { en: UI.langEn, de: UI.langDe };
-const FORMAT: Record<SentFormat, string> = { hubspot: UI.hubspot, pipedrive: UI.pipedrive };
+const FORMAT: Record<SentFormat, string> = { hubspot: UI.hubspot, pipedrive: UI.pipedrive, webhook: UI.webhook };
 
 /** A saved moment, to the minute, in UTC. */
 const moment = (at: string) => `${at.slice(0, 10)} ${at.slice(11, 16)}`;

@@ -16,7 +16,8 @@ export const PRIVACY: { title: string; heading: string; intro: string; sections:
       heading: "The public demo",
       lines: [
         "Every person and company the demo shows is invented.",
-        "AI and live lead search are switched off. No lead database, email service or AI is called, and nothing is sent on to any other company.",
+        "AI and live lead search are switched off. No lead database, email service or AI is called. Pipefinch sends nothing on to any other company.",
+        "'Send to my CRM' is the one way leads leave for another address: your browser posts the leads you picked to the webhook address you gave, only after you confirm. Pipefinch's server takes no part in it.",
         "Some buttons send what you typed to Pipefinch's own server, which answers and does not store it: your business description when you ask for a profile, the confirmed profile when you rank leads, and one lead's details with your profile and description when you ask for an email draft.",
         "A CSV file you load is read in your browser and is not uploaded. Asking for an email address or a draft for one of its leads sends that lead's details to Pipefinch's server.",
       ],
@@ -39,7 +40,7 @@ export const PRIVACY: { title: string; heading: string; intro: string; sections:
         "Pipefinch's server stores no descriptions, profiles, leads or email drafts. It keeps today's count of live calls in its memory, to hold daily limits.",
         "If an AI call fails, the server writes one line of technical detail to its log. The code is made to leave keys, names and the text that was sent out of that line.",
         "The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those.",
-        "Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts and a log of downloads. Anyone who can use this browser can see them.",
+        "Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts, a log of downloads and sends, and the webhook address you gave. Anyone who can use this browser can see them.",
         "A list ranked from your own CSV file, or from a live search, is saved there too, with the people in it.",
         "A light or dark theme you choose is saved there as well.",
         "You can delete one profile, or everything, on the workspace page.",

@@ -250,7 +250,8 @@ The "Home page" section above is now the start page (/start).
 | DRAFT | Who runs it | There is no contact address yet. |
 | DRAFT | section heading | The public demo |
 | DRAFT | The public demo | Every person and company the demo shows is invented. |
-| DRAFT | The public demo | AI and live lead search are switched off. No lead database, email service or AI is called, and nothing is sent on to any other company. |
+| DRAFT | The public demo | AI and live lead search are switched off. No lead database, email service or AI is called. Pipefinch sends nothing on to any other company. |
+| DRAFT | The public demo | 'Send to my CRM' is the one way leads leave for another address: your browser posts the leads you picked to the webhook address you gave, only after you confirm. Pipefinch's server takes no part in it. |
 | DRAFT | The public demo | Some buttons send what you typed to Pipefinch's own server, which answers and does not store it: your business description when you ask for a profile, the confirmed profile when you rank leads, and one lead's details with your profile and description when you ask for an email draft. |
 | DRAFT | The public demo | A CSV file you load is read in your browser and is not uploaded. Asking for an email address or a draft for one of its leads sends that lead's details to Pipefinch's server. |
 | DRAFT | section heading | Owner mode, with live features |
@@ -265,7 +266,7 @@ The "Home page" section above is now the start page (/start).
 | DRAFT | What is kept | Pipefinch's server stores no descriptions, profiles, leads or email drafts. It keeps today's count of live calls in its memory, to hold daily limits. |
 | DRAFT | What is kept | If an AI call fails, the server writes one line of technical detail to its log. The code is made to leave keys, names and the text that was sent out of that line. |
 | DRAFT | What is kept | The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those. |
-| DRAFT | What is kept | Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts and a log of downloads. Anyone who can use this browser can see them. |
+| DRAFT | What is kept | Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts, a log of downloads and sends, and the webhook address you gave. Anyone who can use this browser can see them. |
 | DRAFT | What is kept | A list ranked from your own CSV file, or from a live search, is saved there too, with the people in it. |
 | DRAFT | What is kept | A light or dark theme you choose is saved there as well. |
 | DRAFT | What is kept | You can delete one profile, or everything, on the workspace page. |
@@ -307,14 +308,36 @@ A saved profile's first name is made by code from its industries and headquarter
 | DRAFT | above a saved demo list | These leads are invented. |
 | DRAFT | list name | Saved leads, best fit first |
 | DRAFT | above a list that was cut | Only the first 200 leads of this list were saved. |
-| DRAFT | section heading | Download log |
-| DRAFT | nothing logged | Nothing has been downloaded yet. |
-| DRAFT | columns | "Date (UTC)", "File for", "Leads" |
+| DRAFT | section heading | Downloads and sends |
+| DRAFT | nothing logged | Nothing has been downloaded or sent yet. |
+| DRAFT | columns | "Date (UTC)", "To", "Leads" |
 | DRAFT | button | Delete everything |
-| DRAFT | question before deleting everything | This deletes every saved profile, list, draft and the log from this browser. It cannot be undone. |
+| DRAFT | question before deleting everything | This deletes every saved profile, list, draft, the log and the webhook address from this browser. It cannot be undone. |
 | DRAFT | button | Yes, delete everything |
 | DRAFT | after deleting | Everything Pipefinch saved in this browser was deleted. |
 | DRAFT | deleting failed | This could not be deleted. Clear this site's data in your browser's settings. |
+
+## Send to my CRM (app/results/CrmSend.tsx, app/wording.ts)
+
+{host}, {count}, {drafts} and {status} are filled in by code. docs/CRM-WEBHOOK.md is a draft too.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | how the log names it | Webhook |
+| DRAFT | button | Send to my CRM |
+| DRAFT | field name | Webhook address (https) |
+| DRAFT | under the field | The address of a webhook you set up, for example in n8n. It is kept in this browser only. |
+| DRAFT | button | Continue |
+| DRAFT | not an address | That is not a web address. Paste the whole address, starting with https://. |
+| DRAFT | not https | Only addresses that start with https:// are accepted. |
+| DRAFT | user name or password in the address | An address with a user name or password in it is not accepted. |
+| DRAFT | **the question before sending** | Send to {host}? Leads: {count}, with an email draft: {drafts}. |
+| DRAFT | **what is sent** | Sent from your browser: names, job title, company, web address, company country, LinkedIn link, the reasons, and the draft if there is one. Email addresses are not sent. |
+| DRAFT | buttons | "Yes, send", "Change address" |
+| DRAFT | button while waiting | Sending… |
+| DRAFT | success | Sent to {host}. Leads: {count}. |
+| DRAFT | no answer | Sending to {host} failed. Check that the address is right and accepts requests from this page. The leads may or may not have arrived: look there before you send again. |
+| DRAFT | error answer | {host} answered with an error (status {status}). Look there before you send again. |
 
 ## Profile suggestion: answers (lib/icp/messages.ts)
 

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { buildPayload } from "@/lib/crm/webhook";
 import { EXPORT_TARGETS, exportCsv, type ExportTarget } from "@/lib/csv/export";
 import { demoEmail } from "@/lib/demo/emails";
 import { leadForDraft } from "@/lib/email/draftRequest";
@@ -13,13 +14,14 @@ import type { LeadEmail } from "@/lib/leads/types";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import type { RankedLead, Ranking } from "@/lib/ranking/rank";
 import { exportRows, leadId } from "@/lib/results/rows";
-import { logExport, profileIdOf, saveDraft, saveRanking, type ListSource } from "@/lib/workspace/store";
+import { leadKey, logExport, profileIdOf, saveDraft, saveRanking, type ListSource } from "@/lib/workspace/store";
 import { post } from "../post";
 import { control, mainButton } from "../profile/ChipField";
 import { RankedList } from "../RankedList";
 import { useSession } from "../session";
 import { UI } from "../wording";
 import { changeWorkspace, useWorkspace } from "../workspace/useWorkspace";
+import { CrmSend } from "./CrmSend";
 import { LeadActions, type DraftState, type LookupState } from "./LeadActions";
 
 // A ranked list to work with: pick leads, find one person's work email, draft a first email, download the picked leads.
@@ -100,6 +102,18 @@ export function Results({ ranked, excluded, listName, excludedName, icp, descrip
     changeWorkspace((workspace) => logExport(workspace, { format: target, count: rows.length }, new Date()));
   }
 
+  /** The picked leads for the user's webhook, each with the draft shown for it, or else its newest saved one. */
+  function crmPayload() {
+    return buildPayload(
+      ranked.flatMap((item, index) => {
+        const id = leadId(item, index);
+        if (!picked.has(id)) return [];
+        const kept = saved?.workspace.drafts.find((d) => d.profileId === profileId && d.leadKey === leadKey(item.lead));
+        return [{ item, draft: drafts[id]?.open?.draft ?? kept?.draft }];
+      }),
+    );
+  }
+
   return (
     <>
       <div className="notice mt-6 text-sm">
@@ -139,6 +153,7 @@ export function Results({ ranked, excluded, listName, excludedName, icp, descrip
             {UI.download}
           </button>
         </div>
+        <CrmSend payload={crmPayload} disabled={picked.size === 0} onSent={(count) => changeWorkspace((workspace) => logExport(workspace, { format: "webhook", count }, new Date()))} />
       </section>
 
       <RankedList
