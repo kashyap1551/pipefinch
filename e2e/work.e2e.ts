@@ -149,9 +149,10 @@ test("import → skipped rows → ranked against the confirmed profile", async (
 
   const file = await download(page);
   expect(file.name).toBe("pipefinch-hubspot.csv");
-  // Nothing is split from a full name in a record: first name, last name and email stay empty, and the full name has its own column.
-  expect(file.text.split("\r\n")[1].startsWith(",,,Owner Operations,,Café Beispiel Hof,hof.example.com,")).toBe(true);
+  // This record has only a full name: it is split for the two name columns and the row is marked. The email stays empty.
+  expect(file.text.split("\r\n")[1].startsWith("Ada,Sample,,Owner Operations,,Café Beispiel Hof,hof.example.com,")).toBe(true);
   expect(file.text).toContain("restaurants,Ada Sample,");
+  expect(file.text.split("\r\n")[1].endsWith(",from full name")).toBe(true);
   expect(file.text).not.toContain("Ben Muster");
 
   expect(asked.map((a) => a.path)).toEqual(["/api/search", "/api/email"]);

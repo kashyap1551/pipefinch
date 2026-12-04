@@ -15,7 +15,7 @@ const STATUS: Record<EmailStatus, string> = { verified: UI.emailVerified, guesse
 const LANGUAGE: Record<Language, string> = { en: UI.langEn, de: UI.langDe };
 
 export type LookupState = { busy: boolean; email?: LeadEmail; message?: string; invented?: boolean };
-export type DraftState = { language: Language; busy: boolean; open?: OpenDraft };
+export type DraftState = { language: Language; busy: boolean; open?: OpenDraft; saved?: boolean };
 
 type Props = {
   lead: Lead;
@@ -43,7 +43,7 @@ export function LeadActions({ lead, picked, onPick, lookup, onFindEmail, draft, 
   const canFind = !lead.email && !lookup.email && emailLookupFor(lead).offered;
 
   return (
-    <div className="mt-2 border-t border-ink/15 pt-2 text-sm">
+    <div className="mt-2 border-t border-line pt-2 text-sm">
       <label className="flex min-h-11 items-center gap-2 font-semibold">
         <input type="checkbox" className="size-5" checked={picked} onChange={(e) => onPick(e.target.checked)} />
         <span>
@@ -61,7 +61,7 @@ export function LeadActions({ lead, picked, onPick, lookup, onFindEmail, draft, 
               </button>
             )}
             {linkedIn && (
-              <a href={linkedIn} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-teal underline">
+              <a href={linkedIn} target="_blank" rel="noopener noreferrer" className="text-link">
                 {UI.linkedin}
               </a>
             )}
@@ -89,7 +89,7 @@ export function LeadActions({ lead, picked, onPick, lookup, onFindEmail, draft, 
               {draft.busy ? UI.drafting : UI.draftEmail}
             </button>
           </div>
-          {draft.open && <DraftPanel name={lead.person.fullName} shown={draft.open} />}
+          {draft.open && <DraftPanel name={lead.person.fullName} shown={draft.open} saved={draft.saved} />}
         </>
       )}
     </div>

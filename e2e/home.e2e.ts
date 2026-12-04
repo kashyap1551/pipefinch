@@ -5,7 +5,7 @@ import { DEMO_ICP } from "../lib/demo/icp";
 import { DEMO_LEADS } from "../lib/demo/leads";
 import { rankLeads } from "../lib/ranking/rank";
 
-test("home page shows the invented demo leads ranked with reasons, with no console error and no accessibility issue", async ({ page, baseURL }) => {
+test("start page shows the invented demo leads ranked with reasons, with no console error and no accessibility issue", async ({ page, baseURL }) => {
   const problems: string[] = [];
   const outside: string[] = [];
   page.on("console", (m) => {
@@ -20,7 +20,7 @@ test("home page shows the invented demo leads ranked with reasons, with no conso
     return route.abort();
   });
 
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/start", { waitUntil: "networkidle" });
 
   await expect(page.getByRole("heading", { level: 1, name: UI.title })).toBeVisible();
   await expect(page.getByText(UI.notice)).toBeVisible();

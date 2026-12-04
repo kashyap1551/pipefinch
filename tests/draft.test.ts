@@ -185,14 +185,23 @@ describe("the email instruction text", () => {
   const hash10 = (text: string | Buffer) => createHash("sha256").update(text).digest("hex").slice(0, 10);
 
   // Pinned: any edit to the text shows up here. Changing the text needs a new hash AND the owner's approval (docs/WORDING.md).
-  it("is the pinned draft: the file, and what is sent of it", () => {
-    expect(hash10(readFileSync(EMAIL_INSTRUCTIONS_FILE))).toBe("cf0cbc55c6");
-    expect(hash10(readEmailInstructions())).toBe("14c22cc8a5");
+  it("is the pinned approved text: the file, and what is sent of it", () => {
+    expect(hash10(readFileSync(EMAIL_INSTRUCTIONS_FILE))).toBe("f9016cf9e7");
+    expect(hash10(readEmailInstructions())).toBe("2b0a7ba0c9");
+  });
+
+  it("has rules 13 and 14 right after rule 12, word for word", () => {
+    const lines = readEmailInstructions().split("\n");
+    const twelfth = lines.findIndex((line) => line.startsWith("12. "));
+    expect(lines.slice(twelfth + 1, twelfth + 3)).toEqual([
+      "13. Mention the person's job only by the job title exactly as given.",
+      "14. In German, write natural business German: use a German word where a common one exists, not an English one.",
+    ]);
   });
 
   it("is sent without its title line", () => {
-    expect(readFileSync(EMAIL_INSTRUCTIONS_FILE, "utf8").split("\n")[0]).toMatch(/^# .*DRAFT/);
-    expect(readEmailInstructions()).not.toContain("DRAFT");
+    expect(readFileSync(EMAIL_INSTRUCTIONS_FILE, "utf8").split("\n")[0]).toMatch(/^# .*\(approved by the owner, 2026-12-04\)$/);
+    expect(readEmailInstructions()).not.toContain("approved by the owner");
   });
 
   it("states the rules of the round", () => {

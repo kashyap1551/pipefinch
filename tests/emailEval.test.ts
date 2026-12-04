@@ -1,5 +1,6 @@
 import { MockLanguageModelV4 } from "ai/test";
 import { describe, expect, it, vi } from "vitest";
+import { DRAFT_REASONS } from "@/lib/email/draftMessages";
 import { runEmailEval } from "@/lib/eval/emailRun";
 import { REAL_CASES } from "@/lib/eval/emailCases";
 import { fixture } from "./helpers";
@@ -106,6 +107,57 @@ describe("the email eval command", () => {
       await expect(runEmailEval(argv, { EMAIL_EVAL_GO: "yes", AI_ENABLED: "true" }, { log: out.log, model })).resolves.toBe(1);
       expect(model).not.toHaveBeenCalled();
       expect(out.text()).toContain("--only needs one of: email-good-en, email-good-de, email-made-up-fact, email-banned-phrase");
+    });
+  });
+
+  describe("every draft is printed", () => {
+    const answered = (name: string) => JSON.parse((fixture(`groq/${name}.json`) as { content: { text: string }[] }).content[0].text) as { subject: string; body: string };
+    const answering = (name: string) => () => new MockLanguageModelV4({ doGenerate: async () => fixture(`groq/${name}.json`) as never });
+    const GO = { EMAIL_EVAL_GO: "yes", AI_ENABLED: "true" };
+
+    it("in a real run: accepted and refused, with subject and text, after the table", async () => {
+      const out = collect();
+      await runEmailEval([], GO, { log: out.log, model: answering("email-good-en"), pause: async () => {} });
+      const { subject, body } = answered("email-good-en");
+      expect(out.lines).toContain(`\n--- warehouse-en: accepted ---\nSubject: ${subject}\n\n${body}`);
+      // The English answer for the German bakery: refused, and still shown, under its reasons.
+      const refused = out.lines.find((line) => line.startsWith("\n--- bakery-de: rejected ---\n"))!;
+      expect(refused.split("\n")[2]).toMatch(/^Reason: /);
+      expect(refused.split("\n")[2]).toContain(DRAFT_REASONS.noSie);
+      expect(refused.endsWith(`\nSubject: ${subject}\n\n${body}`)).toBe(true);
+      expect(out.lines.filter((line) => line.startsWith("\n--- "))).toHaveLength(REAL_CASES.length);
+      expect(out.lines.findIndex((line) => line.startsWith("\n--- "))).toBeGreaterThan(out.lines.findIndex((line) => line.includes("accepted by our checks")));
+    });
+
+    it("names every reason above a refused draft, not only the first four", async () => {
+      const out = collect();
+      await runEmailEval(["--only", "email-good-de"], GO, { log: out.log, model: answering("email-made-up-fact") });
+      const row = out.lines.find((line) => line.startsWith("| bakery-de |"))!;
+      const block = out.lines.find((line) => line.startsWith("\n--- bakery-de: rejected ---\n"))!;
+      expect(row).toMatch(/\(\+\d+\) \|$/); // the table stays short
+      const reason = block.split("\n")[2];
+      expect(reason).toMatch(/^Reason: /);
+      expect(reason).not.toMatch(/\(\+\d+\)/);
+      expect(reason).toContain("“900”");
+      expect(block).toContain(`Subject: ${answered("email-made-up-fact").subject}`);
+    });
+
+    it("with --dry: the saved drafts too, and the table as before", async () => {
+      const out = collect();
+      await runEmailEval(["--dry"], {}, { log: out.log });
+      const { subject, body } = answered("email-banned-phrase");
+      const refused = out.lines.find((line) => line.startsWith("\n--- email-banned-phrase: rejected ---\nReason: "))!;
+      expect(refused).toContain("“gratuliere”");
+      expect(refused.endsWith(`\nSubject: ${subject}\n\n${body}`)).toBe(true);
+      expect(out.lines.filter((line) => line.startsWith("\n--- "))).toHaveLength(4);
+      expect(out.lines).toContain("| Saved answer | Language | Expected | Result | As expected | Reason |");
+    });
+
+    it("prints no draft where no answer came", async () => {
+      const out = collect();
+      vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error: { message: "Invented: busy.", type: "api_error" } }, { status: 503 })));
+      await runEmailEval(["--only", "email-good-en"], { ...GO, GROQ_API_KEY: "invented-not-a-key" }, { log: out.log });
+      expect(out.text()).not.toContain("\n--- ");
     });
   });
 

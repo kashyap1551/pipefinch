@@ -10,7 +10,19 @@ import { UI } from "../wording";
 
 export type OpenDraft = DraftView & { language: Language };
 
-export function DraftPanel({ name, shown }: { name: string; shown: OpenDraft }) {
+type Props = {
+  name: string;
+  shown: OpenDraft;
+  /** Says that the draft is kept in this browser. */
+  saved?: boolean;
+  /** Words before the name; a saved draft is not headed like a fresh one. */
+  heading?: string;
+  /** Under a lead card the panel's heading is a level below the lead's name; elsewhere one level higher. */
+  level?: 3 | 4;
+};
+
+export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, level = 4 }: Props) {
+  const Heading = level === 3 ? "h3" : "h4";
   const [copy, setCopy] = useState<{ of: string; message: string } | null>(null);
   const { draft, language } = shown;
   const text = `${draft.subject}\n\n${draft.body}`;
@@ -25,10 +37,10 @@ export function DraftPanel({ name, shown }: { name: string; shown: OpenDraft }) 
   }
 
   return (
-    <section aria-label={`${UI.draftHeading} ${name}`} className="mt-3 rounded border border-teal bg-paper px-3 py-3">
-      <h4 className="font-semibold">
-        {UI.draftHeading} {name}
-      </h4>
+    <section aria-label={`${heading} ${name}`} className="mt-3 rounded-card border border-teal bg-paper px-3 py-3">
+      <Heading className="font-semibold">
+        {heading} {name}
+      </Heading>
       {shown.source === "template" && shown.problem && (
         <p role="alert" className="mt-1 font-medium break-words">
           {shown.problem}
@@ -38,7 +50,7 @@ export function DraftPanel({ name, shown }: { name: string; shown: OpenDraft }) 
         {shown.source === "ai" ? UI.draftAi : UI.draftTemplate}
         {shown.source === "template" && shown.why && ` ${shown.why === "ai_off" ? UI.draftAiOff : UI.draftNoAccess}`}
       </p>
-      <div className="mt-2 rounded bg-white px-3 py-2">
+      <div className="mt-2 rounded-control bg-surface px-3 py-2">
         <p className="break-words">
           <span className="font-medium">{UI.draftSubject}: </span>
           <span lang={language}>{draft.subject}</span>
@@ -56,12 +68,13 @@ export function DraftPanel({ name, shown }: { name: string; shown: OpenDraft }) 
           </li>
         ))}
       </ul>
-      <p className="mt-2 border-l-4 border-orange bg-white px-3 py-2">{UI.consentNote}</p>
+      <p className="notice mt-2 px-3 py-2">{UI.consentNote}</p>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <button type="button" className={button} onClick={() => void copyText()}>
           {UI.copy}
         </button>
         <p role="status">{copy?.of === text ? copy.message : ""}</p>
+        {saved && <p>{UI.savedHere}</p>}
       </div>
     </section>
   );

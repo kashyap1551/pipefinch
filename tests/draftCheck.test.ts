@@ -116,6 +116,80 @@ describe("names that are neither in the record nor in the seller's description",
   );
 });
 
+// A model writes dashes and spaces that look like "-" and " " but are other characters. Between a call length and its word they
+// count the same. Written as escapes: on screen they cannot be told apart.
+describe("the length of a call, joined by any dash or space", () => {
+  const JOINERS = [
+    ["hyphen-minus", "-"],
+    ["space", " "],
+    ["U+2010 hyphen", "‐"],
+    ["U+2011 non-breaking hyphen", "‑"],
+    ["U+2012 figure dash", "‒"],
+    ["U+2013 en dash", "–"],
+    ["U+2014 em dash", "—"],
+    ["U+00A0 no-break space", " "],
+    ["U+202F narrow no-break space", " "],
+  ] as const;
+  const englishCall = (length: string) => draft(`Hello Jane Sample,\n\nwould a ${length} call next week be useful?\n\nKind regards`);
+  const germanCall = (length: string) => draft(`Guten Tag Max Muster,\n\nhaben Sie nächste Woche Zeit für ein ${length}?\n\nMit freundlichen Grüßen`, "Eine kurze Frage");
+
+  it.each(JOINERS)("takes 15 minutes across a %s", (_, joiner) => {
+    expect(against(englishCall(`15${joiner}minute`))).toEqual([]);
+    expect(against(englishCall(`15${joiner}min`))).toEqual([]);
+    expect(against(germanCall(`15${joiner}Minuten-Gespräch`), de)).toEqual([]);
+    expect(against(germanCall(`15${joiner}minütiges Gespräch`), de)).toEqual([]);
+  });
+
+  it.each(JOINERS)("still refuses more than 60 minutes across a %s", (_, joiner) => {
+    expect(against(englishCall(`90${joiner}minute`))).toEqual([`${DRAFT_REASONS.number}: “90”.`]);
+    expect(against(germanCall(`90${joiner}Minuten-Gespräch`), de)).toEqual([`${DRAFT_REASONS.number}: “90”.`]);
+  });
+
+  it.each(JOINERS)("still refuses a number before any other word across a %s", (_, joiner) => {
+    expect(against(englishCall(`15${joiner}percent cheaper`))).toEqual([`${DRAFT_REASONS.number}: “15”.`]);
+    expect(against(germanCall(`15${joiner}Prozent günstigeres Gespräch`), de)).toEqual([`${DRAFT_REASONS.number}: “15”.`]);
+  });
+});
+
+// The same look-alike characters elsewhere: they must not carry an invented name past a check that reads two words.
+describe("look-alike spaces and hyphens do not hide a name", () => {
+  const titled = (jobTitle: string) => ({ ...de, lead: { ...de.lead, person: { ...de.lead.person, jobTitle } } });
+  const greeted = (greeting: string) => draft(`${greeting}\n\nhaben Sie Zeit?`, "Eine kurze Frage");
+
+  describe.each([
+    ["U+00A0", " "],
+    ["U+202F", " "],
+  ])("a no-break space %s", (_, s) => {
+    it.each([
+      ["a job title", german(`Als Head${s}of${s}Marketing kennen Sie das.`), de, DRAFT_REASONS.title],
+      ["a chief officer", german(`Als Chief${s}Revenue${s}Officer kennen Sie das.`), de, DRAFT_REASONS.title],
+      ["another manager", german(`Als Sales${s}Manager kennen Sie das.`), titled("Account Manager"), DRAFT_REASONS.title],
+      ["another department", german(`Als Leiter${s}Einkauf kennen Sie das.`), titled("Leiter Logistik"), DRAFT_REASONS.title],
+      ["a company", german(`Wir arbeiten mit der Nordwind${s}GmbH.`), de, DRAFT_REASONS.company],
+      ["an employer", german(`Sie bei${s}Globex kennen das.`), de, DRAFT_REASONS.name],
+      ["a greeting", greeted(`Guten${s}Tag Alex,`), de, DRAFT_REASONS.name],
+      ["a formal greeting", greeted(`Sehr${s}geehrte Alex,`), de, DRAFT_REASONS.name],
+    ])("between the words of %s", (_, made, input, reason) => {
+      expect(against(made, input).join("\n")).toContain(reason);
+    });
+
+    it("still lets the record's own words through", () => {
+      expect(against(german(`Als Geschäftsführer bei${s}Bäckerei${s}Beispiel kennen Sie das.`), de)).toEqual([]);
+      expect(against(german(`Als Head${s}of${s}Operations kennen Sie das.`), titled("Head of Operations"))).toEqual([]);
+      expect(against(greeted(`Guten${s}Tag Max${s}Muster,`), de)).toEqual([]);
+    });
+  });
+
+  it.each([
+    ["U+2010", "‐"],
+    ["U+2011", "‑"],
+    ["U+2012", "‒"],
+  ])("reads the hyphen %s inside a job title as a hyphen", (_, h) => {
+    expect(against(german(`Als Co${h}Founder kennen Sie das.`), titled("Founder"))).toEqual([`${DRAFT_REASONS.title}: “Co-Founder”.`]);
+    expect(against(german(`Als Co${h}Founder kennen Sie das.`), titled("Co-Founder"))).toEqual([]);
+  });
+});
+
 describe("tone and form", () => {
   it.each([
     "I saw your post about lighting.",

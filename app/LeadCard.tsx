@@ -8,9 +8,9 @@ import { UI } from "./wording";
 // One ranked lead with its reasons.
 
 const FIT: Record<Fit, { label: string; style: string }> = {
-  high: { label: UI.fitHigh, style: "border-teal bg-teal text-white" },
+  high: { label: UI.fitHigh, style: "border-teal bg-teal text-on-teal" },
   medium: { label: UI.fitMedium, style: "border-orange text-orange" },
-  low: { label: UI.fitLow, style: "border-ink/40 text-ink" },
+  low: { label: UI.fitLow, style: "border-edge text-ink" },
 };
 
 const CRITERION: Record<Criterion, string> = {
@@ -35,15 +35,15 @@ export function Field({ path, value }: { path: LeadFieldPath; value: LeadFieldVa
 export function LeadCard({ ranked: { lead, fit, reasons }, children }: { ranked: RankedLead; children?: ReactNode }) {
   const lookup = emailLookupFor(lead);
   return (
-    <li className="bg-white px-4 py-3">
+    <li className="card">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="font-semibold">{lead.person.fullName}</h3>
-        <span className={`rounded border px-2 py-0.5 text-sm font-semibold ${FIT[fit].style}`}>{FIT[fit].label}</span>
+        <span className={`rounded-full border px-3 py-0.5 text-sm font-semibold ${FIT[fit].style}`}>{FIT[fit].label}</span>
       </div>
       <p className="text-sm">
         {[lead.person.jobTitle, lead.company.name].filter(Boolean).join(" · ")}
       </p>
-      <ul aria-label={UI.reasonsName} className="mt-2 border-t border-ink/15 pt-2 text-sm">
+      <ul aria-label={UI.reasonsName} className="mt-2 border-t border-line pt-2 text-sm">
         {reasons.map((reason) => (
           <li key={reason.criterion} className="py-0.5">
             <span className="font-medium">

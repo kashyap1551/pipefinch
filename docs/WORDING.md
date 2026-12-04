@@ -48,7 +48,7 @@ Role, level and industry values are shown as our lists write them (an underscore
 | DRAFT | counter, after the numbers | "characters" |
 | DRAFT | example menu | Try an example |
 | DRAFT | example menu, first entry | Choose an example |
-| DRAFT | **notice: what is sent where** | When you press the button below, your text goes to Pipefinch's server. If AI is switched on there, it is sent on to Groq, an AI service, which suggests the profile. Pipefinch does not store it. Leave out names and contact details of people. Choosing an example sends nothing. |
+| DRAFT | **notice: what is sent where** | When you press the button below, your text goes to Pipefinch's server. If AI is switched on there, it is sent on to Groq, an AI service, which suggests the profile. Pipefinch's server does not store it. Leave out names and contact details of people. Choosing an example sends nothing. |
 | DRAFT | button | Suggest my customer profile |
 | DRAFT | button while waiting | Suggesting a profile… |
 | DRAFT | list under "AI is switched off" | Examples you can try |
@@ -68,7 +68,7 @@ Role, level and industry values are shown as our lists write them (an underscore
 | DRAFT | buttons | "Add", "Remove" |
 | DRAFT | lists | "Add an industry", "Add a company size", "Add a country", "Add a buyer role", "Add a level", "Add an industry to leave out" |
 | DRAFT | screen readers only, before a number | "Buyer" |
-| DRAFT | above the confirm button | Confirming sends the profile, not your text, to Pipefinch's server, which ranks leads against it. |
+| DRAFT | above the confirm button | Confirming sends the profile, not your text, to Pipefinch's server, which ranks leads against it. The profile, your text and the list are then saved in this browser. |
 | DRAFT | button | Confirm profile |
 | DRAFT | button while waiting | Searching… |
 | DRAFT | before the empty fields | Fill these before you confirm |
@@ -185,7 +185,7 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | - | - | - |
 | DRAFT | title | Pipefinch — import |
 | DRAFT | heading | Rank your own list |
-| DRAFT | **notice: what is sent where** | Your CSV file is read in this page and is not uploaded. It is forgotten when you reload. Finding or drafting an email for a lead sends that lead's details, as said above the list. |
+| DRAFT | **notice: what is sent where** | Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in your workspace. Finding or drafting an email for a lead sends that lead's details, as said above the list. |
 | DRAFT | field name | CSV file |
 | DRAFT | file over the limit | That file is too large. The limit is 2 MB. |
 | DRAFT | file that cannot be opened | The file could not be read. |
@@ -201,6 +201,143 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | DRAFT | list name | Imported leads, best fit first |
 | DRAFT | screen readers only | The file has been read. |
 | DRAFT | a buyer with no level chosen | any level |
+
+## Footer (app/Footer.tsx, app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | name of the footer's links, for screen readers | Footer |
+| DRAFT | link | Privacy |
+
+## Top bar and theme (app/TopBar.tsx, app/ThemeSwitch.tsx, app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | name of the bar's links, for screen readers | Main |
+| DRAFT | the name | Pipefinch |
+| DRAFT | links | "Start", "Workspace", "Privacy" |
+| DRAFT | theme list, name for screen readers | Theme |
+| DRAFT | theme choices | "System", "Light", "Dark" |
+| DRAFT | name of the links under the bar, for screen readers | More ways in |
+
+The "Home page" section above is now the start page (/start).
+
+## Landing page (/, app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | page title | Pipefinch — know who to sell to |
+| DRAFT | **the one-line promise** | Know who to sell to this week, and why. |
+| DRAFT | heading over the three steps | How it works |
+| DRAFT | step 1 | Describe your business |
+| DRAFT | under step 1 | Say in two sentences what you sell, and to whom. |
+| DRAFT | step 2 | Check the customer profile |
+| DRAFT | under step 2 | Change anything that is wrong, then confirm it. No leads are searched before that. |
+| DRAFT | step 3 | Get ranked leads and a first email |
+| DRAFT | under step 3 | Each lead comes with reasons you can check against its record. Draft a first email, then send it yourself. |
+| DRAFT | button | Try the demo |
+| DRAFT | **the honest note** | The demo uses invented people and companies. No lead database is searched and no email is sent. |
+
+## Privacy page (/privacy, app/privacy/text.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | page title | Pipefinch — privacy |
+| DRAFT | page heading | Privacy |
+| DRAFT | page intro | Plain facts about what this version of Pipefinch does with data. |
+| DRAFT | section heading | Who runs it |
+| DRAFT | Who runs it | Pipefinch is a personal portfolio project by Chinmay Ramesh Kashyap. |
+| DRAFT | Who runs it | There is no contact address yet. |
+| DRAFT | section heading | The public demo |
+| DRAFT | The public demo | Every person and company the demo shows is invented. |
+| DRAFT | The public demo | AI and live lead search are switched off. No lead database, email service or AI is called. Pipefinch sends nothing on to any other company. |
+| DRAFT | The public demo | 'Send to my CRM' is the one way leads leave for another address: your browser posts the leads you picked to the webhook address you gave, only after you confirm. Pipefinch's server takes no part in it. |
+| DRAFT | The public demo | Some buttons send what you typed to Pipefinch's own server, which answers and does not store it: your business description when you ask for a profile, the confirmed profile when you rank leads, and one lead's details with your profile and description when you ask for an email draft. |
+| DRAFT | The public demo | A CSV file you load is read in your browser and is not uploaded. Asking for an email address or a draft for one of its leads sends that lead's details to Pipefinch's server. |
+| DRAFT | section heading | Owner mode, with live features |
+| DRAFT | Owner mode | Live features work only where they are switched on and only with the owner's access code. They are meant for the owner's own computer. |
+| DRAFT | Owner mode | Groq, an AI service, receives your business description when a profile is suggested. |
+| DRAFT | Owner mode | For an email draft, Groq receives the lead's name, job title, role, level, company name, company size, industry and headquarters, with your business description, your buyers and the language. Pipefinch's instructions to the AI go with each request. |
+| DRAFT | Owner mode | People Data Labs, a lead database, receives the search filters from your confirmed profile: industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out, with the number of leads asked for. It does not receive your description. |
+| DRAFT | Owner mode | Hunter, an email service, receives one picked person's first name, last name and company web address. |
+| DRAFT | Owner mode | The keys for these services are kept in the server's settings. They are never sent to your browser. |
+| DRAFT | Owner mode | The access code you type is sent with your requests to Pipefinch's server and is kept only in the open page. Reloading forgets it. |
+| DRAFT | section heading | What is kept |
+| DRAFT | What is kept | Pipefinch's server stores no descriptions, profiles, leads or email drafts. It keeps today's count of live calls in its memory, to hold daily limits. |
+| DRAFT | What is kept | If an AI call fails, the server writes one line of technical detail to its log. The code is made to leave keys, names and the text that was sent out of that line. |
+| DRAFT | What is kept | The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those. |
+| DRAFT | What is kept | Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts, a log of downloads and sends, and the webhook address you gave. Anyone who can use this browser can see them. |
+| DRAFT | What is kept | A list ranked from your own CSV file, or from a live search, is saved there too, with the people in it. |
+| DRAFT | What is kept | A light or dark theme you choose is saved there as well. |
+| DRAFT | What is kept | You can delete one profile, or everything, on the workspace page. |
+| DRAFT | What is kept | The access code and the keys for other services are never saved. |
+| DRAFT | What is kept | Pipefinch sets no cookies and uses no analytics. |
+| DRAFT | section heading | Email |
+| DRAFT | Email | Pipefinch never sends emails. You copy a draft and send it yourself. |
+| DRAFT | Email | 'Open on LinkedIn' opens LinkedIn in a new tab, only when you press it. |
+
+## Workspace (/workspace) and saving in the browser (app/wording.ts)
+
+A saved profile's first name is made by code from its industries and headquarters countries, for example "restaurants · Germany, Austria" ("any industry" where any will do). The user can rename it.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | link | Your workspace |
+| DRAFT | page title | Pipefinch — workspace |
+| DRAFT | page heading | Your workspace |
+| DRAFT | top of the page | Saved in this browser only. Anyone who can use this browser can see it. |
+| DRAFT | for a moment, before the browser has read | Reading what this browser has saved… |
+| DRAFT | storage blocked | This browser does not allow saving, so nothing is kept. |
+| DRAFT | nothing saved | Nothing is saved yet. Confirm a customer profile and it appears here. |
+| DRAFT | link under that | Go to the start |
+| DRAFT | quiet note by a list or a draft | Saved in this browser. |
+| DRAFT | a save that failed | This could not be saved in this browser. |
+| DRAFT | section heading | Saved profiles |
+| DRAFT | before the date | Saved |
+| DRAFT | after the number of leads | "leads" |
+| DRAFT | buttons | "Open", "Rename", "Delete", "Cancel" |
+| DRAFT | field name | New name |
+| DRAFT | button | Save name |
+| DRAFT | question before deleting a profile | Delete this profile with its list and drafts? |
+| DRAFT | button | Yes, delete |
+| DRAFT | heading before a profile's name | Saved profile |
+| DRAFT | above an opened profile | This is now your confirmed profile: your own CSV list is ranked against it too. |
+| DRAFT | section heading | Saved drafts |
+| DRAFT | before a lead's name | Saved draft for |
+| DRAFT | no draft saved | No draft is saved for this profile yet. |
+| DRAFT | above a saved demo list | These leads are invented. |
+| DRAFT | list name | Saved leads, best fit first |
+| DRAFT | above a list that was cut | Only the first 200 leads of this list were saved. |
+| DRAFT | section heading | Downloads and sends |
+| DRAFT | nothing logged | Nothing has been downloaded or sent yet. |
+| DRAFT | columns | "Date (UTC)", "To", "Leads" |
+| DRAFT | button | Delete everything |
+| DRAFT | question before deleting everything | This deletes every saved profile, list, draft, the log and the webhook address from this browser. It cannot be undone. |
+| DRAFT | button | Yes, delete everything |
+| DRAFT | after deleting | Everything Pipefinch saved in this browser was deleted. |
+| DRAFT | deleting failed | This could not be deleted. Clear this site's data in your browser's settings. |
+
+## Send to my CRM (app/results/CrmSend.tsx, app/wording.ts)
+
+{host}, {count}, {drafts} and {status} are filled in by code. docs/CRM-WEBHOOK.md is a draft too.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | how the log names it | Webhook |
+| DRAFT | button | Send to my CRM |
+| DRAFT | field name | Webhook address (https) |
+| DRAFT | under the field | The address of a webhook you set up, for example in n8n. It is kept in this browser only. |
+| DRAFT | button | Continue |
+| DRAFT | not an address | That is not a web address. Paste the whole address, starting with https://. |
+| DRAFT | not https | Only addresses that start with https:// are accepted. |
+| DRAFT | user name or password in the address | An address with a user name or password in it is not accepted. |
+| DRAFT | **the question before sending** | Send to {host}? Leads: {count}, with an email draft: {drafts}. |
+| DRAFT | **what is sent** | Sent from your browser: names, job title, company, web address, company country, LinkedIn link, the reasons, and the draft if there is one. Email addresses are not sent. |
+| DRAFT | buttons | "Yes, send", "Change address" |
+| DRAFT | button while waiting | Sending… |
+| DRAFT | success | Sent to {host}. Leads: {count}. |
+| DRAFT | no answer | Sending to {host} failed. Check that the address is right and accepts requests from this page. The leads may or may not have arrived: look there before you send again. |
+| DRAFT | error answer | {host} answered with an error (status {status}). Look there before you send again. |
 
 ## Profile suggestion: answers (lib/icp/messages.ts)
 
@@ -369,7 +506,8 @@ Column names in the downloaded file ("Download CSV" for the picked leads). A com
 | - | - | - |
 | DRAFT | HubSpot | "First name", "Last name", "Email", "Job title", "LinkedIn URL", "Company name", "Company domain name", "Industry", "LinkedIn company page", "Pipefinch industry", "Pipefinch full name" |
 | DRAFT | Pipedrive | "Person - Name", "Person - First name", "Person - Last name", "Person - Email", "Person - Job title", "Person - LinkedIn URL", "Organization - Name", "Organization - Website", "Organization - Industry", "Organization - LinkedIn profile" |
-| DRAFT | both | "Pipefinch role", "Pipefinch levels", "Pipefinch company size", "Pipefinch company HQ country", "Pipefinch company HQ city", "Pipefinch job start date", "Pipefinch last verified", "Pipefinch fit", "Pipefinch reasons", "Pipefinch email status" |
+| DRAFT | both | "Pipefinch role", "Pipefinch levels", "Pipefinch company size", "Pipefinch company HQ country", "Pipefinch company HQ city", "Pipefinch job start date", "Pipefinch last verified", "Pipefinch fit", "Pipefinch reasons", "Pipefinch email status", "Pipefinch name split" |
+| DRAFT | both, value | "from full name" (in "Pipefinch name split": the first and last name in that row were split off the full name) |
 
 ## Server start (lib/access/codeRule.ts)
 
@@ -388,6 +526,6 @@ Seen by whoever starts the server, in its log. The value of the code is never sh
 | APPROVED (2026-12-04, second version) | Customer-profile instructions. The body is sent, with the industry list of lib/leads/vocab.ts put in its place; the title line is not sent. SHA-256, first 10 hex: `e51de7b701` for what is sent, `1070d2a3b4` for the file (both pinned in tests/aiModel.test.ts) | docs/wording/ICP-INSTRUCTIONS.md |
 | DRAFT | The description is sent after it, between a line `<description>` and a line `</description>`, with nothing else added | lib/icp/propose.ts |
 | DRAFT | The answer format: our field names and allowed values, no sentences | lib/icp/proposal.ts |
-| DRAFT | First-email instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `14c22cc8a5` for what is sent, `cf0cbc55c6` for the file (both pinned in tests/draft.test.ts) | docs/wording/EMAIL-INSTRUCTIONS.md |
+| APPROVED (rules 1 to 12 on 2026-12-03, rules 13 and 14 on 2026-12-04) | First-email instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `2b0a7ba0c9` for what is sent, `f9016cf9e7` for the file (both pinned in tests/draft.test.ts) | docs/wording/EMAIL-INSTRUCTIONS.md |
 | DRAFT | After it: the lead's facts between `<facts>` lines, the seller's description between `<seller>` lines, the buyers between `<buyers>` lines, and the language between `<language>` tags | lib/email/draft.ts |
 | DRAFT | The email answer format: subject, body, factsUsed with a fixed list of field names, no sentences | lib/email/draft.ts |

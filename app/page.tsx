@@ -1,68 +1,47 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import { readSwitches } from "@/lib/config/switches";
-import { DEMO_ICP } from "@/lib/demo/icp";
-import { countryName, sizeName } from "@/lib/leads/display";
-import { loadLeads } from "@/lib/leads/source";
-import { rankLeads } from "@/lib/ranking/rank";
-import { RankedList } from "./RankedList";
 import { UI } from "./wording";
 
-const PROFILE: [string, string][] = [
-  [UI.profileIndustries, DEMO_ICP.industries.join(", ")],
-  [UI.profileSizes, DEMO_ICP.sizeBands.map(sizeName).join(", ")],
-  [UI.profileCountries, DEMO_ICP.hqCountries.map(countryName).join(", ")],
-  [UI.profileBuyers, DEMO_ICP.buyers.map((b) => `${b.role ?? UI.openBuyer}: ${b.levels.join(", ")}`).join(" · ")],
-  [UI.profileLeftOut, DEMO_ICP.exclusions.titleKeywords.join(", ")],
+export const metadata: Metadata = { title: UI.landingTitle };
+
+const STEPS: [title: string, text: string][] = [
+  [UI.stepDescribe, UI.stepDescribeText],
+  [UI.stepCheck, UI.stepCheckText],
+  [UI.stepRank, UI.stepRankText],
 ];
 
-// There is no live search on this page yet, so these are always the invented demo leads, ranked against one invented profile.
-export default async function Home() {
-  const { leads } = await loadLeads(readSwitches(process.env));
-  const { ranked, excluded } = rankLeads(leads, DEMO_ICP);
+/** "Try the demo" opens the tool with this example filled in (lib/demo/examples.ts). */
+const DEMO_EXAMPLE = "T1";
 
+// The landing page: what it is, in one line and three steps. The tool itself is at /start and /profile.
+export default function Landing() {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8">
-      <h1 className="text-3xl font-bold">{UI.title}</h1>
-      <p className="mt-3 border-l-4 border-orange bg-white px-4 py-3">{UI.notice}</p>
-      <p className="mt-3">
-        <Link href="/profile" className="font-semibold text-teal underline">
-          {UI.builderLink}
-        </Link>
-      </p>
-      <p className="mt-2">
-        <Link href="/import" className="font-semibold text-teal underline">
-          {UI.importLink}
-        </Link>
-      </p>
+    <main className="page">
+      <h1 className="text-4xl font-bold text-balance sm:text-5xl">{UI.landingPromise}</h1>
 
-      <section aria-labelledby="profile-heading" className="mt-6">
-        <h2 id="profile-heading" className="text-lg font-semibold text-teal">
-          {UI.profileHeading}
+      <section aria-labelledby="steps-heading" className="mt-8">
+        <h2 id="steps-heading" className="section-heading">
+          {UI.stepsHeading}
         </h2>
-        <dl className="mt-2 bg-white px-4 py-3 text-sm">
-          {PROFILE.map(([term, value]) => (
-            <div key={term} className="py-0.5">
-              <dt className="inline font-medium">{term}: </dt>
-              <dd className="inline">{value}</dd>
-            </div>
+        <ol aria-labelledby="steps-heading" className="mt-2 grid gap-3 sm:grid-cols-3">
+          {STEPS.map(([title, text], index) => (
+            <li key={title} className="card">
+              <span aria-hidden="true" className="inline-flex size-8 items-center justify-center rounded-full bg-teal font-bold text-on-teal">
+                {index + 1}
+              </span>
+              <h3 className="mt-2 font-semibold">{title}</h3>
+              <p className="mt-1 text-sm">{text}</p>
+            </li>
           ))}
-        </dl>
+        </ol>
       </section>
 
-      <section aria-labelledby="rule-heading" className="mt-6">
-        <h2 id="rule-heading" className="text-lg font-semibold text-teal">
-          {UI.ruleHeading}
-        </h2>
-        <div className="mt-2 bg-white px-4 py-3 text-sm">
-          {[UI.ruleHigh, UI.ruleMedium, UI.ruleLow, UI.ruleEvidence].map((rule) => (
-            <p key={rule} className="py-0.5">
-              {rule}
-            </p>
-          ))}
-        </div>
-      </section>
-
-      <RankedList ranked={ranked} excluded={excluded} listName={UI.listName} excludedName={UI.excludedHeading} />
+      <p className="mt-8">
+        <Link href={`/profile?example=${DEMO_EXAMPLE}`} className="inline-flex min-h-12 items-center rounded-control border border-teal bg-teal px-6 font-semibold text-on-teal">
+          {UI.tryDemo}
+        </Link>
+      </p>
+      <p className="notice mt-4 text-sm">{UI.landingNote}</p>
     </main>
   );
 }

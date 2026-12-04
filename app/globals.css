@@ -1,25 +1,131 @@
 @import "tailwindcss";
 
-/* Colour tokens. System fonts: nothing is fetched from another host, at build time or in the browser. */
+/* One set of tokens for colour and spacing. System fonts: nothing is fetched from another host, at build time or in the browser.
+   The colours are variables so that light and dark swap in one place; tests/theme.test.ts checks their contrast. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-teal: var(--teal);
+  --color-on-teal: var(--on-teal);
+  --color-orange: var(--orange);
+  --color-edge: var(--edge);
+  --color-line: var(--line);
+}
+
 @theme {
-  --color-ink: #15201d;
-  --color-paper: #f6f4ee;
-  --color-orange: #a8461a;
-  --color-teal: #2f6f62;
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+  --spacing-page: 1rem;
+  --spacing-card: 1rem;
+}
+
+/* Light. */
+:root {
+  color-scheme: light;
+  --paper: #f6f4ee;
+  --surface: #ffffff;
+  --ink: #15201d;
+  --teal: #2f6f62;
+  --on-teal: #ffffff;
+  --orange: #a8461a;
+  --edge: #6f7a76;
+  --line: #dedfd9;
+}
+
+/* Dark, because the system asks for it and no choice says light. The two dark blocks hold the same values. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #111715;
+    --surface: #1b2421;
+    --ink: #e8ede9;
+    --teal: #7cc4b3;
+    --on-teal: #0c1512;
+    --orange: #f0a074;
+    --edge: #7d8b86;
+    --line: #34423d;
+  }
+}
+
+/* Dark, because it was chosen. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111715;
+  --surface: #1b2421;
+  --ink: #e8ede9;
+  --teal: #7cc4b3;
+  --on-teal: #0c1512;
+  --orange: #f0a074;
+  --edge: #7d8b86;
+  --line: #34423d;
 }
 
 @layer base {
-  :root {
-    color-scheme: light;
+  html {
+    /* The room for a scroll bar is kept, so that a page that grows does not shift sideways. */
+    scrollbar-gutter: stable;
   }
 
   body {
-    background: var(--color-paper);
-    color: var(--color-ink);
+    background: var(--paper);
+    color: var(--ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-teal);
+    outline: 2px solid var(--teal);
     outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* The column every page, the top bar and the footer share. */
+  .column {
+    width: 100%;
+    max-width: 48rem;
+    margin-inline: auto;
+    padding-inline: var(--spacing-page);
+  }
+
+  .page {
+    width: 100%;
+    max-width: 48rem;
+    margin-inline: auto;
+    padding: 2rem var(--spacing-page);
+  }
+
+  /* A box of content; a notice (something to read first) and a note (something about what follows). */
+  .card,
+  .notice,
+  .note {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    padding: 0.75rem var(--spacing-card);
+  }
+
+  .notice {
+    border-left: 4px solid var(--orange);
+  }
+
+  .note {
+    border-left: 4px solid var(--teal);
+  }
+
+  .section-heading {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+    font-weight: 600;
+    color: var(--teal);
+  }
+
+  /* A link that stands on a line of its own: tall enough to tap. */
+  .text-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-weight: 600;
+    color: var(--teal);
+    text-decoration: underline;
   }
 }

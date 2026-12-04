@@ -14,10 +14,10 @@ export function ProfileSummary({ icp, heading }: { icp: Icp; heading: string }) 
   ];
   return (
     <section aria-labelledby="summary-heading" className="mt-6">
-      <h2 id="summary-heading" className="text-lg font-semibold text-teal">
+      <h2 id="summary-heading" className="section-heading">
         {heading}
       </h2>
-      <dl className="mt-2 bg-white px-4 py-3 text-sm">
+      <dl className="card mt-2 text-sm">
         {rows.map(([term, value]) => (
           <div key={term} className="py-0.5">
             <dt className="inline font-medium">{term}: </dt>
