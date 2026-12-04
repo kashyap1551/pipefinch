@@ -10,6 +10,7 @@ Branch `pf-7n-night`, made from `pf-6c-email` at 9a34568. Started 2026-12-04, 04
 - **C. Look and landing page:** new landing page at `/` (the old home page is now `/start`), top bar on every page, light and dark with a saved choice, contrast checked by a test. Verify green, 1144 tests; all 42 browser tests pass; 24 screenshots in e2e/screenshots/pf-7n/.
 - **D. Send to my CRM:** the user's own https webhook, asked once, a confirm step with count and host, docs/CRM-WEBHOOK.md. Verify green, 1165 tests; all 46 browser tests pass (the webhook is a mocked route).
 - **E. Names in downloads:** a lead with only a full name is split (first word, then the rest) and the row is marked in a new column "Pipefinch name split", so a re-import takes the split out again. Verify green, 1185 tests; the 6 working-screen browser tests pass. One of them expected empty name cells and now expects the split, because the round changes that.
+- **F. Demo by default:** no code change was needed: with nothing set, every switch is off, owner mode cannot unlock and the routes answer as the demo; 18 new tests pin that (1203 in all, verify green). docs/LAUNCH-CHECKLIST.md written.
 
 ## Left for the owner
 
