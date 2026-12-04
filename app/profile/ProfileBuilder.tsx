@@ -262,6 +262,7 @@ export function ProfileBuilder() {
             excludedName={UI.excludedByYours}
             icp={found.icp}
             description={found.description}
+            keepAs={found.mode}
           />
         </>
       )}

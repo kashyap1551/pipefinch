@@ -5,8 +5,9 @@ import type { SkippedRow } from "@/lib/csv/import";
 import type { Icp } from "@/lib/icp/types";
 import type { Lead } from "@/lib/leads/types";
 
-// What the screens share while the page stays open. It lives in React's memory and nowhere else: no cookie, no storage, no address.
-// Moving between the pages by their links keeps it; reloading forgets all of it, the owner's access code included.
+// What the screens share while the page stays open. It lives in React's memory: no cookie, no address. Moving between the pages by
+// their links keeps it; reloading forgets it. The owner's access code is held here and NOWHERE else.
+// (What is saved in the browser on purpose, ranked lists and drafts, is the workspace: lib/workspace/store.ts.)
 
 export type Confirmed = { icp: Icp; description: string };
 export type Imported = { leads: Lead[]; skipped: SkippedRow[]; ignored: string[]; run: number };
@@ -15,7 +16,7 @@ type Session = {
   accessCode: string;
   setAccessCode: (code: string) => void;
   confirmed: Confirmed | null;
-  setConfirmed: (confirmed: Confirmed) => void;
+  setConfirmed: (confirmed: Confirmed | null) => void;
   imported: Imported | null;
   setImported: (imported: Imported | null) => void;
 };

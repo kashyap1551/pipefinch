@@ -18,7 +18,8 @@ const files = (dir: string): string[] =>
 const EXAMPLE = /(^|\.)example(\.(com|org|net))?$/;
 
 describe("no real personal data", () => {
-  const data = [...files("fixtures"), ...files("lib/demo"), ...files("tests"), ...files("e2e")];
+  // Images are left out: their bytes are not text, and chance sequences in a (git-ignored) screenshot looked like an address.
+  const data = [...files("fixtures"), ...files("lib/demo"), ...files("tests"), ...files("e2e")].filter((file) => !/\.(png|jpe?g|webp)$/i.test(file));
 
   it("uses only example addresses in fixtures, demo data and tests", () => {
     for (const file of data) {

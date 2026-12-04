@@ -15,7 +15,7 @@ const STATUS: Record<EmailStatus, string> = { verified: UI.emailVerified, guesse
 const LANGUAGE: Record<Language, string> = { en: UI.langEn, de: UI.langDe };
 
 export type LookupState = { busy: boolean; email?: LeadEmail; message?: string; invented?: boolean };
-export type DraftState = { language: Language; busy: boolean; open?: OpenDraft };
+export type DraftState = { language: Language; busy: boolean; open?: OpenDraft; saved?: boolean };
 
 type Props = {
   lead: Lead;
@@ -89,7 +89,7 @@ export function LeadActions({ lead, picked, onPick, lookup, onFindEmail, draft, 
               {draft.busy ? UI.drafting : UI.draftEmail}
             </button>
           </div>
-          {draft.open && <DraftPanel name={lead.person.fullName} shown={draft.open} />}
+          {draft.open && <DraftPanel name={lead.person.fullName} shown={draft.open} saved={draft.saved} />}
         </>
       )}
     </div>

@@ -34,6 +34,11 @@ export default async function Home() {
           {UI.importLink}
         </Link>
       </p>
+      <p className="mt-2">
+        <Link href="/workspace" className="font-semibold text-teal underline">
+          {UI.workspaceLink}
+        </Link>
+      </p>
 
       <section aria-labelledby="profile-heading" className="mt-6">
         <h2 id="profile-heading" className="text-lg font-semibold text-teal">

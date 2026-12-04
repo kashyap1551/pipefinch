@@ -48,7 +48,7 @@ Role, level and industry values are shown as our lists write them (an underscore
 | DRAFT | counter, after the numbers | "characters" |
 | DRAFT | example menu | Try an example |
 | DRAFT | example menu, first entry | Choose an example |
-| DRAFT | **notice: what is sent where** | When you press the button below, your text goes to Pipefinch's server. If AI is switched on there, it is sent on to Groq, an AI service, which suggests the profile. Pipefinch does not store it. Leave out names and contact details of people. Choosing an example sends nothing. |
+| DRAFT | **notice: what is sent where** | When you press the button below, your text goes to Pipefinch's server. If AI is switched on there, it is sent on to Groq, an AI service, which suggests the profile. Pipefinch's server does not store it. Leave out names and contact details of people. Choosing an example sends nothing. |
 | DRAFT | button | Suggest my customer profile |
 | DRAFT | button while waiting | Suggesting a profile… |
 | DRAFT | list under "AI is switched off" | Examples you can try |
@@ -68,7 +68,7 @@ Role, level and industry values are shown as our lists write them (an underscore
 | DRAFT | buttons | "Add", "Remove" |
 | DRAFT | lists | "Add an industry", "Add a company size", "Add a country", "Add a buyer role", "Add a level", "Add an industry to leave out" |
 | DRAFT | screen readers only, before a number | "Buyer" |
-| DRAFT | above the confirm button | Confirming sends the profile, not your text, to Pipefinch's server, which ranks leads against it. |
+| DRAFT | above the confirm button | Confirming sends the profile, not your text, to Pipefinch's server, which ranks leads against it. The profile, your text and the list are then saved in this browser. |
 | DRAFT | button | Confirm profile |
 | DRAFT | button while waiting | Searching… |
 | DRAFT | before the empty fields | Fill these before you confirm |
@@ -185,7 +185,7 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | - | - | - |
 | DRAFT | title | Pipefinch — import |
 | DRAFT | heading | Rank your own list |
-| DRAFT | **notice: what is sent where** | Your CSV file is read in this page and is not uploaded. It is forgotten when you reload. Finding or drafting an email for a lead sends that lead's details, as said above the list. |
+| DRAFT | **notice: what is sent where** | Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in your workspace. Finding or drafting an email for a lead sends that lead's details, as said above the list. |
 | DRAFT | field name | CSV file |
 | DRAFT | file over the limit | That file is too large. The limit is 2 MB. |
 | DRAFT | file that cannot be opened | The file could not be read. |
@@ -236,11 +236,55 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | DRAFT | What is kept | Pipefinch's server stores no descriptions, profiles, leads or email drafts. It keeps today's count of live calls in its memory, to hold daily limits. |
 | DRAFT | What is kept | If an AI call fails, the server writes one line of technical detail to its log. The code is made to leave keys, names and the text that was sent out of that line. |
 | DRAFT | What is kept | The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those. |
-| DRAFT | What is kept | Your browser keeps nothing yet: reloading the page forgets your profile, lists and drafts. |
+| DRAFT | What is kept | Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts and a log of downloads. Anyone who can use this browser can see them. |
+| DRAFT | What is kept | A list ranked from your own CSV file, or from a live search, is saved there too, with the people in it. |
+| DRAFT | What is kept | You can delete one profile, or everything, on the workspace page. |
+| DRAFT | What is kept | The access code and the keys for other services are never saved. |
 | DRAFT | What is kept | Pipefinch sets no cookies and uses no analytics. |
 | DRAFT | section heading | Email |
 | DRAFT | Email | Pipefinch never sends emails. You copy a draft and send it yourself. |
 | DRAFT | Email | 'Open on LinkedIn' opens LinkedIn in a new tab, only when you press it. |
+
+## Workspace (/workspace) and saving in the browser (app/wording.ts)
+
+A saved profile's first name is made by code from its industries and headquarters countries, for example "restaurants · Germany, Austria" ("any industry" where any will do). The user can rename it.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | link | Your workspace |
+| DRAFT | page title | Pipefinch — workspace |
+| DRAFT | page heading | Your workspace |
+| DRAFT | top of the page | Saved in this browser only. Anyone who can use this browser can see it. |
+| DRAFT | for a moment, before the browser has read | Reading what this browser has saved… |
+| DRAFT | storage blocked | This browser does not allow saving, so nothing is kept. |
+| DRAFT | nothing saved | Nothing is saved yet. Confirm a customer profile and it appears here. |
+| DRAFT | link under that | Go to the start |
+| DRAFT | quiet note by a list or a draft | Saved in this browser. |
+| DRAFT | a save that failed | This could not be saved in this browser. |
+| DRAFT | section heading | Saved profiles |
+| DRAFT | before the date | Saved |
+| DRAFT | after the number of leads | "leads" |
+| DRAFT | buttons | "Open", "Rename", "Delete", "Cancel" |
+| DRAFT | field name | New name |
+| DRAFT | button | Save name |
+| DRAFT | question before deleting a profile | Delete this profile with its list and drafts? |
+| DRAFT | button | Yes, delete |
+| DRAFT | heading before a profile's name | Saved profile |
+| DRAFT | above an opened profile | This is now your confirmed profile: your own CSV list is ranked against it too. |
+| DRAFT | section heading | Saved drafts |
+| DRAFT | before a lead's name | Saved draft for |
+| DRAFT | no draft saved | No draft is saved for this profile yet. |
+| DRAFT | above a saved demo list | These leads are invented. |
+| DRAFT | list name | Saved leads, best fit first |
+| DRAFT | above a list that was cut | Only the first 200 leads of this list were saved. |
+| DRAFT | section heading | Download log |
+| DRAFT | nothing logged | Nothing has been downloaded yet. |
+| DRAFT | columns | "Date (UTC)", "File for", "Leads" |
+| DRAFT | button | Delete everything |
+| DRAFT | question before deleting everything | This deletes every saved profile, list, draft and the log from this browser. It cannot be undone. |
+| DRAFT | button | Yes, delete everything |
+| DRAFT | after deleting | Everything Pipefinch saved in this browser was deleted. |
+| DRAFT | deleting failed | This could not be deleted. Clear this site's data in your browser's settings. |
 
 ## Profile suggestion: answers (lib/icp/messages.ts)
 

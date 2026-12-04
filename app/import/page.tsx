@@ -15,6 +15,9 @@ export default function ImportPage() {
         <Link href="/profile" className="underline">
           {UI.profileLink}
         </Link>
+        <Link href="/workspace" className="underline">
+          {UI.workspaceLink}
+        </Link>
       </nav>
       <h1 className="mt-2 text-3xl font-bold">{UI.importHeading}</h1>
       <ImportScreen />

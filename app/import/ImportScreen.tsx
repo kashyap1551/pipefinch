@@ -110,7 +110,7 @@ export function ImportScreen() {
       {imported && imported.leads.length > 0 && confirmed && ranking && (
         <>
           <ProfileSummary icp={confirmed.icp} heading={UI.importProfile} />
-          <Results key={imported.run} {...ranking} listName={UI.importListName} excludedName={UI.excludedByYours} icp={confirmed.icp} description={confirmed.description} />
+          <Results key={imported.run} {...ranking} listName={UI.importListName} excludedName={UI.excludedByYours} icp={confirmed.icp} description={confirmed.description} keepAs="import" />
         </>
       )}
     </>

@@ -15,6 +15,9 @@ export default function ProfilePage() {
         <Link href="/import" className="underline">
           {UI.importLink}
         </Link>
+        <Link href="/workspace" className="underline">
+          {UI.workspaceLink}
+        </Link>
       </nav>
       <h1 className="mt-2 text-3xl font-bold">{UI.builderHeading}</h1>
       <ProfileBuilder />
