@@ -30,7 +30,7 @@ The daily-cap settings and `GROQ_MODEL` have no effect while the switches are of
 - [ ] Then bring in `pf-10-emails-crm-readme`.
 - [ ] Look at the automatic check results on GitHub (Actions) for those pushes.
 - [ ] Try "Send to my CRM" once with n8n on your own computer: docs/CRM-WEBHOOK.md, "Try it with n8n on your own computer". Invented demo leads only.
-- [ ] Run the four-email test again (rule 15): `cd ~/Desktop/pipefinch && AI_ENABLED=true EMAIL_EVAL_GO=yes npm run eval:email`. Its first line should show request hash `d653919fb8`.
+- [ ] Run the four-email test again (rules 14 and 16, PF-13), on the branch `pf-13-claims` or after it is merged: `cd ~/Desktop/pipefinch && AI_ENABLED=true EMAIL_EVAL_GO=yes npm run eval:email`. Its first line should show request hash `7b874ff92b`.
 
 ## What to check on the live address
 

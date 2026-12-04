@@ -6,7 +6,7 @@ import { EXPORT_HEADERS } from "@/lib/csv/export";
 import { IMPORT_MESSAGES } from "@/lib/csv/messages";
 import { EXAMPLES } from "@/lib/demo/examples";
 import { DRAFT_MESSAGES, DRAFT_REASONS } from "@/lib/email/draftMessages";
-import { CLAIM_WORDS } from "@/lib/email/draftWords";
+import { CLAIM_WORDS, ENGLISH_IN_GERMAN } from "@/lib/email/draftWords";
 import { TEMPLATES } from "@/lib/email/template";
 import { PROFILE_MESSAGES, PROFILE_NOTES } from "@/lib/icp/messages";
 import { INDUSTRY_GROUPS } from "@/lib/leads/industryGroups";
@@ -88,6 +88,10 @@ describe("draft wording", () => {
 
   it("lists every word of the claims check", () => {
     for (const [word] of CLAIM_WORDS) expect(list, word).toContain(`"${word}`);
+  });
+
+  it("lists every word of the check for English in German drafts", () => {
+    for (const word of [...ENGLISH_IN_GERMAN.inside, ...ENGLISH_IN_GERMAN.whole]) expect(list, word).toContain(`"${word}"`);
   });
 
   it("lists every column name of the exported files", () => {

@@ -18,6 +18,7 @@ const english = (line: string) => draft(`Hello Jane Sample,\n\n${line}\n\nWould 
 const german = (line: string) => draft(`Guten Tag Max Muster,\n\n${line}\n\nHaben Sie nächste Woche 15 Minuten für ein Gespräch?\n\nMit freundlichen Grüßen`, "Eine kurze Frage");
 
 const claim = (found: string) => `${DRAFT_REASONS.claim}: “${found}”.`;
+const englishWord = (found: string) => `${DRAFT_REASONS.english}: “${found}”.`;
 const claimsIn = (made: Draft, input: DraftInput) => checkDraft(made, input).filter((reason) => reason.startsWith(DRAFT_REASONS.claim));
 const selling = (input: DraftInput, sellerDescription: string): DraftInput => ({ ...input, sellerDescription });
 
@@ -56,13 +57,15 @@ describe("the owner's run after rule 15, rebuilt around its quoted phrases", () 
     expect(checkDraft(RUN.bakeryEn, bakeryEn).sort()).toEqual([claim("integrates"), claim("real time"), claim("real-time"), claim("without extra")].sort());
   });
 
-  it("rejects the German bakery draft for its claims, and for nothing else", () => {
-    expect(checkDraft(RUN.bakeryDe, bakeryDe).sort()).toEqual([claim("Echtzeit"), claim("automatisches"), claim("ohne zusätzliche")].sort());
+  // Since PF-13 also for "Tracking", an English word in German.
+  it("rejects the German bakery draft for its claims and its English word, and for nothing else", () => {
+    expect(checkDraft(RUN.bakeryDe, bakeryDe).sort()).toEqual([claim("Echtzeit"), claim("automatisches"), claim("ohne zusätzliche"), englishWord("Bestands-Tracking")].sort());
   });
 
-  it("lets both warehouse drafts pass", () => {
+  // Since PF-13 the German one is rejected for "motion‑sensing".
+  it("lets the English warehouse draft pass, and rejects the German one for its English word", () => {
     expect(checkDraft(RUN.warehouseEn, warehouseEn)).toEqual([]);
-    expect(checkDraft(RUN.warehouseDe, warehouseDe)).toEqual([]);
+    expect(checkDraft(RUN.warehouseDe, warehouseDe)).toEqual([englishWord("motion-sensing")]);
   });
 
   it("words the reason like the other reasons", () => {
@@ -83,6 +86,47 @@ describe("every word the list starts with", () => {
     "Echtzeit", "automatisch", "automatisiert", "nahtlos", "integriert", "Integration", "KI-gestützt", "cloudbasiert", "rund um die Uhr", "ohne zusätzliche", "keine zusätzliche", "mühelos", "sofort",
   ])("rejects the German %j", (word) => {
     expect(claimsIn(german(`Unser Angebot ist ${word} für Sie.`), bakeryDe)).toEqual([claim(word)]);
+  });
+});
+
+// The words the round file PF-13 adds. Each stands between commas: "tailor-made for" would also hold "made for".
+describe("the words added after the second run", () => {
+  const inEnglish = (word: string) => english(`our offer, ${word}, is here.`);
+  const inGerman = (word: string) => german(`Unser Angebot, ${word}, ist für Sie da.`);
+
+  it.each(["specifically", "specially", "designed for", "built for", "made for", "tailored", "tailor-made", "purpose-built", "significantly", "dramatically", "drastically", "substantially", "considerably", "faster"])(
+    "rejects the English %j",
+    (word) => {
+      expect(claimsIn(inEnglish(word), warehouseEn)).toEqual([claim(word)]);
+    },
+  );
+
+  it.each(["tailor made", "purpose built", "purpose‑built", "Designed for"])("rejects the other spelling %j", (word) => {
+    expect(claimsIn(inEnglish(word), warehouseEn)).toHaveLength(1);
+  });
+
+  it.each(["speziell", "eigens", "konzipiert", "maßgeschneidert", "deutlich", "erheblich", "drastisch", "schnell"])("rejects the German %j", (word) => {
+    expect(claimsIn(inGerman(word), bakeryDe)).toEqual([claim(word)]);
+  });
+
+  describe.each(["speziell", "konzipiert", "maßgeschneidert", "deutlich", "erheblich", "drastisch", "schnell"])("the German adjective %j", (stem) => {
+    it.each(["e", "em", "en", "er", "es"])("counts with the ending %j", (ending) => {
+      expect(claimsIn(inGerman(`${stem}${ending}`), bakeryDe)).toEqual([claim(`${stem}${ending}`)]);
+    });
+  });
+
+  it.each(["fast", "quick", "quickly", "simplify", "especially"])("leaves the English %j alone", (word) => {
+    expect(claimsIn(inEnglish(word), warehouseEn)).toEqual([]);
+  });
+
+  it.each(["fast", "kurz", "kurzes", "Spezialist", "verdeutlichen", "Schnellkasse"])("leaves the German %j alone", (word) => {
+    expect(claimsIn(inGerman(word), bakeryDe)).toEqual([]);
+  });
+
+  it("lets the seller's own word through, and no other", () => {
+    const described = selling(warehouseEn, "We sell lighting designed for large halls.");
+    expect(claimsIn(english("our lighting is designed for your halls."), described)).toEqual([]);
+    expect(claimsIn(english("our lighting is built for your halls."), described)).toEqual([claim("built for")]);
   });
 });
 
@@ -234,11 +278,13 @@ const PRINTED = {
   ),
 };
 
+// On the run day, with the PF-11 check, only bakery-de was rejected, and only for "Echtzeit"; the other three were accepted.
+// The expected results below are those of today's checks (PF-13). The drafts themselves are never changed.
 describe("the owner's run after the claims check, as printed", () => {
   const run: [Draft, EmailCase, string[]][] = [
     [PRINTED.warehouseEn, warehouseEn, []],
-    [PRINTED.warehouseDe, warehouseDe, []],
-    [PRINTED.bakeryDe, bakeryDe, [claim("Echtzeit")]],
+    [PRINTED.warehouseDe, warehouseDe, [claim("speziell"), claim("deutlich"), englishWord("retrofitet"), englishWord("motion-sensing")]],
+    [PRINTED.bakeryDe, bakeryDe, [claim("Echtzeit"), claim("speziell"), claim("konzipiert"), claim("schnelle"), englishWord("Bestands-Tracking")]],
     [PRINTED.bakeryEn, bakeryEn, []],
   ];
 
@@ -247,7 +293,7 @@ describe("the owner's run after the claims check, as printed", () => {
     for (const [{ subject, body }, { id }] of run) expect(round, id).toContain(`${id}, subject: ${subject}\n\`\`\`\n${body}\n\`\`\``);
   });
 
-  it.each(run.map(([made, input, reasons]) => [input.id, made, input, reasons] as const))("judges %s as the eval did", (_, made, input, reasons) => {
+  it.each(run.map(([made, input, reasons]) => [input.id, made, input, reasons] as const))("judges %s under today's checks", (_, made, input, reasons) => {
     expect(checkDraft(made, input)).toEqual(reasons);
   });
 });

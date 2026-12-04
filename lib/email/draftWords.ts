@@ -25,19 +25,34 @@ export const BANNED_PHRASES: readonly string[] = [
 const withEndings = (stem: string) => ["", "e", "em", "en", "er", "es"].map((ending) => stem + ending);
 
 /**
- * DRAFT for the owner (docs/WORDING.md), and NOT complete. Product claims a model likes to add: a draft may use one only where the
- * seller's own description does. One row per word or short phrase, with its spellings; a space and a "-" count the same, and a
- * plural "s" may follow.
+ * APPROVED (2026-12-04) by the owner (docs/WORDING.md), and NOT complete. Product claims a model likes to add: a draft may use one
+ * only where the seller's own description does. One row per word or short phrase, with its spellings; a space and a "-" count the
+ * same, and a plural "s" may follow.
+ * Not added, on purpose: "fast" (in German it means "almost"), "quick", "quickly" and "kurz" (a short call is the normal ask),
+ * "simplify" (a benefit with "can" is what rule 2 of the instructions asks for).
  */
 export const CLAIM_WORDS: readonly (readonly string[])[] = [
   // English
   ["real-time", "realtime"], ["automatic"], ["automatically"], ["automated"], ["seamless"], ["seamlessly"], ["integrates"], ["integrated"],
   ["AI-powered"], ["cloud-based", "cloudbased"], ["24/7"], ["without extra"], ["without additional"], ["no extra"], ["all-in-one"], ["effortless"], ["instant"], ["instantly"],
+  ["specifically"], ["specially"], ["designed for"], ["built for"], ["made for"], ["tailored"], ["tailor-made"], ["purpose-built"],
+  ["significantly"], ["dramatically"], ["drastically"], ["substantially"], ["considerably"], ["faster"],
   // German, and "integration", which both languages write
   ["integration", "Integrationen"], ["Echtzeit"], withEndings("automatisch"), withEndings("automatisiert"), withEndings("nahtlos"), withEndings("integriert"),
   withEndings("KI-gestützt"), withEndings("cloudbasiert"), ["rund um die Uhr"], withEndings("ohne zusätzlich"),
   [...withEndings("keine zusätzlich"), ...withEndings("kein zusätzlich"), ...withEndings("keinen zusätzlich")], withEndings("mühelos"), ["sofort"],
+  withEndings("speziell"), ["eigens"], withEndings("konzipiert"), withEndings("maßgeschneidert"), withEndings("deutlich"), withEndings("erheblich"),
+  withEndings("drastisch"), withEndings("schnell"),
 ];
+
+/**
+ * English words a German draft may not use, because German has a common one. Ours, and NOT complete. `inside`: stems, caught
+ * anywhere inside a word. `whole`: whole words only (a "-" ends a word). All lowercase.
+ */
+export const ENGLISH_IN_GERMAN: { readonly inside: readonly string[]; readonly whole: readonly string[] } = {
+  inside: ["retrofit", "sensing", "tracking", "feature", "workflow", "insight", "benefit", "challenge"],
+  whole: ["call", "calls"],
+};
 
 /** Cities the check knows, each with its other spellings. */
 export const CITIES: readonly (readonly string[])[] = [

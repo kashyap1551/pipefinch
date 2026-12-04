@@ -497,21 +497,33 @@ Shown after the "rejected" sentence, at most four. Where a thing was found, it f
 | APPROVED (2026-12-04) | link | It contains a link, a web address or an email address. |
 | APPROVED (2026-12-04) | address | It guesses a form of address, which the record does not state |
 | APPROVED (2026-12-04) | claim (PF-11) | It claims something about your offer that your description does not say |
+| APPROVED (2026-12-04) | english (PF-13) | It uses an English word where German has a common one |
 | APPROVED (2026-12-04) | informal | The German text says “du”. It must use the formal “Sie”. |
 | APPROVED (2026-12-04) | noSie | The German text never uses the formal “Sie”. |
 
 The banned phrases themselves (flattery, invented familiarity, English and German) are the list BANNED_PHRASES in lib/email/draftWords.ts. **APPROVED (2026-12-04)** by the owner.
 
-### Claim words (PF-11): **APPROVED (2026-12-04)**
+### Claim words (PF-11, more added in PF-13): **APPROVED (2026-12-04)**
 
-The list CLAIM_WORDS in lib/email/draftWords.ts, approved by the owner. A draft may use one of these only if your business description uses the same word; the lead record does not count (its company name and job title may be written as they are).
+The list CLAIM_WORDS in lib/email/draftWords.ts, approved by the owner, the PF-13 words too. A draft may use one of these only if your business description uses the same word; the lead record does not count (its company name and job title may be written as they are).
 
 | Status | Language | Words and phrases |
 | - | - | - |
 | APPROVED (2026-12-04) | English | "real-time" (also "real time", "realtime"), "automatic", "automatically", "automated", "seamless", "seamlessly", "integrates", "integrated", "integration", "AI-powered", "cloud-based" (also "cloudbased"), "24/7", "without extra", "without additional", "no extra", "all-in-one", "effortless", "instant", "instantly" |
+| APPROVED (2026-12-04) | English (PF-13) | "specifically", "specially", "designed for", "built for", "made for", "tailored", "tailor-made", "purpose-built", "significantly", "dramatically", "drastically", "substantially", "considerably", "faster" |
 | APPROVED (2026-12-04) | German | "Echtzeit", "automatisch", "automatisiert", "nahtlos", "integriert", "Integration" (also "Integrationen"), "KI-gestützt", "cloudbasiert", "rund um die Uhr", "ohne zusätzliche", "keine zusätzliche" (also with "kein" and "keinen"), "mühelos", "sofort" |
+| APPROVED (2026-12-04) | German (PF-13) | "speziell", "eigens", "konzipiert", "maßgeschneidert", "deutlich", "erheblich", "drastisch", "schnell" |
 
-A space and a hyphen count the same, a plural "s" may follow, and the German adjectives count with their endings ("automatisches", "ohne zusätzlichen").
+A space and a hyphen count the same, a plural "s" may follow, and the German adjectives count with their endings ("automatisches", "ohne zusätzlichen", "schnelle"). Left off on purpose: "fast" (German for "almost"), "quick", "quickly", "kurz" and "simplify".
+
+### English words in German drafts (PF-13)
+
+The list ENGLISH_IN_GERMAN in lib/email/draftWords.ts, from the round file PF-13. Ours, and not complete. It is used only for German drafts, and your description does not allow a word on it. The lead's company name and job title may be written as they are.
+
+| Caught | Words |
+| - | - |
+| anywhere inside a word | "retrofit", "sensing", "tracking", "feature", "workflow", "insight", "benefit", "challenge" |
+| as a whole word, also as a hyphenated part of one | "call", "calls" |
 
 ## Email template without AI (lib/email/template.ts)
 
@@ -583,6 +595,6 @@ Read on GitHub; not shown by the app.
 | APPROVED (2026-12-04, second version) | Customer-profile instructions. The body is sent, with the industry list of lib/leads/vocab.ts put in its place; the title line is not sent. SHA-256, first 10 hex: `e51de7b701` for what is sent, `1070d2a3b4` for the file (both pinned in tests/aiModel.test.ts) | docs/wording/ICP-INSTRUCTIONS.md |
 | APPROVED (2026-12-04) | The description is sent after it, between a line `<description>` and a line `</description>`, with nothing else added | lib/icp/propose.ts |
 | APPROVED (2026-12-04) | The answer format: our field names and allowed values, no sentences | lib/icp/proposal.ts |
-| APPROVED (rules 1 to 12 on 2026-12-03, 13 and 14 on 2026-12-04, 15 on 2026-12-04) | First-email instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `d8012d1038` for what is sent, `adef1d2615` for the file (both pinned in tests/draft.test.ts). Request hash of the eval's four drafts with `openai/gpt-oss-120b`: `d653919fb8` (pinned in tests/emailEval.test.ts) | docs/wording/EMAIL-INSTRUCTIONS.md |
+| APPROVED (rules 1 to 12 on 2026-12-03, 13 and 14 on 2026-12-04, 15 on 2026-12-04; rule 14 changed and rule 16 added on 2026-12-04, PF-13) | First-email instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `bc1431f8bf` for what is sent, `b937630c80` for the file (both pinned in tests/draft.test.ts). Request hash of the eval's four drafts with `openai/gpt-oss-120b`: `7b874ff92b` (pinned in tests/emailEval.test.ts) | docs/wording/EMAIL-INSTRUCTIONS.md |
 | APPROVED (2026-12-04) | After it: the lead's facts between `<facts>` lines, the seller's description between `<seller>` lines, the buyers between `<buyers>` lines, and the language between `<language>` tags | lib/email/draft.ts |
 | APPROVED (2026-12-04) | The email answer format: subject, body, factsUsed with a fixed list of field names, no sentences | lib/email/draft.ts |
