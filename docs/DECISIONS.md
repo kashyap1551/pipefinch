@@ -136,6 +136,16 @@ Made by the builder without the owner; each is open to change.
 - 2026-12-03 — Reviewer: when Groq returns `failed_generation`, the two eval commands print its first 300 characters. Builder: the server log never does; the key is blanked, and by the same rule as the error line so are stretches of 24 characters or more that repeat what was sent (so a long quote from the description shows as `[sent text]`) and, in a draft, the person's and company's names. Replaces "never `failed_generation`" (PF-5a) for the evals only.
 - 2026-12-03 — Builder: tests whose invented model answers said `null` now say `"none"`; the request test names the new allowed values. The ICP instruction text was not touched.
 
+## Profile instructions after the first full run (PF-5c)
+
+- 2026-12-04 — Owner's first full profile run (2026-12-03, about 23:50, request hash 5f5372f6f1, openai/gpt-oss-20b): it worked technically and **matched 0 of 5 keys**. Causes read from the five answers: industries failed 5 of 5, as the model never saw our 147 names (plain text in the answer format, no list in the request) yet was told to use only allowed values; sizes failed 5 of 5, always "not enough information", as "never guess" was read as "never infer"; buyers lacked levels (T2), were missing entirely (T3) or had "hospitality" as the role of café owners (T1); T3 also scored `quotes: no`.
+- 2026-12-04 — **The owner approved the new profile instruction text** in chat (docs/wording/ICP-INSTRUCTIONS.md). It is no longer a DRAFT. The first-email text still is.
+- 2026-12-04 — **The answer keys in docs/quality/TEST-BUSINESSES.md were not changed.**
+- 2026-12-04 — Reviewer: our code puts the names of `INDUSTRIES` (lib/leads/vocab.ts), as written, comma-separated on one line, where the text says `{INDUSTRY_LIST}`. Builder: three names hold a comma themselves ("glass, ceramics & concrete", "health, wellness and fitness", "leisure, travel & tourism"); kept as decided.
+- 2026-12-04 — Builder, T3 `quotes: no`: **cause not found.** A quote ending with the description's last full stop passes the check, and the eval printed only the profile after the checks, so the refused quote was not kept. Two faults found in the check and fixed: quotation marks around a quote, or punctuation after it that the description does not have there, made it fail (they are now taken off, the words still have to be there); a lone full stop counted as a quote (a quote now needs a letter or number).
+- 2026-12-04 — Builder: under its table the profile eval prints one line for each failed rule; for `quotes` it names the emptied field and the model's quote (first 200 characters). `POST /api/profile` now returns those refused quotes too (`refused`); the page does not show them.
+- 2026-12-04 — Builder: the saved answer fixtures/groq/T1.json now follows rule 6 (owners: role "none", level owner).
+
 ## Groq and AI SDK: facts and sources
 
 Read on 2026-12-03. No Groq call was made. The long structured-outputs page was only partly returned word for word by the reading tool.
@@ -219,7 +229,7 @@ Not settled by the pages: which header spellings Pipedrive maps by itself (inclu
 
 ## Unclear in the docs (to settle on the first approved live call)
 
-- Groq does not say how many allowed values or how large an answer format strict mode accepts. Since PF-4 ours carries only the short lists; one request is about 3,700 characters.
+- Groq does not say how many allowed values or how large an answer format strict mode accepts. Since PF-4 ours carries only the short lists. Since PF-5c the instructions hold the industry names, and one request is about 7,700 characters.
 - Settled on 2026-12-03 by a real call (PF-5b): do not use `anyOf` with `null` with Groq, although its page lists `anyOf`. "No role" and "no industry note" are the plain value `"none"`.
 - Groq does not say why a request sent with `strict: true` can still be refused as `json_validate_failed`, which its page describes for best-effort mode only.
 - `failed_generation` is on neither the structured-outputs nor the errors page. Pipefinch reads `error.failed_generation` only when it is there; the name rests on the round file and on developers' reports (for example https://github.com/mozilla-ai/otari/issues/3033), not on Groq's documentation.

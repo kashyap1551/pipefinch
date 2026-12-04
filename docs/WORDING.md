@@ -355,7 +355,7 @@ Seen by whoever starts the server, in its log. The value of the code is never sh
 
 | Status | Text | Where it lives |
 | - | - | - |
-| DRAFT | Customer-profile instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `77e56c9128` for what is sent, `4e244c5348` for the file (both pinned in tests/aiModel.test.ts) | docs/wording/ICP-INSTRUCTIONS.md |
+| APPROVED (2026-12-04) | Customer-profile instructions. The body is sent, with the industry list of lib/leads/vocab.ts put in its place; the title line is not sent. SHA-256, first 10 hex: `2bdd9405e9` for what is sent, `42b2cda609` for the file (both pinned in tests/aiModel.test.ts) | docs/wording/ICP-INSTRUCTIONS.md |
 | DRAFT | The description is sent after it, between a line `<description>` and a line `</description>`, with nothing else added | lib/icp/propose.ts |
 | DRAFT | The answer format: our field names and allowed values, no sentences | lib/icp/proposal.ts |
 | DRAFT | First-email instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `14c22cc8a5` for what is sent, `cf0cbc55c6` for the file (both pinned in tests/draft.test.ts) | docs/wording/EMAIL-INSTRUCTIONS.md |

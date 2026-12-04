@@ -2,10 +2,10 @@
 
 ## START HERE
 
-- **Branch:** `pf-5b-no-null` (made from `pf-5a-ai-fix`).
-- **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PF-5b ends by pushing `pf-5b-no-null`; check `git status -sb` that it went through.
-- **State on 2026-12-03:** PF-5b done. The owner's one real call failed because Groq refused `null` in the answer; no answer format holds `null` any more (docs/rounds/PF-5b-REPORT.md). Not proven against Groq yet. `npm run verify` and `npm run e2e` green. Claude Code has never called a lead, email or AI provider.
-- **Next:** the owner makes ONE real call: `AI_ENABLED=true ICP_EVAL_GO=yes npm run eval:icp -- --only T1` (first line should show `0f920cbcc9`), and sends the whole output. Rounds are run with `/next-round`.
+- **Branch:** `pf-5c-instructions` (made from `pf-5b-no-null`).
+- **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PF-5c ends by pushing `pf-5c-instructions`; check `git status -sb` that it went through.
+- **State on 2026-12-04:** PF-5c done. The owner's first full profile run matched 0 of 5 keys. The owner approved a new profile instruction text; the 147 industry names now travel with it (docs/rounds/PF-5c-REPORT.md). Not measured with a real run yet. `npm run verify` and `npm run e2e` green. Claude Code has never called a lead, email or AI provider.
+- **Next:** the owner makes ONE real call, `AI_ENABLED=true ICP_EVAL_GO=yes npm run eval:icp -- --only T1` (first line should show `fa05fbc73a`), then all five, `AI_ENABLED=true ICP_EVAL_GO=yes npm run eval:icp` (`7ddeb62576`), and sends the whole output. Rounds are run with `/next-round`.
 
 ## Done
 
@@ -16,10 +16,10 @@
 - Switches: `DATA_ENABLED`, `AI_ENABLED`, `OWN_KEYS_ENABLED`. The access code needs at least 24 characters (instrumentation.ts). Daily caps include `AI_DAILY_CALL_CAP` (default 20).
 - Live data runs only on the owner's machine; the public deployment is demo only.
 - Routes: `POST /api/search`, `/api/email`, `/api/profile`, `/api/draft`. The shared keys need the access code; each has a cap.
-- Customer profile (lib/icp) and first-email drafts (lib/email/draft.ts, checks in draftCheck.ts, template without AI in template.ts). Instruction texts in docs/wording/, both DRAFT, hashes pinned in tests/aiModel.test.ts and tests/draft.test.ts.
+- Customer profile (lib/icp) and first-email drafts (lib/email/draft.ts, checks in draftCheck.ts, template without AI in template.ts). Instruction texts in docs/wording/: the profile one approved by the owner (2026-12-04), the email one DRAFT; hashes pinned in tests/aiModel.test.ts and tests/draft.test.ts. Our code puts the industry list into the profile text (lib/icp/instructions.ts).
 - Pages: `/` (invented leads against a fixed profile), `/profile` (description or example → editable profile → results), `/import` (own CSV, read in the browser). Results: pick, find email (invented for demo leads), draft EN/DE, copy, LinkedIn link, CSV download. Owner mode: access code in page memory only (app/session.tsx).
 - Demo data: 20 general invented leads and 8 for each example (lib/demo).
-- Eval: `npm run eval:icp -- --dry` and `npm run eval:email -- --dry` on saved answers (fixtures/groq); real runs need `ICP_EVAL_GO=yes` / `EMAIL_EVAL_GO=yes` from the owner. `--only <id>` runs one item (a real run: exactly one request).
+- Eval: `npm run eval:icp -- --dry` and `npm run eval:email -- --dry` on saved answers (fixtures/groq); real runs need `ICP_EVAL_GO=yes` / `EMAIL_EVAL_GO=yes` from the owner. `--only <id>` runs one item (a real run: exactly one request). Under the profile table, one line says why each rule failed (lib/eval/explain.ts).
 - A failed AI call explains itself in one line (eval output and server log, lib/ai/failure.ts); the evals add the start of Groq's `failed_generation` when it comes. tests/answerFormat.test.ts guards what the answer formats may hold: no `null`, no unions. "No value" is `"none"` (lib/icp/proposal.ts).
 
 ## Not built yet
@@ -34,7 +34,7 @@ The reviewer writes the next round.
 
 ## Waiting for the owner
 
-- Approve or change both AI instruction texts (docs/wording/).
+- Approve or change the first-email instruction text (docs/wording/EMAIL-INSTRUCTIONS.md).
 - Approve or change the DRAFT sentences in docs/WORDING.md, the banned phrases (lib/email/draftWords.ts), the rules and word table in docs/RANKING.md, and docs/quality/TEST-BUSINESSES.md.
 - Decide whether a two-word "Full Name" is split in downloads (docs/rounds/PF-4-REPORT.md, "Needs you").
 - Check that the example env file names `AI_DAILY_CALL_CAP` (the builder may not open it).
