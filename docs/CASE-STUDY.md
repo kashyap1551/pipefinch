@@ -1,0 +1,91 @@
+# Pipefinch: a case study (DRAFT for the owner)
+
+Written from the repository's own records: docs/DECISIONS.md, the round files and reports in docs/rounds/, and docs/quality/TEST-BUSINESSES.md. Each number names its record. The records cover 3 and 4 December 2026. They hold no user interviews, no market figures and no sales results, and none are claimed here.
+
+## The problem
+
+*For the owner: the records say what Pipefinch does, not why this problem was chosen or who was asked. Add that in your own words.*
+
+A B2B seller has to decide who to sell to. Pipefinch's way (CLAUDE.md): describe your business in two sentences, check the customer profile it proposes, get a ranked list where every reason points at a field of the lead record, pick people, and draft a first email. Emails are never sent automatically.
+
+## How it was built
+
+By a product manager who does not code, with Claude in two roles: a reviewer in chat that writes one instruction file per round, and a builder (Claude Code) that runs it and writes a report (docs/rounds/README.md). Tests come first, no test may reach the network, and calls to real services are made only with the owner's explicit go (CLAUDE.md).
+
+## Day 0: where the leads come from
+
+From a first test and the providers' own pages (docs/DECISIONS.md, "Data providers"):
+
+- **Apollo was refused:** on the free plan its people search is paid-only, even with a work email (tested on Day 0, not re-checked).
+- **People Data Labs (PDL) for search:** 100 records a month free, without contact data.
+- **Hunter for work emails:** 50 credits a month free.
+- **A lesson:** a person's country and their company's headquarters can differ. "Companies in Germany" filters on the company's headquarters.
+
+## Why AI does only two jobs
+
+The AI suggests the customer profile and drafts the email. Searching, ranking, import and export are plain code. The records state this rule; the two reasons below are read from the design, for the owner to confirm.
+
+- **A ranking has to be checkable.** The rule is written down (docs/RANKING.md), gives the same list for the same input, and each reason names a field. "No evidence" never counts as met (one marked exception: a profile that accepts any industry).
+- **What the AI says is checked by code.** Every filled field of a profile must quote words from the description, or it is emptied. A draft that states something the record does not hold is refused, as far as the checks can tell.
+
+## The profile builder, measured
+
+**The test** (docs/quality/TEST-BUSINESSES.md): five invented businesses, T1 to T5, each with an answer key fixed before the first measured run. A business matches only if all six rules hold: industries, company sizes, countries, buyer roles, levels, and quotes. The target was 4 of 5. Every run below was started by the owner.
+
+| Run | Model | Result | What went wrong | Fix |
+| - | - | - | - | - |
+| First (3 Dec) | gpt-oss-20b | No answer for any of the five | Likeliest, not proven: no length limit was sent, and Groq's default of 1024 includes the model's reasoning (PF-5a) | A limit of 4096; a failed call now explains itself in one line |
+| One call, T1 | gpt-oss-20b | Refused | The model answered `null` where our format allowed text or `null`; Groq's check read it as text only (PF-5b) | No `null` in any answer format; the word "none" instead |
+| First full run (about 23:50) | gpt-oss-20b | **0 of 5** | Industries failed 5 of 5: the model never saw our 147 names. Sizes failed 5 of 5: "never guess" was read as "never infer". Buyers missing or incomplete (PF-5c) | New instructions, approved by the owner; the industry list goes into the request |
+| 4 Dec | gpt-oss-20b | **1 of 5** | Two answers came back in the wrong shape (PF-5d) | Try the bigger model |
+| Same text | gpt-oss-120b | **2 of 5** | All five in the right shape. No size where the description has no size words; no buyer where none is named; exclusions not written as names from our list (PF-5d) | Three rules changed, approved by the owner; the bigger model became the default |
+| About 03:20, with three held-out businesses | gpt-oss-120b | **2 of 5**, held-out **2 of 3**; 43 of 48 checks | Two of the misses came from our own code: it refused a quote made of two correct pieces, and it did not take "restaurants" from the quote although that is a name on our list (PF-6b) | Both fixed in code; the instructions and the request did not change |
+
+**Not yet measured.** The PF-6b report estimates that the 03:20 answers would score 3 of 5, held-out 3 of 3, 46 of 48 checks with the two fixes, if the model had quoted as reported. That is a projection. No profile run after the fixes is recorded in the repository.
+
+The 43 of 48 is stated in the round file that added the field score (docs/rounds/PF-6b.md); the eval did not print it at the time of the run. The answers themselves are not in the repository.
+
+### The lesson about strict mode
+
+Groq's documentation says its strict mode "Never errors or produces invalid JSON" (quoted in docs/DECISIONS.md with its address). In practice answers were refused for not matching the format: once over a `null`, and twice in one run of the smaller model over the shape of a whole field. So: keep the format plain, check everything again in our own code, and print enough about a failure to find its cause.
+
+### Switching models
+
+With the same instructions the smaller model scored 1 of 5 and the larger one 2 of 5, with all five answers in the right shape. The owner chose gpt-oss-120b.
+
+### Guarding against tuning to the test
+
+The instructions were rewritten after seeing how T1 to T5 failed, and use some of their words, so a good score there would flatter them (flagged in the PF-5c report). In response:
+
+- Three **held-out businesses**, H1 to H3, with keys fixed before any run, never used to change the instructions, and reported separately.
+- The T1 to T5 keys were not edited to fit results.
+- No synonym list for the exclusions the model got wrong: that would have been tuning to one case.
+- The two code fixes are general rules, not words from one description.
+
+The limit of this: one of the two code fixes was prompted by a held-out business (H1's refused quote). H1 is therefore no longer a clean test of the code. Three held-out businesses is also a very small sample.
+
+## The email drafts
+
+The code checks every draft against the record and the seller's description. One measured run (4 December, about 04:10, gpt-oss-120b, four invented cases; docs/rounds/PF-6c.md): **1 of 4 accepted.**
+
+| Finding | What it was | What changed |
+| - | - | - |
+| Two drafts refused for the number "15" | A call length written with a special hyphen was not recognised. A test reproduces it; that it happened in the run is likely, not proven, because refused drafts were not printed | Every kind of dash and space counts there. The number rule itself was not loosened. The test run now prints every draft |
+| One draft refused for the job title "Inhaber" | The record does not state it: the check was right | A new instruction: use the job title exactly as given |
+| The accepted German draft said "retrofitet" | An English word dressed as German | A new instruction: natural business German |
+| Found while looking | With unusual spaces or hyphens, an invented job title or company could get past the German checks | Fixed; this can only add refusals |
+
+No email run after these changes is recorded.
+
+**What can still get through:** in German an invented company without a legal form, a city that is not on our list, a person named outside the greeting, or a number written as a word; in English a single invented word at the start of a sentence. Every draft has to be read before it is used.
+
+## What is not done yet
+
+- No measured run since the two profile fixes or the two new email instructions.
+- The 4-of-5 target has not been reached in any measured run.
+- No live search or email lookup through the app is recorded. Some provider behaviour that the documents leave open is waiting for the first approved one (docs/DECISIONS.md, "Unclear in the docs").
+- CSV files have not been test-imported into HubSpot, Pipedrive or Apollo. HubSpot's own industry column is almost always empty, because its list of values could not be verified.
+- "Send to my CRM" has been tried against a stand-in in the browser tests. No try against a real n8n or CRM is recorded.
+- Not built: sending to HubSpot directly, Gmail drafts, a dashboard, a settings page for a user's own keys, Apollo, a lasting store for the daily caps.
+- No public deployment is recorded yet (docs/LAUNCH-CHECKLIST.md).
+- Most user-facing sentences are still drafts (docs/WORDING.md).

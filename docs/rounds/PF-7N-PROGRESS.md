@@ -11,6 +11,7 @@ Branch `pf-7n-night`, made from `pf-6c-email` at 9a34568. Started 2026-12-04, 04
 - **D. Send to my CRM:** the user's own https webhook, asked once, a confirm step with count and host, docs/CRM-WEBHOOK.md. Verify green, 1165 tests; all 46 browser tests pass (the webhook is a mocked route).
 - **E. Names in downloads:** a lead with only a full name is split (first word, then the rest) and the row is marked in a new column "Pipefinch name split", so a re-import takes the split out again. Verify green, 1185 tests; the 6 working-screen browser tests pass. One of them expected empty name cells and now expects the split, because the round changes that.
 - **F. Demo by default:** no code change was needed: with nothing set, every switch is off, owner mode cannot unlock and the routes answer as the demo; 18 new tests pin that (1203 in all, verify green). docs/LAUNCH-CHECKLIST.md written.
+- **G. README and case study:** both written from the repo's records. The run "3 of 5 + 3 of 3, 46 of 48" is shown as a projection, because no such measured run is recorded.
 
 ## Left for the owner
 
@@ -18,3 +19,5 @@ Branch `pf-7n-night`, made from `pf-6c-email` at 9a34568. Started 2026-12-04, 04
 - Try "Send to my CRM" once against your own n8n with one invented lead: the steps in docs/CRM-WEBHOOK.md are untested. Say whether email addresses should be sent too (they are not).
 
 - Confirm the email-text approval recorded tonight: the builder only has it from the reviewer's note in the round file (docs/DECISIONS.md, 2026-12-04).
+- If you ran the profile eval after PF-6b and got 3 of 5 + 3 of 3, 46 of 48: send the date and the request hash, so that it can be recorded and the case study changed.
+- docs/CASE-STUDY.md: add why you chose this problem, and confirm the two reasons given for "AI does only two jobs".
