@@ -6,11 +6,10 @@ import { UI } from "../wording";
 // Several values from a fixed list: the chosen ones as chips with a remove button, and a list to add one more.
 // Adding takes a button, so that moving through the list with the arrow keys adds nothing.
 
-// Each look names its colours once: two background classes on one element leave it to the style sheet which one wins.
-const shape = "min-h-11 rounded-control border px-3 text-sm";
-export const control = `${shape} border-edge bg-surface`;
-export const button = `${control} font-semibold disabled:opacity-60`;
-export const mainButton = `${shape} border-teal bg-teal font-semibold text-on-teal disabled:opacity-60`;
+// The looks of inputs and buttons are named once, in app/globals.css.
+export const control = "input";
+export const button = "btn";
+export const mainButton = "btn-primary";
 
 export function AddOne<T extends string>({ label, options, show, onAdd }: { label: string; options: readonly T[]; show: (value: T) => string; onAdd: (value: T) => void }) {
   const [next, setNext] = useState("");
@@ -46,9 +45,9 @@ export function Chips<T extends string>({ name, chosen, onChange, show }: { name
   return (
     <ul aria-label={name} className="mt-1 flex flex-wrap gap-2">
       {chosen.map((value) => (
-        <li key={value} className="flex items-center rounded-full border border-teal bg-paper pl-3 text-sm">
+        <li key={value} className="flex min-w-0 items-center rounded-control border border-line bg-accent-soft pl-2">
           <span className="break-words">{show(value)}</span>
-          <button type="button" className="min-h-9 min-w-9 rounded-full text-base" aria-label={`${UI.remove} ${show(value)}`} onClick={() => onChange(chosen.filter((v) => v !== value))}>
+          <button type="button" className="min-h-8 min-w-8 cursor-pointer rounded-control text-base" aria-label={`${UI.remove} ${show(value)}`} onClick={() => onChange(chosen.filter((v) => v !== value))}>
             <span aria-hidden="true">×</span>
           </button>
         </li>
@@ -72,7 +71,7 @@ type Props<T extends string> = {
 export function ChipField<T extends string>({ name, options, chosen, onChange, addLabel, show, empty = UI.noneChosen }: Props<T>) {
   return (
     <>
-      {chosen.length === 0 ? <p className="mt-1 text-sm">{empty}</p> : <Chips name={name} chosen={chosen} onChange={onChange} show={show} />}
+      {chosen.length === 0 ? <p className="mt-1 text-muted">{empty}</p> : <Chips name={name} chosen={chosen} onChange={onChange} show={show} />}
       <AddOne label={addLabel} options={options.filter((o) => !chosen.includes(o))} show={show} onAdd={(value) => onChange([...chosen, value])} />
     </>
   );

@@ -8,7 +8,7 @@ test("every page has a footer link to the privacy page", async ({ page, baseURL 
   await seen.start();
   const asked = apiRequests(page);
 
-  for (const path of ["/", "/start", "/profile", "/import", "/workspace", "/privacy"]) {
+  for (const path of ["/", "/start", "/results", "/import", "/workspace", "/settings", "/privacy"]) {
     await page.goto(path, { waitUntil: "networkidle" });
     await expect(page.getByRole("contentinfo").getByRole("link", { name: UI.footerPrivacy })).toHaveAttribute("href", "/privacy");
   }
@@ -20,6 +20,11 @@ test("every page has a footer link to the privacy page", async ({ page, baseURL 
     await expect(page.getByRole("region", { name: heading }).getByRole("listitem")).toHaveText([...lines]);
   }
   await accessible(page);
+
+  // "What is sent?" by a button that sends data leads here too.
+  await page.goto("/start", { waitUntil: "networkidle" });
+  await page.getByRole("link", { name: UI.whatSent }).first().click();
+  await expect(page.getByRole("heading", { level: 1, name: PRIVACY.heading })).toBeVisible();
 
   expect(asked, "reading the privacy page sends nothing").toEqual([]);
   expect(seen.outside, "requests to other hosts").toEqual([]);

@@ -1,0 +1,100 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { createContext, useContext, useState, type ReactNode } from "react";
+import { Drawer } from "./Drawer";
+import { Icon, type IconName } from "./icons";
+import { UI } from "./wording";
+
+// The frame around every screen of the app: a sidebar with the five places, which on a phone is a drawer behind a menu button
+// (app/TopBar.tsx). The first page, "/", stands outside it.
+
+const PLACES: { href: string; label: string; icon: IconName }[] = [
+  { href: "/start", label: UI.navFind, icon: "search" },
+  { href: "/results", label: UI.navLeads, icon: "leads" },
+  { href: "/workspace", label: UI.navSaved, icon: "saved" },
+  { href: "/import", label: UI.navImport, icon: "upload" },
+  { href: "/settings", label: UI.navSettings, icon: "settings" },
+];
+
+const MenuContext = createContext<{ menuOpen: boolean; openMenu: () => void }>({ menuOpen: false, openMenu: () => {} });
+/** For the top bar's menu button. */
+export const useMenu = () => useContext(MenuContext);
+
+type SidebarProps = { path: string | null; demo: boolean; onGo?: () => void; onClose?: () => void };
+
+function Sidebar({ path, demo, onGo, onClose }: SidebarProps) {
+  return (
+    <nav aria-label={UI.navName} className="flex min-h-full flex-col gap-1 p-2">
+      <div className="flex items-center justify-between gap-2">
+        <Link href="/" onClick={onGo} className="inline-flex min-h-10 items-center px-2 text-base font-semibold">
+          {UI.brand}
+        </Link>
+        {onClose && (
+          <button type="button" className="icon-btn" aria-label={UI.closeMenu} onClick={onClose}>
+            <Icon name="close" />
+          </button>
+        )}
+      </div>
+      <ul className="mt-2 flex flex-col gap-1">
+        {PLACES.map(({ href, label, icon }) => (
+          <li key={href}>
+            <Link href={href} onClick={onGo} aria-current={path === href ? "page" : undefined} className="nav-item">
+              <Icon name={icon} />
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-auto flex flex-col gap-2 border-t border-line pt-2">
+        <Link href="/privacy" onClick={onGo} aria-current={path === "/privacy" ? "page" : undefined} className="nav-item">
+          <Icon name="lock" />
+          {UI.navPrivacy}
+        </Link>
+        {demo && <p className="badge badge-medium self-start">{UI.demoBadge}</p>}
+      </div>
+    </nav>
+  );
+}
+
+type Props = {
+  footer: ReactNode;
+  /** True while no live data is switched on. */
+  demo: boolean;
+  children: ReactNode;
+};
+
+export function Shell({ footer, demo, children }: Props) {
+  const path = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const close = () => setMenuOpen(false);
+
+  if (path === "/") {
+    return (
+      <div className="flex min-h-dvh flex-col">
+        {children}
+        {footer}
+      </div>
+    );
+  }
+
+  return (
+    <MenuContext value={{ menuOpen, openMenu: () => setMenuOpen(true) }}>
+      <div className="flex min-h-dvh">
+        <div className="sticky top-0 hidden h-dvh w-sidebar shrink-0 overflow-y-auto border-r border-line bg-surface md:block">
+          <Sidebar path={path} demo={demo} />
+        </div>
+        <div className="flex min-w-0 flex-1 flex-col">
+          {children}
+          {footer}
+        </div>
+      </div>
+      <Drawer open={menuOpen} onClose={close} label={UI.menuName} side="left">
+        <div className="flex h-dvh flex-col">
+          <Sidebar path={path} demo={demo} onGo={close} onClose={close} />
+        </div>
+      </Drawer>
+    </MenuContext>
+  );
+}

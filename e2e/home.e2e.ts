@@ -1,60 +1,60 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { plainReason } from "../app/results/plainReason";
 import { UI } from "../app/wording";
-import { DEMO_ICP } from "../lib/demo/icp";
-import { DEMO_LEADS } from "../lib/demo/leads";
+import { EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
+import { EXAMPLES } from "../lib/demo/examples";
+import { formToIcp, proposalToForm } from "../lib/icp/form";
 import { rankLeads } from "../lib/ranking/rank";
+import { accessible, apiRequests, closeLead, names, openLead, panel, rowsOf, watch } from "./helpers";
 
-test("start page shows the invented demo leads ranked with reasons, with no console error and no accessibility issue", async ({ page, baseURL }) => {
-  const problems: string[] = [];
-  const outside: string[] = [];
-  page.on("console", (m) => {
-    if (m.type() === "error") problems.push(`console: ${m.text()}`);
-  });
-  page.on("pageerror", (e) => problems.push(`page: ${e.message}`));
+// The leads page as it is on a first visit: the invented leads of the first example, ranked against its fixed profile.
+
+function first() {
+  const example = EXAMPLES[0];
+  const read = formToIcp(proposalToForm(example.proposal));
+  if (!read.ok) throw new Error("the example should be complete");
+  return rankLeads(EXAMPLE_LEADS[example.id], read.icp);
+}
+
+test("the leads page shows the invented demo leads as a table, best fit first, each with reasons, with no console error and no accessibility issue", async ({ page, baseURL }) => {
   // Demo mode loads nothing from anywhere else.
-  await page.route("**/*", (route) => {
-    const url = route.request().url();
-    if (url.startsWith(baseURL!)) return route.continue();
-    outside.push(url);
-    return route.abort();
-  });
+  const seen = watch(page, baseURL!);
+  await seen.start();
+  const asked = apiRequests(page);
 
-  await page.goto("/start", { waitUntil: "networkidle" });
+  await page.goto("/results", { waitUntil: "networkidle" });
 
-  await expect(page.getByRole("heading", { level: 1, name: UI.title })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: UI.leadsHeading })).toBeVisible();
   await expect(page.getByText(UI.notice)).toBeVisible();
 
-  const { ranked, excluded } = rankLeads(DEMO_LEADS, DEMO_ICP);
-  const cards = page.getByRole("list", { name: UI.listName }).locator(":scope > li");
-  await expect(cards).toHaveCount(ranked.length);
+  const { ranked } = first();
+  const rows = rowsOf(page, UI.listName);
+  await expect(rows).toHaveCount(ranked.length);
+  await expect(names(rows)).toHaveText(ranked.map((r) => r.lead.person.fullName));
+  await expect(rows.first()).toContainText(ranked[0].lead.company.name);
+  await expect(rows.first()).toContainText(ranked[0].lead.person.jobTitle!);
+  await expect(rows.first().getByText(UI.bandHigh, { exact: true })).toBeVisible();
+  await accessible(page);
 
-  const first = cards.first();
-  await expect(first.getByRole("heading", { level: 3 })).toHaveText(ranked[0].lead.person.fullName);
-  await expect(first).toContainText(ranked[0].lead.company.name);
-  await expect(first.getByText(UI.fitHigh)).toBeVisible();
-  // A reason is checkable: it names the field of the record and shows its value.
-  const reasons = first.getByRole("list", { name: UI.reasonsName }).getByRole("listitem");
-  await expect(reasons).toHaveCount(ranked[0].reasons.length);
-  await expect(reasons.first().getByText("company.industry", { exact: true })).toBeVisible();
-  await expect(reasons.first()).toContainText(`${UI.criterionIndustry}: ${UI.outcomeMet}`);
-  await expect(reasons.first()).toContainText(`company.industry = ${ranked[0].lead.company.industry}`);
+  const { lead, reasons } = ranked[0];
+  const open = await openLead(page, lead.person.fullName);
+  await expect(open.getByText(UI.fitHigh)).toBeVisible();
+  // A reason is readable first, and checkable: under it the field of the record and its value.
+  const shown = open.getByRole("list", { name: UI.whyFit }).getByRole("listitem");
+  await expect(shown).toHaveCount(reasons.length);
+  await expect(shown.first()).toContainText(plainReason(reasons[0]));
+  await expect(shown.first().getByText("company.industry", { exact: true })).toBeVisible();
+  await expect(shown.first()).toContainText(`company.industry = ${lead.company.industry}`);
+  await accessible(page);
+  await closeLead(page);
 
   // A role that was read from the job title says so.
-  await expect(cards.filter({ hasText: "Noah Exemple" })).toContainText(`person.jobTitle = Ansprechpartner Vertrieb DACH (${UI.fromJobTitle})`);
+  const read = ranked.find((r) => r.reasons.some((reason) => reason.inferred))!;
+  await openLead(page, read.lead.person.fullName);
+  await expect(panel(page).getByRole("list", { name: UI.whyFit })).toContainText(`(${UI.fromJobTitle})`);
+  await expect(panel(page).getByRole("list", { name: UI.whyFit })).toContainText(`person.jobTitle = ${read.lead.person.jobTitle}`);
 
-  const leftOut = page.getByRole("list", { name: UI.excludedHeading }).getByRole("listitem");
-  await expect(leftOut).toHaveCount(excluded.length);
-  await expect(leftOut.first()).toContainText(excluded[0].lead.person.fullName);
-  await expect(leftOut.first()).toContainText("person.jobTitle");
-
-  // The page never scrolls sideways.
-  const pageWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-  expect(pageWidth).toBeLessThanOrEqual(page.viewportSize()!.width);
-
-  const scan = await new AxeBuilder({ page }).analyze();
-  expect(scan.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
-
-  expect(outside, "requests to other hosts").toEqual([]);
-  expect(problems, "console errors and page errors").toEqual([]);
+  expect(asked, "looking at the example sends nothing").toEqual([]);
+  expect(seen.outside, "requests to other hosts").toEqual([]);
+  expect(seen.problems, "console errors and page errors").toEqual([]);
 });

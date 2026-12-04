@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { createElement, type ComponentType, type ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { UI } from "@/app/wording";
@@ -95,16 +96,19 @@ describe("pages", () => {
   const files = (folder: string): string[] =>
     readdirSync(folder, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(folder, e.name)) : [join(folder, e.name)]));
 
-  // /start is the one page that looks at a setting. A new page that reads one belongs in this test.
-  it("read no environment variable, except the start page", () => {
+  // The one layout looks at the data switch, for its "Demo data" badge. A new file that reads a setting belongs in this test.
+  it("read no environment variable, except the layout", () => {
     const pages = files("app").filter((file) => file.endsWith(".tsx"));
     expect(pages.length).toBeGreaterThan(5);
-    expect(pages.filter((file) => readFileSync(file, "utf8").includes("process.env"))).toEqual(["app/start/page.tsx"]);
+    expect(pages.filter((file) => readFileSync(file, "utf8").includes("process.env"))).toEqual(["app/layout.tsx"]);
   });
 
-  it("show invented leads on the start page with nothing set", async () => {
-    const { default: Start } = await import("@/app/start/page");
-    const html = renderToStaticMarkup(await Start());
+  it("show invented leads on the leads page with nothing set", async () => {
+    const { default: Leads } = await import("@/app/results/page");
+    const { SessionProvider } = await import("@/app/session");
+    // What the layout puts around every page.
+    const around = SessionProvider as ComponentType<{ children?: ReactNode }>;
+    const html = renderToStaticMarkup(createElement(around, null, Leads()));
     expect(html).toContain(ALL_EXAMPLE_LEADS[0].person.fullName);
     expect(html).toContain(UI.notice);
   });

@@ -8,7 +8,7 @@ import { templateDraft } from "../lib/email/template";
 import { formToIcp, proposalToForm } from "../lib/icp/form";
 import { rankLeads } from "../lib/ranking/rank";
 import { E2E_ACCESS_CODE } from "../playwright.config";
-import { accessible, watch } from "./helpers";
+import { accessible, bulkBar, closeLead, goTo, openLead, panel, rowsOf, tick, watch } from "./helpers";
 
 // "Send to my CRM". The webhook is a MOCKED ROUTE: the address is invented and nothing leaves the machine.
 
@@ -37,18 +37,24 @@ async function hook(page: Page, status: () => number) {
 }
 
 async function pickTwo(page: Page) {
-  await page.goto("/profile?example=DE", { waitUntil: "networkidle" });
+  await page.goto("/start?example=DE", { waitUntil: "networkidle" });
   await page.getByText(UI.ownerHeading, { exact: true }).click();
   await page.getByLabel(UI.ownerLabel, { exact: true }).fill(E2E_ACCESS_CODE);
   await page.getByRole("button", { name: UI.confirm }).click();
+  await page.waitForURL("**/results");
   const { ranked } = ranking();
-  const cards = page.getByRole("list", { name: UI.listName }).locator(":scope > li");
-  await expect(cards.first()).toBeVisible();
+  await expect(rowsOf(page, UI.listName).first()).toBeVisible();
+  // With nothing ticked there is no way to send anything.
   const sendButton = page.getByRole("button", { name: UI.crmSend, exact: true });
-  await expect(sendButton).toBeDisabled();
-  for (const index of [0, 1]) await cards.nth(index).getByRole("checkbox", { name: `${UI.pick} ${ranked[index].lead.person.fullName}` }).check();
-  await cards.first().getByRole("button", { name: UI.draftEmail }).click();
-  await expect(cards.first().getByRole("region")).toBeVisible();
+  await expect(sendButton).toHaveCount(0);
+  const name = ranked[0].lead.person.fullName;
+  await openLead(page, name);
+  await panel(page).getByRole("button", { name: UI.draftEmail }).click();
+  await expect(panel(page).getByRole("region", { name: `${UI.draftHeading} ${name}` })).toBeVisible();
+  await closeLead(page);
+  for (const index of [0, 1]) await tick(page, ranked[index].lead.person.fullName).check();
+  await expect(bulkBar(page).getByText(UI.crmWhat)).toBeVisible();
+  await expect(bulkBar(page).getByRole("link", { name: UI.whatSent })).toHaveAttribute("href", "/privacy");
   return { ranked, sendButton };
 }
 
@@ -101,22 +107,50 @@ test("address once → a question with the count and host → sent as documented
   await question.getByRole("button", { name: UI.crmYes }).click();
   await expect(page.getByText(fill(UI.crmFailed, { host: HOST }))).toBeVisible();
 
-  // Only the one successful send is in the log, and "delete everything" forgets the address.
-  await page.getByRole("navigation", { name: UI.navName }).getByRole("link", { name: UI.navWorkspace, exact: true }).click();
-  const log = page.getByRole("table", { name: UI.logHeading }).getByRole("row");
-  await expect(log).toHaveCount(2);
-  await expect(log.nth(1)).toContainText(UI.webhook);
+  // Only the one successful send is in the log; the address is in Settings, and "delete everything" forgets it.
+  await goTo(page, UI.navSaved);
+  const log = rowsOf(page, UI.logHeading);
+  await expect(log).toHaveCount(1);
+  await expect(log.first()).toContainText(UI.webhook);
   const kept = await page.evaluate((key) => ({ address: localStorage.getItem(key), all: JSON.stringify({ ...localStorage }) }), WEBHOOK_KEY);
   expect(kept.address).toBe(HOOK);
   expect(kept.all).not.toContain(E2E_ACCESS_CODE);
+  await goTo(page, UI.navSettings);
+  await expect(page.getByLabel(UI.crmAddressLabel)).toHaveValue(HOOK);
   await page.getByRole("button", { name: UI.eraseEverything, exact: true }).click();
   await page.getByRole("button", { name: UI.eraseYes }).click();
   await expect(page.getByText(UI.erased)).toBeVisible();
   expect(await page.evaluate((key) => localStorage.getItem(key), WEBHOOK_KEY)).toBeNull();
+  await expect(page.getByLabel(UI.crmAddressLabel)).toHaveValue("");
 
   expect(seen.outside, "requests to other hosts").toEqual([]);
   // The expected lines: the browser's own notes on the 500 answer and on the aborted request.
   expect(seen.problems.filter((p) => !/500|ERR_FAILED/.test(p))).toEqual([]);
+});
+
+test("the address can be set, checked and removed in Settings, and nothing is sent by that", async ({ page, baseURL }) => {
+  const seen = watch(page, baseURL!);
+  await seen.start();
+  const arrived = await hook(page, () => 200);
+  await page.goto("/settings", { waitUntil: "networkidle" });
+  const address = page.getByLabel(UI.crmAddressLabel);
+  await expect(page.getByText(UI.settingsCrmNote)).toBeVisible();
+  await address.fill("http://hooks.example.com/webhook/invented-path");
+  await page.getByRole("button", { name: UI.settingsSave }).click();
+  await expect(page.getByRole("alert").filter({ hasText: UI.crmNotHttps })).toBeVisible();
+  await accessible(page);
+  await address.fill(HOOK);
+  await page.getByRole("button", { name: UI.settingsSave }).click();
+  await expect(page.getByText(UI.settingsSaved)).toBeVisible();
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(address).toHaveValue(HOOK);
+  await page.getByRole("button", { name: UI.settingsForget }).click();
+  await expect(page.getByText(UI.settingsForgotten)).toBeVisible();
+  await expect(address).toHaveValue("");
+  expect(await page.evaluate((key) => localStorage.getItem(key), WEBHOOK_KEY)).toBeNull();
+  expect(arrived).toHaveLength(0);
+  expect(seen.outside, "requests to other hosts").toEqual([]);
+  expect(seen.problems, "console errors and page errors").toEqual([]);
 });
 
 test("'Cancel' sends nothing", async ({ page }) => {

@@ -11,16 +11,17 @@ export function ProfileSummary({ icp, heading }: { icp: Icp; heading: string }) 
     [UI.profileCountries, icp.hqCountries.map(countryName).join(", ")],
     [UI.profileBuyers, icp.buyers.map((b) => `${b.role ? plain(b.role) : UI.openBuyer}: ${b.levels.join(", ") || UI.profileBuyersAny}`).join(" · ")],
     ...(icp.exclusions.industries.length ? [[UI.excludedIndustries, icp.exclusions.industries.join(", ")] as [string, string]] : []),
+    ...(icp.exclusions.titleKeywords.length ? [[UI.profileLeftOut, icp.exclusions.titleKeywords.join(", ")] as [string, string]] : []),
   ];
   return (
-    <section aria-labelledby="summary-heading" className="mt-6">
-      <h2 id="summary-heading" className="section-heading">
+    <section aria-labelledby="summary-heading" className="card mt-3">
+      <h2 id="summary-heading" className="card-heading">
         {heading}
       </h2>
-      <dl className="card mt-2 text-sm">
+      <dl className="mt-1 grid gap-x-6 gap-y-0.5 lg:grid-cols-2">
         {rows.map(([term, value]) => (
-          <div key={term} className="py-0.5">
-            <dt className="inline font-medium">{term}: </dt>
+          <div key={term}>
+            <dt className="inline text-muted">{term}: </dt>
             <dd className="inline break-words">{value}</dd>
           </div>
         ))}

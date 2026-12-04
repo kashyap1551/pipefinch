@@ -25,7 +25,7 @@ function Field({ legend, evidence, chosen, children }: { legend: string; evidenc
       <div className="clear-both pt-1">
         {children}
         {(chosen || evidence !== null) && (
-          <p className="mt-2 border-t border-line pt-2 text-sm">
+          <p className="mt-2 border-t border-line pt-2 text-xs text-muted">
             {chosen ? (
               <span className="italic">{UI.chosenByYou}</span>
             ) : evidence === NOT_ENOUGH ? (
@@ -47,7 +47,7 @@ function Clash({ industries, announced }: { industries: readonly Industry[]; ann
   return (
     <div role={announced ? "status" : undefined}>
       {industries.map((industry) => (
-        <p key={industry} className="mt-2 border-l-4 border-orange pl-3 text-sm font-medium break-words">
+        <p key={industry} className="mt-2 border-l-4 border-medium pl-3 font-medium break-words">
           {UI.industryClash.replaceAll("{industry}", plain(industry))}
         </p>
       ))}
@@ -73,10 +73,10 @@ export function ProfileForm({ proposal, industriesPicked, form, onChange }: Form
   const addBuyer = (role: JobRole | typeof NO_ROLE) => onChange({ buyers: [...form.buyers, role === NO_ROLE ? { role: null, levels: ["owner"] } : { role, levels: [] }] });
 
   return (
-    <div className="mt-3 flex flex-col gap-3">
+    <div className="mt-2 flex flex-col gap-2">
       <Field legend={UI.profileIndustries} evidence={evidence("industries")} chosen={industriesPicked}>
-        <label className="mt-1 flex min-h-11 items-center gap-2 text-sm">
-          <input type="checkbox" className="size-5" checked={form.anyIndustry} onChange={(e) => onChange({ anyIndustry: e.target.checked, ...(e.target.checked ? { industries: [] } : {}) })} />
+        <label className="mt-1 flex min-h-9 items-center gap-2">
+          <input type="checkbox" className="size-4 accent-accent" checked={form.anyIndustry} onChange={(e) => onChange({ anyIndustry: e.target.checked, ...(e.target.checked ? { industries: [] } : {}) })} />
           {UI.anyIndustry}
         </label>
         {!form.anyIndustry && (
@@ -94,9 +94,9 @@ export function ProfileForm({ proposal, industriesPicked, form, onChange }: Form
       </Field>
 
       <Field legend={UI.profileBuyers} evidence={evidence("buyers")}>
-        {form.buyers.length === 0 && <p className="mt-1 text-sm">{UI.noneChosen}</p>}
+        {form.buyers.length === 0 && <p className="mt-1 text-muted">{UI.noneChosen}</p>}
         {form.buyers.map((buyer, index) => (
-          <div key={buyer.role ?? NO_ROLE} role="group" aria-label={`${UI.buyerOf} ${index + 1}: ${buyerName(buyer.role)}`} className="mt-2 border-l-4 border-teal pl-3">
+          <div key={buyer.role ?? NO_ROLE} role="group" aria-label={`${UI.buyerOf} ${index + 1}: ${buyerName(buyer.role)}`} className="mt-2 border-l-2 border-accent pl-3">
             <div className="flex items-center justify-between gap-2">
               <p className="min-w-0 font-medium">{buyerName(buyer.role)}</p>
               <button type="button" className={button} aria-label={`${UI.remove} ${buyerName(buyer.role)}`} onClick={() => onChange({ buyers: form.buyers.filter((b) => b.role !== buyer.role) })}>

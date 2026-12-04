@@ -1,0 +1,51 @@
+"use client";
+
+import { useRef } from "react";
+import { EXPORT_TARGETS, type ExportTarget } from "@/lib/csv/export";
+import { fill } from "../fill";
+import { UI } from "../wording";
+
+// "Export" in the top bar: the picked leads or, with none picked, the leads shown, as a file for one of the two CRMs.
+
+export const TARGET_NAME: Record<ExportTarget, string> = { hubspot: UI.hubspot, pipedrive: UI.pipedrive };
+
+type Props = { count: number; picked: boolean; onExport: (target: ExportTarget) => void };
+
+export function ExportMenu({ count, picked, onExport }: Props) {
+  const box = useRef<HTMLDetailsElement>(null);
+
+  function close(refocus: boolean) {
+    if (!box.current) return;
+    box.current.open = false;
+    if (refocus) box.current.querySelector("summary")?.focus();
+  }
+
+  return (
+    <details
+      ref={box}
+      className="relative"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") close(true);
+      }}
+    >
+      <summary className="btn-primary">{UI.exportTop}</summary>
+      <div className="card absolute right-0 z-30 mt-1 flex w-56 flex-col gap-2 shadow-lg">
+        <p className="text-muted">{fill(picked ? UI.exportTicked : UI.exportAllShown, { count })}</p>
+        {EXPORT_TARGETS.map((target) => (
+          <button
+            key={target}
+            type="button"
+            className="btn"
+            disabled={count === 0}
+            onClick={() => {
+              onExport(target);
+              close(true);
+            }}
+          >
+            {TARGET_NAME[target]}
+          </button>
+        ))}
+      </div>
+    </details>
+  );
+}

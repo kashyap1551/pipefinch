@@ -1,40 +1,23 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { ThemeSwitch } from "./ThemeSwitch";
+import type { ReactNode } from "react";
+import { Icon } from "./icons";
+import { useMenu } from "./Shell";
+import { ThemeButton } from "./ThemeSwitch";
 import { UI } from "./wording";
 
-// On every page (app/layout.tsx): the name, the three places, and the theme. One row, on a phone too.
+// Over every screen of the app: the page's title on the left, its main action on the right. On a phone, the menu button too.
 
-const PLACES: [href: string, label: string][] = [
-  ["/start", UI.navStart],
-  ["/workspace", UI.navWorkspace],
-  ["/privacy", UI.navPrivacy],
-];
-
-export function TopBar() {
-  const path = usePathname();
+export function TopBar({ title, children }: { title: string; children?: ReactNode }) {
+  const { menuOpen, openMenu } = useMenu();
   return (
-    <header className="border-b border-line bg-surface">
-      <nav aria-label={UI.navName} className="column flex items-center justify-between gap-2 py-1 text-sm">
-        <Link href="/" aria-current={path === "/" ? "page" : undefined} className="inline-flex min-h-11 items-center text-base font-bold">
-          {UI.brand}
-        </Link>
-        <div className="flex items-center gap-2 sm:gap-4">
-          {PLACES.map(([href, label]) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={path === href ? "page" : undefined}
-              className="inline-flex min-h-11 items-center font-semibold text-teal underline-offset-4 aria-[current=page]:underline"
-            >
-              {label}
-            </Link>
-          ))}
-          <ThemeSwitch />
-        </div>
-      </nav>
+    <header className="sticky top-0 z-20 flex h-topbar items-center gap-2 border-b border-line bg-surface px-2 md:px-4">
+      <button type="button" className="icon-btn md:hidden" aria-label={UI.openMenu} aria-haspopup="dialog" aria-expanded={menuOpen} onClick={openMenu}>
+        <Icon name="menu" />
+      </button>
+      <h1 className="min-w-0 flex-1 truncate text-lg font-semibold">{title}</h1>
+      {children}
+      <ThemeButton />
     </header>
   );
 }

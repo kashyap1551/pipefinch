@@ -115,26 +115,47 @@ function contrast(a: string, b: string) {
 const TEXT: [string, string][] = [
   ["ink", "paper"],
   ["ink", "surface"],
-  ["teal", "paper"],
-  ["teal", "surface"],
-  ["orange", "paper"],
-  ["orange", "surface"],
-  ["on-teal", "teal"],
+  ["ink", "accent-soft"],
+  ["muted", "paper"],
+  ["muted", "surface"],
+  ["muted", "accent-soft"],
+  ["accent", "paper"],
+  ["accent", "surface"],
+  ["accent", "accent-soft"],
+  ["on-accent", "accent"],
+  // The fit badges: the word on its own tint.
+  ["high", "high-soft"],
+  ["medium", "medium-soft"],
+  ["low", "low-soft"],
+  // A warning in words.
+  ["medium", "surface"],
 ];
 const EDGES: [string, string][] = [
   ["edge", "paper"],
   ["edge", "surface"],
-  ["teal", "paper"],
-  ["teal", "surface"],
-  ["orange", "paper"],
-  ["orange", "surface"],
+  ["accent", "paper"],
+  ["accent", "surface"],
+  ["medium", "surface"],
 ];
 
 describe("the colour tokens", () => {
   it("are one set: the same names in light and dark, and the two ways to dark agree", () => {
-    expect(Object.keys(light).sort()).toEqual(["edge", "ink", "line", "on-teal", "orange", "paper", "surface", "teal"]);
+    expect(Object.keys(light).sort()).toEqual(["accent", "accent-soft", "edge", "high", "high-soft", "ink", "line", "low", "low-soft", "medium", "medium-soft", "muted", "on-accent", "paper", "surface"]);
     expect(Object.keys(chosenDark).sort()).toEqual(Object.keys(light).sort());
     expect(systemDark).toEqual(chosenDark);
+  });
+
+  it("are white surfaces on a very light grey page, with one blue accent", () => {
+    expect(light.surface).toBe("#ffffff");
+    expect(light.accent).toBe("#2563eb");
+    expect(luminance(light.paper)).toBeGreaterThan(0.9);
+    expect(css).not.toMatch(/gradient\(/);
+  });
+
+  it("go with the Inter font, served by this site: no page asks another host for it", () => {
+    const layout = readFileSync("app/layout.tsx", "utf8");
+    expect(layout).toMatch(/import \{ Inter \} from "next\/font\/google"/);
+    expect(`${layout}${css}`).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
   });
 
   it.each([

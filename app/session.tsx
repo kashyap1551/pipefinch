@@ -1,9 +1,13 @@
 "use client";
 
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import type { SkippedRow } from "@/lib/csv/import";
 import type { Icp } from "@/lib/icp/types";
 import type { Lead } from "@/lib/leads/types";
+import type { Ranking } from "@/lib/ranking/rank";
+import type { ListSource } from "@/lib/workspace/store";
+import type { BuilderDraft } from "./profile/ProfileBuilder";
+import type { DraftState, LookupState } from "./results/LeadActions";
 
 // What the screens share while the page stays open. It lives in React's memory: no cookie, no address. Moving between the pages by
 // their links keeps it; reloading forgets it. The owner's access code is held here and NOWHERE else.
@@ -12,6 +16,26 @@ import type { Lead } from "@/lib/leads/types";
 export type Confirmed = { icp: Icp; description: string };
 export type Imported = { leads: Lead[]; skipped: SkippedRow[]; ignored: string[]; run: number };
 
+/** A ranked list as a screen shows it, wherever it came from. */
+export type OpenList = Ranking & {
+  /** A new list has a new key: nothing picked, found or drafted carries over to other people. */
+  key: string;
+  from: "example" | "search" | "saved" | "import";
+  icp: Icp;
+  description: string;
+  listName: string;
+  excludedName: string;
+  profileHeading: string;
+  /** Said above the list. */
+  notes: string[];
+  /** Saves this list as the profile's latest, saying where it came from. Not set for the example list or a saved one. */
+  keepAs?: ListSource;
+};
+
+/** What has been done with the leads of one list: picked, looked up, drafted. */
+export type Work = { picked: ReadonlySet<string>; lookups: Record<string, LookupState>; drafts: Record<string, DraftState> };
+export const NO_WORK: Work = { picked: new Set(), lookups: {}, drafts: {} };
+
 type Session = {
   accessCode: string;
   setAccessCode: (code: string) => void;
@@ -19,15 +43,47 @@ type Session = {
   setConfirmed: (confirmed: Confirmed | null) => void;
   imported: Imported | null;
   setImported: (imported: Imported | null) => void;
+  /** The list on the leads page. Undefined: nothing chosen yet, so the example list. Null: there is none. */
+  list: OpenList | null | undefined;
+  setList: Dispatch<SetStateAction<OpenList | null | undefined>>;
+  workOf: (key: string) => Work;
+  changeWork: (key: string, change: (work: Work) => Work) => void;
+  /** The form of "Find leads" as it was left. */
+  builder: BuilderDraft | null;
+  setBuilder: (builder: BuilderDraft | null) => void;
+  /** Forgets everything but the access code. */
+  reset: () => void;
 };
 
 const SessionContext = createContext<Session | null>(null);
+
+let serial = 0;
+/** A number no list of this page has had. */
+export const nextSerial = () => ++serial;
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [accessCode, setAccessCode] = useState("");
   const [confirmed, setConfirmed] = useState<Confirmed | null>(null);
   const [imported, setImported] = useState<Imported | null>(null);
-  return <SessionContext value={{ accessCode, setAccessCode, confirmed, setConfirmed, imported, setImported }}>{children}</SessionContext>;
+  const [list, setList] = useState<OpenList | null | undefined>(undefined);
+  const [work, setWork] = useState<Record<string, Work>>({});
+  const [builder, setBuilder] = useState<BuilderDraft | null>(null);
+
+  const changeWork = useCallback((key: string, change: (before: Work) => Work) => setWork((all) => ({ ...all, [key]: change(all[key] ?? NO_WORK) })), []);
+
+  function reset() {
+    setConfirmed(null);
+    setImported(null);
+    setList(undefined);
+    setWork({});
+    setBuilder(null);
+  }
+
+  return (
+    <SessionContext value={{ accessCode, setAccessCode, confirmed, setConfirmed, imported, setImported, list, setList, workOf: (key) => work[key] ?? NO_WORK, changeWork, builder, setBuilder, reset }}>
+      {children}
+    </SessionContext>
+  );
 }
 
 export function useSession(): Session {

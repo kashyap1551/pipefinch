@@ -1,0 +1,169 @@
+"use client";
+
+import { useState, useSyncExternalStore } from "react";
+import { checkWebhookUrl, forgetWebhook, readWebhook, saveWebhook } from "@/lib/crm/webhook";
+import { browserStorage } from "@/lib/workspace/store";
+import { Consent } from "../Consent";
+import { ADDRESS_PROBLEM } from "../results/CrmSend";
+import { useSession } from "../session";
+import { forgetTheme, ThemeSwitch } from "../ThemeSwitch";
+import { UI } from "../wording";
+import { eraseWorkspace } from "../workspace/useWorkspace";
+
+// Settings, all of them kept in this browser: the address "Send to my CRM" sends to, light or dark, and "Delete everything", which
+// asks first.
+
+function subscribe(listener: () => void) {
+  window.addEventListener("storage", listener); // another tab changed it
+  return () => window.removeEventListener("storage", listener);
+}
+
+const savedAddress = () => readWebhook(browserStorage()) ?? "";
+
+export function SettingsScreen() {
+  const { reset } = useSession();
+  const saved = useSyncExternalStore(subscribe, savedAddress, () => "");
+  // Null: the box shows what is saved.
+  const [typed, setTyped] = useState<string | null>(null);
+  const [problem, setProblem] = useState("");
+  const [note, setNote] = useState("");
+  const [erasing, setErasing] = useState(false);
+  const [erased, setErased] = useState("");
+
+  function keep() {
+    setNote("");
+    const checked = checkWebhookUrl(typed ?? saved);
+    if (!checked.ok) return setProblem(ADDRESS_PROBLEM[checked.reason]);
+    setProblem("");
+    if (!saveWebhook(browserStorage(), checked.url)) return setNote(UI.saveFailed);
+    setTyped(null);
+    setNote(UI.settingsSaved);
+  }
+
+  function remove() {
+    forgetWebhook(browserStorage());
+    setTyped(null);
+    setProblem("");
+    setNote(UI.settingsForgotten);
+  }
+
+  function erase() {
+    const done = eraseWorkspace();
+    setErasing(false);
+    if (done) {
+      reset();
+      forgetTheme();
+      setTyped(null);
+      setProblem("");
+      setNote("");
+    }
+    setErased(done ? UI.erased : UI.eraseFailed);
+  }
+
+  return (
+    <div className="flex flex-col gap-3">
+      <section aria-labelledby="crm-heading" className="card">
+        <h2 id="crm-heading" className="card-heading">
+          {UI.settingsCrmHeading}
+        </h2>
+        <form
+          noValidate
+          className="mt-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            keep();
+          }}
+        >
+          <label htmlFor="webhook" className="block">
+            {UI.crmAddressLabel}
+          </label>
+          <input
+            id="webhook"
+            type="url"
+            inputMode="url"
+            autoComplete="off"
+            spellCheck={false}
+            aria-describedby="webhook-note"
+            className="input mt-1 w-full"
+            value={typed ?? saved}
+            onChange={(e) => {
+              setTyped(e.target.value);
+              setNote("");
+              setProblem("");
+            }}
+          />
+          <p id="webhook-note" className="mt-1 text-muted">
+            {UI.crmAddressNote}
+          </p>
+          {problem && (
+            <p role="alert" className="mt-1 font-medium">
+              {problem}
+            </p>
+          )}
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="submit" className="btn-primary">
+              {UI.settingsSave}
+            </button>
+            {saved && (
+              <button type="button" className="btn" onClick={remove}>
+                {UI.settingsForget}
+              </button>
+            )}
+          </div>
+          <Consent>{UI.settingsCrmNote}</Consent>
+          <p role="status" className="font-medium">
+            {note}
+          </p>
+        </form>
+      </section>
+
+      <section aria-labelledby="appearance-heading" className="card">
+        <h2 id="appearance-heading" className="card-heading">
+          {UI.appearance}
+        </h2>
+        <p aria-hidden="true" className="mt-2">
+          {UI.themeLabel}
+        </p>
+        <div className="mt-1">
+          <ThemeSwitch />
+        </div>
+      </section>
+
+      <section aria-labelledby="data-heading" className="card">
+        <h2 id="data-heading" className="card-heading">
+          {UI.yourData}
+        </h2>
+        <p className="mt-1 text-muted">{UI.workspaceNote}</p>
+        <div className="mt-2">
+          {!erasing ? (
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                setErased("");
+                setErasing(true);
+              }}
+            >
+              {UI.eraseEverything}
+            </button>
+          ) : (
+            <div role="group" aria-label={UI.eraseEverything} className="notice">
+              <p className="font-medium">{UI.eraseAsk}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <button type="button" className="btn-primary" onClick={erase}>
+                  {UI.eraseYes}
+                </button>
+                <button type="button" className="btn" autoFocus onClick={() => setErasing(false)}>
+                  {UI.cancel}
+                </button>
+              </div>
+            </div>
+          )}
+          <p role="status" className="mt-1 font-medium">
+            {erased}
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}
