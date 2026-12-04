@@ -297,3 +297,43 @@ describe("the owner's run after the claims check, as printed", () => {
     expect(checkDraft(made, input)).toEqual(reasons);
   });
 });
+
+// The owner's run of 2026-12-05, about 00:10, on pf-13-claims (request 7b874ff92b, openai/gpt-oss-120b): its four drafts
+// about the invented companies, exactly as printed, copied from docs/rounds/PF-14.md. "‑" is U+2011.
+const PRINTED_RULES_14_AND_16 = {
+  warehouseEn: draft(
+    "Hi Jane,\n\nI see you are Head of Operations at Kestrel Sample Logistics in Hamburg, Germany. Lagerlicht retrofits warehouses with motion‑sensing LED lighting that cuts energy bills, and we serve logistics firms like yours. Would you be available for a short call next week to explore this?\n\nBest regards",
+    "Improving energy efficiency at Kestrel Sample Logistics",
+  ),
+  warehouseDe: draft(
+    "Hallo Jane Sample,\nich möchte Ihnen kurz unser Angebot vorstellen. Lagerlicht rüstet Lagerhallen mit motion‑sensing LED‑Beleuchtung nach, um den Energieverbrauch zu senken. Da Kestrel Sample Logistics als Logistik‑ und Supply‑Chain‑Unternehmen in Hamburg große Hallen betreibt, könnte unsere Lösung für Sie relevant sein. Haben Sie 15 Minuten für ein Telefonat, um mögliche Einsparungen zu besprechen?\nMit freundlichen Grüßen",
+    "Energieeinsparungen für Ihre Logistikhalle in Hamburg",
+  ),
+  bakeryDe: draft(
+    "Guten Tag Max Muster,\n\nAls Geschäftsführer der Bäckerei Beispiel in Leipzig haben Sie die Verantwortung für den täglichen Betrieb. Unser Tablet‑Kassensystem kombiniert Kasse und Bestandsverwaltung, sodass Sie den Warenbestand Ihrer Bäckerei direkt am POS im Blick behalten können. Es richtet sich an unabhängige Bäckereien wie Ihre.\n\nHätten Sie 15 Minuten für ein kurzes Telefonat, um zu prüfen, ob das System zu Ihren Abläufen passt?\n\nMit freundlichen Grüßen",
+    "Kurzvorstellung unseres Tablet‑Kassensystems",
+  ),
+  bakeryEn: draft(
+    "Hi Max Muster,\n\nOur tablet till app includes built‑in stock tracking, which can help a Geschäftsführer overseeing operations at a bakery like Bäckerei Beispiel manage inventory more efficiently. Would you be available for a brief call next week to discuss how it fits your needs?\n\nBest regards,",
+    "Tablet till app with stock tracking for your bakery",
+  ),
+};
+
+// On the run day the eval accepted three and rejected warehouse-de for “motion-sensing”. Today's checks are the run's checks.
+describe("the owner's run with rules 14 and 16, as printed", () => {
+  const run: [Draft, EmailCase, string[]][] = [
+    [PRINTED_RULES_14_AND_16.warehouseEn, warehouseEn, []],
+    [PRINTED_RULES_14_AND_16.warehouseDe, warehouseDe, [englishWord("motion-sensing")]],
+    [PRINTED_RULES_14_AND_16.bakeryDe, bakeryDe, []],
+    [PRINTED_RULES_14_AND_16.bakeryEn, bakeryEn, []],
+  ];
+
+  it("holds the four drafts letter for letter as the round file prints them", () => {
+    const round = readFileSync("docs/rounds/PF-14.md", "utf8");
+    for (const [{ subject, body }, { id }] of run) expect(round, id).toContain(`${id}, subject: ${subject}\n\`\`\`\n${body}\n\`\`\``);
+  });
+
+  it.each(run.map(([made, input, reasons]) => [input.id, made, input, reasons] as const))("judges %s as the run did", (_, made, input, reasons) => {
+    expect(checkDraft(made, input)).toEqual(reasons);
+  });
+});

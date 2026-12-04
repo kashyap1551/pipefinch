@@ -1,6 +1,6 @@
 # Pipefinch: a case study (DRAFT for the owner)
 
-Written from the repository's own records: docs/DECISIONS.md, the round files and reports in docs/rounds/, and docs/quality/TEST-BUSINESSES.md. The records cover 3 and 4 December 2026. They hold no user interviews, no market figures and no sales results, and none are claimed here.
+Written from the repository's own records: docs/DECISIONS.md, the round files and reports in docs/rounds/, and docs/quality/TEST-BUSINESSES.md. The records cover 3 to 5 December 2026. They hold no user interviews, no market figures and no sales results, and none are claimed here.
 
 A public demo runs at https://pipefinch.vercel.app, with invented people and companies only.
 
@@ -86,7 +86,7 @@ The limit of this: one of the two code fixes was prompted by a held-out business
 
 ## The email drafts, measured
 
-The code checks every draft against the record and the seller's description. Four runs are recorded, all on 4 December with gpt-oss-120b, each of four drafts about invented leads (a warehouse case and a bakery case, in English and German).
+The code checks every draft against the record and the seller's description. Five runs are recorded, four on 4 December and one on 5 December, all with gpt-oss-120b, each of four drafts about invented leads (a warehouse case and a bakery case, in English and German).
 
 **First run (about 04:10; docs/rounds/PF-6c.md): 1 of 4 accepted.**
 
@@ -124,9 +124,23 @@ The reviewer's reading:
 - The English bakery draft no longer invents features: "built‑in stock tracking" stays close to "with stock tracking".
 - **Still open, not fixed:** the German warehouse drafts of both the third and the fourth run have English words in German ("motion‑sensing"; in the fourth also "retrofitet"), against rule 14, and a capital after the comma of the greeting ("Ich", then "Als").
 
-So: on the checks, 1 of 4, then 4 of 4 twice, then 3 of 4 with the claims check added. The third reading shows what "accepted" was worth: two of its four accepted drafts invented product claims. The German still needs a human edit, and four drafts in one run is too few to call anything a rate.
+**What followed (PF-13):** more words on the list of claims (among them "specifically", "designed for", "faster", "speziell", "deutlich", "schnell"); a new check that refuses a German draft using one of a short list of English words; rule 14 of the instructions given two examples ("nachrüsten", not "retrofit"; "Bestandsverwaltung", not "Tracking"); and a new rule 16: describe what the offer does only as the seller's description does.
 
-**What can still get through the checks:** a claim in words that are not on the list, or in a German compound without a hyphen ("Echtzeitdaten"); in German an invented company without a legal form, a city that is not on our list, a person named outside the greeting, or a number written as a word; in English a single invented word at the start of a sentence. Every draft has to be read before it is used.
+**Fifth run (5 December, about 00:10 Berlin time, with rules 14 and 16): 3 of 4 accepted.** Request hash `7b874ff92b`. It is the owner's run, as pasted to the reviewer (docs/rounds/PF-14.md); the console output was not saved in the repository. The four drafts as printed are in that file and in the tests, where our checks judge each as the run did. The German warehouse draft was refused: "It uses an English word where German has a common one: “motion-sensing”." The person gets the template.
+
+The reviewer's reading:
+
+- The two new rules worked on this run, with the exception under the English bakery draft below: no draft uses a word on the list of claims, and the German drafts use the words of rule 14's examples ("rüstet … nach", "Bestandsverwaltung").
+- The German warehouse draft was rightly refused: it copied "motion‑sensing" from the seller's English description. It also writes "Supply‑Chain‑Unternehmen" (English, not on our list) and has no blank line after the greeting. Its "ich" after the greeting's comma is correct German.
+- The German bakery draft was accepted. Still in it: "am POS" (an English abbreviation, not on our list) and "Als" with a capital after the greeting's comma.
+- The English bakery draft says the app can help "manage inventory more efficiently": **a claim of how much it helps, of the kind rule 16 forbids.** No word on our list catches it, and the draft was accepted.
+- The English warehouse draft opens with "I see you are Head of Operations …". It uses only the given facts and breaks no rule, but reads a little like invented familiarity.
+
+The owner decided that the instructions and the checks do not change again before the launch on 10 December. These points are known limits.
+
+So: on the checks, 1 of 4, then 4 of 4 twice, then 3 of 4 with the claims check added, then 3 of 4 with rules 14 and 16 and the PF-13 checks. The checks and instructions changed between runs, so the figures do not measure the same thing. The third reading shows what "accepted" was worth: two of its four accepted drafts invented product claims. The fifth shows it again on a smaller scale. The German still needs a human edit, and four drafts in one run is too few to call anything a rate.
+
+**What can still get through the checks:** a claim in words that are not on the list ("more efficiently", in the fifth run), or in a German compound without a hyphen ("Echtzeitdaten"); in German an English word that is not on our list ("Supply‑Chain", "POS"), an invented company without a legal form, a city that is not on our list, a person named outside the greeting, or a number written as a word; in English a single invented word at the start of a sentence. Every draft has to be read before it is used.
 
 ## Decisions that changed
 
@@ -146,8 +160,8 @@ The PF-8 report then named what was still awkward: on a phone the leads table st
 - CSV files have not been test-imported into HubSpot, Pipedrive or Apollo. HubSpot's own industry column is almost always empty, because its list of values could not be verified.
 - "Send to my CRM" has been tried against a stand-in in the browser tests. No try against a real n8n or CRM is recorded.
 - Subjects: since PF-10 an instruction (rule 15) asks for capitals and a check refuses a subject without any capital letter; in the run after it all four subjects had them. A check for the formal Ihre/Ihnen in the text was left out, because a lower-case "ihre" can be right.
-- Invented claims: the PF-11 check knows only the words on its list. One run since it was added is recorded; it refused one draft, for "Echtzeit".
-- German drafts: English words and a capital after the greeting's comma, as in the fourth run, are not fixed.
+- Invented claims: the check knows only the words on its list. In the fourth run it refused a draft for "Echtzeit"; in the fifth it let "manage inventory more efficiently" through.
+- German drafts: the check for English words knows only a short list ("Supply‑Chain" and "POS" in the fifth run are not on it), and a capital after the greeting's comma is not fixed.
 - The public demo (pipefinch.vercel.app) has no settings and invented data. Parts of its checklist are still open (docs/LAUNCH-CHECKLIST.md), and the PF-9 changes reach it only once they are merged.
 - The browser tests run in Chromium only. No test on Safari, Firefox, a real phone or a screen reader is recorded.
 - Not built: sending to HubSpot directly, Gmail drafts, a dashboard, a place to enter a user's own provider keys, Apollo, a lasting store for the daily caps.
