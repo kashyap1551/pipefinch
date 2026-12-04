@@ -1,9 +1,18 @@
-import type { Ranking } from "@/lib/ranking/rank";
+import type { ReactNode } from "react";
+import type { RankedLead, Ranking } from "@/lib/ranking/rank";
+import { leadId } from "@/lib/results/rows";
 import { Field, LeadCard } from "./LeadCard";
 
 // The ranked leads with their reasons, and below them the leads the profile leaves out.
 
-export function RankedList({ ranked, excluded, listName, excludedName }: Ranking & { listName: string; excludedName: string }) {
+type Props = Ranking & {
+  listName: string;
+  excludedName: string;
+  /** What a working screen puts under a lead. */
+  actions?: (item: RankedLead, index: number) => ReactNode;
+};
+
+export function RankedList({ ranked, excluded, listName, excludedName, actions }: Props) {
   return (
     <>
       <section aria-labelledby="leads-heading" className="mt-6">
@@ -11,8 +20,10 @@ export function RankedList({ ranked, excluded, listName, excludedName }: Ranking
           {listName}
         </h2>
         <ol aria-labelledby="leads-heading" className="mt-2 flex flex-col gap-3">
-          {ranked.map((r) => (
-            <LeadCard key={`${r.lead.person.fullName}|${r.lead.company.name}`} ranked={r} />
+          {ranked.map((r, index) => (
+            <LeadCard key={leadId(r, index)} ranked={r}>
+              {actions?.(r, index)}
+            </LeadCard>
           ))}
         </ol>
       </section>
@@ -23,8 +34,8 @@ export function RankedList({ ranked, excluded, listName, excludedName }: Ranking
             {excludedName}
           </h2>
           <ul aria-labelledby="excluded-heading" className="mt-2 bg-white px-4 py-3 text-sm">
-            {excluded.map((e) => (
-              <li key={`${e.lead.person.fullName}|${e.lead.company.name}`} className="py-0.5">
+            {excluded.map((e, index) => (
+              <li key={`${index}|${e.lead.person.fullName}|${e.lead.company.name}`} className="py-0.5">
                 <span className="font-medium">{e.lead.person.fullName}</span>
                 {" — "}
                 <Field path={e.field} value={e.value} />

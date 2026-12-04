@@ -26,7 +26,9 @@ Every answer shows the field it came from and the value in that field.
 
 **A gap filled from the job title:** when the record states no role, or no level, it may be read from the job title with the written rule below. The reason then names `person.jobTitle`, shows the title and says "from job title". What a record states itself is never overridden, not even by a clearer title, and not even when it is a value we do not know. A title the rule cannot read stays "no evidence".
 
-**Level:** the levels asked are those of the buyer with the person's role. If the person's role matches no buyer, the levels of all buyers are used. If that buyer accepts any level, level is not checked at all.
+**Level:** the levels asked are those of the buyer with the person's role, together with those of a buyer without a role. If the person's role matches no buyer, the levels of all buyers are used, unless a buyer without a role asks for the person's level (then that buyer's levels). If a buyer used here accepts any level, level is not checked at all.
+
+**A buyer without a role** (allowed only with level owner or cxo among its levels) means "this level, whatever the department". A person whose role no buyer names still **meets** the role point when their level is one of that buyer's levels; the reason shows the field the level came from and says "any role accepted at this level". Where such a buyer exists and the person's level is unknown, the role point is **no evidence**. Where the level is known and not asked for, it is **not met**.
 
 ## Reading role and level from a job title
 

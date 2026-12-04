@@ -1,0 +1,11 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"subject\": \"Kasse mit Bestandsführung für Ihren Betrieb\", \"body\": \"Guten Tag Max Muster,\\n\\nals Geschäftsführer bei Bäckerei Beispiel haben Sie Verkauf und Bestand im Blick. Kassenwerk in Berlin bietet eine Tablet-Kasse mit Bestandsführung für unabhängige Cafés, Bäckereien und kleine Restaurants.\\n\\nHaben Sie nächste Woche 15 Minuten für ein kurzes Gespräch?\\n\\nMit freundlichen Grüßen\", \"factsUsed\": [{\"fieldPath\": \"person.fullName\", \"value\": \"Max Muster\"}, {\"fieldPath\": \"person.jobTitle\", \"value\": \"Geschäftsführer\"}, {\"fieldPath\": \"company.name\", \"value\": \"Bäckerei Beispiel\"}]}"
+    }
+  ],
+  "finishReason": { "unified": "stop", "raw": "stop" },
+  "usage": { "inputTokens": { "total": 100, "noCache": 100 }, "outputTokens": { "total": 50, "text": 50 } },
+  "warnings": []
+}

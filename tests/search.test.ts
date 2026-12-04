@@ -23,7 +23,7 @@ function deps(change: Partial<SearchDeps> = {}): SearchDeps {
     switches: { dataEnabled: true, aiEnabled: false, ownKeysEnabled: false },
     ownerAccess: true,
     ourKey: OUR_KEY,
-    caps: { pdl: 20, hunter: 5 } as Caps,
+    caps: { pdl: 20, hunter: 5, ai: 20 } as Caps,
     usage: memoryUsageStore(),
     fetcher: found(),
     now: () => NOW,
@@ -89,7 +89,7 @@ describe("a live search with the shared key", () => {
   });
 
   it("stops a second search when the daily cap is used up", async () => {
-    const d = deps({ caps: { pdl: 4, hunter: 5 } });
+    const d = deps({ caps: { pdl: 4, hunter: 5, ai: 20 } });
     expect((await findLeads({ icp, size: 4 }, d)).ok).toBe(true);
     const second = await findLeads({ icp, size: 4 }, d);
     expect(second).toEqual({ ok: false, error: { kind: "daily_cap", message: APP_MESSAGES.search_cap } });
@@ -97,7 +97,7 @@ describe("a live search with the shared key", () => {
   });
 
   it("does not let two searches at the same moment both take the last records", async () => {
-    const d = deps({ caps: { pdl: 10, hunter: 5 } });
+    const d = deps({ caps: { pdl: 10, hunter: 5, ai: 20 } });
     const results = await Promise.all([findLeads({ icp, size: 10 }, d), findLeads({ icp, size: 10 }, d)]);
     expect(results.map((r) => r.ok).sort()).toEqual([false, true]);
     expect(d.fetcher).toHaveBeenCalledTimes(1);
@@ -105,7 +105,7 @@ describe("a live search with the shared key", () => {
 
   it("starts again the next day", async () => {
     let now = NOW;
-    const d = deps({ caps: { pdl: 4, hunter: 5 }, now: () => now });
+    const d = deps({ caps: { pdl: 4, hunter: 5, ai: 20 }, now: () => now });
     await findLeads({ icp, size: 4 }, d);
     now = new Date("2026-12-04T00:00:01Z");
     expect((await findLeads({ icp, size: 4 }, d)).ok).toBe(true);
@@ -145,7 +145,7 @@ describe("a live search with the shared key", () => {
 describe("a search with the user's own key", () => {
   it("skips our caps and sends that key", async () => {
     const fetcher = found();
-    const d = deps({ switches: OWN_KEYS_ON, fetcher, caps: { pdl: 0, hunter: 0 }, ownerAccess: false, ourKey: undefined });
+    const d = deps({ switches: OWN_KEYS_ON, fetcher, caps: { pdl: 0, hunter: 0, ai: 0 }, ownerAccess: false, ourKey: undefined });
     expect(await findLeads({ icp, size: 50, ownKey: OWN_KEY }, d)).toMatchObject({ ok: true, mode: "live" });
     expect(sent(fetcher).headers["X-Api-Key"]).toBe(OWN_KEY);
     expect(await d.usage.load(TODAY)).toEqual(emptyUsage(TODAY));

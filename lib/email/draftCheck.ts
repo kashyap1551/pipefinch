@@ -1,0 +1,149 @@
+import { countryName, sizeName } from "../leads/display";
+import { COUNTRIES, INDUSTRIES } from "../leads/vocab";
+import { COUNTRY_ALIASES } from "../leads/vocabMap";
+import { DRAFT_REASONS } from "./draftMessages";
+import { DRAFT_FIELDS, factValue, type Draft, type DraftInput } from "./draftTypes";
+import { BANNED_PHRASES, CITIES, DEMONYMS, ENGLISH_CAPITALS, GERMAN_AFTER_BEI, GERMAN_INDUSTRY_WORDS, GREETING_WORDS, TITLE_PATTERNS } from "./draftWords";
+
+// The checks our code runs on a draft after the model. The model is never trusted: one reason is enough to reject. Pure.
+//
+// What a draft may name is what stands in the facts of the lead record or in the seller's own description. In ENGLISH every
+// capitalised word inside a sentence must be found there, so an invented name is caught. GERMAN capitalises every noun, so there
+// only what can be recognised is checked: greetings, forms of address, company legal forms, "… bei X", and the lists in
+// draftWords.ts (cities, countries, industries, job titles). docs/DECISIONS.md says what gets through.
+
+export const MAX_WORDS = 120;
+export const MAX_SUBJECT = 100;
+/** The longest call a draft may ask for without that number standing in the record or the description. */
+const MAX_MINUTES = 60;
+
+/** Lowercase words with one space around each, so that a phrase only matches whole words. */
+const words = (text: string) => ` ${text.normalize("NFC").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).join(" ")} `;
+
+/** Is the phrase there, as whole words (a plural "s" more or less allowed)? */
+function holds(corpus: string, phrase: string): boolean {
+  const wanted = words(phrase).trim();
+  if (!wanted) return false;
+  return corpus.includes(` ${wanted} `) || corpus.includes(` ${wanted}s `) || (wanted.endsWith("s") && corpus.includes(` ${wanted.slice(0, -1)} `));
+}
+
+const digits = (text: string) => [...text.matchAll(/\d+(?:[.,]\d+)*/g)];
+const plainNumber = (text: string) => text.replace(/[.,]/g, "");
+
+type Corpus = { text: string; numbers: Set<string> };
+
+function corpusOf({ lead, sellerDescription }: DraftInput): Corpus {
+  const raw = [
+    ...DRAFT_FIELDS.map((field) => factValue(lead, field) ?? ""),
+    lead.company.hqCountry ? countryName(lead.company.hqCountry) : "",
+    lead.company.sizeRange ? sizeName(lead.company.sizeRange) : "",
+    sellerDescription,
+  ].join("\n");
+  return { text: words(raw), numbers: new Set(digits(raw).map(([n]) => plainNumber(n))) };
+}
+
+const named = (reason: string, found: string) => `${reason}: “${found}”.`;
+
+/** Every country with the other ways of writing it. Short ones ("us", "uk") are everyday words and are left out. */
+const COUNTRY_NAMES: readonly (readonly string[])[] = COUNTRIES.map((country) => [
+  country,
+  ...Object.entries(COUNTRY_ALIASES).flatMap(([alias, value]) => (value === country && alias.length > 3 ? [alias] : [])),
+]);
+
+function places(text: string, corpus: Corpus, groups: readonly (readonly string[])[], reason: string): string[] {
+  const said = words(text);
+  return groups.flatMap((group) => {
+    const found = group.find((name) => said.includes(words(name)));
+    return found && !group.some((name) => holds(corpus.text, name)) ? [named(reason, found)] : [];
+  });
+}
+
+function industries(text: string, corpus: Corpus, industry: string | null): string[] {
+  const said = words(text);
+  const english = INDUSTRIES.filter((name) => said.includes(words(name)) && !holds(corpus.text, name));
+  const german = Object.entries(GERMAN_INDUSTRY_WORDS).filter(
+    ([word, meant]) => said.includes(words(word)) && !holds(corpus.text, word) && !(meant as readonly (string | null)[]).includes(industry),
+  );
+  return [...english, ...german.map(([word]) => word)].map((found) => named(DRAFT_REASONS.industry, found));
+}
+
+function matches(text: string, pattern: RegExp, corpus: Corpus, reason: string, phrase: (m: RegExpMatchArray) => string = (m) => m[0]): string[] {
+  return [...text.matchAll(pattern)].map(phrase).flatMap((found) => (found && !holds(corpus.text, found) ? [named(reason, found)] : []));
+}
+
+const COMPANY = /((?:\p{Lu}[\p{L}\p{N}&'’.-]*[ \t]+){1,4})(GmbH|mbH|AG|KG|SE|Ltd|Limited|Inc|LLC|PLC|BV|B\.V\.|SAS|S\.A\.|SpA|S\.r\.l\.|Oy|AB|ApS|UG)(?!\p{L})/gu;
+const companies = (text: string, corpus: Corpus) => matches(text, COMPANY, corpus, DRAFT_REASONS.company, (m) => `${m[1].trim().split(/\s+/).at(-1)} ${m[2]}`);
+
+const ADDRESS = /(?<!\p{L})(Mr|Mrs|Ms|Miss|Mister|Herr|Herrn|Frau|Dr|Prof)\.?\s+\p{Lu}[\p{L}'’-]*/gu;
+
+const GREETING = /^(?:hi|hello|hey|dear|hallo|guten tag|guten morgen|liebe|lieber|sehr geehrte|sehr geehrter|moin|servus)(?!\p{L})([^\n,!:]*)/iu;
+
+function greeting(body: string, corpus: Corpus): string[] {
+  const rest = body.trimStart().match(GREETING)?.[1] ?? "";
+  return [...rest.matchAll(/\p{Lu}[\p{L}'’-]*/gu)].flatMap(([name]) => (GREETING_WORDS.includes(name.toLowerCase()) || holds(corpus.text, name) ? [] : [named(DRAFT_REASONS.name, name)]));
+}
+
+/** English only: a capitalised word inside a sentence is a name, and must come from the record or the description. */
+function englishNames(text: string, corpus: Corpus): string[] {
+  return [...text.matchAll(/\p{L}[\p{L}\p{M}'’-]*/gu)].flatMap((match) => {
+    const before = text.slice(0, match.index).replace(/[ \t"“”'‘’([*•–-]+$/u, "");
+    if (before === "" || /[.!?:\n]$/.test(before)) return []; // the first word of a sentence or a line
+    return match[0].split("-").flatMap((part) => {
+      if (!/^\p{Lu}/u.test(part)) return [];
+      const plain = part.replaceAll("’", "'");
+      const base = plain.replace(/'s$/, "");
+      if (ENGLISH_CAPITALS.includes(plain.toLowerCase()) || holds(corpus.text, base)) return [];
+      const country = DEMONYMS[base.toLowerCase()];
+      if (country && COUNTRY_NAMES.find((group) => group[0] === country)?.some((name) => holds(corpus.text, name))) return [];
+      return [named(DRAFT_REASONS.name, base)];
+    });
+  });
+}
+
+const EMPLOYER = /(?:(?<!\p{L})[Ss]ie|(?<!\p{L})[Aa]ls(?: [\p{L}-]+){1,3}|(?<!\p{L})Ihre[rmn]? \p{L}+) bei (\p{Lu}[\p{L}-]*)/gu;
+const germanEmployer = (text: string, corpus: Corpus) => matches(text, EMPLOYER, corpus, DRAFT_REASONS.name, (m) => (GERMAN_AFTER_BEI.includes(m[1].toLowerCase()) ? "" : m[1]));
+
+function numbers(text: string, corpus: Corpus): string[] {
+  return digits(text).flatMap((match) => {
+    const [found] = match;
+    if (corpus.numbers.has(plainNumber(found))) return [];
+    const aboutMinutes = /^[\s-]*(minutes?|mins?|minuten|minüt)/iu.test(text.slice(match.index + found.length));
+    return aboutMinutes && Number(found) <= MAX_MINUTES ? [] : [named(DRAFT_REASONS.number, found)];
+  });
+}
+
+const LINK = /https?:\/\/|\bwww\.|[\p{L}\p{N}-]+\.(com|org|net|de|io|co|ai|at|ch|eu|uk|fr|nl|se|dk|no|fi|it|es|pl|info|biz|app|dev)(?![\p{L}\p{N}])|\S@\S+\.\S/iu;
+const INFORMAL = /(?<!\p{L})(du|dich|dir|dein|deine|deinem|deinen|deiner|deines|euch|euer|eure|eurem|euren|eurer)(?!\p{L})/iu;
+const FORMAL = /(?<!\p{L})(Sie|Ihnen|Ihr|Ihre|Ihrem|Ihren|Ihrer|Ihres)(?!\p{L})/u;
+
+/** Every reason against a draft, in plain words; none means it may be shown. */
+export function checkDraft(draft: Draft, input: DraftInput): string[] {
+  const subject = draft.subject.trim();
+  const body = draft.body.trim();
+  if (!subject || !body) return [DRAFT_REASONS.empty];
+
+  const corpus = corpusOf(input);
+  const text = `${subject}\n${body}`;
+  const said = words(text);
+  const german = input.language === "de";
+
+  const reasons = [
+    ...(body.split(/\s+/).length > MAX_WORDS ? [DRAFT_REASONS.long] : []),
+    ...(subject.length > MAX_SUBJECT ? [DRAFT_REASONS.subject] : []),
+    ...draft.factsUsed.flatMap(({ fieldPath, value }) => (factValue(input.lead, fieldPath) === value ? [] : [`${DRAFT_REASONS.fact}: ${fieldPath}.`])),
+    ...(LINK.test(text) ? [DRAFT_REASONS.link] : []),
+    ...BANNED_PHRASES.filter((phrase) => said.includes(words(phrase)) || said.includes(`${words(phrase).trimEnd()}s `)).map((phrase) => named(DRAFT_REASONS.banned, phrase)),
+    ...matches(text, ADDRESS, corpus, DRAFT_REASONS.address),
+    ...companies(text, corpus),
+    ...TITLE_PATTERNS.flatMap((pattern) => matches(text, pattern, corpus, DRAFT_REASONS.title)),
+    ...places(text, corpus, CITIES, DRAFT_REASONS.city),
+    ...places(text, corpus, COUNTRY_NAMES, DRAFT_REASONS.country),
+    ...industries(text, corpus, input.lead.company.industry),
+    ...greeting(body, corpus),
+    ...(german ? germanEmployer(text, corpus) : [...englishNames(subject, corpus), ...englishNames(body, corpus)]),
+    ...numbers(text, corpus),
+    ...(german && INFORMAL.test(text) ? [DRAFT_REASONS.informal] : []),
+    ...(german && !FORMAL.test(body) ? [DRAFT_REASONS.noSie] : []),
+  ];
+  return [...new Set(reasons)];
+}

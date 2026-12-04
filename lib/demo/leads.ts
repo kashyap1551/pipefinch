@@ -4,9 +4,9 @@ import type { JobLevel, JobRole } from "../leads/vocab";
 // INVENTED DATA. None of these people or companies exist. The surnames are German and English words for "example" or "test",
 // and every web address is on a reserved example domain. Never put a real person here.
 
-type Company = Lead["company"];
+export type Company = Lead["company"];
 
-function company(name: string, domain: string, sizeRange: Company["sizeRange"], industry: string, hqCountry: string, hqCity: string): Company {
+export function company(name: string, domain: string, sizeRange: Company["sizeRange"], industry: string, hqCountry: string, hqCity: string): Company {
   return { name, domain, sizeRange, industry, hqCountry, hqCity };
 }
 
@@ -16,11 +16,12 @@ const ROBOTICS = company("Kestrel Sample Robotics", "kestrel.example.com", "201-
 const LOGISTICS = company("Lumen Sample Logistics AG", "lumen.example.net", "501-1000", "logistics and supply chain", "switzerland", "zurich");
 const MACHINES = company("Nordlicht Muster Maschinenbau", "nordlicht.example.net", "1001-5000", "mechanical or industrial engineering", "netherlands", "utrecht");
 
-type Row = [first: string, last: string, title: string, role: JobRole | null, levels: JobLevel[], started?: string];
+export type Row = [first: string, last: string, title: string, role: JobRole | null, levels: JobLevel[], started?: string];
 
-const slug = (text: string) => text.toLowerCase().replace(/ü/g, "ue").replace(/ö/g, "oe").replace(/ä/g, "ae").replace(/[^a-z0-9]+/g, "-");
+const slug = (text: string) =>
+  text.toLowerCase().replace(/ü/g, "ue").replace(/ö/g, "oe").replace(/ä/g, "ae").replace(/ł/g, "l").normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, "-");
 
-function people(at: Company, rows: Row[], withProfile = true): Lead[] {
+export function people(at: Company, rows: Row[], withProfile = true): Lead[] {
   return rows.map(([firstName, lastName, jobTitle, role, levels, jobStartDate]) => ({
     person: {
       fullName: `${firstName} ${lastName}`,

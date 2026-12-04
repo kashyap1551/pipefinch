@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { emailLookupFor } from "@/lib/email/lookup";
 import type { LeadFieldPath, LeadFieldValue } from "@/lib/leads/types";
 import { shownValue } from "@/lib/ranking/display";
@@ -31,7 +32,7 @@ export function Field({ path, value }: { path: LeadFieldPath; value: LeadFieldVa
   );
 }
 
-export function LeadCard({ ranked: { lead, fit, reasons } }: { ranked: RankedLead }) {
+export function LeadCard({ ranked: { lead, fit, reasons }, children }: { ranked: RankedLead; children?: ReactNode }) {
   const lookup = emailLookupFor(lead);
   return (
     <li className="bg-white px-4 py-3">
@@ -40,7 +41,7 @@ export function LeadCard({ ranked: { lead, fit, reasons } }: { ranked: RankedLea
         <span className={`rounded border px-2 py-0.5 text-sm font-semibold ${FIT[fit].style}`}>{FIT[fit].label}</span>
       </div>
       <p className="text-sm">
-        {lead.person.jobTitle} · {lead.company.name}
+        {[lead.person.jobTitle, lead.company.name].filter(Boolean).join(" · ")}
       </p>
       <ul aria-label={UI.reasonsName} className="mt-2 border-t border-ink/15 pt-2 text-sm">
         {reasons.map((reason) => (
@@ -52,10 +53,12 @@ export function LeadCard({ ranked: { lead, fit, reasons } }: { ranked: RankedLea
             <Field path={reason.fieldPath} value={reason.value} />
             {reason.inferred && <span className="italic"> ({UI.fromJobTitle})</span>}
             {reason.anyIndustry && <span className="italic"> ({UI.anyIndustryAccepted})</span>}
+            {reason.anyRole && <span className="italic"> ({UI.anyRoleAccepted})</span>}
           </li>
         ))}
       </ul>
       {!lookup.offered && <p className="mt-2 text-sm">{lookup.message}</p>}
+      {children}
     </li>
   );
 }

@@ -5,7 +5,10 @@ import { UI } from "@/app/wording";
 import { EXPORT_HEADERS } from "@/lib/csv/export";
 import { IMPORT_MESSAGES } from "@/lib/csv/messages";
 import { EXAMPLES } from "@/lib/demo/examples";
-import { PROFILE_MESSAGES } from "@/lib/icp/messages";
+import { DRAFT_MESSAGES, DRAFT_REASONS } from "@/lib/email/draftMessages";
+import { TEMPLATES } from "@/lib/email/template";
+import { PROFILE_MESSAGES, PROFILE_NOTES } from "@/lib/icp/messages";
+import { INDUSTRY_GROUPS } from "@/lib/leads/industryGroups";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import { APP_MESSAGES } from "@/lib/search/messages";
 
@@ -49,12 +52,21 @@ describe("draft wording", () => {
     for (const sentence of Object.values(UI)) expect(list, sentence).toContain(sentence);
   });
 
+  it("lists every industry group of the picker", () => {
+    for (const { name } of INDUSTRY_GROUPS) expect(list, name).toContain(`| DRAFT | ${name} |`);
+  });
+
   it("lists every answer of our own", () => {
     for (const sentence of [...Object.values(APP_MESSAGES), ...Object.values(IMPORT_MESSAGES)]) expect(list, sentence).toContain(sentence);
   });
 
   it("lists every answer of the profile suggestion, and the names in the example menu", () => {
-    for (const sentence of [...Object.values(PROFILE_MESSAGES), ...EXAMPLES.map((e) => e.name)]) expect(list, sentence).toContain(sentence);
+    for (const sentence of [...Object.values(PROFILE_MESSAGES), ...Object.values(PROFILE_NOTES), ...EXAMPLES.map((e) => e.name)]) expect(list, sentence).toContain(sentence);
+  });
+
+  it("lists every answer of the email draft, every reason to reject one, and the words of the template", () => {
+    for (const sentence of [...Object.values(DRAFT_MESSAGES), ...Object.values(DRAFT_REASONS)]) expect(list, sentence).toContain(sentence);
+    for (const word of Object.values(TEMPLATES).flatMap((t) => Object.values(t))) expect(list, word).toContain(`"${word.trim()}"`);
   });
 
   it("lists every column name of the exported files", () => {

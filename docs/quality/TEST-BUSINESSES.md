@@ -6,12 +6,14 @@ Vocabulary is People Data Labs' (lib/leads/vocab.ts).
 
 ## How a proposed profile is scored against a key
 
+Rules 4 and 5 were settled by the reviewer on **2026-12-03**, before the first measured run. The other rules are unchanged.
+
 A profile **matches the key** when all of these hold:
 1. Industries: at least one "core" industry proposed, and none from "must not".
 2. Size bands: at least one "core" band proposed, and none from "must not".
 3. HQ countries: every "core" country proposed; extra countries only from "acceptable".
-4. Buyer roles: at least one "core" role proposed.
-5. Levels: every proposed level is in "acceptable levels" (no "entry", "training", "unpaid").
+4. Buyer roles: at least one "core" role proposed, and none from "must not". A buyer may have no role only when its levels include owner or cxo. Where a key says so (T1, for level owner), such a buyer counts as the core role.
+5. Levels: every proposed level is in the key's core or acceptable levels (no "entry", "training", "unpaid"). A buyer with no levels fails this rule.
 6. Every proposed field quotes words from the description, or says "not enough information".
 
 Target (from the PR/FAQ): 4 of 5 businesses match.
@@ -83,3 +85,42 @@ Why it's hard: "any industry" plus explicit exclusions. Scoring rule 1 is replac
 | Levels | vp, cxo | director | entry, training, unpaid |
 
 Note: PDL has no separate "information technology" role for CIOs; engineering is the nearest. The case study must say so.
+
+---
+
+## Held-out businesses (H1 to H3)
+
+Keys fixed by the reviewer on 2026-12-04, before any run. Never used to tune the instructions. Reported separately from T1 to T5. Same scoring rules 1 to 6.
+
+### H1 — Praxisplan (25 people)
+Input: "Praxisplan builds appointment booking and patient reminder software for private dental and medical practices in Germany and the Netherlands. Our customers are practice owners and practice managers."
+
+| Field | Core | Acceptable | Must not |
+|---|---|---|---|
+| Industries | medical practice | hospital & health care | computer software |
+| Size bands | 1-10, 11-50 | 51-200 | 1001-5000 and larger |
+| HQ countries | germany, netherlands | belgium, austria | anything outside Europe |
+| Buyer roles | operations, health (a buyer with no role counts as core when its levels include owner) | — | engineering, sales |
+| Levels | owner, manager | director, cxo | entry, training, unpaid |
+
+### H2 — Lernwerk (150 people)
+Input: "Lernwerk sells an online compliance training platform to banks and insurance companies across the Nordics and Benelux. Our buyers are heads of compliance and HR learning managers."
+
+| Field | Core | Acceptable | Must not |
+|---|---|---|---|
+| Industries | banking, insurance | financial services | e-learning, education management |
+| Size bands | 1001-5000, 5001-10000, 10001+ | 501-1000 | 1-10, 11-50 |
+| HQ countries | sweden, denmark, norway, finland, belgium, netherlands, luxembourg | iceland | anything outside Europe |
+| Buyer roles | human_resources, legal | finance, operations | sales, marketing |
+| Levels | director, manager | vp, cxo | entry, training, unpaid |
+
+### H3 — Feldgrün (40 people)
+Input: "Feldgrün makes soil sensors and an irrigation app for farms and vineyards in Spain, Portugal and southern France. We never sell to hobby gardeners or garden centres."
+
+| Field | Core | Acceptable | Must not |
+|---|---|---|---|
+| Industries | farming | wine and spirits, ranching, food production | retail, consumer goods |
+| Size bands | 1-10, 11-50, 51-200 | 201-500 | 5001-10000, 10001+ |
+| HQ countries | spain, portugal, france | italy | anything outside Europe |
+| Buyer roles | operations (a buyer with no role counts as core when its levels include owner) | manufacturing, research | sales, marketing |
+| Levels | owner | cxo, director, manager | entry, training, unpaid |

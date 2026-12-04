@@ -11,8 +11,8 @@ describe("the confirmed profile (ICP)", () => {
     expect(icpSchema.parse(without)).toEqual(exampleIcp());
   });
 
-  it("allows at most three industries and three buyer roles", () => {
-    expect(icpSchema.safeParse(exampleIcp({ industries: ["banking", "insurance", "retail", "utilities"] })).success).toBe(false);
+  it("allows at most five industries and three buyer roles", () => {
+    expect(icpSchema.safeParse(exampleIcp({ industries: ["banking", "insurance", "retail", "utilities", "warehousing", "farming"] })).success).toBe(false);
     const buyer = { role: "sales" as const, levels: [] };
     expect(icpSchema.safeParse(exampleIcp({ buyers: [buyer, buyer, buyer, buyer] })).success).toBe(false);
   });

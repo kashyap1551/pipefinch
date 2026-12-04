@@ -1,0 +1,11 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"subject\": \"Glückwunsch zu Ihrem Betrieb\", \"body\": \"Guten Tag Max Muster,\\n\\nich habe Ihren Beitrag gesehen und gratuliere herzlich. Kassenwerk bietet eine Tablet-Kasse mit Bestandsführung für Cafés, Bäckereien und kleine Restaurants.\\n\\nHaben Sie nächste Woche 15 Minuten für ein kurzes Gespräch?\\n\\nMit freundlichen Grüßen\", \"factsUsed\": [{\"fieldPath\": \"person.fullName\", \"value\": \"Max Muster\"}]}"
+    }
+  ],
+  "finishReason": { "unified": "stop", "raw": "stop" },
+  "usage": { "inputTokens": { "total": 100, "noCache": 100 }, "outputTokens": { "total": 50, "text": 50 } },
+  "warnings": []
+}

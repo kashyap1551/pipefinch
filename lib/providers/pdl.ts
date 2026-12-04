@@ -47,9 +47,10 @@ export type PdlQuery = { bool: { must: Clause[]; must_not?: Clause[] } };
 export function buildPdlSearchQuery(icp: Icp): PdlQuery {
   const { industries, sizeBands, hqCountries, buyers, exclusions } = icpSchema.parse(icp);
 
-  const anyBuyer: Clause[] = buyers.map((buyer) => ({
+  // A buyer without a role is asked for by level alone (the schema makes sure it has one).
+  const anyBuyer: Clause[] = buyers.map(({ role, levels }) => ({
     bool: {
-      must: [{ term: { job_title_role: buyer.role } }, ...(buyer.levels.length ? [{ terms: { job_title_levels: buyer.levels } }] : [])],
+      must: [...(role ? [{ term: { job_title_role: role } }] : []), ...(levels.length ? [{ terms: { job_title_levels: levels } }] : [])],
     },
   }));
 

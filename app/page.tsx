@@ -11,7 +11,7 @@ const PROFILE: [string, string][] = [
   [UI.profileIndustries, DEMO_ICP.industries.join(", ")],
   [UI.profileSizes, DEMO_ICP.sizeBands.map(sizeName).join(", ")],
   [UI.profileCountries, DEMO_ICP.hqCountries.map(countryName).join(", ")],
-  [UI.profileBuyers, DEMO_ICP.buyers.map((b) => `${b.role}: ${b.levels.join(", ")}`).join(" · ")],
+  [UI.profileBuyers, DEMO_ICP.buyers.map((b) => `${b.role ?? UI.openBuyer}: ${b.levels.join(", ")}`).join(" · ")],
   [UI.profileLeftOut, DEMO_ICP.exclusions.titleKeywords.join(", ")],
 ];
 
@@ -27,6 +27,11 @@ export default async function Home() {
       <p className="mt-3">
         <Link href="/profile" className="font-semibold text-teal underline">
           {UI.builderLink}
+        </Link>
+      </p>
+      <p className="mt-2">
+        <Link href="/import" className="font-semibold text-teal underline">
+          {UI.importLink}
         </Link>
       </p>
 

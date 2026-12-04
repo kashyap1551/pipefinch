@@ -1,7 +1,8 @@
-// Daily caps for OUR keys, so a demo cannot burn through the free credits. PDL is counted in records, Hunter in lookups.
+// Daily caps for OUR keys, so a demo cannot burn through the free credits. PDL is counted in records, Hunter in lookups, the AI
+// (both its jobs together) in calls.
 // Pure: state goes in, new state comes out. Where the state is kept is a UsageStore (lib/limits/memoryStore.ts).
 
-export type CappedProvider = "pdl" | "hunter";
+export type CappedProvider = "pdl" | "hunter" | "ai";
 export type Caps = Record<CappedProvider, number>;
 export type Usage = { day: string; used: Record<CappedProvider, number> };
 
@@ -11,9 +12,9 @@ export interface UsageStore {
   update<T>(day: string, change: (usage: Usage) => { usage: Usage; result: T }): Promise<T>;
 }
 
-export const DEFAULT_CAPS: Caps = { pdl: 20, hunter: 5 };
+export const DEFAULT_CAPS: Caps = { pdl: 20, hunter: 5, ai: 20 };
 
-const CAP_VARIABLES: Record<CappedProvider, string> = { pdl: "PDL_DAILY_RECORD_CAP", hunter: "HUNTER_DAILY_LOOKUP_CAP" };
+const CAP_VARIABLES: Record<CappedProvider, string> = { pdl: "PDL_DAILY_RECORD_CAP", hunter: "HUNTER_DAILY_LOOKUP_CAP", ai: "AI_DAILY_CALL_CAP" };
 
 function readCap(raw: string | undefined, fallback: number): number {
   const value = raw?.trim();
@@ -25,6 +26,7 @@ export function readCaps(env: Record<string, string | undefined>): Caps {
   return {
     pdl: readCap(env[CAP_VARIABLES.pdl], DEFAULT_CAPS.pdl),
     hunter: readCap(env[CAP_VARIABLES.hunter], DEFAULT_CAPS.hunter),
+    ai: readCap(env[CAP_VARIABLES.ai], DEFAULT_CAPS.ai),
   };
 }
 
@@ -33,7 +35,7 @@ export function usageDay(now: Date): string {
 }
 
 export function emptyUsage(day: string): Usage {
-  return { day, used: { pdl: 0, hunter: 0 } };
+  return { day, used: { pdl: 0, hunter: 0, ai: 0 } };
 }
 
 const today = (usage: Usage, now: Date): Usage => (usage.day === usageDay(now) ? usage : emptyUsage(usageDay(now)));

@@ -1,39 +1,11 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { UI } from "../app/wording";
-import { EXAMPLES } from "../lib/demo/examples";
-import { DEMO_LEADS } from "../lib/demo/leads";
+import { EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
+import { EXAMPLES, type ExampleId } from "../lib/demo/examples";
 import { formToIcp, proposalToForm } from "../lib/icp/form";
 import { PROFILE_MESSAGES } from "../lib/icp/messages";
 import { rankLeads } from "../lib/ranking/rank";
-
-/** Collects what must stay empty: requests to other hosts, and console and page errors. */
-function watch(page: Page, baseURL: string) {
-  const outside: string[] = [];
-  const problems: string[] = [];
-  page.on("console", (m) => {
-    if (m.type() === "error") problems.push(`console: ${m.text()}`);
-  });
-  page.on("pageerror", (e) => problems.push(`page: ${e.message}`));
-  return {
-    outside,
-    problems,
-    start: () =>
-      page.route("**/*", (route) => {
-        const url = route.request().url();
-        if (url.startsWith(baseURL)) return route.continue();
-        outside.push(url);
-        return route.abort();
-      }),
-  };
-}
-
-async function accessible(page: Page) {
-  const scan = await new AxeBuilder({ page }).analyze();
-  expect(scan.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
-  // The page never scrolls sideways.
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
-}
+import { accessible, watch } from "./helpers";
 
 /** The two main buttons are white on teal. (The accessibility scan only marks white on white as "to be reviewed".) */
 async function readable(page: Page, name: string) {
@@ -42,11 +14,11 @@ async function readable(page: Page, name: string) {
   await expect(button).toHaveCSS("background-color", "rgb(47, 111, 98)");
 }
 
-function expected(id: string) {
+function expected(id: ExampleId) {
   const example = EXAMPLES.find((e) => e.id === id)!;
   const read = formToIcp(proposalToForm(example.proposal));
   if (!read.ok) throw new Error("the example should be complete");
-  return { example, ...rankLeads(DEMO_LEADS, read.icp) };
+  return { example, ...rankLeads(EXAMPLE_LEADS[id], read.icp) };
 }
 
 test("example → profile → confirm → ranked leads with reasons, with AI and data off", async ({ page, baseURL }) => {
@@ -88,7 +60,7 @@ test("example → profile → confirm → ranked leads with reasons, with AI and
   await expect(reasons.first()).toContainText(`${UI.criterionIndustry}: ${UI.outcomeMet}`);
   await expect(reasons.first()).toContainText(`(${UI.anyIndustryAccepted})`);
   await expect(page.getByRole("list", { name: UI.excludedByYours })).toHaveCount(excluded.length ? 1 : 0);
-  await expect(page.getByText(UI.notice, { exact: false })).toBeVisible();
+  await expect(page.getByText(`${UI.notice} ${UI.demoForExample}`)).toBeVisible();
   await accessible(page);
 
   // A changed profile throws the old list away; an emptied field is named instead of searched.

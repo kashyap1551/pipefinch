@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "eval:icp": "tsx scripts/eval-icp.ts",
+    "eval:email": "tsx scripts/eval-email.ts",
     "test": "vitest run",
     "verify": "tsx scripts/verify.ts",
     "e2e": "playwright test",

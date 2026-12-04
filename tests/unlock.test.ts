@@ -21,7 +21,7 @@ function deps(change: Partial<UnlockDeps> = {}): UnlockDeps {
     switches: { dataEnabled: true, aiEnabled: false, ownKeysEnabled: false },
     ownerAccess: true,
     ourKey: OUR_KEY,
-    caps: { pdl: 20, hunter: 5 },
+    caps: { pdl: 20, hunter: 5, ai: 20 },
     usage: memoryUsageStore(),
     fetcher: found(),
     now: () => NOW,
@@ -51,14 +51,14 @@ describe("looking up one picked person's work email", () => {
   });
 
   it("stops a second lookup when the daily cap is used up", async () => {
-    const d = deps({ caps: { pdl: 20, hunter: 1 } });
+    const d = deps({ caps: { pdl: 20, hunter: 1, ai: 20 } });
     expect((await unlockEmail({ pick }, d)).ok).toBe(true);
     expect(await unlockEmail({ pick }, d)).toEqual({ ok: false, error: { kind: "daily_cap", message: APP_MESSAGES.email_cap } });
     expect(d.fetcher).toHaveBeenCalledTimes(1);
   });
 
   it("does not let two lookups at the same moment both take the last one", async () => {
-    const d = deps({ caps: { pdl: 20, hunter: 1 } });
+    const d = deps({ caps: { pdl: 20, hunter: 1, ai: 20 } });
     const results = await Promise.all([unlockEmail({ pick }, d), unlockEmail({ pick }, d)]);
     expect(results.map((r) => r.ok).sort()).toEqual([false, true]);
     expect(d.fetcher).toHaveBeenCalledTimes(1);
@@ -122,7 +122,7 @@ describe("who may look up", () => {
 
   it("lets an own key look up past our cap and leaves the cap untouched", async () => {
     const fetcher = found();
-    const d = deps({ switches: OWN_KEYS_ON, fetcher, caps: { pdl: 0, hunter: 0 }, ownerAccess: false });
+    const d = deps({ switches: OWN_KEYS_ON, fetcher, caps: { pdl: 0, hunter: 0, ai: 0 }, ownerAccess: false });
     expect((await unlockEmail({ pick, ownKey: OWN_KEY }, d)).ok).toBe(true);
     expect(fetcher.mock.calls[0][0].headers["X-API-KEY"]).toBe(OWN_KEY);
     expect(fetcher.mock.calls[0][0].url).not.toContain(OWN_KEY);

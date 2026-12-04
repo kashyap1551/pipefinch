@@ -37,7 +37,7 @@ A reason on the page reads "Industry: met — company.industry = computer softwa
 
 ## Profile page (/profile, app/wording.ts)
 
-Role, level and industry values are shown as our lists write them (an underscore becomes a space). The "demo leads" notice above the results is the home page's notice followed by "demo caveat".
+Role, level and industry values are shown as our lists write them (an underscore becomes a space). The "demo leads" notice above the results is the home page's notice followed by "demo caveat", or by "demo leads of an example" when an example's description was used.
 
 | Status | Where | Sentence |
 | - | - | - |
@@ -57,7 +57,7 @@ Role, level and industry values are shown as our lists write them (an underscore
 | DRAFT | screen readers only | A profile is ready to check. |
 | DRAFT | where a profile came from | Suggested by AI from your text. Check every field before you confirm. |
 | DRAFT | where a profile came from | A fixed example profile, written by hand. No AI was used. |
-| DRAFT | before the AI's remarks | Notes from the AI |
+| DRAFT | before the notes (the AI's remarks, and what Pipefinch left out) | Notes |
 | DRAFT | before a quote | From the text |
 | DRAFT | field without a quote | not enough information |
 | DRAFT | field name | Never sell to these industries |
@@ -75,20 +75,154 @@ Role, level and industry values are shown as our lists write them (an underscore
 | DRAFT | screen readers only | The ranked leads are below. |
 | DRAFT | list name, live data (not reachable from this page yet) | Leads, best fit first |
 | DRAFT | demo caveat | The demo leads were not made for your profile, so many may fit poorly. |
+| DRAFT | demo leads of an example | These demo leads were invented to go with the example you chose. |
 | DRAFT | heading | Left out by your profile |
 | DRAFT | reason, with any industry | "any industry accepted" |
+| DRAFT | a buyer without a role: its name in the profile | any role (owners and top managers) |
+| DRAFT | a buyer without a role that has neither owner nor cxo | a buyer without a role needs the level owner or cxo |
+| DRAFT | reason, with a buyer without a role | "any role accepted at this level" |
+| DRAFT | button that opens an empty profile form | Fill it in myself |
+| DRAFT | where a profile came from | Filled in by you. No AI was used. |
+| DRAFT | screen readers only | A form is ready to fill in. |
+| DRAFT | label of the picker on the description step, and name of its chosen list | Industries you already know |
+| DRAFT | under that label | Optional, up to 5. They replace the AI's industries and are not sent to the AI. |
+| DRAFT | industry picker: placeholder | Type to search industries |
+| DRAFT | industry picker: nothing matches | No industry matches your search. |
+| DRAFT | industry picker: the most are chosen | That is the most you can choose. Remove one to add another. |
+| DRAFT | under the industries the user picked before the AI, in place of a quote | "chosen by you" |
+| DRAFT | warning under both industry fields, once for each industry that is in both | You chose {industry} and also 'never sell to' {industry}. Leads in {industry} will be left out. |
+
+The industry picker's labels in the profile form are "Add an industry" and "Add an industry to leave out", listed above.
+
+### Industry groups (lib/leads/industryGroups.ts)
+
+Pipefinch's own headings over the lead database's 147 industry names, shown in the picker while the search box is empty.
+
+| Status | Group |
+| - | - |
+| DRAFT | Health |
+| DRAFT | Finance and insurance |
+| DRAFT | Industry and manufacturing |
+| DRAFT | Transport and logistics |
+| DRAFT | Food, drink and hospitality |
+| DRAFT | Technology and media |
+| DRAFT | Retail and consumer |
+| DRAFT | Public sector and education |
+| DRAFT | Professional services |
+| DRAFT | Energy, farming and materials |
+| DRAFT | Arts, sport and leisure |
+
+## Working screens: Pages and links (app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | link to the import page | Rank your own list (CSV) |
+| DRAFT | link back to the profile page | Set up a customer profile |
+
+## Working screens: Owner mode (app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | heading, opens the field | Owner mode |
+| DRAFT | field name | Access code |
+| DRAFT | under the field | Unlocks live search, email lookup and AI drafts where the server allows them. The code is kept only in this page's memory and is forgotten when you reload. |
+| DRAFT | how many leads a search asks for, shown once a code is typed | Leads to ask for (a live search costs one credit per lead) |
+
+## Working screens: Results: picking and email lookup (app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | tick box, followed by the person's name | Pick |
+| DRAFT | after the number of picked leads | picked |
+| DRAFT | above the list | Find email sends this person's first name, last name and company web address to Pipefinch's server, which asks the email service if lookup is switched on there and your access code is right. Demo leads get invented results, and nothing is sent for them. |
+| DRAFT | button | Find email |
+| DRAFT | button while waiting | Looking up… |
+| DRAFT | before an address | Work email |
+| DRAFT | before an address the record already has | Email in the record |
+| DRAFT | after an address | verified |
+| DRAFT | after an address | guessed, not verified |
+| DRAFT | after an address | not checked |
+| DRAFT | under a demo result | Invented demo result. No lookup was made. |
+| DRAFT | link, shown when the record has a LinkedIn address | Open on LinkedIn |
+
+## Working screens: Results: email draft (app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | above the list | Draft email sends this lead's name, job title, role, level, company name, size, industry and headquarters, with your business description and buyers, to Pipefinch's server. If AI is switched on there and your access code is right, they are sent on to Groq, an AI service. |
+| DRAFT | field name | Language |
+| DRAFT | choice | English |
+| DRAFT | choice | German |
+| DRAFT | button | Draft email |
+| DRAFT | button while waiting | Drafting… |
+| DRAFT | heading, followed by the person's name | Email draft for |
+| DRAFT | above an AI draft | Drafted by AI and checked by code. The checks can miss things: read it before you use it. |
+| DRAFT | above a template | Template made by code from the record's fields. No AI was used. |
+| DRAFT | why a template | AI is switched off. |
+| DRAFT | why a template | A draft by AI needs the access code. |
+| DRAFT | field name | Subject |
+| DRAFT | screen readers only | Email text |
+| DRAFT | list name | Facts from the record used in this draft |
+| DRAFT | **on every draft** (the reviewer's sentence) | Pipefinch never sends emails. In Germany and the EU, cold email to businesses can need prior consent — check before you send. |
+| DRAFT | button | Copy |
+| DRAFT | after copying | Copied. |
+| DRAFT | when copying is refused | Copying did not work. Select the text and copy it yourself. |
+
+## Working screens: Results: download (app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | heading | Download the picked leads |
+| DRAFT | field name | File for |
+| DRAFT | choice | HubSpot |
+| DRAFT | choice | Pipedrive |
+| DRAFT | button | Download CSV |
+| DRAFT | while nothing is picked | Pick at least one lead. |
+
+## Working screens: Import page (/import) (app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | title | Pipefinch — import |
+| DRAFT | heading | Rank your own list |
+| DRAFT | **notice: what is sent where** | Your CSV file is read in this page and is not uploaded. It is forgotten when you reload. Finding or drafting an email for a lead sends that lead's details, as said above the list. |
+| DRAFT | field name | CSV file |
+| DRAFT | file over the limit | That file is too large. The limit is 2 MB. |
+| DRAFT | file that cannot be opened | The file could not be read. |
+| DRAFT | before the number | Leads read |
+| DRAFT | before the number | Rows skipped |
+| DRAFT | table name | Skipped rows |
+| DRAFT | column | Row |
+| DRAFT | column | Why |
+| DRAFT | before the column names | Columns not used |
+| DRAFT | without a confirmed profile | Confirm a customer profile first. Your imported leads are then ranked against it. |
+| DRAFT | when no row could be used | No leads could be read from this file. |
+| DRAFT | heading | Ranked against your confirmed profile |
+| DRAFT | list name | Imported leads, best fit first |
+| DRAFT | screen readers only | The file has been read. |
+| DRAFT | a buyer with no level chosen | any level |
 
 ## Profile suggestion: answers (lib/icp/messages.ts)
 
 | Status | Kind | Sentence |
 | - | - | - |
 | DRAFT | ai_off | AI is switched off. Try one of the examples. |
+| DRAFT | access | Suggesting a profile from your own text needs the access code. Try one of the examples. |
+| DRAFT | daily_cap | Today's AI calls with the shared key are used up. Try one of the examples, or try again tomorrow. |
 | DRAFT | bad_request | Describe your business in 20 to 2,000 characters. |
 | DRAFT | not_set_up | The AI service is not set up on this server. |
 | DRAFT | rate_limited | The AI service is busy. Wait a minute, then try again. |
 | DRAFT | bad_response | The AI sent an answer we could not use. Try again. |
 | DRAFT | unreachable | The AI service could not be reached. Try again later. |
 | DRAFT | unknown | The profile suggestion failed. Try again later. |
+
+What Pipefinch adds under the notes when a proposed value is not on its lists, for example: `Left out, not on Pipefinch's lists: industry "robots", country "Atlantis".`
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | start of the added line | Left out, not on Pipefinch's lists |
+| DRAFT | before each value | "industry", "country", "industry to leave out" |
+| DRAFT | a dropped buyer | "buyer without a role (levels:" followed by its levels, or "none" |
 
 ## The five examples (lib/demo/examples.ts)
 
@@ -100,7 +234,7 @@ Invented businesses. The descriptions are the exact inputs of docs/quality/TEST-
 
 ## Lead database errors (lib/providers/messages.ts, `pdl`)
 
-Not shown anywhere yet.
+Shown on the profile page when a live search fails (owner mode only).
 
 | Status | Kind | Sentence |
 | - | - | - |
@@ -116,7 +250,7 @@ Not shown anywhere yet.
 
 ## Email service errors (lib/providers/messages.ts, `hunter`)
 
-Not shown anywhere yet.
+Shown under a picked lead after "Find email". For a demo lead only "no_match" appears, as an invented result.
 
 | Status | Kind | Sentence |
 | - | - | - |
@@ -135,7 +269,7 @@ Not shown anywhere yet.
 
 ## Pipefinch's own answers: search and email lookup (lib/search/messages.ts)
 
-Sent by the API; no page shows them yet. The two "lookup_needs_…" sentences show on a lead's card.
+Sent by the API and shown by the working screens. The two "lookup_needs_…" sentences show on a lead's card.
 
 | Status | Kind | Sentence |
 | - | - | - |
@@ -152,9 +286,68 @@ Sent by the API; no page shows them yet. The two "lookup_needs_…" sentences sh
 | DRAFT | lookup_needs_two_names | No email lookup for this lead: it needs a first and a last name. A full name is split only when it is exactly two words. |
 | DRAFT | lookup_needs_domain | No email lookup for this lead: the company's web address is missing. |
 
+## Email draft: answers (lib/email/draftMessages.ts)
+
+Sent by `POST /api/draft`, shown above the template that takes the draft's place.
+
+| Status | Kind | Sentence |
+| - | - | - |
+| DRAFT | rejected | The AI's draft was rejected and is not shown. |
+| DRAFT | bad_request | The draft request was not understood. Confirm a profile and try again. |
+| DRAFT | needs_description | A draft by AI needs your business description of 20 to 2,000 characters. |
+| DRAFT | daily_cap | Today's AI calls with the shared key are used up. Use the template, or try again tomorrow. |
+| DRAFT | not_set_up | The AI service is not set up on this server. |
+| DRAFT | rate_limited | The AI service is busy. Wait a minute, then try again. |
+| DRAFT | bad_response | The AI sent an answer we could not use. Try again. |
+| DRAFT | unreachable | The AI service could not be reached. Try again later. |
+| DRAFT | unknown | The email draft failed. Try again later. |
+
+## Email draft: why our checks reject a draft (lib/email/draftMessages.ts)
+
+Shown after the "rejected" sentence, at most four. Where a thing was found, it follows in quotation marks, for example: `It names a city that is not in the record or your description: “munich”.`
+
+| Status | Kind | Sentence |
+| - | - | - |
+| DRAFT | empty | It has no subject or no text. |
+| DRAFT | long | Its text is longer than 120 words. |
+| DRAFT | subject | Its subject is longer than 100 characters. |
+| DRAFT | fact | It lists a fact that is not what the record says |
+| DRAFT | company | It names a company that is not in the record or your description |
+| DRAFT | title | It names a job title that is not in the record or your description |
+| DRAFT | city | It names a city that is not in the record or your description |
+| DRAFT | country | It names a country that is not in the record or your description |
+| DRAFT | industry | It names an industry that is not in the record or your description |
+| DRAFT | name | It uses a name that is not in the record or your description |
+| DRAFT | number | It states a number that is not in the record or your description |
+| DRAFT | banned | It uses a phrase Pipefinch does not allow |
+| DRAFT | link | It contains a link, a web address or an email address. |
+| DRAFT | address | It guesses a form of address, which the record does not state |
+| DRAFT | informal | The German text says “du”. It must use the formal “Sie”. |
+| DRAFT | noSie | The German text never uses the formal “Sie”. |
+
+The banned phrases themselves (flattery, invented familiarity, English and German) are the list BANNED_PHRASES in lib/email/draftWords.ts. **DRAFT** for the owner.
+
+## Email template without AI (lib/email/template.ts)
+
+The pieces of the email that code builds from the record. It reads: greeting + full name; why + (as + job title +) at + company + end; the gap in [brackets] for the user to write; the question; closing and name gap. The subject is "subject" + company, or "short" when that would be too long.
+
+| Status | Piece | English | German |
+| - | - | - | - |
+| DRAFT | subject | "A question for" | "Eine Frage zu" |
+| DRAFT | short | "A short question" | "Eine kurze Frage" |
+| DRAFT | greeting | "Hello" | "Guten Tag" |
+| DRAFT | why | "I am writing to you because you work" | "ich schreibe Ihnen, weil Sie" |
+| DRAFT | as | "as" | "als" |
+| DRAFT | at | "at" | "bei" |
+| DRAFT | end | "." | "tätig sind." |
+| DRAFT | gap | "[Add one sentence about what you offer and why it matters for this job.]" | "[Ergänzen Sie einen Satz zu Ihrem Angebot und dazu, warum es für diese Aufgabe zählt.]" |
+| DRAFT | ask | "Would a 15-minute call next week be useful?" | "Passt Ihnen nächste Woche ein Gespräch von 15 Minuten?" |
+| DRAFT | closing | "Kind regards" | "Mit freundlichen Grüßen" |
+| DRAFT | sign | "[Your name]" | "[Ihr Name]" |
+
 ## CSV import (lib/csv/messages.ts)
 
-Not shown anywhere yet.
+Shown on the import page.
 
 | Status | Kind | Sentence |
 | - | - | - |
@@ -170,7 +363,7 @@ Not shown anywhere yet.
 
 ## CSV export (lib/csv/export.ts)
 
-Column names in the downloaded file. Not offered on any page yet. A company size is written as for example "201-500 people"; the values of fit are "high", "medium", "low"; a reason reads "field: outcome (value)", or "field: outcome (title, role from job title)" and the same for level when it was read from the title.
+Column names in the downloaded file ("Download CSV" for the picked leads). A company size is written as for example "201-500 people"; the values of fit are "high", "medium", "low"; a reason reads "field: outcome (value)", or "field: outcome (title, role from job title)" and the same for level when it was read from the title.
 
 | Status | File | Column names |
 | - | - | - |
@@ -192,6 +385,9 @@ Seen by whoever starts the server, in its log. The value of the code is never sh
 
 | Status | Text | Where it lives |
 | - | - | - |
-| DRAFT | Customer-profile instructions, sent whole (its title line included). SHA-256, first 10 hex: `366cb4a07c` (pinned in tests/aiModel.test.ts) | docs/wording/ICP-INSTRUCTIONS.md |
+| APPROVED (2026-12-04, second version) | Customer-profile instructions. The body is sent, with the industry list of lib/leads/vocab.ts put in its place; the title line is not sent. SHA-256, first 10 hex: `e51de7b701` for what is sent, `1070d2a3b4` for the file (both pinned in tests/aiModel.test.ts) | docs/wording/ICP-INSTRUCTIONS.md |
 | DRAFT | The description is sent after it, between a line `<description>` and a line `</description>`, with nothing else added | lib/icp/propose.ts |
 | DRAFT | The answer format: our field names and allowed values, no sentences | lib/icp/proposal.ts |
+| DRAFT | First-email instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `14c22cc8a5` for what is sent, `cf0cbc55c6` for the file (both pinned in tests/draft.test.ts) | docs/wording/EMAIL-INSTRUCTIONS.md |
+| DRAFT | After it: the lead's facts between `<facts>` lines, the seller's description between `<seller>` lines, the buyers between `<buyers>` lines, and the language between `<language>` tags | lib/email/draft.ts |
+| DRAFT | The email answer format: subject, body, factsUsed with a fixed list of field names, no sentences | lib/email/draft.ts |

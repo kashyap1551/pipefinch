@@ -12,9 +12,11 @@ export const CLEARED_VARIABLES = [
   "GROQ_API_KEY",
   "GROQ_MODEL",
   "ICP_EVAL_GO",
+  "EMAIL_EVAL_GO",
   "PIPEFINCH_ACCESS_CODE",
   "PDL_DAILY_RECORD_CAP",
   "HUNTER_DAILY_LOOKUP_CAP",
+  "AI_DAILY_CALL_CAP",
 ] as const;
 
 function clear() {

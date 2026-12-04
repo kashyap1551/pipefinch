@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { z } from "zod";
+import { sentSchema } from "../ai/answerFormat";
 import { GENERATION_SETTINGS } from "../ai/settings";
 import { readInstructions } from "./instructions";
 import { modelAnswerSchema } from "./proposal";
@@ -11,7 +11,7 @@ export function icpRequestHash(descriptions: readonly string[], model: string): 
   const request = {
     model,
     instructions: readInstructions(),
-    schema: z.toJSONSchema(modelAnswerSchema),
+    schema: sentSchema(modelAnswerSchema),
     settings: GENERATION_SETTINGS,
     prompts: descriptions.map(buildPrompt),
   };

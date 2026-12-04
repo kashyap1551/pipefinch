@@ -25,6 +25,8 @@ export type Reason = {
   inferred?: true;
   /** Industry is met because the profile accepts any industry, whatever the record says (or does not say). */
   anyIndustry?: true;
+  /** Role is met because a buyer without a role asks for this level: the field shown is where the level comes from. */
+  anyRole?: true;
 };
 
 export type RankedLead = { lead: Lead; fit: Fit; metCount: number; reasons: Reason[] };
@@ -69,23 +71,47 @@ function judgeIndustry(lead: Lead, icp: Icp): Reason {
   return { criterion: "industry", outcome: "met", fieldPath, value: leadField(lead, fieldPath).value, anyIndustry: true };
 }
 
-/** The levels asked of this lead: those of the buyers with its role, or of all buyers if none has it. null means any level will do. */
-function levelsAsked(lead: Lead, icp: Icp, title: TitleReading): string[] | null {
+const namedRoles = (buyers: Icp["buyers"]) => buyers.flatMap((b) => (b.role ? [b.role] : []));
+const openBuyers = (buyers: Icp["buyers"]) => buyers.filter((b) => b.role === null);
+
+/**
+ * The levels asked of this lead: those of the buyers with its role together with those of buyers without a role; if no buyer has its
+ * role, those of the buyers without a role that ask for its level; else those of all buyers. null means any level will do.
+ */
+function levelsAsked(lead: Lead, icp: Icp, title: TitleReading, openHit: boolean): string[] | null {
   const role = lead.person.role ?? title.role;
-  const sameRole = icp.buyers.filter((b) => b.role === role);
-  const buyers = sameRole.length ? sameRole : icp.buyers;
+  const sameRole = icp.buyers.filter((b) => b.role !== null && b.role === role);
+  const open = openBuyers(icp.buyers);
+  const buyers = sameRole.length ? [...sameRole, ...open] : openHit ? open : icp.buyers;
   if (buyers.some((b) => b.levels.length === 0)) return null;
   return buyers.flatMap((b) => b.levels);
 }
 
+/**
+ * The role point. A named role is judged on the record's role. Otherwise a buyer without a role takes anyone at one of its levels;
+ * where such a buyer exists and the level is unknown, nothing shows that the person is not one: no evidence.
+ */
+function judgeRole(lead: Lead, icp: Icp, title: TitleReading): { reason: Reason; openHit: boolean } {
+  const named = judge(lead, "role", JOB_ROLES, namedRoles(icp.buyers), title.role ? [title.role] : []);
+  const open = openBuyers(icp.buyers);
+  if (open.length === 0) return { reason: named, openHit: false };
+  const level = judge(lead, "level", JOB_LEVELS, open.flatMap((b) => b.levels), title.levels);
+  const openHit = level.outcome === "met";
+  if (named.outcome === "met") return { reason: named, openHit };
+  if (openHit) return { reason: { ...level, criterion: "role", anyRole: true }, openHit };
+  if (level.outcome === "no evidence") return { reason: { ...named, outcome: "no evidence" }, openHit };
+  return { reason: { ...named, outcome: "not met" }, openHit };
+}
+
 export function reasonsFor(lead: Lead, icp: Icp): Reason[] {
   const title = readTitle(lead.person.jobTitle);
-  const levels = levelsAsked(lead, icp, title);
+  const role = judgeRole(lead, icp, title);
+  const levels = levelsAsked(lead, icp, title, role.openHit);
   return [
     judgeIndustry(lead, icp),
     judge(lead, "size", SIZE_BANDS, icp.sizeBands),
     judge(lead, "hqCountry", COUNTRIES, icp.hqCountries),
-    judge(lead, "role", JOB_ROLES, icp.buyers.map((b) => b.role), title.role ? [title.role] : []),
+    role.reason,
     ...(levels ? [judge(lead, "level", JOB_LEVELS, levels, title.levels)] : []),
   ];
 }

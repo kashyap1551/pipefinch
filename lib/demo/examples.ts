@@ -4,7 +4,10 @@ import type { Buyer } from "../icp/types";
 // INVENTED BUSINESSES. The five test businesses of docs/quality/TEST-BUSINESSES.md, used as the examples on the profile page.
 // Each fixed profile is the "core" column of that business's answer key. It is written by hand: no AI made it, and the page says so.
 
-export type Example = { id: "T1" | "T2" | "T3" | "T4" | "T5"; name: string; description: string; proposal: Proposal };
+export const EXAMPLE_IDS = ["T1", "T2", "T3", "T4", "T5"] as const;
+export type ExampleId = (typeof EXAMPLE_IDS)[number];
+
+export type Example = { id: ExampleId; name: string; description: string; proposal: Proposal };
 
 const from = <T>(evidence: string, ...values: T[]): Quoted<T> => ({ values, evidence });
 const unstated = <T>(): Quoted<T> => ({ values: [], evidence: NOT_ENOUGH });

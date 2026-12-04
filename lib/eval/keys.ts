@@ -14,6 +14,8 @@ export type AnswerKey = {
   levels: Column<JobLevel>;
   /** When set (T4, "any industry"), the industry rule is: all of these appear as exclusions. */
   mustExclude?: Industry[];
+  /** When set (T1, H1, H3: owners), a buyer without a role counts as a core role if its levels include one of these. */
+  noRoleCountsAt?: JobLevel[];
 };
 
 const NO_BEGINNERS: JobLevel[] = ["entry", "training", "unpaid"];
@@ -25,6 +27,7 @@ export const ANSWER_KEYS: Record<string, AnswerKey> = {
     hqCountries: column<Country>(["germany", "austria"], ["switzerland"]),
     roles: column<JobRole>(["operations"], [], ["engineering"]),
     levels: column<JobLevel>(["owner"], ["cxo", "manager"], NO_BEGINNERS),
+    noRoleCountsAt: ["owner"],
   },
   T2: {
     industries: column<Industry>(["logistics and supply chain", "warehousing"], ["machinery", "mechanical or industrial engineering", "package/freight delivery"], ["restaurants", "computer software"]),
@@ -54,5 +57,29 @@ export const ANSWER_KEYS: Record<string, AnswerKey> = {
     hqCountries: column<Country>(["germany", "united kingdom", "netherlands", "poland", "france"]),
     roles: column<JobRole>(["operations", "engineering"], [], ["sales", "marketing"]),
     levels: column<JobLevel>(["vp", "cxo"], ["director"], NO_BEGINNERS),
+  },
+  // Held out: fixed by the reviewer on 2026-12-04, before any run.
+  H1: {
+    industries: column<Industry>(["medical practice"], ["hospital & health care"], ["computer software"]),
+    sizeBands: column<SizeBand>(["1-10", "11-50"], ["51-200"], ["1001-5000", "5001-10000", "10001+"]),
+    hqCountries: column<Country>(["germany", "netherlands"], ["belgium", "austria"]),
+    roles: column<JobRole>(["operations", "health"], [], ["engineering", "sales"]),
+    levels: column<JobLevel>(["owner", "manager"], ["director", "cxo"], NO_BEGINNERS),
+    noRoleCountsAt: ["owner"],
+  },
+  H2: {
+    industries: column<Industry>(["banking", "insurance"], ["financial services"], ["e-learning", "education management"]),
+    sizeBands: column<SizeBand>(["1001-5000", "5001-10000", "10001+"], ["501-1000"], ["1-10", "11-50"]),
+    hqCountries: column<Country>(["sweden", "denmark", "norway", "finland", "belgium", "netherlands", "luxembourg"], ["iceland"]),
+    roles: column<JobRole>(["human_resources", "legal"], ["finance", "operations"], ["sales", "marketing"]),
+    levels: column<JobLevel>(["director", "manager"], ["vp", "cxo"], NO_BEGINNERS),
+  },
+  H3: {
+    industries: column<Industry>(["farming"], ["wine and spirits", "ranching", "food production"], ["retail", "consumer goods"]),
+    sizeBands: column<SizeBand>(["1-10", "11-50", "51-200"], ["201-500"], ["5001-10000", "10001+"]),
+    hqCountries: column<Country>(["spain", "portugal", "france"], ["italy"]),
+    roles: column<JobRole>(["operations"], ["manufacturing", "research"], ["sales", "marketing"]),
+    levels: column<JobLevel>(["owner"], ["cxo", "director", "manager"], NO_BEGINNERS),
+    noRoleCountsAt: ["owner"],
   },
 };

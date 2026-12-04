@@ -1,0 +1,23 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"industries\": {\"values\": [\"medical practice\"], \"evidence\": \"dental and medical practices\"}, \"industries_note\": \"none\", \"sizeBands\": {\"values\": [\"1-10\", \"11-50\"], \"evidence\": \"private dental and medical practices\"}, \"hqCountries\": {\"values\": [\"germany\", \"netherlands\"], \"evidence\": \"in Germany and the Netherlands\"}, \"buyers\": {\"values\": [{\"role\": \"none\", \"levels\": [\"owner\"]}, {\"role\": \"operations\", \"levels\": [\"manager\"]}], \"evidence\": \"practice owners and practice managers\"}, \"exclusions\": {\"values\": [], \"evidence\": \"not enough information\"}, \"notes\": \"none\"}"
+    }
+  ],
+  "finishReason": {
+    "unified": "stop",
+    "raw": "stop"
+  },
+  "usage": {
+    "inputTokens": {
+      "total": 100,
+      "noCache": 100
+    },
+    "outputTokens": {
+      "total": 50,
+      "text": 50
+    }
+  },
+  "warnings": []
+}

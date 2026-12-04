@@ -2,7 +2,7 @@
   "content": [
     {
       "type": "text",
-      "text": "{\"industries\": {\"values\": [\"logistics and supply chain\", \"warehousing\", \"machinery\"], \"evidence\": \"logistics firms and manufacturers with large halls\"}, \"industries_note\": null, \"sizeBands\": {\"values\": [\"201-500\", \"501-1000\", \"1001-5000\"], \"evidence\": \"with large halls\"}, \"hqCountries\": {\"values\": [\"germany\", \"austria\", \"switzerland\"], \"evidence\": \"Germany, Austria and Switzerland\"}, \"buyers\": {\"values\": [{\"role\": \"operations\", \"levels\": [\"director\", \"manager\"]}], \"evidence\": \"cuts energy bills\"}, \"exclusions\": {\"values\": [], \"evidence\": \"not enough information\"}, \"notes\": \"\"}"
+      "text": "{\"industries\": {\"values\": [\"logistics and supply chain\", \"warehousing\", \"machinery\"], \"evidence\": \"logistics firms and manufacturers with large halls\"}, \"industries_note\": \"none\", \"sizeBands\": {\"values\": [\"201-500\", \"501-1000\", \"1001-5000\"], \"evidence\": \"with large halls\"}, \"hqCountries\": {\"values\": [\"germany\", \"austria\", \"switzerland\"], \"evidence\": \"Germany, Austria and Switzerland\"}, \"buyers\": {\"values\": [{\"role\": \"operations\", \"levels\": [\"director\", \"manager\"]}], \"evidence\": \"cuts energy bills\"}, \"exclusions\": {\"values\": [], \"evidence\": \"not enough information\"}, \"notes\": \"\"}"
     }
   ],
   "finishReason": {

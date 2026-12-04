@@ -3,7 +3,7 @@ import { createGroq } from "@ai-sdk/groq";
 // The only file that knows which AI provider we use. Pattern copied from Career Co-pilot.
 
 /** Used when GROQ_MODEL is not set. */
-export const DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b";
+export const DEFAULT_GROQ_MODEL = "openai/gpt-oss-120b";
 
 export class MissingSettingError extends Error {
   constructor(name: string) {
