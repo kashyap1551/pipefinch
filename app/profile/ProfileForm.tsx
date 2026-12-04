@@ -1,11 +1,11 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { ProfileForm as Form } from "@/lib/icp/form";
+import { clashingIndustries, type ProfileForm as Form } from "@/lib/icp/form";
 import { NOT_ENOUGH, type Proposal, type ProposalField } from "@/lib/icp/proposal";
 import { MAX_BUYERS, MAX_EXCLUSIONS, MAX_INDUSTRIES, type Buyer } from "@/lib/icp/types";
 import { countryName, plainName as plain, sizeName } from "@/lib/leads/display";
-import { COUNTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS, type JobRole } from "@/lib/leads/vocab";
+import { COUNTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS, type Industry, type JobRole } from "@/lib/leads/vocab";
 import { UI } from "../wording";
 import { AddOne, button, ChipField } from "./ChipField";
 import { IndustryPicker } from "./IndustryPicker";
@@ -42,6 +42,19 @@ function Field({ legend, evidence, chosen, children }: { legend: string; evidenc
   );
 }
 
+/** One warning for each industry that is in both lists. It is shown under both, and read out once (`announced`). */
+function Clash({ industries, announced }: { industries: readonly Industry[]; announced?: boolean }) {
+  return (
+    <div role={announced ? "status" : undefined}>
+      {industries.map((industry) => (
+        <p key={industry} className="mt-2 border-l-4 border-orange pl-3 text-sm font-medium break-words">
+          {UI.industryClash.replaceAll("{industry}", plain(industry))}
+        </p>
+      ))}
+    </div>
+  );
+}
+
 type FormProps = {
   /** Null for a form the user fills in themselves. */
   proposal: Proposal | null;
@@ -53,6 +66,7 @@ type FormProps = {
 
 export function ProfileForm({ proposal, industriesPicked, form, onChange }: FormProps) {
   const evidence = (field: ProposalField) => proposal?.[field].evidence ?? null;
+  const clash = clashingIndustries(form);
   const setBuyer = (role: Buyer["role"], change: Partial<Buyer>) => onChange({ buyers: form.buyers.map((b) => (b.role === role ? { ...b, ...change } : b)) });
   const freeRoles = [...(form.buyers.some((b) => b.role === null) ? [] : [NO_ROLE]), ...JOB_ROLES.filter((role) => !form.buyers.some((b) => b.role === role))] as (JobRole | typeof NO_ROLE)[];
   // A buyer without a role starts as an owner: it needs owner or cxo.
@@ -68,6 +82,7 @@ export function ProfileForm({ proposal, industriesPicked, form, onChange }: Form
         {!form.anyIndustry && (
           <IndustryPicker label={UI.addIndustry} name={UI.profileIndustries} chosen={form.industries} onChange={(industries) => onChange({ industries })} show={plain} max={MAX_INDUSTRIES} empty={UI.noneChosen} />
         )}
+        <Clash industries={clash} />
       </Field>
 
       <Field legend={UI.profileSizes} evidence={evidence("sizeBands")}>
@@ -104,6 +119,7 @@ export function ProfileForm({ proposal, industriesPicked, form, onChange }: Form
 
       <Field legend={UI.excludedIndustries} evidence={evidence("exclusions")}>
         <IndustryPicker label={UI.addExcluded} name={UI.excludedIndustries} chosen={form.excludedIndustries} onChange={(excludedIndustries) => onChange({ excludedIndustries })} show={plain} max={MAX_EXCLUSIONS} empty={UI.noneChosen} />
+        <Clash industries={clash} announced />
       </Field>
     </div>
   );

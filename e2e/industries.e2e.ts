@@ -272,3 +272,37 @@ test("with AI off, the picks carry into the form filled in by hand; five industr
   // The one expected line: the browser notes that "AI is switched off" came with status 503.
   expect(seen.problems.filter((p) => !p.includes("503"))).toEqual([]);
 });
+
+test("an industry both chosen and never sold to: a warning by both fields, and the search still runs", async ({ page, baseURL }, testInfo) => {
+  const seen = watch(page, baseURL!);
+  await seen.start();
+  await page.goto("/profile", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: UI.fillMyself }).click();
+  const industries = group(page, UI.profileIndustries);
+  const never = group(page, UI.excludedIndustries);
+  const clashing = DEMO_LEADS.find((lead) => lead.company.industry)!.company.industry as Industry;
+  const warning = UI.industryClash.replaceAll("{industry}", clashing);
+
+  await choose(picker(industries, UI.addIndustry), clashing);
+  await expect(page.getByText(warning)).toHaveCount(0);
+  await choose(picker(never, UI.addExcluded), clashing);
+  await expect(industries.getByText(warning)).toBeVisible();
+  await expect(never.getByText(warning)).toBeVisible();
+  await expect(never.getByRole("status").filter({ hasText: warning })).toHaveCount(1);
+  await accessible(page);
+  await toTop(industries);
+  await page.screenshot({ path: `e2e/screenshots/pf-6b/clash-${testInfo.project.name}.png`, fullPage: true });
+
+  await fillTheRest(page);
+  await page.getByRole("button", { name: UI.confirm }).click();
+  const icp = { ...theRest([clashing]), exclusions: { companyDomains: [], industries: [clashing], titleKeywords: [] } };
+  const { excluded } = rankLeads(DEMO_LEADS, icp);
+  expect(excluded.length).toBeGreaterThan(0);
+  await expect(page.getByRole("list", { name: UI.excludedByYours }).locator(":scope > li")).toHaveCount(excluded.length);
+
+  // Taken out of one list, the warning goes from both.
+  await never.getByRole("button", { name: `${UI.remove} ${clashing}` }).click();
+  await expect(page.getByText(warning)).toHaveCount(0);
+  expect(seen.outside, "requests to other hosts").toEqual([]);
+  expect(seen.problems, "console errors and page errors").toEqual([]);
+});

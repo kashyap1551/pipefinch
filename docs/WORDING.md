@@ -90,6 +90,7 @@ Role, level and industry values are shown as our lists write them (an underscore
 | DRAFT | industry picker: nothing matches | No industry matches your search. |
 | DRAFT | industry picker: the most are chosen | That is the most you can choose. Remove one to add another. |
 | DRAFT | under the industries the user picked before the AI, in place of a quote | "chosen by you" |
+| DRAFT | warning under both industry fields, once for each industry that is in both | You chose {industry} and also 'never sell to' {industry}. Leads in {industry} will be left out. |
 
 The industry picker's labels in the profile form are "Add an industry" and "Add an industry to leave out", listed above.
 

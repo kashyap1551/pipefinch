@@ -93,6 +93,7 @@ export const UI = {
   pickerEmpty: "No industry matches your search.",
   pickerFull: "That is the most you can choose. Remove one to add another.",
   chosenByYou: "chosen by you",
+  industryClash: "You chose {industry} and also 'never sell to' {industry}. Leads in {industry} will be left out.",
 
   // A buyer without a role.
   openBuyer: "any role (owners and top managers)",

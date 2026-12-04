@@ -24,6 +24,11 @@ export function withPickedIndustries(form: ProfileForm, picks: readonly Industry
   return picks.length ? { ...form, industries: [...picks], anyIndustry: false } : form;
 }
 
+/** Industries both chosen and "never sell to": the search leaves their leads out, so the form warns. With "any industry" nothing is chosen. */
+export function clashingIndustries(form: ProfileForm): Industry[] {
+  return form.anyIndustry ? [] : form.industries.filter((industry) => form.excludedIndustries.includes(industry));
+}
+
 export function proposalToForm(p: Proposal): ProfileForm {
   return {
     industries: [...p.industries.values],
