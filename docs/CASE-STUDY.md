@@ -101,7 +101,7 @@ With changed checks, 40 of the 48 pass [docs/rounds/PF-18-REPORT.md]. The demo s
 
 ## What is left
 
-**Before the launch on 10 December** [docs/HANDOFF.md], open on the launch checklist: a new access code for owner mode, one try of "Send to my CRM" with n8n (so far it has only met a stand-in in the browser tests) and approval of its instructions, and one more look at the live demo, at the new label over a prepared draft [docs/LAUNCH-CHECKLIST.md].
+**Before the launch on 10 December** [docs/HANDOFF.md], open on the launch checklist: a new access code for owner mode, and one try of "Send to my CRM" with n8n (so far it has only met a stand-in in the browser tests) and approval of its instructions [docs/LAUNCH-CHECKLIST.md].
 
 **After it:**
 
