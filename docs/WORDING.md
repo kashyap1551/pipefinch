@@ -21,6 +21,7 @@ On every screen but the first page: a sidebar (a drawer on a phone), a top bar w
 | APPROVED (2026-12-04) | theme button in the top bar ({theme} is the present choice) | Change theme (now: {theme}) |
 | APPROVED (2026-12-04) | name of the footer's links, for screen readers | Footer |
 | APPROVED (2026-12-04) | footer link | Privacy |
+| DRAFT | footer link, to /plans (PF-25) | Plans |
 | APPROVED (2026-12-04) | link after each short line about what a button sends, to /privacy | What is sent? |
 
 ## The leads page and a lead's panel (/results, app/wording.ts)
@@ -250,6 +251,7 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-04) | **the one-line promise** | Know who to sell to this week, and why. |
 | APPROVED (2026-12-04) | the line under it | Describe your business, check the customer profile, and get ranked leads with reasons you can check. |
 | APPROVED (2026-12-04) | second button, to the public repository | View on GitHub |
+| DRAFT | link under that button, to /plans (PF-25) | Planned prices |
 | APPROVED (2026-12-04) | name of the small table beside the headline (screen readers) | Preview of the leads table |
 | APPROVED (2026-12-04) | under that table | Invented leads. |
 | APPROVED (2026-12-04) | heading over the three steps | How it works |
@@ -303,6 +305,27 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-04) | Email | Pipefinch never sends emails. You copy a draft and send it yourself. |
 | APPROVED (2026-12-04) | Email | 'Open on LinkedIn' opens LinkedIn in a new tab, only when you press it. |
 | APPROVED (2026-12-04) | Email (new, PF-8) | 'View on GitHub' on the first page opens GitHub, only when you press it. |
+
+## Plans page (/plans, app/plans/text.ts) (PF-25)
+
+How Pipefinch could earn money. Nothing is sold: no price button, no form, and the page sends nothing. The words wait for the owner's final look. Two differ from the round file, because it asked the page to promise nothing the code does not have: the export line names no Apollo file (there is none), and the AI email line says what happens when a draft fails the check.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | tab title | Pipefinch — plans |
+| DRAFT | page heading | Plans |
+| DRAFT | **the top line** | Planned prices. Nothing is for sale; this page shows how Pipefinch could earn money. |
+| DRAFT | first column, heading | Free (the demo) |
+| DRAFT | free | Invented leads for five example countries |
+| DRAFT | free | A fit for every lead with the reasons you can check |
+| DRAFT | free | Prepared first emails in English and German |
+| DRAFT | free | Export to CSV for HubSpot or Pipedrive |
+| DRAFT | second column, heading | Pro, €29 per user per month (planned) |
+| DRAFT | pro | Live lead search for your own customer profile |
+| DRAFT | pro | Email lookup |
+| DRAFT | pro | An AI first email for any lead, checked by code; if a draft fails the check, you get a template instead |
+| DRAFT | pro | Send to my CRM |
+| DRAFT | pro | Saved lists |
 
 ## Saved lists (/workspace) and saving in the browser (app/wording.ts)
 

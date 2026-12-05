@@ -47,15 +47,20 @@ export default function Landing() {
           <div className="min-w-0">
             <h1 className="text-2xl font-semibold text-balance">{UI.landingPromise}</h1>
             <p className="mt-3 text-muted">{UI.landingLine}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-4 flex flex-wrap items-start gap-2">
               <Link href={`/start?example=${DEMO_EXAMPLE}`} className="btn-primary">
                 {UI.tryDemo}
               </Link>
-              <a href={REPOSITORY} rel="noreferrer" className="btn">
-                {UI.viewGitHub}
-              </a>
+              <div className="flex flex-col items-center">
+                <a href={REPOSITORY} rel="noreferrer" className="btn">
+                  {UI.viewGitHub}
+                </a>
+                <Link href="/plans" className="text-link">
+                  {UI.landingPlans}
+                </Link>
+              </div>
             </div>
-            <p className="notice mt-4">{UI.landingNote}</p>
+            <p className="notice mt-2">{UI.landingNote}</p>
           </div>
 
           <figure aria-label={UI.previewName} className="min-w-0">

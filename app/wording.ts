@@ -64,6 +64,7 @@ export const UI = {
   themeChange: "Change theme (now: {theme})",
   footerName: "Footer",
   footerPrivacy: "Privacy",
+  footerPlans: "Plans",
   whatSent: "What is sent?",
 
   // Find leads (/start).
@@ -251,6 +252,7 @@ export const UI = {
   landingLine: "Describe your business, check the customer profile, and get ranked leads with reasons you can check.",
   tryDemo: "Try the demo",
   viewGitHub: "View on GitHub",
+  landingPlans: "Planned prices",
   previewName: "Preview of the leads table",
   previewNote: "Invented leads.",
   stepsHeading: "How it works",
