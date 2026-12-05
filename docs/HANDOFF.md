@@ -2,9 +2,9 @@
 
 ## START HERE
 
-- **Branch:** `pf-15-polish`, made from `main` at 0f7a414. Not merged; see docs/rounds/PF-15-REPORT.md.
-- **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PRs #8 (PF-9) to #13 (PF-14) are merged into `main`, which deploys the demo at https://pipefinch.vercel.app. The reviewer looked at the live address on 2026-12-05 (main 4121d79), the CSV export included. **Launch target: 10 December 2026.**
-- **State on 2026-12-05:** round PF-15 done: the downloaded CSV files write a city with capitals (lib/leads/display.ts `cityName`; the record is unchanged), one stale line of docs/CASE-STUDY.md fixed, the CSV check ticked in docs/LAUNCH-CHECKLIST.md. `npm run verify` (1578 tests) and `npm run e2e` (87, 5 skipped by design) green on the Mac. Claude Code has never called a lead, email or AI provider.
+- **Branch:** `pf-16-launch-todos`, made from `main` at adeee65. Not merged; see docs/rounds/PF-16-REPORT.md.
+- **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PRs #8 (PF-9) to #14 (PF-15) are merged into `main`, which deploys the demo at https://pipefinch.vercel.app. On 2026-12-05 the reviewer looked at the live address on a computer (main 4121d79, the CSV export included) and the owner on a real phone (main as deployed after PR #13). **Launch target: 10 December 2026.**
+- **State on 2026-12-05:** round PF-16 done, documents only: README.md and the PF-10 words in step 2 of docs/CRM-WEBHOOK.md approved; the phone check and the renewed GitHub token recorded in docs/LAUNCH-CHECKLIST.md. `npm run verify` (1578 tests) green on the Mac; `npm run e2e` last ran in PF-15 (87, 5 skipped by design). Claude Code has never called a lead, email or AI provider.
 - **Owner's decision (2026-12-05):** no further change to the email instructions or checks before the launch.
 - **Last measured runs (owner; console output not in the repo):** email, 2026-12-05 about 00:10 Berlin time, with rules 14 and 16: **3 of 4 accepted** (request `7b874ff92b`); warehouse-de rejected for the English word "motion-sensing". Known limits for the launch: "more efficiently" in the accepted English bakery draft (a claim no listed word catches), "POS" and "Supply‑Chain" in German, a capital after the greeting's comma. Profile, after PF-6b (date not recorded): T1 to T5 3 of 5, held-out 3 of 3, 46 of 48 checks (request `4aee38700a`); target 4 of 5 not reached, accepted by the owner.
 - **Next:** the owner's list below, then the reviewer's next round. Never tune the instructions to H1 to H3. Rounds are run with `/next-round`.
@@ -25,7 +25,7 @@
 - Workspace (lib/workspace/store.ts): saved in the browser's storage under keys starting `pipefinch.`; a change to what is kept or sent changes app/privacy/text.ts too.
 - Look: tokens and shared classes in app/globals.css, light and dark; Inter via next/font (app/layout.tsx); contrast checked by tests/theme.test.ts.
 - Webhook (lib/crm/webhook.ts, docs/CRM-WEBHOOK.md): from the browser, after a confirm step; no email addresses, keys or access code. https only, except `http://localhost` or `127.0.0.1` from a page that itself runs there (PF-10; app/useOwnComputer.ts).
-- README.md (DRAFT) shows three pictures from docs/img/; to take them again: `npx playwright test e2e/readme.e2e.ts --project=desktop --update-snapshots=all`.
+- README.md (approved 2026-12-05) shows three pictures from docs/img/; to take them again: `npx playwright test e2e/readme.e2e.ts --project=desktop --update-snapshots=all`.
 - Downloads: a lead with only a full name is split (lib/leads/names.ts) and marked in "Pipefinch name split". A city the record holds in small letters is written with capitals (`cityName`, lib/leads/display.ts).
 - Documents: README.md, docs/CASE-STUDY.md (DRAFT), docs/LAUNCH-CHECKLIST.md.
 - Demo data: five examples in five markets with 8 invented leads each (lib/demo/examples.ts, exampleLeads.ts); a demo search with the user's own profile ranks all 40. The older 20 leads (lib/demo/leads.ts) are for tests. T1 to T5 are in lib/eval/businesses.ts.
@@ -44,12 +44,11 @@ The reviewer writes the next round.
 
 ## Waiting for the owner
 
-- Merge `pf-15-polish` once its checks are green.
-- The open boxes in docs/LAUNCH-CHECKLIST.md: rotate the access code; renew the GitHub token before 15 December 2026; everything on a real phone.
-- Approve or change, in chat, the PF-10 addition to step 2 of docs/CRM-WEBHOOK.md (printed in docs/rounds/PF-15-REPORT.md).
-- Try "Send to my CRM" with n8n on your own computer (docs/CRM-WEBHOOK.md).
+- Merge `pf-16-launch-todos` once its checks are green.
+- The open boxes in docs/LAUNCH-CHECKLIST.md: rotate the access code (left for now, the owner's decision of 2026-12-05); try "Send to my CRM" with n8n on your own computer, and while doing it read and approve that section of docs/CRM-WEBHOOK.md, still DRAFT.
+- The GitHub token, renewed on 2026-12-05, runs for about 90 days from then (early March 2027).
 - In the example env file (the builder may not open it): check that it names `AI_DAILY_CALL_CAP`. The model comment of PF-9 part F is done (c6c06bb).
-- Read, then approve or change, what is still DRAFT from PF-10: README.md and the n8n steps in docs/CRM-WEBHOOK.md. Also the rules and word table in docs/RANKING.md.
+- Read, then approve or change, the rules and word table in docs/RANKING.md.
 - Read docs/CASE-STUDY.md and add the part about the problem.
 - Make sure the access code in `.env.local`, if set, has at least 24 characters.
 - Send HubSpot's list of Industry options; until then HubSpot's "Industry" column is almost always empty.

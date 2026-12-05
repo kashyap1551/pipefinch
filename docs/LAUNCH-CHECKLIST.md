@@ -20,22 +20,23 @@ The daily-cap settings and `GROQ_MODEL` have no effect while the switches are of
 
 ## Your to-dos before you share the link
 
-- [ ] Rotate the access code: make a new one and replace the old one in your local settings file. `openssl rand -base64 32` makes a suitable one.
-- [ ] Renew the GitHub token before **15 December 2026**.
+- [ ] Rotate the access code: make a new one and replace the old one in your local settings file. `openssl rand -base64 32` makes a suitable one. *(Still open: on 2026-12-05 the owner decided, in chat, to leave it for now.)*
+- [x] Renew the GitHub token before **15 December 2026**: done on 2026-12-05, about 01:38 to 01:43 Berlin time. The owner regenerated the classic token on GitHub with 90 days, the old saved one was removed from the Mac's keychain, and `git push --dry-run` then connected without a question. It now expires in early March 2027, about 90 days from 2026-12-05.
 - [x] Approve the sentences in docs/WORDING.md: done on 2026-12-04, the PF-9 sentence too.
 - [x] Approve two sentences of PF-10, one reason for rejecting a draft and one line under the webhook address: done on 2026-12-05.
-- [ ] Read and approve the rest of PF-10, still marked DRAFT: README.md and the n8n steps in docs/CRM-WEBHOOK.md.
+- [x] Approve README.md and the words PF-10 added in step 2 of "What happens" in docs/CRM-WEBHOOK.md: done on 2026-12-05.
+- [ ] Read and approve the section "Try it with n8n on your own computer" in docs/CRM-WEBHOOK.md, still DRAFT: when you do the n8n try.
 - [x] The contact address on the privacy page (/privacy): done on 2026-12-04 (PF-9).
 - [x] Everything up to PF-14 is merged into the branch the host publishes (pull requests #7 to #13).
 - [x] Look at the automatic check results on GitHub: the reviewer saw all checks green on pull requests #11 and #12 (2026-12-04 and 2026-12-05).
-- [ ] Try "Send to my CRM" once with n8n on your own computer: docs/CRM-WEBHOOK.md, "Try it with n8n on your own computer". Invented demo leads only.
+- [ ] Try "Send to my CRM" once with n8n on your own computer: docs/CRM-WEBHOOK.md, "Try it with n8n on your own computer". Invented demo leads only. *(Still open on 2026-12-05.)*
 - [x] Run the four-email test again (rules 14 and 16, PF-13): done on 2026-12-05, 3 of 4 accepted, request hash `7b874ff92b`.
 
 ## What to check on the live address
 
 Do this once on a computer and once on a phone.
 
-The reviewer went through it on **2026-12-04 on a computer, dark theme**, on the version before PF-9, and checked more on **2026-12-05, about 00:15 Berlin time, on a computer** (main 4121d79, the version before PF-13 was deployed; PF-13 changes nothing the demo shows). A tick below means the reviewer saw it there, and only there. The phone and the open boxes are yours.
+The reviewer went through it on **2026-12-04 on a computer, dark theme**, on the version before PF-9, and checked more on **2026-12-05, about 00:15 Berlin time, on a computer** (main 4121d79, the version before PF-13 was deployed; PF-13 changes nothing the demo shows). A tick below means the person named in its note saw it there, and only there. The owner checked on a real phone on **2026-12-05** (the line "On a real phone, once" says what was seen, and what is not recorded there).
 
 - [x] The first page shows the promise, a small table of invented leads and "Try the demo". The button opens "Find leads" with the United States example filled in. *(reviewer, 2026-12-04: OK)*
 - [x] "Confirm profile and find leads": a table of ranked leads appears. The names are invented. The sidebar shows "Demo data". *(reviewer, 2026-12-04: OK, 8 invented leads)*
@@ -43,17 +44,17 @@ The reviewer went through it on **2026-12-04 on a computer, dark theme**, on the
 - [x] Open "Owner mode" on "Find leads", type any code, confirm a profile again: still invented leads. *(reviewer, 2026-12-05: OK, a made-up code; "Demo data" in the sidebar, "Demo leads (invented)" above the table)*
 - [x] Open a lead: a panel shows why it fits. "Find email" says the result is invented. "Draft first email" says the draft is a template and AI is switched off. *(reviewer, 2026-12-04: OK, "Invented demo result. No lookup was made." and "Template made by code from the record's fields. No AI was used. AI is switched off.")*
 - [x] Tick two leads, "Export CSV", and open the file. *(reviewer, 2026-12-05 about 00:35 Berlin time, on the live demo (main 4121d79), in the owner's Chrome: two invented leads ticked (Alex Sample, Taylor Example), HubSpot format, "Export CSV": the download started; the file was 1,323 bytes, a header row and two rows. Its content was read from the page's own file data, not opened from the Downloads folder. The Pipedrive format was not tried. The city was in small letters then ("columbus"); PF-15 changes that in the file.)*
-- [x] Open each page from the sidebar (on a phone: the menu button): Find leads, Leads, Saved lists, Import CSV, Settings, Privacy. None shows an error. *(reviewer, 2026-12-04: OK on a computer)*
+- [x] Open each page from the sidebar (on a phone: the menu button): Find leads, Leads, Saved lists, Import CSV, Settings, Privacy. None shows an error. *(reviewer, 2026-12-04: OK on a computer. Owner, on a real phone from the menu, 2026-12-05: OK)*
 - [x] "Saved lists" shows what you just did. "Delete everything" in Settings empties it. *(reviewer, 2026-12-04: OK, the list and the draft showed, then were gone)*
-- [x] Light and dark both read well. *(reviewer, on a computer: dark on 2026-12-04; Light on 2026-12-05, the leads page reads well. The phone is still yours.)*
+- [x] Light and dark both read well. *(reviewer, on a computer: dark on 2026-12-04; Light on 2026-12-05, the leads page reads well. Owner, on a real phone, 2026-12-05: dark, seen in the owner's screenshots, and light both read well.)*
 - [x] The address starts with `https://`. *(reviewer, 2026-12-04: OK)*
-- [ ] On a real phone, once: the list above. *(not done by the reviewer)*
+- [x] On a real phone, once: the list above. *(owner, 2026-12-05, about 01:25 to 01:29 Berlin time, on the live demo (main as deployed after PR #13). The first page showed the promise and "Try the demo", with no sideways scrolling. "Try the demo", then "Confirm profile and find leads": the invented leads as compact rows (name and fit, job title and company, country), the first lead near the top, "8 of 8 leads". A lead's panel (Alex Sample): "Person", "Company", "Why this fit" with each reason and its field, and "LinkedIn: invented, no link". Dark (seen in the owner's screenshots) and light both read well. Every page from the menu (Find leads, Leads, Saved lists, Import CSV, Settings, Privacy) opened without an error. On "Privacy" the contact address was a mail link (not tapped). **Not recorded on the phone:** asking for a profile suggestion from your own description, "Owner mode", "Find email", "Draft first email", "Export CSV", "Delete everything" and the `https://` address.)*
 
 After PF-9 is live, also look at:
 
-- [ ] On a phone, "Leads": the first lead shows without scrolling, and each lead is a compact row.
-- [x] A demo lead's panel says "LinkedIn: invented, no link". *(reviewer, 2026-12-05: OK, no LinkedIn link on the page)*
-- [x] "Privacy" shows the contact address as a mail link (`mailto:`, to the owner's work address). *(reviewer, 2026-12-05: OK. Not pressed by the reviewer.)*
+- [x] On a phone, "Leads": the first lead shows without scrolling, and each lead is a compact row. *(owner, on a real phone, 2026-12-05, about 01:25 to 01:29 Berlin time: OK, compact rows, the first lead near the top)*
+- [x] A demo lead's panel says "LinkedIn: invented, no link". *(reviewer, 2026-12-05: OK, no LinkedIn link on the page. Owner, on a real phone, 2026-12-05: OK)*
+- [x] "Privacy" shows the contact address as a mail link (`mailto:`, to the owner's work address). *(reviewer, 2026-12-05: OK. Not pressed by the reviewer. Owner, on a real phone, 2026-12-05: a mail link, not tapped.)*
 
 ## If something on the live address is not as above
 
