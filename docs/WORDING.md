@@ -660,7 +660,7 @@ Read on GitHub; not shown by the app. The whole file, with the descriptions of i
 | Status | Text | Where it lives |
 | - | - | - |
 | APPROVED (2026-12-05) | The whole one-page go-to-market case | docs/BUSINESS-CASE.md |
-| APPROVED (2026-12-05) | The line that links it, at the end of "What is left" in the approved case study: "How it could earn money, as a draft: a one-page business case." | docs/CASE-STUDY.md |
+| APPROVED (2026-12-05) | The line that links it, at the end of "What is left" in the approved case study: "How it could earn money: a one-page business case." (PF-30 took out "as a draft", by the reviewer's decision; the owner's approval of the case study stands, as the round file says) | docs/CASE-STUDY.md |
 
 ## AI instruction texts
 
