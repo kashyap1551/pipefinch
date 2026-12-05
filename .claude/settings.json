@@ -59,7 +59,9 @@
       "Bash(git checkout * --force*)",
       "Bash(git push -d*)",
       "Bash(git push * -d*)",
-      "Bash(*DEMO_DRAFTS_GO=*)"
+      "Bash(*DEMO_DRAFTS_GO=*)",
+      "Bash(*EMAIL_EVAL_GO=*)",
+      "Bash(*ICP_EVAL_GO=*)"
     ],
     "ask": [
       "Bash(git push*)",

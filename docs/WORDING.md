@@ -489,7 +489,7 @@ Shown after the "rejected" sentence, at most four. Where a thing was found, it f
 | APPROVED (2026-12-04) | long | Its text is longer than 120 words. |
 | APPROVED (2026-12-04) | subject | Its subject is longer than 100 characters. |
 | APPROVED (2026-12-05) | subjectCase (PF-10) | Its subject has no capital letter. |
-| DRAFT (PF-18) | noGreeting | It does not start with a greeting. |
+| APPROVED (2026-12-05) | noGreeting (PF-18) | It does not start with a greeting. |
 | APPROVED (2026-12-04) | fact | It lists a fact that is not what the record says |
 | APPROVED (2026-12-04) | company | It names a company that is not in the record or your description |
 | APPROVED (2026-12-04) | title | It names a job title that is not in the record or your description |
