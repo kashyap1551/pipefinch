@@ -408,14 +408,14 @@ The leads of the saved lists, with where each stands, a next step date and a not
 
 ## Send to my CRM (app/results/CrmSend.tsx, app/wording.ts)
 
-{host}, {count}, {drafts} and {status} are filled in by code. docs/CRM-WEBHOOK.md is APPROVED (2026-12-04) too, and so are the words in brackets in step 2 of "What happens", added by PF-10 (2026-12-05), and its section "Try it with n8n on your own computer" (PF-10; marked approved by the owner, 2026-12-05, PF-31). The sentences PF-31 added to that document and to the case study:
+{host}, {count}, {drafts} and {status} are filled in by code. docs/CRM-WEBHOOK.md is APPROVED (2026-12-04) too, and so are the words in brackets in step 2 of "What happens", added by PF-10 (2026-12-05). Still DRAFT, not approved by the owner: its section "Try it with n8n on your own computer" (PF-10), whose status line says since PF-31: "General steps, read by the reviewer on 2026-12-05; not read by the owner and not tried against a running n8n." The sentences PF-31 added to that document and to the case study, approved by the reviewer as written:
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT | docs/CRM-WEBHOOK.md, under "What happens" (PF-31) | The receiving tool must accept requests from a web page (browsers call this CORS); many tools need a setting for this, and without it sending fails with "Sending to … failed" (see "If sending fails" below). |
-| DRAFT | docs/CRM-WEBHOOK.md, the whole section "Tried on 2026-12-05" (PF-31) | See the document: what the reviewer did, what arrived, and "No CRM and no n8n has been tried." |
-| DRAFT | docs/CASE-STUDY.md, "How it was built" (PF-31) | "Send to my CRM" was also tried for real on 5 December: from the live site, the reviewer sent one invented demo lead to a free test address at webhook.site, not to a CRM, and it arrived with no email address, key or access code. The first try had failed, because the browser first asks the receiving address whether it accepts requests from another page, and that was not yet switched on there: a real limit of sending from the browser, not a bug. |
-| DRAFT | docs/CASE-STUDY.md, "What is left" (PF-31, shortened) | Before the launch on 10 December, open on the launch checklist: a new access code for owner mode. |
+| APPROVED (2026-12-05, by the reviewer) | docs/CRM-WEBHOOK.md, under "What happens" (PF-31) | The receiving tool must accept requests from a web page (browsers call this CORS); many tools need a setting for this, and without it sending fails with "Sending to … failed" (see "If sending fails" below). |
+| APPROVED (2026-12-05, by the reviewer) | docs/CRM-WEBHOOK.md, the whole section "Tried on 2026-12-05" (PF-31) | See the document: what the reviewer did, what arrived, and "No CRM and no n8n has been tried." |
+| APPROVED (2026-12-05, by the reviewer) | docs/CASE-STUDY.md, "How it was built" (PF-31) | "Send to my CRM" was also tried for real on 5 December: from the live site, the reviewer sent one invented demo lead to a free test address at webhook.site, not to a CRM, and it arrived with no email address, key or access code. The first try had failed, because the browser first asks the receiving address whether it accepts requests from another page, and that was not yet switched on there: a real limit of sending from the browser, not a bug. |
+| APPROVED (2026-12-05, by the reviewer) | docs/CASE-STUDY.md, "What is left" (PF-31, shortened) | Before the launch on 10 December, open on the launch checklist: a new access code for owner mode. |
 
 The other sentences:
 

@@ -29,7 +29,7 @@
 - Webhook (lib/crm/webhook.ts, docs/CRM-WEBHOOK.md): from the browser, after a confirm step; no email addresses, keys or access code. https only, except `http://localhost` or `127.0.0.1` from a page that itself runs there (PF-10; app/useOwnComputer.ts). Tried for real on 2026-12-05 with a webhook.site test address; the receiver must accept requests from a web page (CORS). No CRM and no n8n has been tried.
 - README.md (approved 2026-12-05) shows three pictures from docs/img/; to take them again: `npx playwright test e2e/readme.e2e.ts --project=desktop --update-snapshots=all`.
 - Downloads: a lead with only a full name is split (lib/leads/names.ts) and marked in "Pipefinch name split". A city the record holds in small letters is written with capitals (`cityName`, lib/leads/display.ts).
-- Documents: README.md, docs/CASE-STUDY.md (approved 2026-12-05; PF-31's changed sentences are DRAFT), docs/BUSINESS-CASE.md (approved 2026-12-05; tests/businessCase.test.ts holds its numbers), docs/LAUNCH-CHECKLIST.md.
+- Documents: README.md, docs/CASE-STUDY.md (approved 2026-12-05; PF-31's changed sentences approved by the reviewer the same day), docs/BUSINESS-CASE.md (approved 2026-12-05; tests/businessCase.test.ts holds its numbers), docs/LAUNCH-CHECKLIST.md.
 - Demo data: five examples in five markets with 8 invented leads each (lib/demo/examples.ts, exampleLeads.ts); a demo search with the user's own profile ranks all 40. The older 20 leads (lib/demo/leads.ts) are for tests. T1 to T5 are in lib/eval/businesses.ts.
 - Eval: `npm run eval:icp -- --dry` and `npm run eval:email -- --dry` on saved answers (fixtures/groq). The profile eval asks about T1 to T5 and the held-out H1 to H3 (lib/eval/cases.ts) and counts them apart. Real runs need `ICP_EVAL_GO=yes` / `EMAIL_EVAL_GO=yes` from the owner. `--only <id>` runs one item (a real run: exactly one request). Under the profile table: the two match counts, the field score (checks passed), then one line for why each rule failed (lib/eval/explain.ts).
 - A failed AI call explains itself in one line (eval output and server log, lib/ai/failure.ts); the evals add the start of Groq's `failed_generation` when it comes. tests/answerFormat.test.ts guards what the answer formats may hold: no `null`, no unions. "No value" is `"none"` (lib/icp/proposal.ts).
@@ -54,11 +54,10 @@ The owner's own step, still open (docs/LAUNCH-CHECKLIST.md):
 
 - **Rotate the access code** (left for now, the owner's decision of 2026-12-05).
 
-The n8n try of "Send to my CRM" is closed (PF-31): the owner chose a real test without n8n, and it passed.
+The n8n try of "Send to my CRM" is closed (PF-31): the owner chose a real test without n8n, and it passed. The n8n steps in docs/CRM-WEBHOOK.md stay unapproved by the owner: read by the reviewer, not by the owner, and not tried against a running n8n.
 
 ## Waiting for the owner
 
-- Read PF-31's new sentences in docs/CRM-WEBHOOK.md and docs/CASE-STUDY.md, still DRAFT (listed in docs/WORDING.md, "Send to my CRM").
 - Merge `pf-31-webhook-test` once its checks are green (the reviewer, on your go).
 - The GitHub token, renewed on 2026-12-05, runs for about 90 days from then (early March 2027).
 - In the example env file (the builder may not open it): check that it names `AI_DAILY_CALL_CAP`. The model comment of PF-9 part F is done (c6c06bb).

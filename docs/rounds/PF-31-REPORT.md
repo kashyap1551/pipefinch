@@ -55,3 +55,12 @@ The n8n section is marked approved because the round file says so: the owner cho
 - Read the new sentences above.
 - Before 10 December: a new access code.
 - Merge `pf-31-webhook-test` once its checks are green (the reviewer, on your go).
+
+## Fix before the merge (same day)
+
+This replaces what is said above about the n8n section and about DRAFT.
+
+- The n8n steps are **not** approved by the owner. Their status line now reads: "General steps, read by the reviewer on 2026-12-05; not read by the owner and not tried against a running n8n." docs/WORDING.md lists the section as DRAFT; its line in docs/LAUNCH-CHECKLIST.md is no longer ticked and stays as a note without a box.
+- The other new sentences above are approved by the reviewer as written, and docs/WORDING.md says so.
+- Left for the owner: a new access code before 10 December, and the merge.
+- `npm run verify` green after the fix.

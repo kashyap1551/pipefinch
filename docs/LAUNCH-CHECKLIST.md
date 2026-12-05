@@ -25,7 +25,7 @@ The daily-cap settings and `GROQ_MODEL` have no effect while the switches are of
 - [x] Approve the sentences in docs/WORDING.md: done on 2026-12-04, the PF-9 sentence too.
 - [x] Approve two sentences of PF-10, one reason for rejecting a draft and one line under the webhook address: done on 2026-12-05.
 - [x] Approve README.md and the words PF-10 added in step 2 of "What happens" in docs/CRM-WEBHOOK.md: done on 2026-12-05.
-- [x] Approve the section "Try it with n8n on your own computer" in docs/CRM-WEBHOOK.md: marked approved on 2026-12-05 (PF-31), on the owner's choice of a test without n8n, as the round file reports.
+- No box to tick: the section "Try it with n8n on your own computer" in docs/CRM-WEBHOOK.md is **not** approved by the owner. It was to be approved during the n8n try, which the owner dropped (PF-31). The reviewer read it on 2026-12-05; it has not been tried against a running n8n.
 - [x] The contact address on the privacy page (/privacy): done on 2026-12-04 (PF-9).
 - [x] Everything up to PF-14 is merged into the branch the host publishes (pull requests #7 to #13).
 - [x] Look at the automatic check results on GitHub: the reviewer saw all checks green on pull requests #11 and #12 (2026-12-04 and 2026-12-05).
