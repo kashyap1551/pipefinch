@@ -218,6 +218,13 @@ describe("the words of the board", () => {
     for (const header of BOARD_HEADERS) expect(draft(`"${header}"`), header).toBe(true);
   });
 
+  // PF-28: deleting takes the board's marks with it, and both questions say so.
+  it("are named in the two questions before something is deleted, both drafts again", () => {
+    expect(UI.eraseAsk).toBe("This deletes every saved profile, list, draft, outreach status, date and note, the log and the webhook address from this browser. It cannot be undone.");
+    expect(UI.deleteProfileAsk).toBe("Delete this profile with its list, drafts and outreach notes?");
+    for (const sentence of [UI.eraseAsk, UI.deleteProfileAsk]) expect(draft(sentence), sentence).toBe(true);
+  });
+
   it("add one sentence to the privacy page and one line to the free plan, both drafts", () => {
     const kept = PRIVACY.sections.find((s) => s.heading === "What is kept")!;
     const sentence = kept.lines.find((line) => line.includes("outreach board"))!;

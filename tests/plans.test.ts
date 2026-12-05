@@ -35,13 +35,14 @@ describe("the plans page", () => {
     expect(free.items.join(" ")).toContain("five example countries");
   });
 
-  // PF-27: what the demo has today is in Free; Pro holds the three live features.
-  it("gives to Free what the demo has today, and keeps three things for Pro", () => {
+  // PF-27: what the demo has today is in Free; Pro holds the three live features. PF-28: and says first that it includes Free.
+  it("gives to Free what the demo has today, and to Pro everything in Free and three things more", () => {
     for (const has of ["Send to my CRM", "Saved lists", "An outreach board in your browser"]) {
       expect(free.items).toContain(has);
       expect(pro.items).not.toContain(has);
     }
     expect(pro.items).toEqual([
+      "Everything in Free, and:",
       "Live lead search for your own customer profile",
       "Email lookup",
       "An AI first email for any lead, checked by code; if a draft fails the check, you get a template instead",

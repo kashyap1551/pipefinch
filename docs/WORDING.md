@@ -326,6 +326,7 @@ How Pipefinch could earn money. Nothing is sold: no price button, no form, and t
 | DRAFT | free (moved from Pro, PF-27) | Saved lists |
 | DRAFT | free (PF-26) | An outreach board in your browser |
 | DRAFT | second column, heading | Pro, €29 per user per month (planned) |
+| DRAFT | pro, first line (PF-28) | Everything in Free, and: |
 | DRAFT | pro | Live lead search for your own customer profile |
 | DRAFT | pro | Email lookup |
 | DRAFT | pro | An AI first email for any lead, checked by code; if a draft fails the check, you get a template instead |
@@ -350,7 +351,7 @@ A saved profile's first name is made by code from its first industry and first h
 | APPROVED (2026-12-04) | buttons | "Open", "Rename", "Delete", "Cancel" |
 | APPROVED (2026-12-04) | field name | New name |
 | APPROVED (2026-12-04) | button | Save name |
-| APPROVED (2026-12-04) | question before deleting a profile | Delete this profile with its list and drafts? |
+| DRAFT | question before deleting a profile (reworded, PF-28) | Delete this profile with its list, drafts and outreach notes? |
 | APPROVED (2026-12-04) | button | Yes, delete |
 | APPROVED (2026-12-04) | heading before a profile's name | Saved profile |
 | APPROVED (2026-12-04) | above an opened profile | This is now your confirmed profile: your own CSV list is ranked against it too. |
@@ -400,7 +401,7 @@ The leads of the saved lists, with where each stands, a next step date and a not
 | APPROVED (2026-12-04) | section heading | Appearance |
 | APPROVED (2026-12-04) | section heading | Your data |
 | APPROVED (2026-12-04) | button | Delete everything |
-| APPROVED (2026-12-04) | question before deleting everything | This deletes every saved profile, list, draft, the log and the webhook address from this browser. It cannot be undone. |
+| DRAFT | question before deleting everything (reworded, PF-28) | This deletes every saved profile, list, draft, outreach status, date and note, the log and the webhook address from this browser. It cannot be undone. |
 | APPROVED (2026-12-04) | button | Yes, delete everything |
 | APPROVED (2026-12-04) | after deleting | Everything Pipefinch saved in this browser was deleted. |
 | APPROVED (2026-12-04) | deleting failed | This could not be deleted. Clear this site's data in your browser's settings. |

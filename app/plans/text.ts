@@ -21,6 +21,7 @@ export const PLANS = {
     {
       heading: "Pro, €29 per user per month (planned)",
       items: [
+        "Everything in Free, and:",
         "Live lead search for your own customer profile",
         "Email lookup",
         "An AI first email for any lead, checked by code; if a draft fails the check, you get a template instead",
