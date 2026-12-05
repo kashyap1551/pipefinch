@@ -12,7 +12,7 @@ import { checkDraft } from "../email/draftCheck";
 import { DRAFT_MESSAGES } from "../email/draftMessages";
 import type { Draft, DraftInput } from "../email/draftTypes";
 import { readEmailInstructions } from "../email/instructions";
-import { REAL_CASES, SAVED_EMAILS, type EmailCase } from "./emailCases";
+import { REAL_CASES, SAVED_EMAILS } from "./emailCases";
 import { onlyOf } from "./only";
 
 // `npm run eval:email`. With --dry: the saved, invented answers of fixtures/groq run through our checks, no call at all. Without: a
@@ -35,7 +35,7 @@ export type EmailEvalOptions = {
 };
 
 /** A short fingerprint of everything that decides what a real run asks. */
-export function emailRequestHash(model: string, cases: readonly EmailCase[] = REAL_CASES): string {
+export function emailRequestHash(model: string, cases: readonly DraftInput[] = REAL_CASES): string {
   const request = { model, instructions: readEmailInstructions(), schema: sentSchema(draftSchema), settings: GENERATION_SETTINGS, prompts: cases.map(buildDraftPrompt) };
   return createHash("sha256").update(JSON.stringify(request), "utf8").digest("hex").slice(0, 10);
 }

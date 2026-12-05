@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { PreparedDraft } from "@/lib/demo/prepared";
 import { OwnerAccess } from "../OwnerAccess";
 import { useSession, type OpenList } from "../session";
 import { TopBar } from "../TopBar";
@@ -10,7 +11,7 @@ import { Results } from "./Results";
 
 // The leads screen: the list that was chosen on this page (by a search, a saved list or a file), or the example until then.
 
-export function LeadsScreen({ example }: { example: OpenList }) {
+export function LeadsScreen({ example, prepared }: { example: OpenList; prepared: readonly PreparedDraft[] }) {
   const { list } = useSession();
   const shown = list === undefined ? example : list;
 
@@ -38,7 +39,7 @@ export function LeadsScreen({ example }: { example: OpenList }) {
   }
 
   return (
-    <Results key={shown.key} list={shown} title={UI.leadsHeading}>
+    <Results key={shown.key} list={shown} title={UI.leadsHeading} prepared={prepared}>
       {shown.notes.length > 0 && (
         <div className="notice mb-2 py-1.5 max-sm:mb-1 max-sm:px-2.5 max-sm:py-1 max-sm:text-xs">
           {shown.notes.map((note) => (

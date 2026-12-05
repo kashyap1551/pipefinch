@@ -123,9 +123,11 @@ describe("the words added after the second run", () => {
     expect(claimsIn(inGerman(word), bakeryDe)).toEqual([]);
   });
 
+  // Until PF-18 the description here read "… lighting designed for large halls", and "built for" stayed a claim under it. The
+  // owner's PF-18 rule frees both phrases under a description with "for" (tests/demoDraftsReview.test.ts), so the words changed.
   it("lets the seller's own word through, and no other", () => {
-    const described = selling(warehouseEn, "We sell lighting designed for large halls.");
-    expect(claimsIn(english("our lighting is designed for your halls."), described)).toEqual([]);
+    const described = selling(warehouseEn, "We offer tailored lighting in large halls.");
+    expect(claimsIn(english("our lighting is tailored to your halls."), described)).toEqual([]);
     expect(claimsIn(english("our lighting is built for your halls."), described)).toEqual([claim("built for")]);
   });
 });

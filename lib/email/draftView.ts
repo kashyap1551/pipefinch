@@ -10,7 +10,8 @@ export type DraftAnswer =
   | { ok: true; source: "template"; why: "ai_off" | "no_access"; draft: Draft }
   | { ok: false; error: { kind: string; message: string } };
 
-export type DraftView = { draft: Draft } & ({ source: "ai" } | { source: "template"; why?: "ai_off" | "no_access"; problem?: string });
+/** "prepared": written by AI in advance for an invented demo lead; no request was made for it (lib/demo/prepared.ts). */
+export type DraftView = { draft: Draft } & ({ source: "ai" } | { source: "prepared" } | { source: "template"; why?: "ai_off" | "no_access"; problem?: string });
 
 export function draftView(answer: DraftAnswer, lead: Lead, language: Language): DraftView {
   if (!answer.ok) return { source: "template", problem: answer.error.message, draft: templateDraft(lead, language) };

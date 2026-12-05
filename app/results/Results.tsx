@@ -5,9 +5,10 @@ import { useEffect, useState, type ReactNode } from "react";
 import { buildPayload } from "@/lib/crm/webhook";
 import { EXPORT_TARGETS, exportCsv, type ExportTarget } from "@/lib/csv/export";
 import { demoEmail } from "@/lib/demo/emails";
+import { draftOnPress, type PreparedDraft } from "@/lib/demo/prepared";
 import { leadForDraft } from "@/lib/email/draftRequest";
 import type { Language } from "@/lib/email/draftTypes";
-import { draftView, type DraftAnswer } from "@/lib/email/draftView";
+import type { DraftAnswer } from "@/lib/email/draftView";
 import { emailLookupFor } from "@/lib/email/lookup";
 import type { LeadEmail } from "@/lib/leads/types";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
@@ -41,9 +42,13 @@ type Props = {
   /** With a title this is a whole screen: a top bar with "Export", and `children` above the table. */
   title?: string;
   children?: ReactNode;
+  /** Drafts written in advance for the invented demo leads. A real lead never gets one. */
+  prepared?: readonly PreparedDraft[];
 };
 
-export function Results({ list, title, children }: Props) {
+const NONE_PREPARED: readonly PreparedDraft[] = [];
+
+export function Results({ list, title, children, prepared = NONE_PREPARED }: Props) {
   const { accessCode, workOf, changeWork } = useSession();
   const saved = useWorkspace();
   const { key, ranked, excluded, icp, description, keepAs } = list;
@@ -90,11 +95,11 @@ export function Results({ list, title, children }: Props) {
 
   async function draft({ id, item: { lead } }: TableRow, language: Language) {
     setDraft(id, { busy: true });
-    const answer: DraftAnswer = await post<DraftAnswer>("/api/draft", { lead: leadForDraft(lead), icp, sellerDescription: description, language }, accessCode);
-    const view = draftView(answer, lead, language);
+    const ask = () => post<DraftAnswer>("/api/draft", { lead: leadForDraft(lead), icp, sellerDescription: description, language }, accessCode);
+    const { view, afterError } = await draftOnPress({ lead, language, sellerDescription: description, prepared }, ask);
     let taken = false;
     const written = changeWorkspace((workspace) => {
-      const next = saveDraft(workspace, { profileId, lead, language, source: view.source, draft: view.draft, afterError: !answer.ok }, new Date());
+      const next = saveDraft(workspace, { profileId, lead, language, source: view.source, draft: view.draft, afterError }, new Date());
       taken = next !== workspace;
       return next;
     });

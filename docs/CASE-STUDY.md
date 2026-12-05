@@ -18,7 +18,7 @@ A B2B seller has to decide who to sell to. Pipefinch's way (CLAUDE.md): describe
 
 - **A sidebar** (a menu button on a phone): Find leads, Leads, Saved lists, Import CSV, Settings, and Privacy.
 - **Find leads:** describe your business, choose an example or fill the form in yourself, change what is wrong, confirm. Nothing is searched before that.
-- **Leads:** a table you can sort and filter, ordered by fit (high, medium, low). A press on a row opens a **details panel**: why this lead fits, in plain words, with the record field under each reason; a work email lookup (invented for demo leads); a first email in English or German (with AI off, a template made by code). Ticked rows can be downloaded as CSV with HubSpot or Pipedrive column names, or sent to your own webhook after you confirm.
+- **Leads:** a table you can sort and filter, ordered by fit (high, medium, low). A press on a row opens a **details panel**: why this lead fits, in plain words, with the record field under each reason; a work email lookup (invented for demo leads); a first email in English or German (with AI off, a template made by code, or for an invented demo lead a draft the AI wrote in advance, labelled as such). Ticked rows can be downloaded as CSV with HubSpot or Pipedrive column names, or sent to your own webhook after you confirm.
 - **Saved lists:** lists and drafts kept in your browser; open, rename, delete.
 - **Settings:** the webhook address, the theme, and "Delete everything".
 - **The demo covers five markets:** United States, United Kingdom, India, Sweden and Germany, with 8 invented leads each.
@@ -141,6 +141,10 @@ The owner decided that the instructions and the checks do not change again befor
 So: on the checks, 1 of 4, then 4 of 4 twice, then 3 of 4 with the claims check added, then 3 of 4 with rules 14 and 16 and the PF-13 checks. The checks and instructions changed between runs, so the figures do not measure the same thing. The third reading shows what "accepted" was worth: two of its four accepted drafts invented product claims. The fifth shows it again on a smaller scale. The German still needs a human edit, and four drafts in one run is too few to call anything a rate.
 
 **What can still get through the checks:** a claim in words that are not on the list ("more efficiently", in the fifth run), or in a German compound without a hyphen ("Echtzeitdaten"); in German an English word that is not on our list ("Supply‑Chain", "POS"), an invented company without a legal form, a city that is not on our list, a person named outside the greeting, or a number written as a word; in English a single invented word at the start of a sentence. Every draft has to be read before it is used.
+
+### The demo's prepared drafts
+
+**One run for all 40 demo leads (5 December, about 03:20 to 03:45 Berlin time):** 40 English and 8 German drafts (docs/quality/demo-drafts-run-2026-12-05.txt). Of 48 drafts our checks first accepted 28. 17 of the 20 rejections were only for "designed for" or "built for", a false alarm where the seller's description says whom the offer is sold to; the reviewer's read also found drafts with no greeting and invented features that the checks had let through. The checks were changed (so the decision above about the checks no longer holds; the instructions did not change), and the demo shows the 33 drafts that pass both the new checks and the read (docs/quality/demo-drafts-review-2026-12-05.md).
 
 ## Decisions that changed
 

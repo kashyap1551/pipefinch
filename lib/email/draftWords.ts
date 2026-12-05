@@ -1,4 +1,5 @@
 import type { Industry } from "../leads/vocab";
+import type { Language } from "./draftTypes";
 
 // The word lists of the draft checks (lib/email/draftCheck.ts). Ours, and NOT complete: a name that is on no list can only
 // be caught where the language gives it away (in English: a capital letter). All words lowercase.
@@ -25,25 +26,52 @@ export const BANNED_PHRASES: readonly string[] = [
 const withEndings = (stem: string) => ["", "e", "em", "en", "er", "es"].map((ending) => stem + ending);
 
 /**
- * APPROVED (2026-12-04) by the owner (docs/WORDING.md), and NOT complete. Product claims a model likes to add: a draft may use one
- * only where the seller's own description does. One row per word or short phrase, with its spellings; a space and a "-" count the
+ * APPROVED (2026-12-04, the PF-18 stems 2026-12-05) by the owner (docs/WORDING.md), and NOT complete. Product claims a model likes
+ * to add: a draft may use one only where the seller's own description does (see AUDIENCE_CLAIMS for the one exception). One row per word or short phrase, with its spellings; a space and a "-" count the
  * same, and a plural "s" may follow.
  * Not added, on purpose: "fast" (in German it means "almost"), "quick", "quickly" and "kurz" (a short call is the normal ask),
  * "simplify" (a benefit with "can" is what rule 2 of the instructions asks for).
  */
 export const CLAIM_WORDS: readonly (readonly string[])[] = [
   // English
-  ["real-time", "realtime"], ["automatic"], ["automatically"], ["automated"], ["seamless"], ["seamlessly"], ["integrates"], ["integrated"],
+  ["real-time", "realtime"], ["automatic"], ["automatically"], ["automated"], ["seamless"], ["seamlessly"], ["integrate"], ["integrated"],
+  // PF-18: the other forms of the stems "integrat" and "automat" ("integrates" is "integrate" with its "s"). Not "automation": it names an industry.
+  ["integrating"], ["automate"], ["automating"],
   ["AI-powered"], ["cloud-based", "cloudbased"], ["24/7"], ["without extra"], ["without additional"], ["no extra"], ["all-in-one"], ["effortless"], ["instant"], ["instantly"],
   ["specifically"], ["specially"], ["designed for"], ["built for"], ["made for"], ["tailored"], ["tailor-made"], ["purpose-built"],
   ["significantly"], ["dramatically"], ["drastically"], ["substantially"], ["considerably"], ["faster"],
   // German, and "integration", which both languages write
   ["integration", "Integrationen"], ["Echtzeit"], withEndings("automatisch"), withEndings("automatisiert"), withEndings("nahtlos"), withEndings("integriert"),
+  // PF-18: the other forms of the German stem "integrier"; "integriert" stands above.
+  ["integrieren", "integriere", "integrierst", ...withEndings("integrierbar"), ...withEndings("integrierend")],
   withEndings("KI-gestützt"), withEndings("cloudbasiert"), ["rund um die Uhr"], withEndings("ohne zusätzlich"),
   [...withEndings("keine zusätzlich"), ...withEndings("kein zusätzlich"), ...withEndings("keinen zusätzlich")], withEndings("mühelos"), ["sofort"],
   withEndings("speziell"), ["eigens"], withEndings("konzipiert"), withEndings("maßgeschneidert"), withEndings("deutlich"), withEndings("erheblich"),
   withEndings("drastisch"), withEndings("schnell"),
 ];
+
+/**
+ * PF-18 (the owner, 2026-12-05). Claim words that only say whom the offer is for: no claim where the seller's own description
+ * says who that is. The two English phrases, and their German twin on the list above (CLAIM_WORDS has no German phrase with "für").
+ */
+export const AUDIENCE_CLAIMS: { readonly english: readonly string[]; readonly german: string } = { english: ["designed for", "built for"], german: "konzipiert" };
+
+/**
+ * How a description says whom the offer is for, tried on one sentence at a time. `any`: the word "for" or "für". `soldTo`: whom
+ * the seller sells to ("We sell … to …", "Wir verkaufen … an …"), which the owner counts too; it was asked for the two English
+ * phrases, so an English "sell … to" does not free the German word.
+ */
+export const SAYS_FOR_WHOM = {
+  any: /(?<!\p{L})(?:for|für)(?!\p{L})/iu,
+  englishSoldTo: /(?<!\p{L})sell(?:s|ing)?(?!\p{L}).*?(?<!\p{L})to(?!\p{L})/iu,
+  germanSoldTo: /(?<!\p{L})verkauf(?:e|en|t)(?!\p{L}).*?(?<!\p{L})an(?!\p{L})/iu,
+} as const;
+
+/** What a draft's first line must start with (PF-18), in the language it was asked for in. All lowercase. */
+export const OPENINGS: Readonly<Record<Language, readonly string[]>> = {
+  en: ["hi", "hello", "dear", "good morning", "good afternoon"],
+  de: ["guten tag", "hallo", "sehr geehrte", "sehr geehrter", "liebe", "lieber"],
+};
 
 /**
  * English words a German draft may not use, because German has a common one. Ours, and NOT complete. `inside`: stems, caught
