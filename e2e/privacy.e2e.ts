@@ -8,7 +8,7 @@ test("every page has a footer link to the privacy page", async ({ page, baseURL 
   await seen.start();
   const asked = apiRequests(page);
 
-  for (const path of ["/", "/start", "/results", "/import", "/workspace", "/settings", "/privacy"]) {
+  for (const path of ["/", "/start", "/results", "/import", "/workspace", "/outreach", "/settings", "/privacy"]) {
     await page.goto(path, { waitUntil: "networkidle" });
     await expect(page.getByRole("contentinfo").getByRole("link", { name: UI.footerPrivacy })).toHaveAttribute("href", "/privacy");
   }

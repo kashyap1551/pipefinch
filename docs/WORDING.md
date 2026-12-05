@@ -22,6 +22,7 @@ On every screen but the first page: a sidebar (a drawer on a phone), a top bar w
 | APPROVED (2026-12-04) | name of the footer's links, for screen readers | Footer |
 | APPROVED (2026-12-04) | footer link | Privacy |
 | DRAFT | footer link, to /plans (PF-25) | Plans |
+| DRAFT | sidebar link, also the screen's heading, to /outreach (PF-26) | Outreach |
 | APPROVED (2026-12-04) | link after each short line about what a button sends, to /privacy | What is sent? |
 
 ## The leads page and a lead's panel (/results, app/wording.ts)
@@ -297,6 +298,7 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-04) | What is kept | The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those. |
 | APPROVED (2026-12-04) | What is kept | Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts, a log of downloads and sends, and the webhook address you gave. Anyone who can use this browser can see them. |
 | APPROVED (2026-12-04) | What is kept | A list ranked from your own CSV file, or from a live search, is saved there too, with the people in it. |
+| DRAFT | What is kept (new, PF-26) | The statuses, next step dates and notes of the outreach board stay in this browser and are never sent; a CSV file you export from the board holds them. |
 | APPROVED (2026-12-04) | What is kept | A light or dark theme you choose is saved there as well. |
 | APPROVED (2026-12-04) | What is kept (reworded, PF-8) | You can delete one profile on the Saved lists page, or everything on the Settings page. |
 | APPROVED (2026-12-04) | What is kept | The access code and the keys for other services are never saved. |
@@ -320,6 +322,7 @@ How Pipefinch could earn money. Nothing is sold: no price button, no form, and t
 | DRAFT | free | A fit for every lead with the reasons you can check |
 | DRAFT | free | Prepared first emails in English and German |
 | DRAFT | free | Export to CSV for HubSpot or Pipedrive |
+| DRAFT | free (PF-26) | An outreach board in your browser |
 | DRAFT | second column, heading | Pro, €29 per user per month (planned) |
 | DRAFT | pro | Live lead search for your own customer profile |
 | DRAFT | pro | Email lookup |
@@ -360,6 +363,27 @@ A saved profile's first name is made by code from its first industry and first h
 | APPROVED (2026-12-04) | section heading | Downloads and sends |
 | APPROVED (2026-12-04) | nothing logged | Nothing has been downloaded or sent yet. |
 | APPROVED (2026-12-04) | columns | "Date (UTC)", "To", "Leads" |
+
+## Outreach board (/outreach, app/outreach/, app/wording.ts) (PF-26)
+
+The leads of the saved lists, with where each stands, a next step date and a note. All of it stays in the browser. The page's heading is the sidebar word "Outreach". It also uses words approved elsewhere: "All", "{shown} of {total} leads", "No lead matches these filters.", the column names "Name" and "Company", "Cancel", "Close", "Find leads", the export menu and the saving notes.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | tab title | Pipefinch — outreach |
+| DRAFT | **the line at the top** | Pipefinch never sends emails. You send them yourself, from your own email. |
+| DRAFT | table heading and name | Saved leads and where they stand |
+| DRAFT | no lead saved | No leads yet. The leads of your saved lists appear here: confirm a customer profile, or import a CSV file. |
+| DRAFT | name of the status buttons, for screen readers (each shows a status and its count) | Show by status |
+| DRAFT | statuses, also written into the exported file | "To contact", "Emailed", "Replied", "Not now" |
+| DRAFT | column and field | Status |
+| DRAFT | column and field | Next step date |
+| DRAFT | column and field | Note |
+| DRAFT | a lead without a date | No date |
+| DRAFT | name of a lead's panel, for screen readers | Outreach details |
+| DRAFT | under the note field | {used} of {most} characters |
+| DRAFT | button | Save |
+| DRAFT | column names added to the exported file | "Pipefinch status", "Pipefinch next step date", "Pipefinch note" |
 
 ## Settings (/settings, app/wording.ts)
 

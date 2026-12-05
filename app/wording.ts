@@ -49,6 +49,7 @@ export const UI = {
   navFind: "Find leads",
   navLeads: "Leads",
   navSaved: "Saved lists",
+  navOutreach: "Outreach",
   navImport: "Import CSV",
   navSettings: "Settings",
   navPrivacy: "Privacy",
@@ -263,6 +264,24 @@ export const UI = {
   stepRank: "Get ranked leads and a first email",
   stepRankText: "Each lead comes with reasons you can check against its record. Draft a first email, then send it yourself.",
   landingNote: "The demo uses invented people and companies. No lead database is searched and no email is sent.",
+
+  // The outreach board (/outreach).
+  outreachTitle: "Pipefinch — outreach",
+  outreachNote: "Pipefinch never sends emails. You send them yourself, from your own email.",
+  boardName: "Saved leads and where they stand",
+  boardEmpty: "No leads yet. The leads of your saved lists appear here: confirm a customer profile, or import a CSV file.",
+  boardFilter: "Show by status",
+  statusToContact: "To contact",
+  statusEmailed: "Emailed",
+  statusReplied: "Replied",
+  statusNotNow: "Not now",
+  boardStatus: "Status",
+  boardNext: "Next step date",
+  boardNote: "Note",
+  boardNoDate: "No date",
+  boardPanel: "Outreach details",
+  boardUsed: "{used} of {most} characters",
+  boardSave: "Save",
 
   // Saved lists (/workspace) and saving in the browser.
   workspaceLink: "Saved lists",

@@ -16,6 +16,7 @@ import type { RankedLead } from "@/lib/ranking/rank";
 import { exportRows } from "@/lib/results/rows";
 import { ALL_FILTER, DEFAULT_SORT, filterChoices, filterRows, sortRows, tableRows, type Filters, type Sort, type TableRow } from "@/lib/results/table";
 import { leadKey, logExport, profileIdOf, saveDraft, saveRanking } from "@/lib/workspace/store";
+import { downloadCsv } from "../download";
 import { Drawer } from "../Drawer";
 import { fill } from "../fill";
 import { Icon } from "../icons";
@@ -114,12 +115,7 @@ export function Results({ list, title, children, prepared = NONE_PREPARED }: Pro
     const found = Object.fromEntries(Object.entries(lookups).flatMap(([id, { email }]) => (email ? [[id, email]] : [])));
     const exported = exportRows(ranked, ids, found);
     if (exported.length === 0) return;
-    const file = new Blob([exportCsv(exported, to)], { type: "text/csv;charset=utf-8" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(file);
-    link.download = `pipefinch-${to}.csv`;
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    downloadCsv(exportCsv(exported, to), `pipefinch-${to}.csv`);
     changeWorkspace((workspace) => logExport(workspace, { format: to, count: exported.length }, new Date()));
   }
 

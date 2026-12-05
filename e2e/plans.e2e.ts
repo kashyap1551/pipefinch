@@ -38,7 +38,7 @@ test("every page has a footer link to the plans, and the first page one under 'V
   await seen.start();
   const asked = apiRequests(page);
 
-  for (const path of ["/", "/start", "/results", "/import", "/workspace", "/settings", "/privacy", "/plans"]) {
+  for (const path of ["/", "/start", "/results", "/import", "/workspace", "/outreach", "/settings", "/privacy", "/plans"]) {
     await page.goto(path, { waitUntil: "networkidle" });
     await expect(page.getByRole("contentinfo").getByRole("link", { name: UI.footerPlans, exact: true }), path).toHaveAttribute("href", "/plans");
   }

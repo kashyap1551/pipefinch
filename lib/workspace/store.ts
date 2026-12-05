@@ -6,9 +6,10 @@ import { countryName, plainName } from "../leads/display";
 import { LEAD_FIELD_PATHS, leadSchema, type Lead } from "../leads/types";
 import { CRITERIA, FITS, OUTCOMES, type ExcludedLead, type RankedLead } from "../ranking/rank";
 
-// What Pipefinch keeps in THIS BROWSER and nowhere else: confirmed profiles, the last ranked list of each, email drafts and a log of
-// downloads. Safe to load in the browser. Every touch of the storage is inside try/catch: a browser may block it, or be full.
-// Only the fields named below are ever written, so an access code or a key cannot ride along.
+// What Pipefinch keeps in THIS BROWSER and nowhere else: confirmed profiles, the last ranked list of each, email drafts, a log of
+// downloads, and the outreach board's marks on saved leads. Safe to load in the browser. Every touch of the storage is inside
+// try/catch: a browser may block it, or be full. Only the fields named below are ever written, so an access code or a key cannot
+// ride along.
 
 /** Every key Pipefinch writes starts with this; "Delete everything" removes exactly those. */
 export const PREFIX = "pipefinch.";
@@ -58,15 +59,39 @@ const draftSchema = z.object({
 });
 const exportSchema = z.object({ at: when, format: z.enum(SENT_FORMATS), count: z.number().int().min(1) });
 
+/** The outreach board (lib/workspace/board.ts): where a saved lead stands. The first status is the start. */
+export const BOARD_STATUSES = ["to_contact", "emailed", "replied", "not_now"] as const;
+export const MAX_NOTE = 200;
+const markSchema = z.object({ status: z.enum(BOARD_STATUSES), nextStep: z.iso.date().optional(), note: z.string().min(1).max(MAX_NOTE).optional() });
+export type BoardStatus = (typeof BOARD_STATUSES)[number];
+export type BoardMark = z.infer<typeof markSchema>;
+
 export type SavedProfile = { id: string; name: string; description: string; icp: Icp; savedAt: string };
 export type ListSource = (typeof LIST_SOURCES)[number];
 export type SavedList = { source: ListSource; savedAt: string; total: number; ranked: RankedLead[]; excluded: ExcludedLead[] };
 export type SavedDraft = z.infer<typeof draftSchema>;
 export type SentFormat = (typeof SENT_FORMATS)[number];
 export type ExportEntry = z.infer<typeof exportSchema>;
-export type Workspace = { version: 1; profiles: SavedProfile[]; lists: Record<string, SavedList>; drafts: SavedDraft[]; exports: ExportEntry[] };
+export type Workspace = {
+  version: 1;
+  profiles: SavedProfile[];
+  lists: Record<string, SavedList>;
+  drafts: SavedDraft[];
+  exports: ExportEntry[];
+  /** By leadKey. Only leads that stand in a saved list, and only those no longer at the start. */
+  board: Record<string, BoardMark>;
+};
 
-export const emptyWorkspace = (): Workspace => ({ version: 1, profiles: [], lists: {}, drafts: [], exports: [] });
+export const emptyWorkspace = (): Workspace => ({ version: 1, profiles: [], lists: {}, drafts: [], exports: [], board: {} });
+
+/** What names a lead in the saved drafts and on the board. */
+export const leadKey = (lead: Lead) => `${lead.person.fullName}|${lead.company.name}`;
+
+/** The marks of leads that some saved list still holds: a lead that has left them all leaves the board. */
+function keptMarks(marks: Record<string, BoardMark>, lists: Record<string, SavedList>): Record<string, BoardMark> {
+  const saved = new Set(Object.values(lists).flatMap((list) => list.ranked.map((r) => leadKey(r.lead))));
+  return Object.fromEntries(Object.entries(marks).filter(([key]) => saved.has(key)));
+}
 
 /** The items of a list that have the expected shape, holding only the fields of that shape. */
 function valid<T>(items: unknown, schema: z.ZodType<T>): T[] {
@@ -91,18 +116,26 @@ function cleanWorkspace(raw: unknown): Workspace {
   const record = asRecord(raw);
   if (record.version !== 1) return emptyWorkspace();
   const profiles = valid(record.profiles, profileSchema) as SavedProfile[];
-  const lists = asRecord(record.lists);
+  const raws = asRecord(record.lists);
+  const lists = Object.fromEntries(
+    profiles.flatMap(({ id }) => {
+      const list = readList(raws[id]);
+      return list ? [[id, list]] : [];
+    }),
+  );
+  const marks = Object.fromEntries(
+    Object.entries(asRecord(record.board)).flatMap(([key, mark]) => {
+      const read = markSchema.safeParse(mark);
+      return read.success ? [[key, read.data]] : [];
+    }),
+  );
   return {
     version: 1,
     profiles,
-    lists: Object.fromEntries(
-      profiles.flatMap(({ id }) => {
-        const list = readList(lists[id]);
-        return list ? [[id, list]] : [];
-      }),
-    ),
+    lists,
     drafts: valid(record.drafts, draftSchema).filter((d) => profiles.some((p) => p.id === d.profileId)),
     exports: valid(record.exports, exportSchema),
+    board: keptMarks(marks, lists),
   };
 }
 
@@ -203,11 +236,13 @@ export function saveRanking(workspace: Workspace, { icp, description, source, ra
   const profile = known ?? { id, name: profileName(icp), description: description.trim(), icp: icpSchema.parse(icp), savedAt: now.toISOString() };
   const profiles = [profile, ...workspace.profiles.filter((p) => p.id !== id)].slice(0, MAX_PROFILES);
   const kept = new Set(profiles.map((p) => p.id));
+  const lists = Object.fromEntries(Object.entries({ ...workspace.lists, [id]: list }).filter(([key]) => kept.has(key)));
   return {
     ...workspace,
     profiles,
-    lists: Object.fromEntries(Object.entries({ ...workspace.lists, [id]: list }).filter(([key]) => kept.has(key))),
+    lists,
     drafts: workspace.drafts.filter((d) => kept.has(d.profileId)),
+    board: keptMarks(workspace.board, lists),
   };
 }
 
@@ -218,16 +253,15 @@ export function renameProfile(workspace: Workspace, id: string, name: string): W
 }
 
 export function deleteProfile(workspace: Workspace, id: string): Workspace {
+  const lists = Object.fromEntries(Object.entries(workspace.lists).filter(([key]) => key !== id));
   return {
     ...workspace,
     profiles: workspace.profiles.filter((p) => p.id !== id),
-    lists: Object.fromEntries(Object.entries(workspace.lists).filter(([key]) => key !== id)),
+    lists,
     drafts: workspace.drafts.filter((d) => d.profileId !== id),
+    board: keptMarks(workspace.board, lists),
   };
 }
-
-/** What names a lead in the saved drafts. */
-export const leadKey = (lead: Lead) => `${lead.person.fullName}|${lead.company.name}`;
 
 export type DraftToSave = {
   profileId: string;

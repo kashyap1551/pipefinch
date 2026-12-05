@@ -13,6 +13,7 @@ export const PLANS = {
         "A fit for every lead with the reasons you can check",
         "Prepared first emails in English and German",
         "Export to CSV for HubSpot or Pipedrive",
+        "An outreach board in your browser",
       ],
     },
     {

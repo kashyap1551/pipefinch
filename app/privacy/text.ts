@@ -48,6 +48,7 @@ export const PRIVACY: { title: string; heading: string; intro: string; sections:
         "The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those.",
         "Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts, a log of downloads and sends, and the webhook address you gave. Anyone who can use this browser can see them.",
         "A list ranked from your own CSV file, or from a live search, is saved there too, with the people in it.",
+        "The statuses, next step dates and notes of the outreach board stay in this browser and are never sent; a CSV file you export from the board holds them.",
         "A light or dark theme you choose is saved there as well.",
         "You can delete one profile on the Saved lists page, or everything on the Settings page.",
         "The access code and the keys for other services are never saved.",
