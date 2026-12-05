@@ -111,6 +111,8 @@ With changed checks, 40 of the 48 pass [docs/rounds/PF-18-REPORT.md]. The demo s
 - The browser tests run in Chromium only; no test on Safari, Firefox or a screen reader is recorded.
 - Not built: sending to HubSpot directly, Gmail drafts, a dashboard, a place for a user's own provider keys, Apollo, a lasting store for the daily caps [docs/HANDOFF.md].
 
+How it could earn money, as a draft: [a one-page business case](BUSINESS-CASE.md).
+
 <img src="rounds/pf-9/results-390x844-light.png" width="300" alt="The Leads page on a phone: the profile folded to one line and each lead as a compact row">
 
 *The same Leads page on a phone.*

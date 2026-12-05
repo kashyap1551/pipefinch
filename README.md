@@ -30,6 +30,10 @@ Invented people and companies only. The demo calls no AI and no lead database.
 - **Email drafts** (the owner's run on invented leads), [with rules 14 and 16 (2026-12-05)](docs/CASE-STUDY.md#the-email-drafts-measured): 3 of 4 accepted; the rejected German draft had copied an English word from the seller's description. The checks do not judge quality.
 - How this was measured, and what failed on the way: [the case study](docs/CASE-STUDY.md).
 
+## The business side
+
+How it could earn money: [planned prices](https://pipefinch.vercel.app/plans) (nothing is for sale) and [a one-page business case](docs/BUSINESS-CASE.md).
+
 ## Tech stack
 
 Next.js 16, TypeScript, Tailwind 4, zod, the AI SDK with Groq, Vitest, Playwright with axe.

@@ -623,7 +623,19 @@ Seen by whoever starts the server, in its log. The value of the code is never sh
 
 ## README.md (PF-10)
 
-Read on GitHub; not shown by the app. The whole file, with the descriptions of its three pictures, is APPROVED (2026-12-05, docs/DECISIONS.md). The first line under "What is real and what is demo" was reworded in PF-18, with words the owner approved on 2026-12-05.
+Read on GitHub; not shown by the app. The whole file, with the descriptions of its three pictures, is APPROVED (2026-12-05, docs/DECISIONS.md). The first line under "What is real and what is demo" was reworded in PF-18, with words the owner approved on 2026-12-05. One section added by PF-25 waits for the owner's final look:
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | README.md, heading (PF-25) | The business side |
+| DRAFT | README.md, the line under it, with its two links | How it could earn money: planned prices (nothing is for sale) and a one-page business case. |
+
+## The business case (PF-25)
+
+| Status | Text | Where it lives |
+| - | - | - |
+| DRAFT | The whole one-page go-to-market case | docs/BUSINESS-CASE.md |
+| DRAFT | The line that links it, at the end of "What is left" in the approved case study: "How it could earn money, as a draft: a one-page business case." | docs/CASE-STUDY.md |
 
 ## AI instruction texts
 
