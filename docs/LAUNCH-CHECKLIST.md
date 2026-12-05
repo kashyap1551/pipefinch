@@ -25,11 +25,11 @@ The daily-cap settings and `GROQ_MODEL` have no effect while the switches are of
 - [x] Approve the sentences in docs/WORDING.md: done on 2026-12-04, the PF-9 sentence too.
 - [x] Approve two sentences of PF-10, one reason for rejecting a draft and one line under the webhook address: done on 2026-12-05.
 - [x] Approve README.md and the words PF-10 added in step 2 of "What happens" in docs/CRM-WEBHOOK.md: done on 2026-12-05.
-- [ ] Read and approve the section "Try it with n8n on your own computer" in docs/CRM-WEBHOOK.md, still DRAFT: when you do the n8n try.
+- No box to tick: the section "Try it with n8n on your own computer" in docs/CRM-WEBHOOK.md is **not** approved by the owner. It was to be approved during the n8n try, which the owner dropped (PF-31). The reviewer read it on 2026-12-05; it has not been tried against a running n8n.
 - [x] The contact address on the privacy page (/privacy): done on 2026-12-04 (PF-9).
 - [x] Everything up to PF-14 is merged into the branch the host publishes (pull requests #7 to #13).
 - [x] Look at the automatic check results on GitHub: the reviewer saw all checks green on pull requests #11 and #12 (2026-12-04 and 2026-12-05).
-- [ ] Try "Send to my CRM" once with n8n on your own computer: docs/CRM-WEBHOOK.md, "Try it with n8n on your own computer". Invented demo leads only. *(Still open on 2026-12-05.)*
+- [x] Try "Send to my CRM" once for real, with invented demo leads only. Planned with n8n; on 2026-12-05 the owner chose a quicker test without it, since Pipefinch posts to any webhook address. *(reviewer, 2026-12-05, about 14:35 Berlin time, in the owner's Chrome, https://pipefinch.vercel.app, with a free test address from webhook.site: the first try failed on the browser's preflight request, as it should; with "Add CORS headers" switched on there, "Sent to webhook.site. Leads: 1.", and one `POST` arrived with no email address, key or access code; the address was then removed. Passed. docs/CRM-WEBHOOK.md, "Tried on 2026-12-05".)*
 - [x] Run the four-email test again (rules 14 and 16, PF-13): done on 2026-12-05, 3 of 4 accepted, request hash `7b874ff92b`.
 
 ## What to check on the live address
