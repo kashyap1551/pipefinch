@@ -6,7 +6,9 @@ Square brackets name the document in this repository that backs a number. The re
 
 ## The problem and the user
 
-*For the owner: the records say what Pipefinch does, not why this problem was chosen or who was asked. Add that in your own words.*
+Why this problem, in the owner's words:
+
+> I'm preparing for SaaS sales and go-to-market roles, and finding who to sell to is the first job of any sales team. Lead tools are costly for small businesses and rarely say why a lead fits.
 
 The user is a B2B seller who has to decide who to approach, and what to write first [CLAUDE.md].
 
@@ -38,7 +40,7 @@ The AI does two jobs: it proposes the customer profile and drafts the email. Sea
 - **No quote, no field.** Every filled field of a profile must quote words from the description, or it is emptied [docs/DECISIONS.md, PF-3].
 - **Code checks every draft,** as far as code can tell: at most 120 words, a greeting, no link, no name, job title, place or number that neither the lead record nor the seller's description holds, no listed product claim the seller did not make, and for German the formal "Sie" [docs/WORDING.md]. A rejected draft is not shown; a template made by code takes its place [docs/DECISIONS.md, PF-4].
 - **No AI on the public site.** The public host has no settings, so it calls no AI and no lead database [docs/LAUNCH-CHECKLIST.md].
-- **The demo's AI drafts were written in advance** and are labelled: "Prepared in advance by AI for this invented lead, checked by code, and reviewed before publishing. No AI was used just now. The checks can miss things: read it before you use it." [docs/WORDING.md] The review was done by the reviewer, which is Claude in chat [docs/quality/demo-drafts-review-2026-12-05.md]. In a check of the live site, showing such a draft sent no request to the server's API [docs/DECISIONS.md, PF-19].
+- **The demo's AI drafts were written in advance** and are labelled: "Prepared in advance by AI for this invented lead, checked by code, and read by an AI reviewer before publishing. No AI was used just now. The checks can miss things: read it before you use it." [docs/WORDING.md] The AI reviewer is Claude in chat [docs/quality/demo-drafts-review-2026-12-05.md]. In a check of the live site, showing such a draft sent no request to the server's API [docs/DECISIONS.md, PF-19].
 
 ## The profile builder, measured
 
@@ -99,7 +101,7 @@ With changed checks, 40 of the 48 pass [docs/rounds/PF-18-REPORT.md]. The demo s
 
 ## What is left
 
-**Before the launch on 10 December** [docs/HANDOFF.md]: the owner's own words on the problem, and approval of this case study. Open on the launch checklist: a new access code for owner mode, one try of "Send to my CRM" with n8n (so far it has only met a stand-in in the browser tests) and approval of its instructions, and one more look at the live demo, at a lead without a prepared draft [docs/LAUNCH-CHECKLIST.md].
+**Before the launch on 10 December** [docs/HANDOFF.md]: approval of this case study. Open on the launch checklist: a new access code for owner mode, one try of "Send to my CRM" with n8n (so far it has only met a stand-in in the browser tests) and approval of its instructions, and one more look at the live demo, at the new label over a prepared draft [docs/LAUNCH-CHECKLIST.md].
 
 **After it:**
 

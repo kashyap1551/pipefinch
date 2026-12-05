@@ -2,9 +2,9 @@
 
 ## START HERE
 
-- **Branch:** `pf-19-launch-polish`, made from `main` at b49adf8. Not merged; see docs/rounds/PF-19-REPORT.md.
-- **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PRs #8 (PF-9) to #16 (PF-17 and PF-18) are merged into `main`, which deploys the demo at https://pipefinch.vercel.app. On 2026-12-05, about 05:02, the reviewer checked a prepared draft on the live address after PR #16: shown with its label, no request to /api (docs/LAUNCH-CHECKLIST.md). **Launch target: 10 December 2026.**
-- **State on 2026-12-05:** round PF-19 done: records, the approved greeting sentence, both eval switches denied to Claude Code, a shorter case study (still DRAFT; changes in docs/PF-19-CHANGED-SENTENCES.md). **lib/demo/preparedDrafts.json holds the 33 drafts that pass the checks and the reviewer's read**: US 7, UK 6, India 4, Sweden 5, Germany 7 English and 4 German. Claude Code has never called a lead, email or AI provider.
+- **Branch:** `pf-19-launch-polish`, made from `main` at b49adf8, with PF-19 and PF-20. Not merged; see docs/rounds/PF-20-REPORT.md.
+- **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PRs #8 (PF-9) to #16 (PF-17 and PF-18) are merged into `main`, which deploys the demo at https://pipefinch.vercel.app. On 2026-12-05, about 05:02, the reviewer checked a prepared draft on the live address after PR #16: shown with its label of that time, no request to /api; about 05:45 the template for a lead without a prepared draft (docs/LAUNCH-CHECKLIST.md). **Launch target: 10 December 2026.**
+- **State on 2026-12-05:** round PF-19 done: records, the approved greeting sentence, both eval switches denied to Claude Code, a shorter case study (still DRAFT; changes in docs/PF-19-CHANGED-SENTENCES.md). Round PF-20 done: the label over a prepared draft now says it was "read by an AI reviewer" (approved), and the case study holds the owner's two approved sentences on why this problem. **lib/demo/preparedDrafts.json holds the 33 drafts that pass the checks and the reviewer's read**: US 7, UK 6, India 4, Sweden 5, Germany 7 English and 4 German. Claude Code has never called a lead, email or AI provider.
 - **Do not just run the generator again:** it would add drafts nobody has read, and `npm run verify` fails until they are read and listed in tests/demoDraftsReview.test.ts. Claude Code is denied any command that sets a real-run switch (`DEMO_DRAFTS_GO`, `EMAIL_EVAL_GO`, `ICP_EVAL_GO`).
 - **Owner's decisions (2026-12-05):** the email instructions do not change before the launch. The checks changed once more in PF-18, by the owner's decision.
 - **Last measured runs (owner; console output not in the repo):** email, 2026-12-05 about 00:10 Berlin time, with rules 14 and 16: **3 of 4 accepted** (request `7b874ff92b`); warehouse-de rejected for the English word "motion-sensing". Known limits for the launch: "more efficiently" in the accepted English bakery draft (a claim no listed word catches), "POS" and "Supply‑Chain" in German, a capital after the greeting's comma. Profile, after PF-6b (date not recorded): T1 to T5 3 of 5, held-out 3 of 3, 46 of 48 checks (request `4aee38700a`); target 4 of 5 not reached, accepted by the owner.
@@ -48,11 +48,11 @@ The reviewer writes the next round.
 
 - Merge `pf-19-launch-polish` once its checks are green (the reviewer, on your go).
 - Delete tests/pf18Temp.test.ts on the Mac: an empty leftover of PF-18, never committed. PF-19 asked the builder to delete it, but deleting is not an allow-listed command.
-- The open boxes in docs/LAUNCH-CHECKLIST.md: rotate the access code (left for now, the owner's decision of 2026-12-05); try "Send to my CRM" with n8n on your own computer, and while doing it read and approve that section of docs/CRM-WEBHOOK.md, still DRAFT; the reviewer: a lead without a prepared draft on the live address.
+- The open boxes in docs/LAUNCH-CHECKLIST.md: rotate the access code (left for now, the owner's decision of 2026-12-05); try "Send to my CRM" with n8n on your own computer, and while doing it read and approve that section of docs/CRM-WEBHOOK.md, still DRAFT; the reviewer, after the merge: the new label over a prepared draft on the live address.
 - The GitHub token, renewed on 2026-12-05, runs for about 90 days from then (early March 2027).
 - In the example env file (the builder may not open it): check that it names `AI_DAILY_CALL_CAP`. The model comment of PF-9 part F is done (c6c06bb).
 - Read, then approve or change, the rules and word table in docs/RANKING.md.
-- Read docs/CASE-STUDY.md (shortened in PF-19), add the part about the problem, confirm the reason marked as read from the design, and approve it.
+- Read docs/CASE-STUDY.md (shortened in PF-19; your two sentences on the problem added in PF-20), confirm the reason marked as read from the design, and approve it.
 - Make sure the access code in `.env.local`, if set, has at least 24 characters.
 - Send HubSpot's list of Industry options; until then HubSpot's "Industry" column is almost always empty.
 - Points to settle on the first approved live call: docs/DECISIONS.md, "Unclear in the docs". CSV imports are untested in HubSpot, Pipedrive and Apollo.
