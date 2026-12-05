@@ -228,14 +228,14 @@ describe("tone and form", () => {
   });
 
   it(`takes ${MAX_WORDS} words and no more`, () => {
-    const words = (count: number) => draft(Array.from({ length: count }, () => "word").join(" "));
+    const words = (count: number) => draft(["Hello", ...Array.from({ length: count - 1 }, () => "word")].join(" "));
     expect(MAX_WORDS).toBe(120);
     expect(against(words(120))).toEqual([]);
     expect(against(words(121))).toEqual([DRAFT_REASONS.long]);
   });
 
   it("limits the subject, and wants both parts", () => {
-    expect(against(draft("shall we talk?", `Word ${"word ".repeat(29)}`))).toEqual([DRAFT_REASONS.subject]);
+    expect(against(draft("Hello,\n\nshall we talk?", `Word ${"word ".repeat(29)}`))).toEqual([DRAFT_REASONS.subject]);
     expect(against(draft("  ", "A question"))).toEqual([DRAFT_REASONS.empty]);
     expect(against(draft("shall we talk?", ""))).toEqual([DRAFT_REASONS.empty]);
   });

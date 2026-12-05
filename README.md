@@ -21,7 +21,7 @@ Invented people and companies only. The demo calls no AI and no lead database.
 
 ## What is real and what is demo
 
-- **The public site is a demo.** It has no settings at all: you pick an example profile or fill one in yourself, the leads are invented, and the email draft is a template made by code.
+- **The public site is a demo.** It has no settings at all: you pick an example profile or fill one in yourself, and the leads are invented. An email draft there is either one the AI wrote in advance for that invented lead, labelled as such, or a template made by code.
 - **Live search (People Data Labs), email lookup (Hunter) and AI (Groq, `openai/gpt-oss-120b`)** run only on the owner's computer, with the owner's access code. No live search or email lookup through the app is on record yet.
 
 ## Measured

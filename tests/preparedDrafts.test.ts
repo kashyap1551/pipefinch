@@ -183,7 +183,13 @@ describe("the draft panel", () => {
 
   it("uses the approved words for reading a draft, unchanged", () => {
     expect(UI.draftAi.endsWith(` ${UI.draftReadIt}`)).toBe(true);
-    expect(UI.draftPrepared).toBe("Prepared in advance by AI for this invented lead, and checked by code. No AI was used just now.");
+    expect(UI.draftPrepared).toBe("Prepared in advance by AI for this invented lead, checked by code, and reviewed before publishing. No AI was used just now.");
+  });
+
+  it("says, by the button, that a prepared draft is shown without sending anything", () => {
+    expect(UI.draftNotice).toBe(
+      "A draft prepared in advance for an invented lead is shown without sending anything. Otherwise this sends the lead's details and your description and buyers to Pipefinch's server, and to Groq if AI is on and your code is right.",
+    );
   });
 
   it("labels the others as before", () => {

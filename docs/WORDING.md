@@ -180,7 +180,7 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 
 | Status | Where | Sentence |
 | - | - | - |
-| APPROVED (2026-12-04) | **by the button in the panel: what is sent** | Sends this lead's details and your description and buyers to Pipefinch's server, and to Groq if AI is on and your code is right. |
+| APPROVED (2026-12-05) | **by the button in the panel: what is sent** (reworded, PF-18) | A draft prepared in advance for an invented lead is shown without sending anything. Otherwise this sends the lead's details and your description and buyers to Pipefinch's server, and to Groq if AI is on and your code is right. |
 | APPROVED (2026-12-04) | field name (screen readers) | Language |
 | APPROVED (2026-12-04) | choice | English |
 | APPROVED (2026-12-04) | choice | German |
@@ -188,7 +188,7 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | APPROVED (2026-12-04) | button while waiting | Drafting… |
 | APPROVED (2026-12-04) | heading, followed by the person's name | Email draft for |
 | APPROVED (2026-12-04) | above an AI draft | Drafted by AI and checked by code. The checks can miss things: read it before you use it. |
-| DRAFT (PF-17) | above a draft the AI wrote in advance for an invented demo lead; the next row's sentence follows it | Prepared in advance by AI for this invented lead, and checked by code. No AI was used just now. |
+| APPROVED (2026-12-05) | above a draft the AI wrote in advance for an invented demo lead; the next row's sentence follows it (reworded, PF-18) | Prepared in advance by AI for this invented lead, checked by code, and reviewed before publishing. No AI was used just now. |
 | APPROVED (2026-12-04) | after that label: the second sentence of "above an AI draft", word for word | The checks can miss things: read it before you use it. |
 | APPROVED (2026-12-04) | above a template | Template made by code from the record's fields. No AI was used. |
 | APPROVED (2026-12-04) | why a template | AI is switched off. |
@@ -201,7 +201,7 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | APPROVED (2026-12-04) | after copying | Copied. |
 | APPROVED (2026-12-04) | when copying is refused | Copying did not work. Select the text and copy it yourself. |
 
-PF-17: once the demo shows prepared drafts, some approved sentences stop being fully true (the line by the draft button, three on /privacy, one in README.md). They are unchanged; proposals, all DRAFT, are in docs/rounds/PF-17-REPORT.md.
+PF-18 (the owner, 2026-12-05): the proposals of docs/rounds/PF-17-REPORT.md, section D, are approved and applied: the line by the draft button above, three sentences on /privacy, one in README.md, and two lines in documents that are not part of the app.
 
 ## Working screens: download (app/wording.ts)
 
@@ -275,20 +275,20 @@ PF-17: once the demo shows prepared drafts, some approved sentences stop being f
 | APPROVED (2026-12-04) | The public demo | AI and live lead search are switched off. No lead database, email service or AI is called. Pipefinch sends nothing on to any other company. |
 | APPROVED (2026-12-04) | The public demo | 'Send to my CRM' is the one way leads leave for another address: your browser posts the leads you picked to the webhook address you gave, only after you confirm. Pipefinch's server takes no part in it. |
 | APPROVED (2026-12-04) | The public demo (new, PF-8) | 'Send to my CRM' sends, for each lead you picked: full name, first and last name, job title, company name, company web address, company country, LinkedIn link, the reasons, and the draft if there is one. Email addresses are not sent. |
-| APPROVED (2026-12-04) | The public demo | Some buttons send what you typed to Pipefinch's own server, which answers and does not store it: your business description when you ask for a profile, the confirmed profile when you rank leads, and one lead's details with your profile and description when you ask for an email draft. |
+| APPROVED (2026-12-05) | The public demo (reworded, PF-18) | Some buttons send what you typed to Pipefinch's own server, which answers and does not store it: your business description when you ask for a profile, the confirmed profile when you rank leads, and one lead's details with your profile and description when you ask for an email draft that was not prepared in advance for an invented lead. |
 | APPROVED (2026-12-04) | The public demo (new, PF-8) | Leave out names and contact details of people from your description. Choosing an example sends nothing. |
 | APPROVED (2026-12-04) | The public demo (new, PF-8) | 'Find email' on a demo lead shows an invented result made in your browser, and nothing is sent for it. |
 | APPROVED (2026-12-04) | The public demo | A CSV file you load is read in your browser and is not uploaded. Asking for an email address or a draft for one of its leads sends that lead's details to Pipefinch's server. |
 | APPROVED (2026-12-04) | section heading | Owner mode, with live features |
 | APPROVED (2026-12-04) | Owner mode | Live features work only where they are switched on and only with the owner's access code. They are meant for the owner's own computer. |
 | APPROVED (2026-12-04) | Owner mode | Groq, an AI service, receives your business description when a profile is suggested. |
-| APPROVED (2026-12-04) | Owner mode | For an email draft, Groq receives the lead's name, job title, role, level, company name, company size, industry and headquarters, with your business description, your buyers and the language. Pipefinch's instructions to the AI go with each request. |
+| APPROVED (2026-12-05) | Owner mode (reworded, PF-18) | When the AI is asked for an email draft, Groq receives the lead's name, job title, role, level, company name, company size, industry and headquarters, with your business description, your buyers and the language. Pipefinch's instructions to the AI go with each request. |
 | APPROVED (2026-12-04) | Owner mode | People Data Labs, a lead database, receives the search filters from your confirmed profile: industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out, with the number of leads asked for. It does not receive your description. |
 | APPROVED (2026-12-04) | Owner mode | Hunter, an email service, receives one picked person's first name, last name and company web address. |
 | APPROVED (2026-12-04) | Owner mode | The keys for these services are kept in the server's settings. They are never sent to your browser. |
 | APPROVED (2026-12-04) | Owner mode | The access code you type is sent with your requests to Pipefinch's server and is kept only in the open page. Reloading forgets it. |
 | APPROVED (2026-12-04) | section heading | What is kept |
-| APPROVED (2026-12-04) | What is kept | Pipefinch's server stores no descriptions, profiles, leads or email drafts. It keeps today's count of live calls in its memory, to hold daily limits. |
+| APPROVED (2026-12-05) | What is kept (reworded, PF-18) | Pipefinch's server stores none of your descriptions, profiles, leads or email drafts. It keeps today's count of live calls in its memory, to hold daily limits. |
 | APPROVED (2026-12-04) | What is kept | If an AI call fails, the server writes one line of technical detail to its log. The code is made to leave keys, names and the text that was sent out of that line. |
 | APPROVED (2026-12-04) | What is kept | The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those. |
 | APPROVED (2026-12-04) | What is kept | Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts, a log of downloads and sends, and the webhook address you gave. Anyone who can use this browser can see them. |
@@ -489,6 +489,7 @@ Shown after the "rejected" sentence, at most four. Where a thing was found, it f
 | APPROVED (2026-12-04) | long | Its text is longer than 120 words. |
 | APPROVED (2026-12-04) | subject | Its subject is longer than 100 characters. |
 | APPROVED (2026-12-05) | subjectCase (PF-10) | Its subject has no capital letter. |
+| DRAFT (PF-18) | noGreeting | It does not start with a greeting. |
 | APPROVED (2026-12-04) | fact | It lists a fact that is not what the record says |
 | APPROVED (2026-12-04) | company | It names a company that is not in the record or your description |
 | APPROVED (2026-12-04) | title | It names a job title that is not in the record or your description |
@@ -507,9 +508,11 @@ Shown after the "rejected" sentence, at most four. Where a thing was found, it f
 
 The banned phrases themselves (flattery, invented familiarity, English and German) are the list BANNED_PHRASES in lib/email/draftWords.ts. **APPROVED (2026-12-04)** by the owner.
 
-### Claim words (PF-11, more added in PF-13): **APPROVED (2026-12-04)**
+### Claim words (PF-11, more added in PF-13 and PF-18): **APPROVED (2026-12-04; PF-18 on 2026-12-05)**
 
-The list CLAIM_WORDS in lib/email/draftWords.ts, approved by the owner, the PF-13 words too. A draft may use one of these only if your business description uses the same word; the lead record does not count (its company name and job title may be written as they are).
+The list CLAIM_WORDS in lib/email/draftWords.ts, approved by the owner, the PF-13 words too. In PF-18 the owner added the stems "integrat" and "automat" and the German "integrier" and "automatisch"; the forms spelled out for them are the builder's. A draft may use one of these only if your business description uses the same word; the lead record does not count (its company name and job title may be written as they are).
+
+One exception (PF-18, the owner, 2026-12-05): "designed for" and "built for" are no claim where your description says whom the offer is for: it has "for" or "für", or says "We sell … to …" or "Wir verkaufen … an …". Their German twin "konzipiert" is freed only by "for", "für" or "verkaufen … an" (the builder's choice).
 
 | Status | Language | Words and phrases |
 | - | - | - |
@@ -517,8 +520,19 @@ The list CLAIM_WORDS in lib/email/draftWords.ts, approved by the owner, the PF-1
 | APPROVED (2026-12-04) | English (PF-13) | "specifically", "specially", "designed for", "built for", "made for", "tailored", "tailor-made", "purpose-built", "significantly", "dramatically", "drastically", "substantially", "considerably", "faster" |
 | APPROVED (2026-12-04) | German | "Echtzeit", "automatisch", "automatisiert", "nahtlos", "integriert", "Integration" (also "Integrationen"), "KI-gestützt", "cloudbasiert", "rund um die Uhr", "ohne zusätzliche", "keine zusätzliche" (also with "kein" and "keinen"), "mühelos", "sofort" |
 | APPROVED (2026-12-04) | German (PF-13) | "speziell", "eigens", "konzipiert", "maßgeschneidert", "deutlich", "erheblich", "drastisch", "schnell" |
+| APPROVED (2026-12-05) | English (PF-18) | "integrate" (also "integrates"), "integrating", "automate" (also "automates"), "automating". Not "automation": it names an industry |
+| APPROVED (2026-12-05) | German (PF-18) | "integrieren", "integriere", "integrierst", "integrierbar", "integrierend" (the last two also with their endings). "integriert" and "automatisch" were on the list already |
 
 A space and a hyphen count the same, a plural "s" may follow, and the German adjectives count with their endings ("automatisches", "ohne zusätzlichen", "schnelle"). Left off on purpose: "fast" (German for "almost"), "quick", "quickly", "kurz" and "simplify".
+
+### Greetings a draft may start with (PF-18): **APPROVED (2026-12-05)**
+
+The list OPENINGS in lib/email/draftWords.ts, decided by the owner. The first line of a draft's text must start with one of these, in the draft's language.
+
+| Status | Language | Openings |
+| - | - | - |
+| APPROVED (2026-12-05) | English | "Hi", "Hello", "Dear", "Good morning", "Good afternoon" |
+| APPROVED (2026-12-05) | German | "Guten Tag", "Hallo", "Sehr geehrte", "Sehr geehrter", "Liebe", "Lieber" |
 
 ### English words in German drafts (PF-13)
 
@@ -584,7 +598,7 @@ Seen by whoever starts the server, in its log. The value of the code is never sh
 
 ## README.md (PF-10)
 
-Read on GitHub; not shown by the app. The whole file, with the descriptions of its three pictures, is APPROVED (2026-12-05, docs/DECISIONS.md).
+Read on GitHub; not shown by the app. The whole file, with the descriptions of its three pictures, is APPROVED (2026-12-05, docs/DECISIONS.md). The first line under "What is real and what is demo" was reworded in PF-18, with words the owner approved on 2026-12-05.
 
 ## AI instruction texts
 

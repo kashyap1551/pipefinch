@@ -1,0 +1,718 @@
+% cd ~/Desktop/pipefinch && git switch pf-17-prepared-drafts && AI_ENABLED=true DEMO_DRAFTS_GO=yes npm run demo:drafts
+Already on 'pf-17-prepared-drafts'
+Your branch is up to date with 'origin/pf-17-prepared-drafts'.
+
+> pipefinch@0.1.0 demo:drafts
+> tsx scripts/demo-drafts.ts
+
+Prepared drafts for the demo leads: 48 drafts (40 English, 8 German). Model: openai/gpt-oss-120b
+In the file already: 0. Calls to make: 48.
+Expected run time: about 26 to 52 minutes, plus any wait the AI service asks for.
+Limits kept to, per minute: 30 requests and 8000 tokens; per day: 200000 tokens.
+[1/48] Alex Sample|Sample Freight Inc. (en): rejected
+
+--- Alex Sample|Sample Freight Inc. (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “designed for”.
+Subject: Route‑planning software for Sample Freight Inc.
+
+Hi Alex, I’m reaching out because Sample Dispatch offers route‑planning software designed for mid‑sized trucking and logistics firms like Sample Freight Inc. in Columbus, United States. The solution aligns with the responsibilities of a VP of Operations in overseeing efficient routing. Would you have 15 minutes for a brief call next week to explore whether it fits your needs? Thank you.
+
+Facts used: person.fullName = Alex Sample; person.jobTitle = VP of Operations; company.name = Sample Freight Inc.; company.industry = transportation/trucking/railroad; company.hqCity = columbus; company.hqCountry = united states; company.sizeRange = 201-500
+[2/48] Taylor Example|Example Logistics LLC (en): rejected
+
+--- Taylor Example|Example Logistics LLC (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “designed for”.
+Subject: Route‑planning software for Example Logistics
+
+Hi Taylor,
+
+Our route‑planning software is designed for mid‑sized trucking and logistics firms like Example Logistics LLC. It can help a Director of Operations streamline route creation and adjustments across your fleet.
+
+Would you be open to a brief 15‑minute call next week to discuss whether it fits your needs?
+
+Best regards,
+
+Facts used: person.fullName = Taylor Example; person.jobTitle = Director of Operations; company.name = Example Logistics LLC; company.industry = logistics and supply chain; company.sizeRange = 501-1000; company.hqCountry = united states; company.hqCity = memphis
+    waiting 59 s to stay inside the minute's limits
+[3/48] Casey Demo|Test Cartage Co. (en): rejected
+
+--- Casey Demo|Test Cartage Co. (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “integrated”. It claims something about your offer that your description does not say: “designed for”.
+Subject: Introducing route‑planning software for Test Cartage Co.
+
+Hi Casey,
+
+I’m reaching out because Sample Dispatch offers route‑planning software designed for mid‑sized trucking and logistics companies like Test Cartage Co. As Director of Operations, you oversee route efficiency, and our solution can be integrated into your existing workflow. Would you be available for a brief 15‑minute call next week to discuss how it fits your operations?
+
+Best regards,
+
+Facts used: person.fullName = Casey Demo; person.jobTitle = Director of Operations; company.name = Test Cartage Co.; company.industry = transportation/trucking/railroad
+[4/48] Morgan Test|Demo Haulage Corp. (en): rejected
+
+--- Morgan Test|Demo Haulage Corp. (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “designed for”.
+Subject: Introducing route‑planning software for Demo Haulage Corp.
+
+Hi Morgan,
+
+I’m reaching out because Sample Dispatch offers route‑planning software designed for mid‑sized trucking and logistics companies like Demo Haulage Corp. As Operations Director, United States, you oversee route efficiency and fleet coordination. Our solution can support those responsibilities.
+
+Would you be available for a brief call next week to discuss further?
+
+Best regards,
+
+Facts used: person.fullName = Morgan Test; person.jobTitle = Operations Director, United States; person.role = operations; person.levels = director; company.name = Demo Haulage Corp.; company.sizeRange = 201-500; company.industry = transportation/trucking/railroad; company.hqCountry = canada; company.hqCity = winnipeg
+    waiting 59 s to stay inside the minute's limits
+[5/48] Jamie Sample|Sample Freight Inc. (en): accepted
+    waiting 1 s to stay inside the minute's limits
+[6/48] Riley Example|Example Logistics LLC (en): rejected
+
+--- Riley Example|Example Logistics LLC (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “designed for”.
+Subject: Improving your marketing with route‑planning software
+
+Hi Riley Example,
+
+Our route‑planning software helps logistics companies like Example Logistics LLC improve route efficiency, giving you concrete results to highlight in marketing campaigns and client communications. It is designed for mid‑sized firms (501‑1000 employees) in the United States.
+
+Would you have 15 minutes next week for a brief call to discuss how it could support your marketing initiatives?
+
+Best regards
+
+Facts used: person.fullName = Riley Example; person.jobTitle = Marketing Director; company.name = Example Logistics LLC; company.sizeRange = 501-1000; company.industry = logistics and supply chain; company.hqCountry = united states; company.hqCity = memphis
+    waiting 58 s to stay inside the minute's limits
+[7/48] Drew Sample|Sample Freight Inc. (en): rejected
+
+--- Drew Sample|Sample Freight Inc. (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “designed for”.
+Subject: Introducing route‑planning software for Sample Freight
+
+Hi Drew,
+
+I’m reaching out from Sample Dispatch. We provide route‑planning software designed for mid‑sized trucking and logistics companies in the United States. As an Operations Coordinator at Sample Freight Inc., you handle daily route coordination, and our tool can support that work.
+
+Would you be available for a brief call next week to explore how it fits your needs?
+
+Best regards
+
+Facts used: person.fullName = Drew Sample; person.jobTitle = Operations Coordinator; company.name = Sample Freight Inc.; company.industry = transportation/trucking/railroad; company.hqCountry = united states; company.sizeRange = 201-500
+[8/48] Avery Test|Sample Dockside Software (en): accepted
+    waiting 60 s to stay inside the minute's limits
+[9/48] Jordan Example|Example Foods Ltd (en): accepted
+[10/48] Sam Sample|Sample Dairy Ltd (en): rejected
+
+--- Sam Sample|Sample Dairy Ltd (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “designed for”.
+Subject: Cold‑room monitoring for Sample Dairy Ltd
+
+Hi Sam,
+
+We provide cold‑room temperature monitoring designed for food producers and drink makers. As the Operations Manager at Sample Dairy Ltd, you oversee the handling of perishable products, and our solution can help you keep cold‑room conditions within required limits.
+
+Would you be available for a brief call next week to discuss how it could fit your operations?
+
+Best regards
+
+Facts used: person.fullName = Sam Sample; person.firstName = Sam; person.jobTitle = Operations Manager; company.name = Sample Dairy Ltd; company.industry = food & beverages; company.hqCountry = ireland; company.hqCity = cork; company.sizeRange = 51-200
+    waiting 59 s to stay inside the minute's limits
+[11/48] Charlie Test|Test Bakehouse plc (en): rejected
+
+--- Charlie Test|Test Bakehouse plc (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “designed for”.
+Subject: Cold‑room monitoring for Test Bakehouse
+
+Hi Charlie,
+
+We provide cold‑room temperature monitoring designed for food producers like Test Bakehouse plc. As Operations Director, you oversee the reliability of your production environment, and our solution gives you continuous visibility of cold‑room conditions.
+
+Would you be available for a brief 15‑minute call next week to discuss how it could fit your operations?
+
+Best regards
+
+Facts used: person.fullName = Charlie Test; person.jobTitle = Operations Director; company.name = Test Bakehouse plc; company.industry = food production
+[12/48] Ellis Example|Demo Drinks SAS (en): accepted
+    waiting 59 s to stay inside the minute's limits
+[13/48] Frankie Sample|Example Foods Ltd (en): rejected
+
+--- Frankie Sample|Example Foods Ltd (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “designed for”.
+Subject: Cold‑room monitoring for Example Foods Ltd
+
+Hi Frankie,
+
+We provide cold‑room temperature monitoring designed for food producers like Example Foods Ltd. It fits operations teams managing cold rooms in companies of 201‑500 staff across the United Kingdom. Could we schedule a brief call next week to explore if it matches your needs?
+
+Best regards
+
+Facts used: person.fullName = Frankie Sample; person.jobTitle = Operations, Cold Rooms; company.name = Example Foods Ltd; company.industry = food production; company.hqCountry = united kingdom; company.hqCity = manchester; company.sizeRange = 201-500
+[14/48] Harper Demo|Sample Dairy Ltd (en): accepted
+    waiting 57 s to stay inside the minute's limits
+    waiting 1 s to stay inside the minute's limits
+[15/48] Kit Example|Example Foods Ltd (en): rejected
+
+--- Kit Example|Example Foods Ltd (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “designed for”.
+Subject: Cold‑room monitoring for Example Foods Ltd
+
+Hi Kit Example,
+
+We provide cold‑room temperature monitoring designed for food producers like Example Foods Ltd. The system lets operations teams track temperature continuously, helping you learn the standards and support the team responsible for compliance.
+
+Would you be available for a brief 15‑minute call next week to discuss how it could fit into your training?
+
+Best regards,
+
+Facts used: person.fullName = Kit Example; person.jobTitle = Operations Apprentice; company.name = Example Foods Ltd; company.industry = food production; company.sizeRange = 201-500; company.hqCountry = united kingdom; company.hqCity = manchester
+    waiting 3 s to stay inside the minute's limits
+[16/48] Rowan Test|Sample Rota Software Ltd (en): rejected
+
+--- Rowan Test|Sample Rota Software Ltd (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “designed for”.
+Subject: Cold‑room temperature monitoring for your operations
+
+Hi Rowan Test,
+
+We provide cold‑room temperature monitoring designed for food producers and drink makers in the United Kingdom and Ireland. As Operations Director at Sample Rota Software Ltd, you oversee operational processes, and our solution can help you keep cold‑room conditions under control.
+
+Would you be available for a brief 15‑minute call next week to discuss whether this fits your needs?
+
+Best regards
+
+Facts used: person.fullName = Rowan Test; person.jobTitle = Operations Director; company.name = Sample Rota Software Ltd
+    waiting 57 s to stay inside the minute's limits
+[17/48] Riya Sample|Demo Fintech Pvt Ltd (en): rejected
+
+--- Riya Sample|Demo Fintech Pvt Ltd (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “designed for”.
+Subject: Payment reconciliation software for Demo Fintech
+
+Hi Riya,
+
+I’m reaching out because Demo Ledger offers payment reconciliation software designed for fintech firms such as Demo Fintech Pvt Ltd. As the Chief Financial Officer, you oversee finance operations that involve reconciling payments. Would you be available for a brief 15‑minute call next week to discuss how our solution could fit your needs?
+
+Best regards
+
+Facts used: person.fullName = Riya Sample; person.jobTitle = Chief Financial Officer; company.name = Demo Fintech Pvt Ltd; company.industry = financial services
+    waiting 2 s to stay inside the minute's limits
+[18/48] Arjun Example|Example Lending Pvt Ltd (en): accepted
+    waiting 57 s to stay inside the minute's limits
+[19/48] Priya Test|Test Payments Pvt Ltd (en): rejected
+
+--- Priya Test|Test Payments Pvt Ltd (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “designed for”.
+Subject: Simplify payment reconciliation at Test Payments
+
+Hi Priya,
+
+Our payment reconciliation software is designed for finance directors at fintech firms like Test Payments Pvt Ltd. It automates matching of payments and invoices, reducing manual effort and improving accuracy for your finance team. Could we schedule a brief call next week to discuss how it could fit your processes?
+
+Best regards
+
+Facts used: person.fullName = Priya Test; person.jobTitle = Finance Director; company.name = Test Payments Pvt Ltd; company.industry = financial services; company.hqCountry = india; company.hqCity = pune; company.sizeRange = 51-200
+    waiting 2 s to stay inside the minute's limits
+[20/48] Vikram Sample|Sample Remit Pte Ltd (en): accepted
+    waiting 58 s to stay inside the minute's limits
+[21/48] Neha Example|Demo Fintech Pvt Ltd (en): rejected
+
+--- Neha Example|Demo Fintech Pvt Ltd (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “designed for”.
+Subject: Payment reconciliation software for Demo Fintech
+
+Hi Neha,
+
+Our payment reconciliation software is designed for finance teams in fintech firms like Demo Fintech Pvt Ltd. It automates matching of payments to invoices, reducing manual effort for Finance, Treasury roles.
+
+Would you be available for a brief 15‑minute call next week to discuss how it could fit your processes?
+
+Best regards
+
+Facts used: person.fullName = Neha Example; person.jobTitle = Finance, Treasury; company.name = Demo Fintech Pvt Ltd; company.industry = financial services
+    waiting 2 s to stay inside the minute's limits
+[22/48] Karan Demo|Example Lending Pvt Ltd (en): accepted
+    waiting 58 s to stay inside the minute's limits
+[23/48] Anika Sample|Demo Fintech Pvt Ltd (en): rejected
+
+--- Anika Sample|Demo Fintech Pvt Ltd (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “built for”.
+Subject: Can we discuss payment reconciliation for Demo Fintech?
+
+Hi Anika,
+
+As a Junior Finance Associate, you likely work with payment data. Our payment reconciliation software can help the finance team at Demo Fintech Pvt Ltd streamline the reconciliation of payments. It is built for fintech firms like yours in Bengaluru, India.
+
+Would you be available for a brief 15‑minute call next week to explore this?
+
+Best regards
+
+Facts used: person.fullName = Anika Sample; person.jobTitle = Junior Finance Associate; company.name = Demo Fintech Pvt Ltd; company.industry = financial services; company.hqCity = bengaluru; company.hqCountry = india
+    waiting 2 s to stay inside the minute's limits
+[24/48] Rohan Test|Demo Apps Pvt Ltd (en): accepted
+    waiting 58 s to stay inside the minute's limits
+[25/48] Lars Exempel|Exempel Energi AB (en): rejected
+
+--- Lars Exempel|Exempel Energi AB (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “designed for”.
+Subject: Discussing energy metering software for Exempel Energi AB
+
+Hi Lars,
+
+Our energy metering software is designed for utilities like Exempel Energi AB and helps operations teams monitor and manage energy data efficiently. Could we schedule a brief call next week to see if it fits your needs?
+
+Best regards
+
+Facts used: person.fullName = Lars Exempel; person.jobTitle = Head of Operations; company.name = Exempel Energi AB; company.industry = utilities
+    waiting 3 s to stay inside the minute's limits
+[26/48] Astrid Test|Test Vind AS (en): accepted
+    waiting 57 s to stay inside the minute's limits
+[27/48] Nils Exempel|Exempel Kraft AB (en): accepted
+    waiting 2 s to stay inside the minute's limits
+[28/48] Karin Sample|Demo Sol Oy (en): accepted
+    waiting 58 s to stay inside the minute's limits
+[29/48] Johan Exempel|Exempel Energi AB (en): rejected
+
+--- Johan Exempel|Exempel Energi AB (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “designed for”.
+Subject: Energy metering software for Exempel Energi AB
+
+Hi Johan,
+
+Our energy metering software is designed for utilities like Exempel Energi AB to support operations teams in monitoring and managing meter data. It can integrate with your existing systems and provide the data you need for grid operations.
+
+Would you be available for a 15‑minute call next week to discuss how it could fit your needs?
+
+Best regards
+
+Facts used: person.fullName = Johan Exempel; person.jobTitle = Operations, Grid; company.name = Exempel Energi AB; company.industry = utilities; company.hqCity = gothenburg; company.hqCountry = sweden; company.sizeRange = 201-500
+[30/48] Sofia Test|Test Vind AS (en): accepted
+    waiting 58 s to stay inside the minute's limits
+[31/48] Erik Demo|Exempel Energi AB (en): accepted
+[32/48] Linnea Sample|Sample Butik AB (en): accepted
+    waiting 59 s to stay inside the minute's limits
+[33/48] Max Muster|Muster Maschinenbau GmbH (en): accepted
+[34/48] Lena Beispiel|Beispiel Automation GmbH (en): accepted
+    waiting 59 s to stay inside the minute's limits
+[35/48] Tom Muster|Muster Antriebe GmbH (en): accepted
+[36/48] Paula Beispiel|Test Meccanica Srl (en): accepted
+    waiting 59 s to stay inside the minute's limits
+[37/48] Jonas Muster|Muster Maschinenbau GmbH (en): rejected
+
+--- Jonas Muster|Muster Maschinenbau GmbH (en): rejected ---
+Reason: It claims something about your offer that your description does not say: “built for”.
+Subject: Vibration sensors for early breakdown warning
+
+Hi Jonas,
+
+Our vibration sensors warn of breakdowns early, which is directly relevant to your role in Operations, Instandhaltung at Muster Maschinenbau GmbH. They are built for machinery and industrial automation companies of your size in Germany. Would you be available for a short call next week to discuss a possible fit?
+
+Best regards
+
+Facts used: person.fullName = Jonas Muster; person.firstName = Jonas; person.jobTitle = Operations, Instandhaltung; company.name = Muster Maschinenbau GmbH; company.industry = machinery; company.hqCity = stuttgart; company.hqCountry = germany; company.sizeRange = 501-1000
+[38/48] Sarah Beispiel|Beispiel Automation GmbH (en): accepted
+    waiting 57 s to stay inside the minute's limits
+[39/48] Leon Muster|Muster Maschinenbau GmbH (en): accepted
+    waiting 2 s to stay inside the minute's limits
+[40/48] Emma Beispiel|Beispiel Handel GmbH (en): accepted
+    waiting 59 s to stay inside the minute's limits
+[41/48] Max Muster|Muster Maschinenbau GmbH (de): rejected
+
+--- Max Muster|Muster Maschinenbau GmbH (de): rejected ---
+Reason: It states a number that is not in the record or your description: “5”. It states a number that is not in the record or your description: “000”.
+Subject: Vibrationssensoren für frühzeitige Störungswarnung
+
+Guten Tag Max Muster,
+
+unsere Vibrationssensoren warnen frühzeitig vor Maschinenausfällen, was für die Leitung von Betriebsvorgängen wichtig ist. Das Angebot richtet sich an Unternehmen der Maschinenbau‑Branche mit 200 bis 5 000 Mitarbeitenden in Deutschland. Gerne erläutere ich, wie die Sensorik in Ihrer Produktion in Stuttgart eingesetzt werden kann. Haben Sie 15 Minuten für ein kurzes Telefonat nächste Woche?
+
+Mit freundlichen Grüßen
+
+Facts used: person.fullName = Max Muster; person.jobTitle = Head of Operations; company.name = Muster Maschinenbau GmbH; company.industry = machinery; company.hqCity = stuttgart; company.hqCountry = germany
+[42/48] Lena Beispiel|Beispiel Automation GmbH (de): accepted
+    waiting 59 s to stay inside the minute's limits
+[43/48] Tom Muster|Muster Antriebe GmbH (de): accepted
+[44/48] Paula Beispiel|Test Meccanica Srl (de): accepted
+    waiting 59 s to stay inside the minute's limits
+[45/48] Jonas Muster|Muster Maschinenbau GmbH (de): accepted
+[46/48] Sarah Beispiel|Beispiel Automation GmbH (de): accepted
+    waiting 58 s to stay inside the minute's limits
+[47/48] Leon Muster|Muster Maschinenbau GmbH (de): rejected
+
+--- Leon Muster|Muster Maschinenbau GmbH (de): rejected ---
+Reason: It claims something about your offer that your description does not say: “integriert”.
+Subject: Vibrationssensor für Ihre Maschinen
+
+Guten Tag Leon Muster,
+
+Wir von Muster Sensorik entwickeln Vibrationssensoren, die frühzeitig vor Maschinenausfällen warnen. Für ein Unternehmen wie die Muster Maschinenbau GmbH, das im Maschinenbau tätig ist und über 501-1000 Mitarbeitende in Stuttgart verfügt, kann ein solcher Sensor bereits im Engineering‑Prozess eingesetzt werden, um Zustandsdaten zu sammeln und mögliche Störungen zu identifizieren. Ich würde mich freuen, in einem kurzen Telefonat von etwa 15 Minuten zu besprechen, wie die Sensoren in Ihre aktuellen Projekte integriert werden können.
+
+Mit freundlichen Grüßen
+
+Facts used: person.fullName = Leon Muster; person.jobTitle = Werkstudent Engineering; company.name = Muster Maschinenbau GmbH; company.industry = machinery; company.hqCity = stuttgart; company.hqCountry = germany; company.sizeRange = 501-1000
+    waiting 1 s to stay inside the minute's limits
+[48/48] Emma Beispiel|Beispiel Handel GmbH (de): accepted
+
+| Lead | Language | Result |
+| - | - | - |
+| Alex Sample, Sample Freight Inc. | en | rejected: It claims something about your offer that your description does not say: “designed for”. |
+| Taylor Example, Example Logistics LLC | en | rejected: It claims something about your offer that your description does not say: “designed for”. |
+| Casey Demo, Test Cartage Co. | en | rejected: It claims something about your offer that your description does not say: “integrated”. It claims something about your offer that your description does not say: “designed for”. |
+| Morgan Test, Demo Haulage Corp. | en | rejected: It claims something about your offer that your description does not say: “designed for”. |
+| Jamie Sample, Sample Freight Inc. | en | accepted |
+| Riley Example, Example Logistics LLC | en | rejected: It claims something about your offer that your description does not say: “designed for”. |
+| Drew Sample, Sample Freight Inc. | en | rejected: It claims something about your offer that your description does not say: “designed for”. |
+| Avery Test, Sample Dockside Software | en | accepted |
+| Jordan Example, Example Foods Ltd | en | accepted |
+| Sam Sample, Sample Dairy Ltd | en | rejected: It claims something about your offer that your description does not say: “designed for”. |
+| Charlie Test, Test Bakehouse plc | en | rejected: It claims something about your offer that your description does not say: “designed for”. |
+| Ellis Example, Demo Drinks SAS | en | accepted |
+| Frankie Sample, Example Foods Ltd | en | rejected: It claims something about your offer that your description does not say: “designed for”. |
+| Harper Demo, Sample Dairy Ltd | en | accepted |
+| Kit Example, Example Foods Ltd | en | rejected: It claims something about your offer that your description does not say: “designed for”. |
+| Rowan Test, Sample Rota Software Ltd | en | rejected: It claims something about your offer that your description does not say: “designed for”. |
+| Riya Sample, Demo Fintech Pvt Ltd | en | rejected: It claims something about your offer that your description does not say: “designed for”. |
+| Arjun Example, Example Lending Pvt Ltd | en | accepted |
+| Priya Test, Test Payments Pvt Ltd | en | rejected: It claims something about your offer that your description does not say: “designed for”. |
+| Vikram Sample, Sample Remit Pte Ltd | en | accepted |
+| Neha Example, Demo Fintech Pvt Ltd | en | rejected: It claims something about your offer that your description does not say: “designed for”. |
+| Karan Demo, Example Lending Pvt Ltd | en | accepted |
+| Anika Sample, Demo Fintech Pvt Ltd | en | rejected: It claims something about your offer that your description does not say: “built for”. |
+| Rohan Test, Demo Apps Pvt Ltd | en | accepted |
+| Lars Exempel, Exempel Energi AB | en | rejected: It claims something about your offer that your description does not say: “designed for”. |
+| Astrid Test, Test Vind AS | en | accepted |
+| Nils Exempel, Exempel Kraft AB | en | accepted |
+| Karin Sample, Demo Sol Oy | en | accepted |
+| Johan Exempel, Exempel Energi AB | en | rejected: It claims something about your offer that your description does not say: “designed for”. |
+| Sofia Test, Test Vind AS | en | accepted |
+| Erik Demo, Exempel Energi AB | en | accepted |
+| Linnea Sample, Sample Butik AB | en | accepted |
+| Max Muster, Muster Maschinenbau GmbH | en | accepted |
+| Lena Beispiel, Beispiel Automation GmbH | en | accepted |
+| Tom Muster, Muster Antriebe GmbH | en | accepted |
+| Paula Beispiel, Test Meccanica Srl | en | accepted |
+| Jonas Muster, Muster Maschinenbau GmbH | en | rejected: It claims something about your offer that your description does not say: “built for”. |
+| Sarah Beispiel, Beispiel Automation GmbH | en | accepted |
+| Leon Muster, Muster Maschinenbau GmbH | en | accepted |
+| Emma Beispiel, Beispiel Handel GmbH | en | accepted |
+| Max Muster, Muster Maschinenbau GmbH | de | rejected: It states a number that is not in the record or your description: “5”. It states a number that is not in the record or your description: “000”. |
+| Lena Beispiel, Beispiel Automation GmbH | de | accepted |
+| Tom Muster, Muster Antriebe GmbH | de | accepted |
+| Paula Beispiel, Test Meccanica Srl | de | accepted |
+| Jonas Muster, Muster Maschinenbau GmbH | de | accepted |
+| Sarah Beispiel, Beispiel Automation GmbH | de | accepted |
+| Leon Muster, Muster Maschinenbau GmbH | de | rejected: It claims something about your offer that your description does not say: “integriert”. |
+| Emma Beispiel, Beispiel Handel GmbH | de | accepted |
+
+Accepted: 28 of 48 (new in this run: 28). Rejected in this run: 20. No answer: 0. Not asked: 0.
+Requests sent: 48. Tokens counted: 92253.
+The checks do not judge how good a draft is: read them.
+
+--- Jamie Sample|Sample Freight Inc. (en): accepted ---
+Subject: Route-planning software for Sample Freight Inc.
+
+Hi Jamie, I’m reaching out because Sample Dispatch offers route‑planning software for mid‑sized trucking and logistics companies like Sample Freight Inc. As someone in Operations, Dispatch, you may find it relevant. Would you have 15 minutes for a brief call next week to discuss?
+Best regards
+
+Facts used: person.fullName = Jamie Sample; person.firstName = Jamie; person.jobTitle = Operations, Dispatch; company.name = Sample Freight Inc.; company.sizeRange = 201-500; company.industry = transportation/trucking/railroad; company.hqCountry = united states; company.hqCity = columbus
+
+--- Avery Test|Sample Dockside Software (en): accepted ---
+Subject: Quick call about route‑planning software?
+
+Hi Avery,
+
+I’m reaching out from Sample Dispatch. We provide route‑planning software that can be used by operations teams to organize and optimize trucking routes. As Director of Operations at Sample Dockside Software, you might find it relevant for your logistics planning.
+
+Would you be available for a brief 15‑minute call next week to discuss?
+
+Best regards,
+
+Facts used: person.fullName = Avery Test; person.jobTitle = Director of Operations; company.name = Sample Dockside Software
+
+--- Jordan Example|Example Foods Ltd (en): accepted ---
+Subject: Cold‑room monitoring for Example Foods Ltd
+
+Hi Jordan,
+
+As Operations Director at Example Foods Ltd, you oversee the handling of perishable products. Our cold‑room temperature monitoring solution helps food producers like you keep consistent conditions across facilities. Could we schedule a brief 15‑minute call next week to see if it fits your needs?
+
+Best regards
+
+Facts used: person.fullName = Jordan Example; person.jobTitle = Operations Director; company.name = Example Foods Ltd; company.industry = food production; company.sizeRange = 201-500; company.hqCountry = united kingdom
+
+--- Ellis Example|Demo Drinks SAS (en): accepted ---
+Subject: Cold‑room monitoring for Demo Drinks SAS
+
+Hi Ellis Example,
+
+I see you are Operations Manager, Ireland at Demo Drinks SAS. We provide cold‑room temperature monitoring for food producers and drink makers in the United Kingdom and Ireland. It can help you keep your cold‑room conditions under control. Would you have 15 minutes for a brief call next week?
+
+Best regards,
+
+Facts used: person.fullName = Ellis Example; person.jobTitle = Operations Manager, Ireland; company.name = Demo Drinks SAS
+
+--- Harper Demo|Sample Dairy Ltd (en): accepted ---
+Subject: Cold-room monitoring for Sample Dairy Ltd
+
+Hi Harper,
+
+As Head of Marketing at Sample Dairy Ltd, you need reliable data to support product quality claims and protect your brand. Our cold-room temperature monitoring provides continuous records that can be used in marketing communications and compliance reporting for food producers in Ireland. Could we schedule a 15-minute call next week to explore how this could fit your needs?
+
+Best regards
+
+Facts used: person.fullName = Harper Demo; person.jobTitle = Head of Marketing; company.name = Sample Dairy Ltd; company.industry = food & beverages; company.hqCountry = ireland; company.hqCity = cork; company.sizeRange = 51-200
+
+--- Arjun Example|Example Lending Pvt Ltd (en): accepted ---
+Subject: Payment reconciliation software for Example Lending
+
+Hi Arjun Example, I’m reaching out because Demo Ledger provides payment reconciliation software that can help finance directors at lenders manage their payment processes. Would you be open to a short call next week to see if it could fit Example Lending’s needs? Best regards
+
+Facts used: person.fullName = Arjun Example; person.jobTitle = Finance Director; company.name = Example Lending Pvt Ltd; company.industry = banking
+
+--- Vikram Sample|Sample Remit Pte Ltd (en): accepted ---
+Subject: Discuss payment reconciliation for Sample Remit
+
+Hi Vikram,
+
+I’m reaching out from Demo Ledger. We provide payment reconciliation software that is used by fintech firms and lenders in India. Given your role as Finance Director, India at Sample Remit Pte Ltd, I thought a brief conversation could show how our solution fits your finance team’s needs.
+
+Would you be available for a 15‑minute call next week?
+
+Best regards
+
+Facts used: person.fullName = Vikram Sample; person.jobTitle = Finance Director, India; person.role = finance; company.name = Sample Remit Pte Ltd; company.industry = financial services; company.sizeRange = 201-500; company.hqCountry = singapore; company.hqCity = singapore
+
+--- Karan Demo|Example Lending Pvt Ltd (en): accepted ---
+Subject: Can we discuss payment reconciliation for your marketing data?
+
+Hi Karan,
+
+Our payment reconciliation software ensures that transaction data is accurate and ready for reporting, which can simplify the validation of your marketing spend and campaign performance. Would you have 15 minutes next week for a brief call to explore this?
+
+Best regards,
+
+Facts used: person.fullName = Karan Demo; person.jobTitle = Marketing Director; person.role = marketing; company.name = Example Lending Pvt Ltd; company.industry = banking; company.sizeRange = 501-1000; company.hqCountry = india; company.hqCity = mumbai
+
+--- Rohan Test|Demo Apps Pvt Ltd (en): accepted ---
+Subject: Payment reconciliation software for Demo Apps
+
+Hi Rohan,
+
+I’m reaching out because Demo Ledger offers payment reconciliation software that is used by finance directors in fintech firms and lenders across India. Given your role as Finance Director at Demo Apps Pvt Ltd, a company of 11-50 employees in the computer software industry, I thought it could be relevant for your team.
+
+Would you be available for a brief 15‑minute call next week to discuss?
+
+Best regards
+
+Facts used: person.firstName = Rohan; person.jobTitle = Finance Director; company.name = Demo Apps Pvt Ltd; company.sizeRange = 11-50; company.industry = computer software; company.hqCountry = india
+
+--- Astrid Test|Test Vind AS (en): accepted ---
+Subject: Energy metering software for Test Vind AS
+
+Hi Astrid,
+
+I’m reaching out because Exempel Mätning provides energy metering software for utilities and renewable energy companies in Norway. As Engineering Director at Test Vind AS, you may find our solution relevant for your operations in Bergen. Would you be available for a brief call next week to discuss how it could fit your needs?
+
+Best regards
+
+Facts used: person.fullName = Astrid Test; person.jobTitle = Engineering Director; company.name = Test Vind AS; company.industry = renewables & environment; company.hqCountry = norway; company.hqCity = bergen; company.sizeRange = 51-200
+
+--- Nils Exempel|Exempel Kraft AB (en): accepted ---
+Subject: Energy metering software for Exempel Kraft AB
+
+Hi Nils,
+
+Our energy metering software helps utilities manage measurement data and integrate it with operational systems. As Engineering Director at Exempel Kraft AB, you oversee the technical implementation of such solutions. Could we schedule a brief call next week to discuss whether our software fits your needs?
+
+Best regards
+
+Facts used: person.fullName = Nils Exempel; person.jobTitle = Engineering Director; company.name = Exempel Kraft AB; company.industry = utilities
+
+--- Karin Sample|Demo Sol Oy (en): accepted ---
+Subject: Energy metering software for Demo Sol Oy
+
+Hi Karin,
+
+I’m reaching out because Exempel Mätning offers energy metering software that is used by renewable energy companies like Demo Sol Oy. As Head of Operations, Sweden, you oversee operational performance, and our software can support your team’s monitoring and reporting needs.
+
+Would you be open to a brief 15‑minute call next week to discuss how it could fit your operations?
+
+Best regards
+
+Facts used: person.fullName = Karin Sample; person.jobTitle = Head of Operations, Sweden; company.name = Demo Sol Oy; company.industry = renewables & environment
+
+--- Sofia Test|Test Vind AS (en): accepted ---
+Subject: Introducing energy metering software for Test Vind AS
+
+Hi Sofia,
+
+I’m reaching out from Exempel Mätning. We provide energy metering software that utilities and renewable energy companies in Norway use. I thought it could be relevant for Test Vind AS’s marketing efforts. Would you have 15 minutes for a brief call next week to discuss?
+
+Best regards
+
+Facts used: person.fullName = Sofia Test; person.firstName = Sofia; person.jobTitle = Marketing Manager; company.name = Test Vind AS; company.industry = renewables & environment; company.hqCountry = norway; company.hqCity = bergen; company.sizeRange = 51-200
+
+--- Erik Demo|Exempel Energi AB (en): accepted ---
+Subject: Exploring energy metering software for Exempel Energi AB
+
+Hi Erik,
+
+I’m reaching out from Exempel Mätning. We provide energy metering software that utilities use to collect and manage measurement data. As an Engineering Intern at Exempel Energi AB, you may be involved in testing or evaluating such tools. Would you be available for a brief 15‑minute call next week to discuss how our software could fit into your projects?
+
+Best regards,
+
+Facts used: person.fullName = Erik Demo; person.jobTitle = Engineering Intern; company.name = Exempel Energi AB; company.industry = utilities; company.hqCity = gothenburg
+
+--- Linnea Sample|Sample Butik AB (en): accepted ---
+Subject: Energy metering software for your operations
+
+Hi Linnea,
+
+We offer energy metering software that enables detailed monitoring of energy consumption across multiple sites. As Head of Operations, you can use the tool to oversee energy use and support operational efficiency in your retail locations.
+
+Would you be available for a brief 15‑minute call next week to explore how it could fit your needs?
+
+Best regards
+
+Facts used: person.fullName = Linnea Sample; person.jobTitle = Head of Operations; person.role = operations; person.levels = director; company.name = Sample Butik AB; company.industry = retail; company.hqCountry = sweden; company.hqCity = malmö; company.sizeRange = 11-50
+
+--- Max Muster|Muster Maschinenbau GmbH (en): accepted ---
+Subject: Early breakdown warnings for Muster Maschinenbau GmbH
+
+Dear Max Muster, as Head of Operations at Muster Maschinenbau GmbH you oversee the reliability of your machinery. Our vibration sensors warn of breakdowns early, helping operations teams keep production running smoothly. Could we schedule a brief 15‑minute call next week to discuss whether this fits your needs?
+
+Facts used: person.fullName = Max Muster; person.jobTitle = Head of Operations; company.name = Muster Maschinenbau GmbH; company.industry = machinery; company.hqCity = stuttgart; company.hqCountry = germany
+
+--- Lena Beispiel|Beispiel Automation GmbH (en): accepted ---
+Subject: Early‑breakdown warning sensors for Beispiel Automation
+
+Hi Lena Beispiel,
+
+Our vibration sensors detect early signs of machinery breakdown, which aligns with the needs of an engineering leader at an industrial automation company of your size. I think a brief discussion could show how the sensors fit into Beispiel Automation GmbH’s operations in Linz, Austria.
+
+Would you be available for a 15‑minute call next week?
+
+Best regards
+
+Facts used: person.fullName = Lena Beispiel; person.jobTitle = Leiterin Engineering; company.name = Beispiel Automation GmbH; company.sizeRange = 201-500; company.industry = industrial automation; company.hqCountry = austria; company.hqCity = linz
+
+--- Tom Muster|Muster Antriebe GmbH (en): accepted ---
+Subject: Vibration sensors for early breakdown warning
+
+Hi Tom,
+
+As the Director of Engineering at Muster Antriebe GmbH, you oversee machinery reliability. Our vibration sensors detect early signs of breakdown, helping engineering teams prevent downtime. Could we schedule a brief call next week to discuss how this could fit your needs?
+
+Best regards
+
+Facts used: person.fullName = Tom Muster; person.jobTitle = Director of Engineering; company.name = Muster Antriebe GmbH; company.industry = machinery; company.hqCity = ulm; company.hqCountry = germany
+
+--- Paula Beispiel|Test Meccanica Srl (en): accepted ---
+Subject: Potential sensor solution for Test Meccanica Srl
+
+Hi Paula Beispiel,
+
+Our vibration sensors detect early signs of machinery breakdown, which can help a Head of Operations like you keep production running smoothly. Test Meccanica Srl’s focus on machinery in Italy aligns with the type of companies we support.
+
+Would you be available for a brief 15‑minute call next week to discuss whether our sensors could fit your operations?
+
+Best regards,
+
+Facts used: person.fullName = Paula Beispiel; person.jobTitle = Head of Operations, Austria; company.name = Test Meccanica Srl; company.industry = machinery; company.hqCountry = italy
+
+--- Sarah Beispiel|Beispiel Automation GmbH (en): accepted ---
+Subject: Early‑warning vibration sensors for Beispiel Automation
+
+Hi Sarah,
+
+Our vibration sensors detect early signs of machinery breakdown, giving you a clear benefit to promote reliability and reduced downtime to your industrial automation customers. As Marketing Managerin at Beispiel Automation GmbH, you can use this capability in your campaigns to differentiate your offering in the Austrian market.
+
+Would you have 15 minutes next week for a brief call to discuss how we could support your messaging?
+
+Best regards
+
+Facts used: person.fullName = Sarah Beispiel; person.jobTitle = Marketing Managerin; company.name = Beispiel Automation GmbH; company.industry = industrial automation; company.hqCountry = austria
+
+--- Leon Muster|Muster Maschinenbau GmbH (en): accepted ---
+Subject: Early vibration alerts for your machinery
+
+Hi Leon, as a Werkstudent Engineering at Muster Maschinenbau GmbH you work with machinery that can benefit from early vibration alerts. Our vibration sensors warn of breakdowns before they occur, helping engineering teams keep equipment running. Could we schedule a brief call next week to discuss how this fits your work?
+Best regards
+
+Facts used: person.firstName = Leon; person.jobTitle = Werkstudent Engineering; company.name = Muster Maschinenbau GmbH; company.industry = machinery
+
+--- Emma Beispiel|Beispiel Handel GmbH (en): accepted ---
+Subject: Early breakdown warning sensors for Beispiel Handel GmbH
+
+Hi Emma,
+
+As Head of Operations at Beispiel Handel GmbH, a retail company in Mainz, Germany, you oversee the reliability of your equipment. Our vibration sensors detect early signs of breakdown in machinery, helping operations teams prevent costly downtime. Would you be available for a brief 15‑minute call next week to discuss how this could fit into your processes?
+
+Best regards,
+
+Facts used: person.fullName = Emma Beispiel; person.jobTitle = Head of Operations; company.name = Beispiel Handel GmbH; company.industry = retail; company.hqCity = mainz; company.hqCountry = germany
+
+--- Lena Beispiel|Beispiel Automation GmbH (de): accepted ---
+Subject: Vibrationssensoren für frühzeitige Störungswarnung
+
+Guten Tag Lena Beispiel,
+
+wir von Muster Sensorik bieten Vibrationssensoren, die frühzeitig Anzeichen von Maschinenausfällen erkennen. Für ein Unternehmen wie Beispiel Automation GmbH im Bereich industrielle Automatisierung und mit 201-500 Mitarbeitenden in Linz, Österreich, kann das Ihre Engineering‑Abteilung unterstützen, Ausfallzeiten zu reduzieren.
+
+Hätten Sie 15 Minuten für ein kurzes Telefonat, um die Möglichkeit zu besprechen?
+
+Mit freundlichen Grüßen
+
+Facts used: person.fullName = Lena Beispiel; person.jobTitle = Leiterin Engineering; company.name = Beispiel Automation GmbH; company.industry = industrial automation; company.sizeRange = 201-500; company.hqCountry = austria; company.hqCity = linz
+
+--- Tom Muster|Muster Antriebe GmbH (de): accepted ---
+Subject: Vibrationssensoren für Ihre Maschinen
+
+Guten Tag Tom Muster,
+
+wir von Muster Sensorik bieten Vibrationssensoren, die frühzeitig vor Maschinenausfällen warnen. Für ein Unternehmen wie die Muster Antriebe GmbH im Maschinenbau könnte das Ihre Instandhaltungsstrategie unterstützen. Haben Sie 15 Minuten für ein kurzes Telefonat, um mögliche Einsatzbereiche zu besprechen?
+
+Mit freundlichen Grüßen
+
+Facts used: person.fullName = Tom Muster; company.name = Muster Antriebe GmbH; company.industry = machinery
+
+--- Paula Beispiel|Test Meccanica Srl (de): accepted ---
+Subject: Vibrationssensoren für frühzeitige Störungswarnung
+
+Guten Tag Paula Beispiel,
+ich möchte Ihnen unsere Vibrationssensoren vorstellen, die frühzeitig vor Maschinenausfällen warnen. Für ein Unternehmen wie Test Meccanica Srl im Maschinenbau und mit Ihrer Verantwortung als Head of Operations, Austria, könnte das die Betriebsabläufe sichern. Haben Sie 15 Minuten für ein kurzes Telefonat nächste Woche?
+
+Mit freundlichen Grüßen
+
+Facts used: person.fullName = Paula Beispiel; person.jobTitle = Head of Operations, Austria; company.name = Test Meccanica Srl; company.industry = machinery
+
+--- Jonas Muster|Muster Maschinenbau GmbH (de): accepted ---
+Subject: Vibrationssensoren zur frühzeitigen Störungswarnung
+
+Guten Tag Jonas Muster,
+
+unsere Vibration‑Sensoren erkennen Anzeichen von Maschinenausfällen frühzeitig und geben rechtzeitig Warnungen aus. Für die Instandhaltung und den operativen Ablauf bei Muster Maschinenbau GmbH können sie helfen, ungeplante Stillstände zu reduzieren.
+
+Hätten Sie 15 Minuten für ein kurzes Telefonat, um zu prüfen, ob das für Sie relevant ist?
+
+Mit freundlichen Grüßen
+
+Facts used: person.fullName = Jonas Muster; person.jobTitle = Operations, Instandhaltung; company.name = Muster Maschinenbau GmbH; company.industry = machinery; company.hqCountry = germany; company.hqCity = stuttgart
+
+--- Sarah Beispiel|Beispiel Automation GmbH (de): accepted ---
+Subject: Vibrationssensoren für Ihre Marketingkampagnen
+
+Sarah Beispiel,
+unsere Vibration‑Sensoren geben frühzeitig Warnungen bei Maschinenausfällen. Für ein Unternehmen wie Beispiel Automation GmbH im Bereich industrielle Automation und mit 201‑500 Mitarbeitenden in Linz, Österreich, kann das ein interessantes Thema für Ihre Marketingkampagnen sein. Gerne erläutere ich Ihnen in einem kurzen Telefonat, wie wir das Produkt positionieren können.
+Mit freundlichen Grüßen
+
+Facts used: person.fullName = Sarah Beispiel; person.jobTitle = Marketing Managerin; company.name = Beispiel Automation GmbH; company.industry = industrial automation; company.sizeRange = 201-500; company.hqCountry = austria; company.hqCity = linz
+
+--- Emma Beispiel|Beispiel Handel GmbH (de): accepted ---
+Subject: Vibrationssensoren für frühzeitige Störungswarnungen
+
+Emma Beispiel,
+
+wir bieten Vibrationssensoren, die frühzeitig vor Maschinenausfällen warnen. Für ein Unternehmen wie Beispiel Handel GmbH im Einzelhandel kann das Ihre Betriebsabläufe stabiler machen. Hätten Sie 15 Minuten für ein kurzes Telefonat nächste Woche, um mögliche Einsatzbereiche zu besprechen?
+
+Mit freundlichen Grüßen
+
+Facts used: person.fullName = Emma Beispiel; person.jobTitle = Head of Operations; company.name = Beispiel Handel GmbH; company.industry = retail; company.hqCountry = germany; company.hqCity = mainz
+%

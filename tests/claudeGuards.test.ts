@@ -155,6 +155,14 @@ describe("Claude Code guard rails", () => {
     expect(settings.permissions.deny).toEqual(expect.arrayContaining(LATER_DENY));
   });
 
+  // PF-18: only the owner, in their own terminal, starts the run that asks the AI for the prepared drafts.
+  it("denies the real-run switch of the prepared drafts, however a command sets it", () => {
+    expect(settings.permissions.deny).toContain("Bash(*DEMO_DRAFTS_GO=*)");
+    const commands = ["DEMO_DRAFTS_GO=yes npm run demo:drafts", "AI_ENABLED=true DEMO_DRAFTS_GO=yes npm run demo:drafts", "export DEMO_DRAFTS_GO=yes", "env DEMO_DRAFTS_GO=yes npm run demo:drafts"];
+    for (const command of commands) expect(decide(command), command).toBe("deny");
+    expect(decide("npm run demo:drafts")).not.toBe("deny");
+  });
+
   it("keeps every ask rule", () => {
     expect(settings.permissions.ask).toEqual(expect.arrayContaining(ASK));
   });

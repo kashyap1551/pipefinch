@@ -2,8 +2,8 @@ import { countryName, sizeName } from "../leads/display";
 import { COUNTRIES, INDUSTRIES } from "../leads/vocab";
 import { COUNTRY_ALIASES } from "../leads/vocabMap";
 import { DRAFT_REASONS } from "./draftMessages";
-import { DRAFT_FIELDS, factValue, type Draft, type DraftInput } from "./draftTypes";
-import { BANNED_PHRASES, CITIES, CLAIM_WORDS, DEMONYMS, ENGLISH_CAPITALS, ENGLISH_IN_GERMAN, GERMAN_AFTER_BEI, GERMAN_INDUSTRY_WORDS, GREETING_WORDS, TITLE_PATTERNS } from "./draftWords";
+import { DRAFT_FIELDS, factValue, type Draft, type DraftInput, type Language } from "./draftTypes";
+import { AUDIENCE_CLAIMS, BANNED_PHRASES, CITIES, CLAIM_WORDS, DEMONYMS, ENGLISH_CAPITALS, ENGLISH_IN_GERMAN, GERMAN_AFTER_BEI, GERMAN_INDUSTRY_WORDS, GREETING_WORDS, OPENINGS, SAYS_FOR_WHOM, TITLE_PATTERNS } from "./draftWords";
 
 // The checks our code runs on a draft after the model. The model is never trusted: one reason is enough to reject. Pure.
 //
@@ -27,8 +27,9 @@ function holds(corpus: string, phrase: string): boolean {
   return corpus.includes(` ${wanted} `) || corpus.includes(` ${wanted}s `) || (wanted.endsWith("s") && corpus.includes(` ${wanted.slice(0, -1)} `));
 }
 
-const digits = (text: string) => [...text.matchAll(/\d+(?:[.,]\d+)*/g)];
-const plainNumber = (text: string) => text.replace(/[.,]/g, "");
+// A number may group its thousands with a comma, a dot or a space of any width: "5,000", "5.000", "5 000" are one number.
+const digits = (text: string) => [...text.matchAll(/(?<!\d)\d{1,3}(?:\p{Zs}\d{3})+(?!\d)|\d+(?:[.,]\d+)*/gu)];
+const plainNumber = (text: string) => text.replace(/[.,\p{Zs}]/gu, "");
 
 type Corpus = { text: string; numbers: Set<string> };
 
@@ -89,6 +90,12 @@ function greeting(body: string, corpus: Corpus): string[] {
   return [...rest.matchAll(/\p{Lu}[\p{L}'’-]*/gu)].flatMap(([name]) => (GREETING_WORDS.includes(name.toLowerCase()) || holds(corpus.text, name) ? [] : [named(DRAFT_REASONS.name, name)]));
 }
 
+const OPENING: Readonly<Record<Language, RegExp>> = {
+  en: new RegExp(`^(?:${OPENINGS.en.join("|").replaceAll(" ", "\\s+")})(?!\\p{L})`, "iu"),
+  de: new RegExp(`^(?:${OPENINGS.de.join("|").replaceAll(" ", "\\s+")})(?!\\p{L})`, "iu"),
+};
+const startsWithGreeting = (body: string, language: Language) => OPENING[language].test(body);
+
 /** English only: a capitalised word inside a sentence is a name, and must come from the record or the description. */
 function englishNames(text: string, corpus: Corpus): string[] {
   return [...text.matchAll(/\p{L}[\p{L}\p{M}'’-]*/gu)].flatMap((match) => {
@@ -127,9 +134,19 @@ const FORMAL = /(?<!\p{L})(Sie|Ihnen|Ihr|Ihre|Ihrem|Ihren|Ihrer|Ihres)(?!\p{L})/
 const noCapital = (subject: string) => /\p{L}/u.test(subject) && !/[\p{Lu}\p{Lt}]/u.test(subject);
 
 /** Each row of CLAIM_WORDS as patterns for whole words. Between the words of a phrase: spaces or dashes, never a full stop. */
-const CLAIMS: readonly (readonly RegExp[])[] = CLAIM_WORDS.map((spellings) =>
-  spellings.map((spelling) => new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${spelling.split(/[ -]/).join("[\\s\\p{Pd}]+")}s?(?![\\p{L}\\p{M}\\p{N}])`, "giu")),
-);
+const CLAIMS: readonly { first: string; patterns: readonly RegExp[] }[] = CLAIM_WORDS.map((spellings) => ({
+  first: spellings[0],
+  patterns: spellings.map((spelling) => new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${spelling.split(/[ -]/).join("[\\s\\p{Pd}]+")}s?(?![\\p{L}\\p{M}\\p{N}])`, "giu")),
+}));
+
+/** The claim words (a row's first spelling) that are none here, because the description says whom the offer is for. */
+function saidForWhom(described: string): readonly string[] {
+  const sentences = described.split(/(?<=[.!?])\s+/);
+  const some = (pattern: RegExp) => sentences.some((sentence) => pattern.test(sentence));
+  const word = some(SAYS_FOR_WHOM.any);
+  const german = word || some(SAYS_FOR_WHOM.germanSoldTo);
+  return [...(german || some(SAYS_FOR_WHOM.englishSoldTo) ? AUDIENCE_CLAIMS.english : []), ...(german ? [AUDIENCE_CLAIMS.german] : [])];
+}
 
 const folded = (value: string) => plainJoins(value.normalize("NFC"));
 
@@ -146,8 +163,9 @@ function withoutOwnNames(text: string, { lead }: DraftInput): string {
 function claims(text: string, input: DraftInput): string[] {
   const offer = withoutOwnNames(text, input);
   const described = folded(input.sellerDescription);
-  return CLAIMS.flatMap((patterns) => {
-    if (patterns.some((pattern) => described.search(pattern) >= 0)) return [];
+  const free = saidForWhom(described);
+  return CLAIMS.flatMap(({ first, patterns }) => {
+    if (free.includes(first) || patterns.some((pattern) => described.search(pattern) >= 0)) return [];
     return patterns.flatMap((pattern) => [...offer.matchAll(pattern)].map(([found]) => named(DRAFT_REASONS.claim, found)));
   });
 }
@@ -184,6 +202,7 @@ export function checkDraft(draft: Draft, input: DraftInput): string[] {
     ...(body.split(/\s+/).length > MAX_WORDS ? [DRAFT_REASONS.long] : []),
     ...(subject.length > MAX_SUBJECT ? [DRAFT_REASONS.subject] : []),
     ...(noCapital(subject) ? [DRAFT_REASONS.subjectCase] : []),
+    ...(startsWithGreeting(body, input.language) ? [] : [DRAFT_REASONS.noGreeting]),
     ...draft.factsUsed.flatMap(({ fieldPath, value }) => (factValue(input.lead, fieldPath) === value ? [] : [`${DRAFT_REASONS.fact}: ${fieldPath}.`])),
     ...(LINK.test(text) ? [DRAFT_REASONS.link] : []),
     ...BANNED_PHRASES.filter((phrase) => said.includes(words(phrase)) || said.includes(`${words(phrase).trimEnd()}s `)).map((phrase) => named(DRAFT_REASONS.banned, phrase)),

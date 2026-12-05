@@ -1,0 +1,37 @@
+import { readFileSync } from "node:fs";
+import { DEMO_DRAFT_JOBS, type DemoDraftJob } from "@/lib/demo/prepared";
+import { LANGUAGES, type Draft, type FactUsed, type Language } from "@/lib/email/draftTypes";
+
+// The owner's run of `npm run demo:drafts` on 2026-12-05 (PF-18): its Terminal output, about invented leads only. It prints all 48
+// drafts in full: each rejected one as it came, and each accepted one after the table.
+
+export const RUN_FILE = "docs/quality/demo-drafts-run-2026-12-05.txt";
+
+export type RunDraft = { leadId: string; language: Language; accepted: boolean; reason: string; draft: Draft };
+
+const BLOCK = /^--- (.+?) \((en|de)\): (accepted|rejected) ---\n(?:Reason: (.*)\n)?Subject: (.*)\n\n([\s\S]*?)\n\nFacts used: (.*)$/gm;
+
+const factsOf = (line: string): FactUsed[] =>
+  line.split("; ").map((fact) => {
+    const at = fact.indexOf(" = ");
+    return { fieldPath: fact.slice(0, at) as FactUsed["fieldPath"], value: fact.slice(at + 3) };
+  });
+
+export function runDrafts(): RunDraft[] {
+  return [...readFileSync(RUN_FILE, "utf8").matchAll(BLOCK)].map(([, leadId, language, result, reason = "", subject, body, facts]) => ({
+    leadId,
+    language: LANGUAGES.find((l) => l === language)!,
+    accepted: result === "accepted",
+    reason,
+    draft: { subject, body, factsUsed: factsOf(facts) },
+  }));
+}
+
+export const jobOf = (leadId: string, language: Language): DemoDraftJob => DEMO_DRAFT_JOBS.find((j) => j.leadId === leadId && j.language === language)!;
+
+/** The run's draft for a lead, by the person's name (each demo lead has its own). */
+export function runDraft(name: string, language: Language): RunDraft {
+  const found = runDrafts().filter((r) => r.leadId.startsWith(`${name}|`) && r.language === language);
+  if (found.length !== 1) throw new Error(`${found.length} drafts for ${name} (${language}) in the run`);
+  return found[0];
+}

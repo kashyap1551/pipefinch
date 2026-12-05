@@ -1,6 +1,6 @@
 # Launch checklist: the public demo
 
-The public copy of Pipefinch is a **demo**: invented people and companies, no live search, no email lookup, no AI. It gets that way by having no settings at all.
+The public copy of Pipefinch is a **demo**: invented people and companies, no live search, no email lookup, no call to an AI. It gets that way by having no settings at all.
 
 ## Settings on the public host
 
@@ -42,7 +42,8 @@ The reviewer went through it on **2026-12-04 on a computer, dark theme**, on the
 - [x] "Confirm profile and find leads": a table of ranked leads appears. The names are invented. The sidebar shows "Demo data". *(reviewer, 2026-12-04: OK, 8 invented leads)*
 - [x] Type your own description and ask for a suggestion: the page says that AI is switched off. No error page. *(reviewer, 2026-12-04: OK, "AI is switched off. Try one of the examples.")*
 - [x] Open "Owner mode" on "Find leads", type any code, confirm a profile again: still invented leads. *(reviewer, 2026-12-05: OK, a made-up code; "Demo data" in the sidebar, "Demo leads (invented)" above the table)*
-- [x] Open a lead: a panel shows why it fits. "Find email" says the result is invented. "Draft first email" says the draft is a template and AI is switched off. *(reviewer, 2026-12-04: OK, "Invented demo result. No lookup was made." and "Template made by code from the record's fields. No AI was used. AI is switched off.")*
+- [x] Open a lead: a panel shows why it fits. "Find email" says the result is invented. *(reviewer, 2026-12-04: OK, "Invented demo result. No lookup was made.")*
+- [ ] After the prepared drafts are live: with an example's own description, "Draft first email" for a lead that has a prepared draft (United States, Alex Sample, English) shows it under "Prepared in advance by AI for this invented lead, checked by code, and reviewed before publishing. No AI was used just now. The checks can miss things: read it before you use it." For a lead without one (United States, Casey Demo, English) it shows the template and says "AI is switched off." *(Not yet seen on the live address.)*
 - [x] Tick two leads, "Export CSV", and open the file. *(reviewer, 2026-12-05 about 00:35 Berlin time, on the live demo (main 4121d79), in the owner's Chrome: two invented leads ticked (Alex Sample, Taylor Example), HubSpot format, "Export CSV": the download started; the file was 1,323 bytes, a header row and two rows. Its content was read from the page's own file data, not opened from the Downloads folder. The Pipedrive format was not tried. The city was in small letters then ("columbus"); PF-15 changes that in the file.)*
 - [x] Open each page from the sidebar (on a phone: the menu button): Find leads, Leads, Saved lists, Import CSV, Settings, Privacy. None shows an error. *(reviewer, 2026-12-04: OK on a computer. Owner, on a real phone from the menu, 2026-12-05: OK)*
 - [x] "Saved lists" shows what you just did. "Delete everything" in Settings empties it. *(reviewer, 2026-12-04: OK, the list and the draft showed, then were gone)*

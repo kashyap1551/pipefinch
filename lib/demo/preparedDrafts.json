@@ -1,1 +1,1133 @@
-[]
+[
+  {
+    "leadId": "Alex Sample|Sample Freight Inc.",
+    "language": "en",
+    "subject": "Route‑planning software for Sample Freight Inc.",
+    "body": "Hi Alex, I’m reaching out because Sample Dispatch offers route‑planning software designed for mid‑sized trucking and logistics firms like Sample Freight Inc. in Columbus, United States. The solution aligns with the responsibilities of a VP of Operations in overseeing efficient routing. Would you have 15 minutes for a brief call next week to explore whether it fits your needs? Thank you.",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Alex Sample"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "VP of Operations"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Sample Freight Inc."
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "transportation/trucking/railroad"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "columbus"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "united states"
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "201-500"
+      }
+    ],
+    "requestHash": "1790da61ed",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Anika Sample|Demo Fintech Pvt Ltd",
+    "language": "en",
+    "subject": "Can we discuss payment reconciliation for Demo Fintech?",
+    "body": "Hi Anika,\n\nAs a Junior Finance Associate, you likely work with payment data. Our payment reconciliation software can help the finance team at Demo Fintech Pvt Ltd streamline the reconciliation of payments. It is built for fintech firms like yours in Bengaluru, India.\n\nWould you be available for a brief 15‑minute call next week to explore this?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Anika Sample"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Junior Finance Associate"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Demo Fintech Pvt Ltd"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "financial services"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "bengaluru"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "india"
+      }
+    ],
+    "requestHash": "97d6b4acab",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Astrid Test|Test Vind AS",
+    "language": "en",
+    "subject": "Energy metering software for Test Vind AS",
+    "body": "Hi Astrid,\n\nI’m reaching out because Exempel Mätning provides energy metering software for utilities and renewable energy companies in Norway. As Engineering Director at Test Vind AS, you may find our solution relevant for your operations in Bergen. Would you be available for a brief call next week to discuss how it could fit your needs?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Astrid Test"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Engineering Director"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Test Vind AS"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "renewables & environment"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "norway"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "bergen"
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "51-200"
+      }
+    ],
+    "requestHash": "d61c67d867",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Avery Test|Sample Dockside Software",
+    "language": "en",
+    "subject": "Quick call about route‑planning software?",
+    "body": "Hi Avery,\n\nI’m reaching out from Sample Dispatch. We provide route‑planning software that can be used by operations teams to organize and optimize trucking routes. As Director of Operations at Sample Dockside Software, you might find it relevant for your logistics planning.\n\nWould you be available for a brief 15‑minute call next week to discuss?\n\nBest regards,",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Avery Test"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Director of Operations"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Sample Dockside Software"
+      }
+    ],
+    "requestHash": "bd6c0f7ad0",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Charlie Test|Test Bakehouse plc",
+    "language": "en",
+    "subject": "Cold‑room monitoring for Test Bakehouse",
+    "body": "Hi Charlie,\n\nWe provide cold‑room temperature monitoring designed for food producers like Test Bakehouse plc. As Operations Director, you oversee the reliability of your production environment, and our solution gives you continuous visibility of cold‑room conditions.\n\nWould you be available for a brief 15‑minute call next week to discuss how it could fit your operations?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Charlie Test"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Operations Director"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Test Bakehouse plc"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "food production"
+      }
+    ],
+    "requestHash": "100a7e3568",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Drew Sample|Sample Freight Inc.",
+    "language": "en",
+    "subject": "Introducing route‑planning software for Sample Freight",
+    "body": "Hi Drew,\n\nI’m reaching out from Sample Dispatch. We provide route‑planning software designed for mid‑sized trucking and logistics companies in the United States. As an Operations Coordinator at Sample Freight Inc., you handle daily route coordination, and our tool can support that work.\n\nWould you be available for a brief call next week to explore how it fits your needs?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Drew Sample"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Operations Coordinator"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Sample Freight Inc."
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "transportation/trucking/railroad"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "united states"
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "201-500"
+      }
+    ],
+    "requestHash": "098c2a8005",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Ellis Example|Demo Drinks SAS",
+    "language": "en",
+    "subject": "Cold‑room monitoring for Demo Drinks SAS",
+    "body": "Hi Ellis Example,\n\nI see you are Operations Manager, Ireland at Demo Drinks SAS. We provide cold‑room temperature monitoring for food producers and drink makers in the United Kingdom and Ireland. It can help you keep your cold‑room conditions under control. Would you have 15 minutes for a brief call next week?\n\nBest regards,",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Ellis Example"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Operations Manager, Ireland"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Demo Drinks SAS"
+      }
+    ],
+    "requestHash": "af18f3e998",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Emma Beispiel|Beispiel Handel GmbH",
+    "language": "en",
+    "subject": "Early breakdown warning sensors for Beispiel Handel GmbH",
+    "body": "Hi Emma,\n\nAs Head of Operations at Beispiel Handel GmbH, a retail company in Mainz, Germany, you oversee the reliability of your equipment. Our vibration sensors detect early signs of breakdown in machinery, helping operations teams prevent costly downtime. Would you be available for a brief 15‑minute call next week to discuss how this could fit into your processes?\n\nBest regards,",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Emma Beispiel"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Head of Operations"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Beispiel Handel GmbH"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "retail"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "mainz"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "germany"
+      }
+    ],
+    "requestHash": "f3901f4b57",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Erik Demo|Exempel Energi AB",
+    "language": "en",
+    "subject": "Exploring energy metering software for Exempel Energi AB",
+    "body": "Hi Erik,\n\nI’m reaching out from Exempel Mätning. We provide energy metering software that utilities use to collect and manage measurement data. As an Engineering Intern at Exempel Energi AB, you may be involved in testing or evaluating such tools. Would you be available for a brief 15‑minute call next week to discuss how our software could fit into your projects?\n\nBest regards,",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Erik Demo"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Engineering Intern"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Exempel Energi AB"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "utilities"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "gothenburg"
+      }
+    ],
+    "requestHash": "3983d91f32",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Frankie Sample|Example Foods Ltd",
+    "language": "en",
+    "subject": "Cold‑room monitoring for Example Foods Ltd",
+    "body": "Hi Frankie,\n\nWe provide cold‑room temperature monitoring designed for food producers like Example Foods Ltd. It fits operations teams managing cold rooms in companies of 201‑500 staff across the United Kingdom. Could we schedule a brief call next week to explore if it matches your needs?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Frankie Sample"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Operations, Cold Rooms"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Example Foods Ltd"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "food production"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "united kingdom"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "manchester"
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "201-500"
+      }
+    ],
+    "requestHash": "8bf2b2adff",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Jamie Sample|Sample Freight Inc.",
+    "language": "en",
+    "subject": "Route-planning software for Sample Freight Inc.",
+    "body": "Hi Jamie, I’m reaching out because Sample Dispatch offers route‑planning software for mid‑sized trucking and logistics companies like Sample Freight Inc. As someone in Operations, Dispatch, you may find it relevant. Would you have 15 minutes for a brief call next week to discuss?\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Jamie Sample"
+      },
+      {
+        "fieldPath": "person.firstName",
+        "value": "Jamie"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Operations, Dispatch"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Sample Freight Inc."
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "201-500"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "transportation/trucking/railroad"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "united states"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "columbus"
+      }
+    ],
+    "requestHash": "d0e404d94a",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Jonas Muster|Muster Maschinenbau GmbH",
+    "language": "en",
+    "subject": "Vibration sensors for early breakdown warning",
+    "body": "Hi Jonas,\n\nOur vibration sensors warn of breakdowns early, which is directly relevant to your role in Operations, Instandhaltung at Muster Maschinenbau GmbH. They are built for machinery and industrial automation companies of your size in Germany. Would you be available for a short call next week to discuss a possible fit?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Jonas Muster"
+      },
+      {
+        "fieldPath": "person.firstName",
+        "value": "Jonas"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Operations, Instandhaltung"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Muster Maschinenbau GmbH"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "machinery"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "stuttgart"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "germany"
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "501-1000"
+      }
+    ],
+    "requestHash": "2b0666101d",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Jordan Example|Example Foods Ltd",
+    "language": "en",
+    "subject": "Cold‑room monitoring for Example Foods Ltd",
+    "body": "Hi Jordan,\n\nAs Operations Director at Example Foods Ltd, you oversee the handling of perishable products. Our cold‑room temperature monitoring solution helps food producers like you keep consistent conditions across facilities. Could we schedule a brief 15‑minute call next week to see if it fits your needs?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Jordan Example"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Operations Director"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Example Foods Ltd"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "food production"
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "201-500"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "united kingdom"
+      }
+    ],
+    "requestHash": "b476d563c3",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Karin Sample|Demo Sol Oy",
+    "language": "en",
+    "subject": "Energy metering software for Demo Sol Oy",
+    "body": "Hi Karin,\n\nI’m reaching out because Exempel Mätning offers energy metering software that is used by renewable energy companies like Demo Sol Oy. As Head of Operations, Sweden, you oversee operational performance, and our software can support your team’s monitoring and reporting needs.\n\nWould you be open to a brief 15‑minute call next week to discuss how it could fit your operations?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Karin Sample"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Head of Operations, Sweden"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Demo Sol Oy"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "renewables & environment"
+      }
+    ],
+    "requestHash": "bf20e78bcb",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Lars Exempel|Exempel Energi AB",
+    "language": "en",
+    "subject": "Discussing energy metering software for Exempel Energi AB",
+    "body": "Hi Lars,\n\nOur energy metering software is designed for utilities like Exempel Energi AB and helps operations teams monitor and manage energy data efficiently. Could we schedule a brief call next week to see if it fits your needs?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Lars Exempel"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Head of Operations"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Exempel Energi AB"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "utilities"
+      }
+    ],
+    "requestHash": "742afc1c78",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Lena Beispiel|Beispiel Automation GmbH",
+    "language": "de",
+    "subject": "Vibrationssensoren für frühzeitige Störungswarnung",
+    "body": "Guten Tag Lena Beispiel,\n\nwir von Muster Sensorik bieten Vibrationssensoren, die frühzeitig Anzeichen von Maschinenausfällen erkennen. Für ein Unternehmen wie Beispiel Automation GmbH im Bereich industrielle Automatisierung und mit 201-500 Mitarbeitenden in Linz, Österreich, kann das Ihre Engineering‑Abteilung unterstützen, Ausfallzeiten zu reduzieren.\n\nHätten Sie 15 Minuten für ein kurzes Telefonat, um die Möglichkeit zu besprechen?\n\nMit freundlichen Grüßen",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Lena Beispiel"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Leiterin Engineering"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Beispiel Automation GmbH"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "industrial automation"
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "201-500"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "austria"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "linz"
+      }
+    ],
+    "requestHash": "9bf38d6820",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Lena Beispiel|Beispiel Automation GmbH",
+    "language": "en",
+    "subject": "Early‑breakdown warning sensors for Beispiel Automation",
+    "body": "Hi Lena Beispiel,\n\nOur vibration sensors detect early signs of machinery breakdown, which aligns with the needs of an engineering leader at an industrial automation company of your size. I think a brief discussion could show how the sensors fit into Beispiel Automation GmbH’s operations in Linz, Austria.\n\nWould you be available for a 15‑minute call next week?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Lena Beispiel"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Leiterin Engineering"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Beispiel Automation GmbH"
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "201-500"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "industrial automation"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "austria"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "linz"
+      }
+    ],
+    "requestHash": "93005f41c5",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Leon Muster|Muster Maschinenbau GmbH",
+    "language": "en",
+    "subject": "Early vibration alerts for your machinery",
+    "body": "Hi Leon, as a Werkstudent Engineering at Muster Maschinenbau GmbH you work with machinery that can benefit from early vibration alerts. Our vibration sensors warn of breakdowns before they occur, helping engineering teams keep equipment running. Could we schedule a brief call next week to discuss how this fits your work?\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.firstName",
+        "value": "Leon"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Werkstudent Engineering"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Muster Maschinenbau GmbH"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "machinery"
+      }
+    ],
+    "requestHash": "0c96e377f7",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Max Muster|Muster Maschinenbau GmbH",
+    "language": "de",
+    "subject": "Vibrationssensoren für frühzeitige Störungswarnung",
+    "body": "Guten Tag Max Muster,\n\nunsere Vibrationssensoren warnen frühzeitig vor Maschinenausfällen, was für die Leitung von Betriebsvorgängen wichtig ist. Das Angebot richtet sich an Unternehmen der Maschinenbau‑Branche mit 200 bis 5 000 Mitarbeitenden in Deutschland. Gerne erläutere ich, wie die Sensorik in Ihrer Produktion in Stuttgart eingesetzt werden kann. Haben Sie 15 Minuten für ein kurzes Telefonat nächste Woche?\n\nMit freundlichen Grüßen",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Max Muster"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Head of Operations"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Muster Maschinenbau GmbH"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "machinery"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "stuttgart"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "germany"
+      }
+    ],
+    "requestHash": "452fdc6d86",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Max Muster|Muster Maschinenbau GmbH",
+    "language": "en",
+    "subject": "Early breakdown warnings for Muster Maschinenbau GmbH",
+    "body": "Dear Max Muster, as Head of Operations at Muster Maschinenbau GmbH you oversee the reliability of your machinery. Our vibration sensors warn of breakdowns early, helping operations teams keep production running smoothly. Could we schedule a brief 15‑minute call next week to discuss whether this fits your needs?",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Max Muster"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Head of Operations"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Muster Maschinenbau GmbH"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "machinery"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "stuttgart"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "germany"
+      }
+    ],
+    "requestHash": "87279a2d5c",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Morgan Test|Demo Haulage Corp.",
+    "language": "en",
+    "subject": "Introducing route‑planning software for Demo Haulage Corp.",
+    "body": "Hi Morgan,\n\nI’m reaching out because Sample Dispatch offers route‑planning software designed for mid‑sized trucking and logistics companies like Demo Haulage Corp. As Operations Director, United States, you oversee route efficiency and fleet coordination. Our solution can support those responsibilities.\n\nWould you be available for a brief call next week to discuss further?\n\nBest regards,",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Morgan Test"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Operations Director, United States"
+      },
+      {
+        "fieldPath": "person.role",
+        "value": "operations"
+      },
+      {
+        "fieldPath": "person.levels",
+        "value": "director"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Demo Haulage Corp."
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "201-500"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "transportation/trucking/railroad"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "canada"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "winnipeg"
+      }
+    ],
+    "requestHash": "8488d05414",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Paula Beispiel|Test Meccanica Srl",
+    "language": "de",
+    "subject": "Vibrationssensoren für frühzeitige Störungswarnung",
+    "body": "Guten Tag Paula Beispiel,\nich möchte Ihnen unsere Vibrationssensoren vorstellen, die frühzeitig vor Maschinenausfällen warnen. Für ein Unternehmen wie Test Meccanica Srl im Maschinenbau und mit Ihrer Verantwortung als Head of Operations, Austria, könnte das die Betriebsabläufe sichern. Haben Sie 15 Minuten für ein kurzes Telefonat nächste Woche?\n\nMit freundlichen Grüßen",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Paula Beispiel"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Head of Operations, Austria"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Test Meccanica Srl"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "machinery"
+      }
+    ],
+    "requestHash": "87b2a9bdd3",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Paula Beispiel|Test Meccanica Srl",
+    "language": "en",
+    "subject": "Potential sensor solution for Test Meccanica Srl",
+    "body": "Hi Paula Beispiel,\n\nOur vibration sensors detect early signs of machinery breakdown, which can help a Head of Operations like you keep production running smoothly. Test Meccanica Srl’s focus on machinery in Italy aligns with the type of companies we support.\n\nWould you be available for a brief 15‑minute call next week to discuss whether our sensors could fit your operations?\n\nBest regards,",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Paula Beispiel"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Head of Operations, Austria"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Test Meccanica Srl"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "machinery"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "italy"
+      }
+    ],
+    "requestHash": "4e6935b5db",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Riley Example|Example Logistics LLC",
+    "language": "en",
+    "subject": "Improving your marketing with route‑planning software",
+    "body": "Hi Riley Example,\n\nOur route‑planning software helps logistics companies like Example Logistics LLC improve route efficiency, giving you concrete results to highlight in marketing campaigns and client communications. It is designed for mid‑sized firms (501‑1000 employees) in the United States.\n\nWould you have 15 minutes next week for a brief call to discuss how it could support your marketing initiatives?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Riley Example"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Marketing Director"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Example Logistics LLC"
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "501-1000"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "logistics and supply chain"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "united states"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "memphis"
+      }
+    ],
+    "requestHash": "28d4389a8b",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Riya Sample|Demo Fintech Pvt Ltd",
+    "language": "en",
+    "subject": "Payment reconciliation software for Demo Fintech",
+    "body": "Hi Riya,\n\nI’m reaching out because Demo Ledger offers payment reconciliation software designed for fintech firms such as Demo Fintech Pvt Ltd. As the Chief Financial Officer, you oversee finance operations that involve reconciling payments. Would you be available for a brief 15‑minute call next week to discuss how our solution could fit your needs?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Riya Sample"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Chief Financial Officer"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Demo Fintech Pvt Ltd"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "financial services"
+      }
+    ],
+    "requestHash": "6e005e9a76",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Rohan Test|Demo Apps Pvt Ltd",
+    "language": "en",
+    "subject": "Payment reconciliation software for Demo Apps",
+    "body": "Hi Rohan,\n\nI’m reaching out because Demo Ledger offers payment reconciliation software that is used by finance directors in fintech firms and lenders across India. Given your role as Finance Director at Demo Apps Pvt Ltd, a company of 11-50 employees in the computer software industry, I thought it could be relevant for your team.\n\nWould you be available for a brief 15‑minute call next week to discuss?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.firstName",
+        "value": "Rohan"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Finance Director"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Demo Apps Pvt Ltd"
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "11-50"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "computer software"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "india"
+      }
+    ],
+    "requestHash": "6e89feedec",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Rowan Test|Sample Rota Software Ltd",
+    "language": "en",
+    "subject": "Cold‑room temperature monitoring for your operations",
+    "body": "Hi Rowan Test,\n\nWe provide cold‑room temperature monitoring designed for food producers and drink makers in the United Kingdom and Ireland. As Operations Director at Sample Rota Software Ltd, you oversee operational processes, and our solution can help you keep cold‑room conditions under control.\n\nWould you be available for a brief 15‑minute call next week to discuss whether this fits your needs?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Rowan Test"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Operations Director"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Sample Rota Software Ltd"
+      }
+    ],
+    "requestHash": "2268652609",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Sam Sample|Sample Dairy Ltd",
+    "language": "en",
+    "subject": "Cold‑room monitoring for Sample Dairy Ltd",
+    "body": "Hi Sam,\n\nWe provide cold‑room temperature monitoring designed for food producers and drink makers. As the Operations Manager at Sample Dairy Ltd, you oversee the handling of perishable products, and our solution can help you keep cold‑room conditions within required limits.\n\nWould you be available for a brief call next week to discuss how it could fit your operations?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Sam Sample"
+      },
+      {
+        "fieldPath": "person.firstName",
+        "value": "Sam"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Operations Manager"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Sample Dairy Ltd"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "food & beverages"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "ireland"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "cork"
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "51-200"
+      }
+    ],
+    "requestHash": "0d17346188",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Sofia Test|Test Vind AS",
+    "language": "en",
+    "subject": "Introducing energy metering software for Test Vind AS",
+    "body": "Hi Sofia,\n\nI’m reaching out from Exempel Mätning. We provide energy metering software that utilities and renewable energy companies in Norway use. I thought it could be relevant for Test Vind AS’s marketing efforts. Would you have 15 minutes for a brief call next week to discuss?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Sofia Test"
+      },
+      {
+        "fieldPath": "person.firstName",
+        "value": "Sofia"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Marketing Manager"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Test Vind AS"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "renewables & environment"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "norway"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "bergen"
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "51-200"
+      }
+    ],
+    "requestHash": "f670a7dadf",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Taylor Example|Example Logistics LLC",
+    "language": "en",
+    "subject": "Route‑planning software for Example Logistics",
+    "body": "Hi Taylor,\n\nOur route‑planning software is designed for mid‑sized trucking and logistics firms like Example Logistics LLC. It can help a Director of Operations streamline route creation and adjustments across your fleet.\n\nWould you be open to a brief 15‑minute call next week to discuss whether it fits your needs?\n\nBest regards,",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Taylor Example"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Director of Operations"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Example Logistics LLC"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "logistics and supply chain"
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "501-1000"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "united states"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "memphis"
+      }
+    ],
+    "requestHash": "84c7cfa5c6",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Tom Muster|Muster Antriebe GmbH",
+    "language": "de",
+    "subject": "Vibrationssensoren für Ihre Maschinen",
+    "body": "Guten Tag Tom Muster,\n\nwir von Muster Sensorik bieten Vibrationssensoren, die frühzeitig vor Maschinenausfällen warnen. Für ein Unternehmen wie die Muster Antriebe GmbH im Maschinenbau könnte das Ihre Instandhaltungsstrategie unterstützen. Haben Sie 15 Minuten für ein kurzes Telefonat, um mögliche Einsatzbereiche zu besprechen?\n\nMit freundlichen Grüßen",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Tom Muster"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Muster Antriebe GmbH"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "machinery"
+      }
+    ],
+    "requestHash": "13d91c0609",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Tom Muster|Muster Antriebe GmbH",
+    "language": "en",
+    "subject": "Vibration sensors for early breakdown warning",
+    "body": "Hi Tom,\n\nAs the Director of Engineering at Muster Antriebe GmbH, you oversee machinery reliability. Our vibration sensors detect early signs of breakdown, helping engineering teams prevent downtime. Could we schedule a brief call next week to discuss how this could fit your needs?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Tom Muster"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Director of Engineering"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Muster Antriebe GmbH"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "machinery"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "ulm"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "germany"
+      }
+    ],
+    "requestHash": "d1b2e42a25",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Vikram Sample|Sample Remit Pte Ltd",
+    "language": "en",
+    "subject": "Discuss payment reconciliation for Sample Remit",
+    "body": "Hi Vikram,\n\nI’m reaching out from Demo Ledger. We provide payment reconciliation software that is used by fintech firms and lenders in India. Given your role as Finance Director, India at Sample Remit Pte Ltd, I thought a brief conversation could show how our solution fits your finance team’s needs.\n\nWould you be available for a 15‑minute call next week?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.fullName",
+        "value": "Vikram Sample"
+      },
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Finance Director, India"
+      },
+      {
+        "fieldPath": "person.role",
+        "value": "finance"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Sample Remit Pte Ltd"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "financial services"
+      },
+      {
+        "fieldPath": "company.sizeRange",
+        "value": "201-500"
+      },
+      {
+        "fieldPath": "company.hqCountry",
+        "value": "singapore"
+      },
+      {
+        "fieldPath": "company.hqCity",
+        "value": "singapore"
+      }
+    ],
+    "requestHash": "ae3f06ccac",
+    "model": "openai/gpt-oss-120b",
+    "date": "2026-12-05"
+  }
+]
