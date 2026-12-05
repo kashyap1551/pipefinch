@@ -176,6 +176,29 @@ test("by keyboard: open a lead, change its status, save, and be back on it", asy
   await expect(rows(page).first()).toContainText("Typed by keyboard.");
 });
 
+// A browser says that a panel has closed a moment after it did. Reopened before that, it must not be shut by the late word.
+test("a panel opened again at once stays open", async ({ page }) => {
+  await board(page);
+  await page.getByRole("button", { name: leads[0], exact: true }).click();
+  await expect(panel(page)).toBeVisible();
+  // "Cancel", the page's own redraw, and the lead again: all before the browser's next frame.
+  const closedBetween = await page.evaluate(
+    async ([cancel, name]) => {
+      const button = (text: string, root: ParentNode) => [...root.querySelectorAll("button")].find((b) => b.textContent === text)!;
+      const dialog = document.querySelector<HTMLDialogElement>("dialog[open]")!;
+      button(cancel, dialog).click();
+      for (let turn = 0; turn < 10 && dialog.open; turn++) await null;
+      const closed = !dialog.open;
+      button(name, document.querySelector("main table")!).click();
+      for (let frame = 0; frame < 3; frame++) await new Promise((done) => requestAnimationFrame(done));
+      return closed;
+    },
+    [UI.cancel, leads[0]],
+  );
+  expect(closedBetween, "the panel had closed before the lead was pressed again").toBe(true);
+  await expect(panel(page).getByRole("heading", { level: 2, name: leads[0] })).toBeVisible();
+});
+
 for (const theme of ["light", "dark"] as const) {
   test(`${theme}: the board and a lead's panel pass the accessibility scan, and are photographed`, async ({ page }, info) => {
     await page.emulateMedia({ colorScheme: theme });
