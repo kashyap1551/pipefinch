@@ -258,8 +258,8 @@ describe("D: the reviewer's read", () => {
     for (const r of listed(KEPT)) expect(checkDraft(r.draft, jobOf(r.leadId, r.language).input), `${r.leadId} ${r.language}`).toEqual([]);
   });
 
-  // The label says "reviewed before publishing": the file may hold nothing the reviewer has not kept. A new run of the generator
-  // adds unread drafts, and this fails until they are read and listed here.
+  // The label says "read by an AI reviewer before publishing": the file may hold nothing the reviewer has not kept. A new run of
+  // the generator adds unread drafts, and this fails until they are read and listed here.
   it("is exactly what the file holds", () => {
     expect(file().map(key).sort()).toEqual(listed(KEPT).map(key).sort());
   });

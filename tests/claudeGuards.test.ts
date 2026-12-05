@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const settings = JSON.parse(readFileSync(".claude/settings.json", "utf8")) as { permissions: { deny: string[]; ask: string[]; allow: string[]; defaultMode: string } };
@@ -161,6 +161,29 @@ describe("Claude Code guard rails", () => {
     const commands = ["DEMO_DRAFTS_GO=yes npm run demo:drafts", "AI_ENABLED=true DEMO_DRAFTS_GO=yes npm run demo:drafts", "export DEMO_DRAFTS_GO=yes", "env DEMO_DRAFTS_GO=yes npm run demo:drafts"];
     for (const command of commands) expect(decide(command), command).toBe("deny");
     expect(decide("npm run demo:drafts")).not.toBe("deny");
+  });
+
+  // PF-19: the same for the two eval switches. Asking for saved answers, or for no real run, stays possible.
+  it("denies the real-run switches of the two evals, however a command sets them", () => {
+    expect(settings.permissions.deny).toEqual(expect.arrayContaining(["Bash(*EMAIL_EVAL_GO=*)", "Bash(*ICP_EVAL_GO=*)"]));
+    const commands = [
+      "EMAIL_EVAL_GO=yes npm run eval:email",
+      "AI_ENABLED=true EMAIL_EVAL_GO=yes npm run eval:email -- --only warehouse-de",
+      "export EMAIL_EVAL_GO=yes",
+      "env EMAIL_EVAL_GO=yes npm run eval:email",
+      "ICP_EVAL_GO=yes npm run eval:icp",
+      "AI_ENABLED=true ICP_EVAL_GO=yes npm run eval:icp -- --only T1",
+      "export ICP_EVAL_GO=yes",
+      "env ICP_EVAL_GO=yes npm run eval:icp",
+    ];
+    for (const command of commands) expect(decide(command), command).toBe("deny");
+    for (const command of ["npm run eval:email -- --dry", "npm run eval:icp -- --dry"]) expect(decide(command), command).not.toBe("deny");
+  });
+
+  it("has such a rule for every real-run switch a script reads", () => {
+    const names = new Set(readdirSync("scripts").flatMap((file) => readFileSync(`scripts/${file}`, "utf8").match(/\b[A-Z][A-Z_]*_GO\b/g) ?? []));
+    expect([...names].sort()).toEqual(["DEMO_DRAFTS_GO", "EMAIL_EVAL_GO", "ICP_EVAL_GO"]);
+    for (const name of names) expect(settings.permissions.deny, name).toContain(`Bash(*${name}=*)`);
   });
 
   it("keeps every ask rule", () => {

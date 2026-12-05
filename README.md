@@ -28,7 +28,7 @@ Invented people and companies only. The demo calls no AI and no lead database.
 
 - **Profile builder** (the owner's run on invented businesses): 3 of 5 test businesses and 3 of 3 held out, 46 of 48 field checks. The target of 4 of 5 was not reached.
 - **Email drafts** (the owner's run on invented leads), [with rules 14 and 16 (2026-12-05)](docs/CASE-STUDY.md#the-email-drafts-measured): 3 of 4 accepted; the rejected German draft had copied an English word from the seller's description. The checks do not judge quality.
-- How this was measured, and what failed on the way: [the case study](docs/CASE-STUDY.md) (a draft).
+- How this was measured, and what failed on the way: [the case study](docs/CASE-STUDY.md).
 
 ## Tech stack
 

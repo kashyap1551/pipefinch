@@ -8,7 +8,7 @@
 
 A B2B sales workspace. The user describes their business in two sentences → AI proposes an ideal-customer profile (ICP) → the user confirms → the app searches a lead database, ranks leads with a rule written in code, and shows a checkable reason per lead (each reason names a field of the lead record) → the user picks leads → work email found → AI drafts a role-specific first email (EN/DE) → CSV export (HubSpot/Pipedrive columns). Emails are never sent automatically. AI does only two jobs (profile, email drafts); everything else is plain code.
 
-The owner (Chinmay) is a product manager, not a coder: plain words, short reports, no code dumps. Claude in chat reviews each report and writes the next prompt. Build one round at a time and stop when it is done.
+The owner (Chinmay) is a product management student, not a coder: plain words, short reports, no code dumps. Claude in chat reviews each report and writes the next prompt. Build one round at a time and stop when it is done.
 
 ## The rules
 

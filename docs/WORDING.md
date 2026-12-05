@@ -188,7 +188,7 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | APPROVED (2026-12-04) | button while waiting | Drafting… |
 | APPROVED (2026-12-04) | heading, followed by the person's name | Email draft for |
 | APPROVED (2026-12-04) | above an AI draft | Drafted by AI and checked by code. The checks can miss things: read it before you use it. |
-| APPROVED (2026-12-05) | above a draft the AI wrote in advance for an invented demo lead; the next row's sentence follows it (reworded, PF-18) | Prepared in advance by AI for this invented lead, checked by code, and reviewed before publishing. No AI was used just now. |
+| APPROVED (2026-12-05) | above a draft the AI wrote in advance for an invented demo lead; the next row's sentence follows it (reworded, PF-20) | Prepared in advance by AI for this invented lead, checked by code, and read by an AI reviewer before publishing. No AI was used just now. |
 | APPROVED (2026-12-04) | after that label: the second sentence of "above an AI draft", word for word | The checks can miss things: read it before you use it. |
 | APPROVED (2026-12-04) | above a template | Template made by code from the record's fields. No AI was used. |
 | APPROVED (2026-12-04) | why a template | AI is switched off. |
@@ -202,6 +202,8 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | APPROVED (2026-12-04) | when copying is refused | Copying did not work. Select the text and copy it yourself. |
 
 PF-18 (the owner, 2026-12-05): the proposals of docs/rounds/PF-17-REPORT.md, section D, are approved and applied: the line by the draft button above, three sentences on /privacy, one in README.md, and two lines in documents that are not part of the app.
+
+PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now says who read it, an AI reviewer. Before: "reviewed before publishing".
 
 ## Working screens: download (app/wording.ts)
 
@@ -489,7 +491,7 @@ Shown after the "rejected" sentence, at most four. Where a thing was found, it f
 | APPROVED (2026-12-04) | long | Its text is longer than 120 words. |
 | APPROVED (2026-12-04) | subject | Its subject is longer than 100 characters. |
 | APPROVED (2026-12-05) | subjectCase (PF-10) | Its subject has no capital letter. |
-| DRAFT (PF-18) | noGreeting | It does not start with a greeting. |
+| APPROVED (2026-12-05) | noGreeting (PF-18) | It does not start with a greeting. |
 | APPROVED (2026-12-04) | fact | It lists a fact that is not what the record says |
 | APPROVED (2026-12-04) | company | It names a company that is not in the record or your description |
 | APPROVED (2026-12-04) | title | It names a job title that is not in the record or your description |
