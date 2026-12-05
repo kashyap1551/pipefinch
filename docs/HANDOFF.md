@@ -50,7 +50,6 @@ The reviewer writes the next round.
 - The open boxes in docs/LAUNCH-CHECKLIST.md: rotate the access code (left for now, the owner's decision of 2026-12-05); try "Send to my CRM" with n8n on your own computer, and while doing it read and approve that section of docs/CRM-WEBHOOK.md, still DRAFT.
 - The GitHub token, renewed on 2026-12-05, runs for about 90 days from then (early March 2027).
 - In the example env file (the builder may not open it): check that it names `AI_DAILY_CALL_CAP`. The model comment of PF-9 part F is done (c6c06bb).
-- Read, then approve or change, the rules and word table in docs/RANKING.md.
 - Make sure the access code in `.env.local`, if set, has at least 24 characters.
 - Send HubSpot's list of Industry options; until then HubSpot's "Industry" column is almost always empty.
 - Points to settle on the first approved live call: docs/DECISIONS.md, "Unclear in the docs". CSV imports are untested in HubSpot, Pipedrive and Apollo.

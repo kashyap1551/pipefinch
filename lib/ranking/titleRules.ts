@@ -1,7 +1,7 @@
 import type { JobLevel, JobRole } from "../leads/vocab";
 
-// Reads a role and a level from a job title, for records that state neither. Pipefinch's own rule, not a provider's; DRAFT until
-// the owner approves it. This file is the one place for the table, and docs/RANKING.md prints it (tests/titleRules.test.ts).
+// Reads a role and a level from a job title, for records that state neither. Pipefinch's own rule, not a provider's; approved by
+// the owner on 2026-12-05. This file is the one place for the table, and docs/RANKING.md prints it (tests/titleRules.test.ts).
 //
 // A phrase matches whole words only, whatever the capitals or the punctuation between them. Role and level are read separately:
 // in each list the FIRST rule with a matching phrase wins. A rule that gives nothing stops the search, so that for example a

@@ -467,3 +467,9 @@ Docs only; no AI or provider call by the builder.
 ## One case study sentence brought up to date (PF-24)
 
 - 2026-12-05 — **Owner approved** (in chat, as the round file PF-24 reports it) the shorter sentence of docs/CASE-STUDY.md, "What is left", as proposed in docs/rounds/PF-23-REPORT.md: it no longer lists the look at the new label on the live demo, which is done (PF-23). Docs only; no AI or provider call by the builder.
+
+## The business side, and the ranking rules approved (PF-25)
+
+No AI or provider call by the builder. No instruction text or hash changed.
+
+- 2026-12-05 — **A. Owner approved** (in chat, as the round file PF-25 reports it, after reading a one-page summary of docs/RANKING.md: the five points, met / not met / no evidence, reading role and level from the job title, High / Medium / Low, the order of the list) **the ranking rules and both word tables as they stand.** The DRAFT markers left docs/RANKING.md and the comment of lib/ranking/titleRules.ts; docs/WORDING.md held no entry for them. No rule and no word changed.

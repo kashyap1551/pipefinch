@@ -1,6 +1,6 @@
 # How Pipefinch ranks leads
 
-This is the rule in plain words. The code is `lib/ranking/rank.ts` and `lib/ranking/titleRules.ts`; their tests are `tests/ranking.test.ts` and `tests/titleRules.test.ts`. No AI is involved. **DRAFT** until the owner approves it.
+This is the rule in plain words. The code is `lib/ranking/rank.ts` and `lib/ranking/titleRules.ts`; their tests are `tests/ranking.test.ts` and `tests/titleRules.test.ts`. No AI is involved. Approved by the owner on 2026-12-05.
 
 ## What is checked
 
@@ -32,7 +32,7 @@ Every answer shows the field it came from and the value in that field.
 
 ## Reading role and level from a job title
 
-**DRAFT** until the owner approves it. The table lives in `lib/ranking/titleRules.ts`; the copy here is checked by a test. Words are matched whole, whatever the capitals or punctuation. Role and level are read separately; in each list the first matching rule wins. A rule that gives "nothing" stops the search. Used only for what the record does not state.
+The table lives in `lib/ranking/titleRules.ts`; the copy here is checked by a test. Words are matched whole, whatever the capitals or punctuation. Role and level are read separately; in each list the first matching rule wins. A rule that gives "nothing" stops the search. Used only for what the record does not state.
 
 | # | Role | Words in the job title |
 | - | - | - |
