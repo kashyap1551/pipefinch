@@ -1,4 +1,4 @@
-# Pipefinch: a case study (DRAFT for the owner)
+# Pipefinch: a case study
 
 Square brackets name the document in this repository that backs a number. The records cover 3 to 5 December 2026 [docs/DECISIONS.md]. They hold no user interviews, no market figures and no sales results, and none are claimed here.
 
@@ -30,7 +30,7 @@ Live search is built for People Data Labs (100 records a month free, without con
 
 ## How it was built
 
-By a product manager who does not code, with Claude in two roles: a reviewer in chat that writes one instruction file per round, and a builder (Claude Code) that runs it and writes a report [docs/rounds/README.md]. Tests come first, no test may reach the network, and calls to real services need the owner's explicit go [CLAUDE.md]. On 5 December 1,749 tests and 95 browser tests passed, with 5 browser tests skipped by design [docs/rounds/PF-18-REPORT.md].
+By a product management student who does not code, with Claude in two roles: a reviewer in chat that writes one instruction file per round, and a builder (Claude Code) that runs it and writes a report [docs/rounds/README.md]. Tests come first, no test may reach the network, and calls to real services need the owner's explicit go [CLAUDE.md]. On 5 December 1,749 tests and 95 browser tests passed, with 5 browser tests skipped by design [docs/rounds/PF-18-REPORT.md].
 
 ## How the AI is used, and kept honest
 
@@ -101,7 +101,7 @@ With changed checks, 40 of the 48 pass [docs/rounds/PF-18-REPORT.md]. The demo s
 
 ## What is left
 
-**Before the launch on 10 December** [docs/HANDOFF.md]: approval of this case study. Open on the launch checklist: a new access code for owner mode, one try of "Send to my CRM" with n8n (so far it has only met a stand-in in the browser tests) and approval of its instructions, and one more look at the live demo, at the new label over a prepared draft [docs/LAUNCH-CHECKLIST.md].
+**Before the launch on 10 December** [docs/HANDOFF.md], open on the launch checklist: a new access code for owner mode, one try of "Send to my CRM" with n8n (so far it has only met a stand-in in the browser tests) and approval of its instructions, and one more look at the live demo, at the new label over a prepared draft [docs/LAUNCH-CHECKLIST.md].
 
 **After it:**
 
