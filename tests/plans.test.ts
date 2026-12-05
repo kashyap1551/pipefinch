@@ -66,9 +66,9 @@ describe("the plans page", () => {
     }
   });
 
-  it("is listed in docs/WORDING.md sentence by sentence, as a draft for the owner's final look", () => {
+  it("is listed in docs/WORDING.md sentence by sentence, as approved by the owner", () => {
     const rows = readFileSync("docs/WORDING.md", "utf8").split("\n");
-    for (const sentence of sentences) expect(rows.some((row) => row.startsWith("| DRAFT") && row.includes(sentence)), sentence).toBe(true);
+    for (const sentence of sentences) expect(rows.some((row) => row.startsWith("| APPROVED (2026-12-05)") && row.includes(sentence)), sentence).toBe(true);
   });
 });
 

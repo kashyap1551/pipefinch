@@ -1,4 +1,4 @@
-# Pipefinch: the business case (DRAFT for the owner's final look)
+# Pipefinch: the business case (approved by the owner, 2026-12-05)
 
 A portfolio project: nothing is sold. Pro, the paid plan below, does not exist yet: no accounts or payments, live features run only on the owner's computer, and no live search or email lookup through the app is on record [README.md]. No user interviews have been held, so what is said about buyers is assumed.
 

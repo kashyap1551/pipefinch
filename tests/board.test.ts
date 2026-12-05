@@ -207,31 +207,31 @@ describe("clearing", () => {
 
 describe("the words of the board", () => {
   const list = readFileSync("docs/WORDING.md", "utf8").split("\n");
-  const draft = (sentence: string) => list.some((row) => row.startsWith("| DRAFT") && row.includes(sentence));
+  const approved = (sentence: string) => list.some((row) => row.startsWith("| APPROVED (2026-12-05)") && row.includes(sentence));
 
   it("say that Pipefinch never sends emails", () => {
     expect(UI.outreachNote).toBe("Pipefinch never sends emails. You send them yourself, from your own email.");
   });
 
-  it("are listed as drafts, with the new column names", () => {
-    for (const sentence of [UI.navOutreach, UI.outreachTitle, UI.outreachNote, UI.boardName, UI.boardEmpty, UI.boardPanel, UI.boardNext, UI.boardNote, UI.boardNoDate]) expect(draft(sentence), sentence).toBe(true);
-    for (const header of BOARD_HEADERS) expect(draft(`"${header}"`), header).toBe(true);
+  it("are listed as approved, with the new column names", () => {
+    for (const sentence of [UI.navOutreach, UI.outreachTitle, UI.outreachNote, UI.boardName, UI.boardEmpty, UI.boardPanel, UI.boardNext, UI.boardNote, UI.boardNoDate]) expect(approved(sentence), sentence).toBe(true);
+    for (const header of BOARD_HEADERS) expect(approved(`"${header}"`), header).toBe(true);
   });
 
   // PF-28: deleting takes the board's marks with it, and both questions say so.
-  it("are named in the two questions before something is deleted, both drafts again", () => {
+  it("are named in the two questions before something is deleted, both approved again", () => {
     expect(UI.eraseAsk).toBe("This deletes every saved profile, list, draft, outreach status, date and note, the log and the webhook address from this browser. It cannot be undone.");
     expect(UI.deleteProfileAsk).toBe("Delete this profile with its list, drafts and outreach notes?");
-    for (const sentence of [UI.eraseAsk, UI.deleteProfileAsk]) expect(draft(sentence), sentence).toBe(true);
+    for (const sentence of [UI.eraseAsk, UI.deleteProfileAsk]) expect(approved(sentence), sentence).toBe(true);
   });
 
-  it("add one sentence to the privacy page and one line to the free plan, both drafts", () => {
+  it("add one sentence to the privacy page and one line to the free plan, both approved", () => {
     const kept = PRIVACY.sections.find((s) => s.heading === "What is kept")!;
     const sentence = kept.lines.find((line) => line.includes("outreach board"))!;
     expect(sentence).toContain("stay in this browser and are never sent");
-    expect(draft(sentence)).toBe(true);
+    expect(approved(sentence!)).toBe(true);
     expect(PLANS.plans[0].items).toContain("An outreach board in your browser");
-    expect(draft("An outreach board in your browser")).toBe(true);
+    expect(approved("An outreach board in your browser")).toBe(true);
   });
 });
 

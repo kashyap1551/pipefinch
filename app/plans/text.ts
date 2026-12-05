@@ -1,4 +1,4 @@
-// The words of the Plans page (PF-25): how Pipefinch could earn money. Nothing is sold. DRAFT until the owner approves them
+// The words of the Plans page (PF-25): how Pipefinch could earn money. Nothing is sold. Approved by the owner, 2026-12-05
 // (docs/WORDING.md). An item names only what the code can do: tests/plans.test.ts.
 
 export const PLANS = {
