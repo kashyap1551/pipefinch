@@ -290,6 +290,7 @@ Not settled by the pages: which header spellings Pipedrive maps by itself (inclu
 - 2026-12-03 — PF-2R: the company's LinkedIn page now goes into HubSpot's own column `LinkedIn company page` (it was in a "Pipefinch …" column, which import still reads).
 - 2026-12-03 — Reviewer: HubSpot's `Industry` is filled only where our value has an exact HubSpot equivalent; our value is kept in `Pipefinch industry` (builder: always, mapped or not). Builder: only `Airlines/Aviation` could be verified, so for every other industry HubSpot's column stays empty until the owner supplies HubSpot's list.
 - 2026-12-03 — Pipedrive's `Person - Job title` and `Person - LinkedIn URL` stay; the owner needs custom person fields for them.
+- 2026-12-05 — **Owner decided** (in chat, as the round file PF-15 reports it): in both files "Pipefinch company HQ city" writes a city the record holds in small letters with capitals (`cityName`, lib/leads/display.ts): each word and each part after a hyphen, but "am, an, der, die, das, im, ob, on, upon, de, del, la, le, di, von, van" stay small unless they start the name; a city with any capital is left as it is. Builder: a word also starts after "(" or "/". The record, the ranking, the email checks and the import did not change, so a file read back holds the city as the file writes it; the round-trip test in tests/csvExport.test.ts now expects that for the city, and every other field as before.
 
 ## Unclear in the docs (to settle on the first approved live call)
 

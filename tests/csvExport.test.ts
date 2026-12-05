@@ -4,6 +4,7 @@ import { HUBSPOT_INDUSTRIES } from "@/lib/csv/hubspotIndustry";
 import { importCsv } from "@/lib/csv/import";
 import { parseCsv } from "@/lib/csv/parse";
 import { DEMO_LEADS } from "@/lib/demo/leads";
+import { cityName } from "@/lib/leads/display";
 import type { Lead } from "@/lib/leads/types";
 import { INDUSTRIES } from "@/lib/leads/vocab";
 import { parsePdlSearchResponse } from "@/lib/providers/pdl";
@@ -24,8 +25,16 @@ const awkward = exampleLead({
 
 const LEADS = [...DEMO_LEADS, ...fromFixture("pdl/search-200.json"), ...fromFixture("pdl/search-200-paid-email.json"), awkward];
 
-/** What a file cannot keep: where the data came from. It all says "csv" afterwards. */
-const asImported = (lead: Lead): Lead => ({ ...lead, source: "csv", ...(lead.email ? { email: { ...lead.email, source: "csv" as const } } : {}) });
+/**
+ * What a file does not keep: where the data came from (it all says "csv" afterwards), and a city written all in small letters,
+ * which the file writes with capitals (PF-15; the words themselves are pinned in tests/cityName.test.ts).
+ */
+const asImported = (lead: Lead): Lead => ({
+  ...lead,
+  company: { ...lead.company, ...(lead.company.hqCity ? { hqCity: cityName(lead.company.hqCity) } : {}) },
+  source: "csv",
+  ...(lead.email ? { email: { ...lead.email, source: "csv" as const } } : {}),
+});
 
 function table(text: string) {
   const [header, ...rows] = parseCsv(text).records.map((r) => r.cells);

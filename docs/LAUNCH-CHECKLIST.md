@@ -26,7 +26,7 @@ The daily-cap settings and `GROQ_MODEL` have no effect while the switches are of
 - [x] Approve two sentences of PF-10, one reason for rejecting a draft and one line under the webhook address: done on 2026-12-05.
 - [ ] Read and approve the rest of PF-10, still marked DRAFT: README.md and the n8n steps in docs/CRM-WEBHOOK.md.
 - [x] The contact address on the privacy page (/privacy): done on 2026-12-04 (PF-9).
-- [x] Everything up to PF-13 is merged into the branch the host publishes (pull requests #7 to #12).
+- [x] Everything up to PF-14 is merged into the branch the host publishes (pull requests #7 to #13).
 - [x] Look at the automatic check results on GitHub: the reviewer saw all checks green on pull requests #11 and #12 (2026-12-04 and 2026-12-05).
 - [ ] Try "Send to my CRM" once with n8n on your own computer: docs/CRM-WEBHOOK.md, "Try it with n8n on your own computer". Invented demo leads only.
 - [x] Run the four-email test again (rules 14 and 16, PF-13): done on 2026-12-05, 3 of 4 accepted, request hash `7b874ff92b`.
@@ -42,7 +42,7 @@ The reviewer went through it on **2026-12-04 on a computer, dark theme**, on the
 - [x] Type your own description and ask for a suggestion: the page says that AI is switched off. No error page. *(reviewer, 2026-12-04: OK, "AI is switched off. Try one of the examples.")*
 - [x] Open "Owner mode" on "Find leads", type any code, confirm a profile again: still invented leads. *(reviewer, 2026-12-05: OK, a made-up code; "Demo data" in the sidebar, "Demo leads (invented)" above the table)*
 - [x] Open a lead: a panel shows why it fits. "Find email" says the result is invented. "Draft first email" says the draft is a template and AI is switched off. *(reviewer, 2026-12-04: OK, "Invented demo result. No lookup was made." and "Template made by code from the record's fields. No AI was used. AI is switched off.")*
-- [ ] Tick two leads, "Export CSV", and open the file. *(not done by the reviewer: a download)*
+- [x] Tick two leads, "Export CSV", and open the file. *(reviewer, 2026-12-05 about 00:35 Berlin time, on the live demo (main 4121d79), in the owner's Chrome: two invented leads ticked (Alex Sample, Taylor Example), HubSpot format, "Export CSV": the download started; the file was 1,323 bytes, a header row and two rows. Its content was read from the page's own file data, not opened from the Downloads folder. The Pipedrive format was not tried. The city was in small letters then ("columbus"); PF-15 changes that in the file.)*
 - [x] Open each page from the sidebar (on a phone: the menu button): Find leads, Leads, Saved lists, Import CSV, Settings, Privacy. None shows an error. *(reviewer, 2026-12-04: OK on a computer)*
 - [x] "Saved lists" shows what you just did. "Delete everything" in Settings empties it. *(reviewer, 2026-12-04: OK, the list and the draft showed, then were gone)*
 - [x] Light and dark both read well. *(reviewer, on a computer: dark on 2026-12-04; Light on 2026-12-05, the leads page reads well. The phone is still yours.)*
