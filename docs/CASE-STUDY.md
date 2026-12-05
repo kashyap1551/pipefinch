@@ -162,6 +162,6 @@ The PF-8 report then named what was still awkward: on a phone the leads table st
 - Subjects: since PF-10 an instruction (rule 15) asks for capitals and a check refuses a subject without any capital letter; in the run after it all four subjects had them. A check for the formal Ihre/Ihnen in the text was left out, because a lower-case "ihre" can be right.
 - Invented claims: the check knows only the words on its list. In the fourth run it refused a draft for "Echtzeit"; in the fifth it let "manage inventory more efficiently" through.
 - German drafts: the check for English words knows only a short list ("Supply‑Chain" and "POS" in the fifth run are not on it), and a capital after the greeting's comma is not fixed.
-- The public demo (pipefinch.vercel.app) has no settings and invented data. Parts of its checklist are still open (docs/LAUNCH-CHECKLIST.md), among them a look on a real phone. The Pipedrive download has not been tried on the live address.
-- The browser tests run in Chromium only. No test on Safari, Firefox, a real phone or a screen reader is recorded.
+- The public demo (pipefinch.vercel.app) has no settings and invented data. The owner looked at it on a real phone on 5 December. Still open on its checklist (docs/LAUNCH-CHECKLIST.md): a new access code for owner mode, and the try of "Send to my CRM" with n8n. The Pipedrive download has not been tried on the live address.
+- The browser tests run in Chromium only. No test on Safari, Firefox or a screen reader is recorded, and the look on a real phone did not cover every function.
 - Not built: sending to HubSpot directly, Gmail drafts, a dashboard, a place to enter a user's own provider keys, Apollo, a lasting store for the daily caps.

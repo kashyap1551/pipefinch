@@ -354,7 +354,7 @@ A saved profile's first name is made by code from its first industry and first h
 
 ## Send to my CRM (app/results/CrmSend.tsx, app/wording.ts)
 
-{host}, {count}, {drafts} and {status} are filled in by code. docs/CRM-WEBHOOK.md is APPROVED (2026-12-04) too, except what PF-10 added to it, which is DRAFT: the words in brackets in step 2 of "What happens" and the section "Try it with n8n on your own computer".
+{host}, {count}, {drafts} and {status} are filled in by code. docs/CRM-WEBHOOK.md is APPROVED (2026-12-04) too, and so are the words in brackets in step 2 of "What happens", added by PF-10 (2026-12-05). Still DRAFT: its section "Try it with n8n on your own computer" (PF-10).
 
 | Status | Where | Sentence |
 | - | - | - |
@@ -580,11 +580,7 @@ Seen by whoever starts the server, in its log. The value of the code is never sh
 
 ## README.md (PF-10)
 
-Read on GitHub; not shown by the app.
-
-| Status | Where | Sentence |
-| - | - | - |
-| DRAFT | README.md, the whole file, with the descriptions of its three pictures | The README is DRAFT for the owner. |
+Read on GitHub; not shown by the app. The whole file, with the descriptions of its three pictures, is APPROVED (2026-12-05, docs/DECISIONS.md).
 
 ## AI instruction texts
 
