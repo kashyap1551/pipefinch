@@ -9,6 +9,8 @@
 3. Pipefinch shows how many leads would go, and to which host. Nothing is sent until you press "Yes, send".
 4. The leads are sent once, as JSON, in one request.
 
+The receiving tool must accept requests from a web page (browsers call this CORS); many tools need a setting for this, and without it sending fails with "Sending to … failed" (see "If sending fails" below).
+
 ## What is sent
 
 `POST` with the header `Content-Type: application/json`. Every person and company in this example is invented.
@@ -47,6 +49,18 @@
 
 **Not sent:** email addresses (neither from the record nor looked up), phone numbers, any service key, your access code, your business description.
 
+## Tried on 2026-12-05
+
+**DRAFT (PF-31).** One real send from the live site, https://pipefinch.vercel.app, by the reviewer at about 14:35 Berlin time in the owner's Chrome.
+
+1. A free test address from webhook.site (no account) was saved in Settings, and one invented demo lead (Alex Sample, Sample Freight Inc.) was ticked.
+2. The first try failed, as it should: before sending, the browser asks the receiving address whether it accepts requests from another page (a "preflight" request, `OPTIONS`). webhook.site did not say yes by default, so the browser never sent the lead, and Pipefinch showed "Sending to webhook.site failed. …"
+3. After "Add CORS headers" was switched on for that test address, the second try showed "Sent to webhook.site. Leads: 1."
+4. One `POST` of 984 bytes arrived from `https://pipefinch.vercel.app`. Its JSON matched "What is sent": `source` "pipefinch" and one lead with `fullName`, `firstName`, `lastName`, `jobTitle`, `company`, `companyDomain`, `companyCountry`, `linkedinUrl`, five lines of `reasons`, `draftSubject` and `draftBody`. No email address, key or access code.
+5. The address was then removed in Settings. Passed.
+
+No CRM and no n8n has been tried.
+
 ## Connecting it in n8n
 
 These steps are written in general terms. They have **not** been tried against a running n8n, and nothing here was checked against n8n's documentation.
@@ -63,7 +77,7 @@ A CRM that offers its own incoming webhook works the same way, if it accepts a r
 
 ## Try it with n8n on your own computer
 
-**DRAFT (PF-10).** Written from n8n's documentation, read on 2026-12-04. **Not yet tried against a running n8n.**
+**Approved by the owner, 2026-12-05 (PF-10).** General steps, written from n8n's documentation, read on 2026-12-04. **Not tried against a running n8n.**
 
 n8n is a workflow tool that can receive webhooks. In this try it runs only on your computer, and it receives only two invented demo leads. Nothing goes to n8n's cloud service: you do not sign up for it, and the leads travel from your browser to the n8n on your own computer. By itself, an n8n you run yourself does send usage data to n8n's servers; the long start line in step 2 switches that off, as n8n's documentation describes. (Installing it downloads the package from the internet.)
 

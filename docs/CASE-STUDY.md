@@ -32,6 +32,8 @@ Live search is built for People Data Labs (100 records a month free, without con
 
 By a product management student who does not code, with Claude in two roles: a reviewer in chat that writes one instruction file per round, and a builder (Claude Code) that runs it and writes a report [docs/rounds/README.md]. Tests come first, no test may reach the network, and calls to real services need the owner's explicit go [CLAUDE.md]. On 5 December 1,749 tests and 95 browser tests passed, with 5 browser tests skipped by design [docs/rounds/PF-18-REPORT.md].
 
+"Send to my CRM" was also tried for real on 5 December: from the live site, the reviewer sent one invented demo lead to a free test address at webhook.site, not to a CRM, and it arrived with no email address, key or access code. The first try had failed, because the browser first asks the receiving address whether it accepts requests from another page, and that was not yet switched on there: a real limit of sending from the browser, not a bug [docs/CRM-WEBHOOK.md].
+
 ## How the AI is used, and kept honest
 
 The AI does two jobs: it proposes the customer profile and drafts the email. Searching, ranking, import and export are plain code [CLAUDE.md], so a ranking can be checked against its written rule [docs/RANKING.md].
@@ -101,7 +103,7 @@ With changed checks, 40 of the 48 pass [docs/rounds/PF-18-REPORT.md]. The demo s
 
 ## What is left
 
-**Before the launch on 10 December** [docs/HANDOFF.md], open on the launch checklist: a new access code for owner mode, and one try of "Send to my CRM" with n8n (so far it has only met a stand-in in the browser tests) and approval of its instructions [docs/LAUNCH-CHECKLIST.md].
+**Before the launch on 10 December** [docs/HANDOFF.md], open on the launch checklist: a new access code for owner mode [docs/LAUNCH-CHECKLIST.md].
 
 **After it:**
 
