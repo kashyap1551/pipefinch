@@ -5,6 +5,7 @@ const PATHS = {
   search: "M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM20 20l-4-4",
   leads: "M4 6h16M4 12h16M4 18h16",
   saved: "M6 3h12v18l-6-4-6 4z",
+  outreach: "M3 6l2 2 3-4M3 16l2 2 3-4M12 7h9M12 17h9",
   upload: "M12 16V4M7 9l5-5 5 5M4 20h16",
   settings: "M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4",
   menu: "M4 6h16M4 12h16M4 18h16",

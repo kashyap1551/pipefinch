@@ -7,13 +7,14 @@ import { Drawer } from "./Drawer";
 import { Icon, type IconName } from "./icons";
 import { UI } from "./wording";
 
-// The frame around every screen of the app: a sidebar with the five places, which on a phone is a drawer behind a menu button
+// The frame around every screen of the app: a sidebar with its places, which on a phone is a drawer behind a menu button
 // (app/TopBar.tsx). The first page, "/", stands outside it.
 
 const PLACES: { href: string; label: string; icon: IconName }[] = [
   { href: "/start", label: UI.navFind, icon: "search" },
   { href: "/results", label: UI.navLeads, icon: "leads" },
   { href: "/workspace", label: UI.navSaved, icon: "saved" },
+  { href: "/outreach", label: UI.navOutreach, icon: "outreach" },
   { href: "/import", label: UI.navImport, icon: "upload" },
   { href: "/settings", label: UI.navSettings, icon: "settings" },
 ];

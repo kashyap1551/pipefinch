@@ -30,8 +30,9 @@ export function Drawer({ open, onClose, label, side = "right", children }: Props
       ref={box}
       aria-label={label}
       className={side === "left" ? "drawer drawer-left" : "drawer"}
+      // The browser sends this a moment after closing. A panel that has been opened again by then stays open.
       onClose={() => {
-        if (open) onClose();
+        if (open && !box.current?.open) onClose();
       }}
       // A press on the shaded page behind the panel lands on the dialog itself.
       onClick={(e) => {

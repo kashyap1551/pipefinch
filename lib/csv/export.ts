@@ -8,7 +8,13 @@ import { hubspotIndustry } from "./hubspotIndustry";
 // Leads as a CSV file for HubSpot or Pipedrive: UTF-8 with a byte order mark (so Excel reads umlauts), commas, CRLF.
 // Pure. What a record does not say stays an empty cell. Column names and their sources: docs/DECISIONS.md, "CSV columns".
 
-export type ExportRow = { lead: Lead; fit?: Fit; reasons?: Reason[] };
+export type ExportRow = {
+  lead: Lead;
+  fit?: Fit;
+  reasons?: Reason[];
+  /** Only in a download of the outreach board. */
+  board?: { status: string; nextStep?: string; note?: string };
+};
 
 type Column = [header: string, value: (row: ExportRow) => string | null | undefined];
 
@@ -82,8 +88,20 @@ function cell(text: string): string {
   return /[",;\t\r\n]|^\s|\s$/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
 }
 
-export function exportCsv(rows: readonly ExportRow[], target: ExportTarget): string {
-  const columns: Column[] = COLUMNS[target];
+/** What the outreach board adds after a CRM's columns. */
+const BOARD_COLUMNS: Column[] = [
+  ["Pipefinch status", ({ board }) => board?.status],
+  ["Pipefinch next step date", ({ board }) => board?.nextStep],
+  ["Pipefinch note", ({ board }) => board?.note],
+];
+
+export const BOARD_HEADERS = BOARD_COLUMNS.map(([header]) => header);
+
+function csvOf(rows: readonly ExportRow[], columns: Column[]): string {
   const lines = [columns.map(([header]) => header), ...rows.map((row) => columns.map(([, value]) => value(row) ?? ""))];
   return `﻿${lines.map((line) => line.map(cell).join(",")).join("\r\n")}\r\n`;
 }
+
+export const exportCsv = (rows: readonly ExportRow[], target: ExportTarget): string => csvOf(rows, COLUMNS[target]);
+
+export const exportBoardCsv = (rows: readonly ExportRow[], target: ExportTarget): string => csvOf(rows, [...COLUMNS[target], ...BOARD_COLUMNS]);
