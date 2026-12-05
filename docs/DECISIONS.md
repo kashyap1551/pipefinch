@@ -455,3 +455,15 @@ No AI or provider call by the builder. No instruction text or hash changed.
 ## The last draft notes gone (PF-22)
 
 - 2026-12-05 — **Owner's decisions** (in chat, as the round file PF-22 reports them): the owner **confirmed** the reason in docs/CASE-STUDY.md, "How the AI is used", so "(that reason is read from the design, for the owner to confirm)" is gone; README.md no longer calls the case study "(a draft)", which follows from its approval (owner's OK); CLAUDE.md now calls the owner "a product management student", not "a product manager". Docs only; no AI or provider call by the builder.
+
+## Records after the merge of pull request #17 (PF-23)
+
+Docs only; no AI or provider call by the builder.
+
+- 2026-12-05 — **Merge** (reviewer's record, round file PF-23): pull request #17 (PF-19 to PF-22, branch `pf-19-launch-polish`) was merged by the reviewer on the owner's go, after all 6 checks passed (CI verify and e2e on push and on pull request, Vercel, Vercel Preview Comments). Merge commit fdc30a1.
+- 2026-12-05 — **Live check by the reviewer** (round file PF-23, about 07:00 Berlin time, in the owner's Chrome, https://pipefinch.vercel.app): "Try the demo", the United States example, "Confirm profile and find leads", Alex Sample, "Draft first email" (English): "Email draft for Alex Sample" under the label "Prepared in advance by AI for this invented lead, checked by code, and read by an AI reviewer before publishing. No AI was used just now. The checks can miss things: read it before you use it.", then the subject "Route-planning software for Sample Freight Inc." Passed. The line in docs/LAUNCH-CHECKLIST.md is ticked.
+- 2026-12-05 — **Leftover test file deleted** (reviewer's record, round file PF-23): the reviewer deleted tests/pf18Temp.test.ts on the owner's go. It was never committed.
+
+## One case study sentence brought up to date (PF-24)
+
+- 2026-12-05 — **Owner approved** (in chat, as the round file PF-24 reports it) the shorter sentence of docs/CASE-STUDY.md, "What is left", as proposed in docs/rounds/PF-23-REPORT.md: it no longer lists the look at the new label on the live demo, which is done (PF-23). Docs only; no AI or provider call by the builder.
