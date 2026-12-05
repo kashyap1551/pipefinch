@@ -15,8 +15,9 @@ describe("the business case", () => {
     expect([...text.matchAll(/^## (\d)\. /gm)].map((m) => m[1])).toEqual(["1", "2", "3", "4", "5", "6", "7", "8"]);
   });
 
-  it("is marked as a draft", () => {
-    expect(read().split("\n")[0]).toContain("DRAFT");
+  it("is marked as approved by the owner", () => {
+    expect(read().split("\n")[0]).toContain("approved by the owner, 2026-12-05");
+    expect(read().split("\n")[0]).not.toContain("DRAFT");
   });
 
   it("gives the competitors' prices and the AI price as the round file gave them, each with its source", () => {

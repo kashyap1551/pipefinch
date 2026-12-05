@@ -21,8 +21,8 @@ On every screen but the first page: a sidebar (a drawer on a phone), a top bar w
 | APPROVED (2026-12-04) | theme button in the top bar ({theme} is the present choice) | Change theme (now: {theme}) |
 | APPROVED (2026-12-04) | name of the footer's links, for screen readers | Footer |
 | APPROVED (2026-12-04) | footer link | Privacy |
-| DRAFT | footer link, to /plans (PF-25) | Plans |
-| DRAFT | sidebar link, also the screen's heading, to /outreach (PF-26) | Outreach |
+| APPROVED (2026-12-05) | footer link, to /plans (PF-25) | Plans |
+| APPROVED (2026-12-05) | sidebar link, also the screen's heading, to /outreach (PF-26) | Outreach |
 | APPROVED (2026-12-04) | link after each short line about what a button sends, to /privacy | What is sent? |
 
 ## The leads page and a lead's panel (/results, app/wording.ts)
@@ -252,7 +252,7 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-04) | **the one-line promise** | Know who to sell to this week, and why. |
 | APPROVED (2026-12-04) | the line under it | Describe your business, check the customer profile, and get ranked leads with reasons you can check. |
 | APPROVED (2026-12-04) | second button, to the public repository | View on GitHub |
-| DRAFT | link under that button, to /plans (PF-25) | Planned prices |
+| APPROVED (2026-12-05) | link under that button, to /plans (PF-25) | Planned prices |
 | APPROVED (2026-12-04) | name of the small table beside the headline (screen readers) | Preview of the leads table |
 | APPROVED (2026-12-04) | under that table | Invented leads. |
 | APPROVED (2026-12-04) | heading over the three steps | How it works |
@@ -298,7 +298,7 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-04) | What is kept | The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those. |
 | APPROVED (2026-12-04) | What is kept | Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts, a log of downloads and sends, and the webhook address you gave. Anyone who can use this browser can see them. |
 | APPROVED (2026-12-04) | What is kept | A list ranked from your own CSV file, or from a live search, is saved there too, with the people in it. |
-| DRAFT | What is kept (new, PF-26) | The statuses, next step dates and notes of the outreach board stay in this browser and are never sent; a CSV file you export from the board holds them. |
+| APPROVED (2026-12-05) | What is kept (new, PF-26) | The statuses, next step dates and notes of the outreach board stay in this browser and are never sent; a CSV file you export from the board holds them. |
 | APPROVED (2026-12-04) | What is kept | A light or dark theme you choose is saved there as well. |
 | APPROVED (2026-12-04) | What is kept (reworded, PF-8) | You can delete one profile on the Saved lists page, or everything on the Settings page. |
 | APPROVED (2026-12-04) | What is kept | The access code and the keys for other services are never saved. |
@@ -310,26 +310,26 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 
 ## Plans page (/plans, app/plans/text.ts) (PF-25)
 
-How Pipefinch could earn money. Nothing is sold: no price button, no form, and the page sends nothing. The words wait for the owner's final look. Two differ from the round file, because it asked the page to promise nothing the code does not have: the export line names no Apollo file (there is none), and the AI email line says what happens when a draft fails the check.
+How Pipefinch could earn money. Nothing is sold: no price button, no form, and the page sends nothing. The words were approved by the owner, 2026-12-05. Two differ from the round file, because it asked the page to promise nothing the code does not have: the export line names no Apollo file (there is none), and the AI email line says what happens when a draft fails the check.
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT | tab title | Pipefinch — plans |
-| DRAFT | page heading | Plans |
-| DRAFT | **the top line** | Planned prices. Nothing is for sale; this page shows how Pipefinch could earn money. |
-| DRAFT | first column, heading | Free (the demo) |
-| DRAFT | free | Invented leads for five example countries |
-| DRAFT | free | A fit for every lead with the reasons you can check |
-| DRAFT | free | Prepared first emails in English and German |
-| DRAFT | free | Export to CSV for HubSpot or Pipedrive |
-| DRAFT | free (moved from Pro, PF-27) | Send to my CRM |
-| DRAFT | free (moved from Pro, PF-27) | Saved lists |
-| DRAFT | free (PF-26) | An outreach board in your browser |
-| DRAFT | second column, heading | Pro, €29 per user per month (planned) |
-| DRAFT | pro, first line (PF-28) | Everything in Free, and: |
-| DRAFT | pro | Live lead search for your own customer profile |
-| DRAFT | pro | Email lookup |
-| DRAFT | pro | An AI first email for any lead, checked by code; if a draft fails the check, you get a template instead |
+| APPROVED (2026-12-05) | tab title | Pipefinch — plans |
+| APPROVED (2026-12-05) | page heading | Plans |
+| APPROVED (2026-12-05) | **the top line** | Planned prices. Nothing is for sale; this page shows how Pipefinch could earn money. |
+| APPROVED (2026-12-05) | first column, heading | Free (the demo) |
+| APPROVED (2026-12-05) | free | Invented leads for five example countries |
+| APPROVED (2026-12-05) | free | A fit for every lead with the reasons you can check |
+| APPROVED (2026-12-05) | free | Prepared first emails in English and German |
+| APPROVED (2026-12-05) | free | Export to CSV for HubSpot or Pipedrive |
+| APPROVED (2026-12-05) | free (moved from Pro, PF-27) | Send to my CRM |
+| APPROVED (2026-12-05) | free (moved from Pro, PF-27) | Saved lists |
+| APPROVED (2026-12-05) | free (PF-26) | An outreach board in your browser |
+| APPROVED (2026-12-05) | second column, heading | Pro, €29 per user per month (planned) |
+| APPROVED (2026-12-05) | pro, first line (PF-28) | Everything in Free, and: |
+| APPROVED (2026-12-05) | pro | Live lead search for your own customer profile |
+| APPROVED (2026-12-05) | pro | Email lookup |
+| APPROVED (2026-12-05) | pro | An AI first email for any lead, checked by code; if a draft fails the check, you get a template instead |
 
 ## Saved lists (/workspace) and saving in the browser (app/wording.ts)
 
@@ -351,7 +351,7 @@ A saved profile's first name is made by code from its first industry and first h
 | APPROVED (2026-12-04) | buttons | "Open", "Rename", "Delete", "Cancel" |
 | APPROVED (2026-12-04) | field name | New name |
 | APPROVED (2026-12-04) | button | Save name |
-| DRAFT | question before deleting a profile (reworded, PF-28) | Delete this profile with its list, drafts and outreach notes? |
+| APPROVED (2026-12-05) | question before deleting a profile (reworded, PF-28) | Delete this profile with its list, drafts and outreach notes? |
 | APPROVED (2026-12-04) | button | Yes, delete |
 | APPROVED (2026-12-04) | heading before a profile's name | Saved profile |
 | APPROVED (2026-12-04) | above an opened profile | This is now your confirmed profile: your own CSV list is ranked against it too. |
@@ -371,20 +371,20 @@ The leads of the saved lists, with where each stands, a next step date and a not
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT | tab title | Pipefinch — outreach |
-| DRAFT | **the line at the top** | Pipefinch never sends emails. You send them yourself, from your own email. |
-| DRAFT | table heading and name | Saved leads and where they stand |
-| DRAFT | no lead saved | No leads yet. The leads of your saved lists appear here: confirm a customer profile, or import a CSV file. |
-| DRAFT | name of the status buttons, for screen readers (each shows a status and its count) | Show by status |
-| DRAFT | statuses, also written into the exported file | "To contact", "Emailed", "Replied", "Not now" |
-| DRAFT | column and field | Status |
-| DRAFT | column and field | Next step date |
-| DRAFT | column and field | Note |
-| DRAFT | a lead without a date | No date |
-| DRAFT | name of a lead's panel, for screen readers | Outreach details |
-| DRAFT | under the note field | {used} of {most} characters |
-| DRAFT | button | Save |
-| DRAFT | column names added to the exported file | "Pipefinch status", "Pipefinch next step date", "Pipefinch note" |
+| APPROVED (2026-12-05) | tab title | Pipefinch — outreach |
+| APPROVED (2026-12-05) | **the line at the top** | Pipefinch never sends emails. You send them yourself, from your own email. |
+| APPROVED (2026-12-05) | table heading and name | Saved leads and where they stand |
+| APPROVED (2026-12-05) | no lead saved | No leads yet. The leads of your saved lists appear here: confirm a customer profile, or import a CSV file. |
+| APPROVED (2026-12-05) | name of the status buttons, for screen readers (each shows a status and its count) | Show by status |
+| APPROVED (2026-12-05) | statuses, also written into the exported file | "To contact", "Emailed", "Replied", "Not now" |
+| APPROVED (2026-12-05) | column and field | Status |
+| APPROVED (2026-12-05) | column and field | Next step date |
+| APPROVED (2026-12-05) | column and field | Note |
+| APPROVED (2026-12-05) | a lead without a date | No date |
+| APPROVED (2026-12-05) | name of a lead's panel, for screen readers | Outreach details |
+| APPROVED (2026-12-05) | under the note field | {used} of {most} characters |
+| APPROVED (2026-12-05) | button | Save |
+| APPROVED (2026-12-05) | column names added to the exported file | "Pipefinch status", "Pipefinch next step date", "Pipefinch note" |
 
 ## Settings (/settings, app/wording.ts)
 
@@ -401,7 +401,7 @@ The leads of the saved lists, with where each stands, a next step date and a not
 | APPROVED (2026-12-04) | section heading | Appearance |
 | APPROVED (2026-12-04) | section heading | Your data |
 | APPROVED (2026-12-04) | button | Delete everything |
-| DRAFT | question before deleting everything (reworded, PF-28) | This deletes every saved profile, list, draft, outreach status, date and note, the log and the webhook address from this browser. It cannot be undone. |
+| APPROVED (2026-12-05) | question before deleting everything (reworded, PF-28) | This deletes every saved profile, list, draft, outreach status, date and note, the log and the webhook address from this browser. It cannot be undone. |
 | APPROVED (2026-12-04) | button | Yes, delete everything |
 | APPROVED (2026-12-04) | after deleting | Everything Pipefinch saved in this browser was deleted. |
 | APPROVED (2026-12-04) | deleting failed | This could not be deleted. Clear this site's data in your browser's settings. |
@@ -648,19 +648,19 @@ Seen by whoever starts the server, in its log. The value of the code is never sh
 
 ## README.md (PF-10)
 
-Read on GitHub; not shown by the app. The whole file, with the descriptions of its three pictures, is APPROVED (2026-12-05, docs/DECISIONS.md). The first line under "What is real and what is demo" was reworded in PF-18, with words the owner approved on 2026-12-05. One section added by PF-25 waits for the owner's final look:
+Read on GitHub; not shown by the app. The whole file, with the descriptions of its three pictures, is APPROVED (2026-12-05, docs/DECISIONS.md). The first line under "What is real and what is demo" was reworded in PF-18, with words the owner approved on 2026-12-05. One section added by PF-25, approved by the owner, 2026-12-05:
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT | README.md, heading (PF-25) | The business side |
-| DRAFT | README.md, the line under it, with its two links | How it could earn money: planned prices (nothing is for sale) and a one-page business case. |
+| APPROVED (2026-12-05) | README.md, heading (PF-25) | The business side |
+| APPROVED (2026-12-05) | README.md, the line under it, with its two links | How it could earn money: planned prices (nothing is for sale) and a one-page business case. |
 
 ## The business case (PF-25)
 
 | Status | Text | Where it lives |
 | - | - | - |
-| DRAFT | The whole one-page go-to-market case | docs/BUSINESS-CASE.md |
-| DRAFT | The line that links it, at the end of "What is left" in the approved case study: "How it could earn money, as a draft: a one-page business case." | docs/CASE-STUDY.md |
+| APPROVED (2026-12-05) | The whole one-page go-to-market case | docs/BUSINESS-CASE.md |
+| APPROVED (2026-12-05) | The line that links it, at the end of "What is left" in the approved case study: "How it could earn money, as a draft: a one-page business case." | docs/CASE-STUDY.md |
 
 ## AI instruction texts
 
