@@ -34,7 +34,7 @@ By a product management student who does not code, with Claude in two roles: a r
 
 ## How the AI is used, and kept honest
 
-The AI does two jobs: it proposes the customer profile and drafts the email. Searching, ranking, import and export are plain code [CLAUDE.md], so a ranking can be checked against its written rule [docs/RANKING.md] (that reason is read from the design, for the owner to confirm).
+The AI does two jobs: it proposes the customer profile and drafts the email. Searching, ranking, import and export are plain code [CLAUDE.md], so a ranking can be checked against its written rule [docs/RANKING.md].
 
 - **Approved instructions.** The owner approved both instruction texts. A test pins each text's fingerprint (profile `e51de7b701`, email `bc1431f8bf`), so a changed word fails the tests [docs/WORDING.md].
 - **No quote, no field.** Every filled field of a profile must quote words from the description, or it is emptied [docs/DECISIONS.md, PF-3].

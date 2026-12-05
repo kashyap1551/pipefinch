@@ -451,3 +451,7 @@ No AI or provider call by the builder. No instruction text or hash changed.
 ## The case study approved (PF-21)
 
 - 2026-12-05 — **Owner approved the whole of docs/CASE-STUDY.md** (in chat, as the round file PF-21 reports it; given before PF-20 ran, which it did not reach), the lead-in "Why this problem, in the owner's words:" too, with one correction: "By a product manager who does not code" is now "By a product management student who does not code". Builder: "(DRAFT for the owner)" left the title and "approval of this case study" left "What is left"; docs/WORDING.md held no entry for the case study, so it did not change. README.md did not change.
+
+## The last draft notes gone (PF-22)
+
+- 2026-12-05 — **Owner's decisions** (in chat, as the round file PF-22 reports them): the owner **confirmed** the reason in docs/CASE-STUDY.md, "How the AI is used", so "(that reason is read from the design, for the owner to confirm)" is gone; README.md no longer calls the case study "(a draft)", which follows from its approval (owner's OK); CLAUDE.md now calls the owner "a product management student", not "a product manager". Docs only; no AI or provider call by the builder.
