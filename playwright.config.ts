@@ -25,6 +25,7 @@ export default defineConfig({
     url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: false,
     timeout: 300_000,
-    env: { DATA_ENABLED: "false", AI_ENABLED: "false", OWN_KEYS_ENABLED: "false", PIPEFINCH_ACCESS_CODE: E2E_ACCESS_CODE, NEXT_TELEMETRY_DISABLED: "1" },
+    // PIPEFINCH_TEST_DRAFTS: this build shows the two hand-written drafts of fixtures/demo for two demo leads (next.config.ts).
+    env: { DATA_ENABLED: "false", AI_ENABLED: "false", OWN_KEYS_ENABLED: "false", PIPEFINCH_ACCESS_CODE: E2E_ACCESS_CODE, PIPEFINCH_TEST_DRAFTS: "invented", NEXT_TELEMETRY_DISABLED: "1" },
   },
 });

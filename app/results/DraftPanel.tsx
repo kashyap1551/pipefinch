@@ -43,7 +43,7 @@ export function DraftPanel({ name, shown, saved, heading = UI.draftHeading }: Pr
         </p>
       )}
       <p className="mt-1 text-muted">
-        {shown.source === "ai" ? UI.draftAi : UI.draftTemplate}
+        {shown.source === "ai" ? UI.draftAi : shown.source === "prepared" ? `${UI.draftPrepared} ${UI.draftReadIt}` : UI.draftTemplate}
         {shown.source === "template" && shown.why && ` ${shown.why === "ai_off" ? UI.draftAiOff : UI.draftNoAccess}`}
       </p>
       <div className="mt-2 rounded-control border border-line bg-surface p-3">

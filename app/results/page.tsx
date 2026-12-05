@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EXAMPLE_LEADS } from "@/lib/demo/exampleLeads";
 import { EXAMPLES } from "@/lib/demo/examples";
+import { PREPARED_DRAFTS } from "@/lib/demo/preparedSource";
 import { formToIcp, proposalToForm } from "@/lib/icp/form";
 import { rankLeads } from "@/lib/ranking/rank";
 import type { OpenList } from "../session";
@@ -28,5 +29,5 @@ function exampleList(): OpenList {
 }
 
 export default function ResultsPage() {
-  return <LeadsScreen example={exampleList()} />;
+  return <LeadsScreen example={exampleList()} prepared={PREPARED_DRAFTS} />;
 }

@@ -1,0 +1,26 @@
+[
+  {
+    "leadId": "Jonas Muster|Muster Maschinenbau GmbH",
+    "language": "de",
+    "subject": "Erfundener Testentwurf zu Ihren Maschinen",
+    "body": "Guten Tag Jonas Muster,\n\ndies ist ein erfundener Testentwurf, kein Modell hat ihn geschrieben. Wir verkaufen Schwingungssensoren, die früh vor Ausfällen warnen.\n\nPasst Ihnen nächste Woche ein Gespräch von 15 Minuten?\n\nMit freundlichen Grüßen",
+    "factsUsed": [{ "fieldPath": "person.fullName", "value": "Jonas Muster" }],
+    "requestHash": "0000000000",
+    "model": "invented-test-data",
+    "date": "2026-12-05"
+  },
+  {
+    "leadId": "Jordan Example|Example Foods Ltd",
+    "language": "en",
+    "subject": "Invented test draft about your cold rooms",
+    "body": "Hello Jordan Example,\n\nthis is an invented test draft that no model wrote. You are Operations Director at Example Foods Ltd. We sell cold-room temperature monitoring to food producers.\n\nWould a 15-minute call next week be useful?\n\nKind regards",
+    "factsUsed": [
+      { "fieldPath": "person.fullName", "value": "Jordan Example" },
+      { "fieldPath": "person.jobTitle", "value": "Operations Director" },
+      { "fieldPath": "company.name", "value": "Example Foods Ltd" }
+    ],
+    "requestHash": "0000000000",
+    "model": "invented-test-data",
+    "date": "2026-12-05"
+  }
+]

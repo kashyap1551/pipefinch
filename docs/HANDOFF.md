@@ -2,12 +2,13 @@
 
 ## START HERE
 
-- **Branch:** `pf-16-launch-todos`, made from `main` at adeee65. Not merged; see docs/rounds/PF-16-REPORT.md.
-- **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PRs #8 (PF-9) to #14 (PF-15) are merged into `main`, which deploys the demo at https://pipefinch.vercel.app. On 2026-12-05 the reviewer looked at the live address on a computer (main 4121d79, the CSV export included) and the owner on a real phone (main as deployed after PR #13). **Launch target: 10 December 2026.**
-- **State on 2026-12-05:** round PF-16 done, documents only: README.md and the PF-10 words in step 2 of docs/CRM-WEBHOOK.md approved; the phone check and the renewed GitHub token recorded in docs/LAUNCH-CHECKLIST.md. `npm run verify` (1578 tests) green on the Mac; `npm run e2e` last ran in PF-15 (87, 5 skipped by design). Claude Code has never called a lead, email or AI provider.
+- **Branch:** `pf-17-prepared-drafts`, made from `main` at 7ad1f3b. Not merged; see docs/rounds/PF-17-REPORT.md.
+- **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PRs #8 (PF-9) to #15 (PF-16) are merged into `main`, which deploys the demo at https://pipefinch.vercel.app. On 2026-12-05 the reviewer looked at the live address on a computer (main 4121d79, the CSV export included) and the owner on a real phone (main as deployed after PR #13). **Launch target: 10 December 2026.**
+- **State on 2026-12-05:** round PF-17 done: AI drafts prepared in advance for the demo leads, the generator and the panel. **The drafts file is still empty**, so the demo does not change yet. `npm run verify` (1649 tests) and `npm run e2e` (95, 5 skipped by design) green on the Mac. Claude Code has never called a lead, email or AI provider.
+- **The owner's run, next:** `cd ~/Desktop/pipefinch && git switch pf-17-prepared-drafts && AI_ENABLED=true DEMO_DRAFTS_GO=yes npm run demo:drafts` (48 calls, about 26 to 52 minutes, an estimate). It writes lib/demo/preparedDrafts.json; leave that change uncommitted for the next round and paste the output to the reviewer.
 - **Owner's decision (2026-12-05):** no further change to the email instructions or checks before the launch.
 - **Last measured runs (owner; console output not in the repo):** email, 2026-12-05 about 00:10 Berlin time, with rules 14 and 16: **3 of 4 accepted** (request `7b874ff92b`); warehouse-de rejected for the English word "motion-sensing". Known limits for the launch: "more efficiently" in the accepted English bakery draft (a claim no listed word catches), "POS" and "Supply‑Chain" in German, a capital after the greeting's comma. Profile, after PF-6b (date not recorded): T1 to T5 3 of 5, held-out 3 of 3, 46 of 48 checks (request `4aee38700a`); target 4 of 5 not reached, accepted by the owner.
-- **Next:** the owner's list below, then the reviewer's next round. Never tune the instructions to H1 to H3. Rounds are run with `/next-round`.
+- **Next:** the owner's run above, the owner's list below, then the reviewer's next round. Never tune the instructions to H1 to H3. Rounds are run with `/next-round`.
 
 ## Done
 
@@ -20,6 +21,7 @@
 - Routes: `POST /api/search`, `/api/email`, `/api/profile`, `/api/draft`. The shared keys need the access code; each has a cap.
 - Customer profile (lib/icp) and first-email drafts (lib/email/draft.ts, checks in draftCheck.ts with word lists in draftWords.ts, among them the approved claims list and the English words not allowed in a German draft, template without AI in template.ts). Instruction texts in docs/wording/, both marked approved (profile: second version; email: 16 rules); hashes pinned in tests/aiModel.test.ts and tests/draft.test.ts. Our code puts the industry list into the profile text (lib/icp/instructions.ts).
 - Pages: `/` (landing, outside the app frame), `/start` ("Find leads": description, example or "fill it in myself" → editable profile → confirm; searchable industry picker in app/profile/IndustryPicker.tsx, groups in lib/leads/industryGroups.ts; up to 5 industries; the AI proposes at most 3 and code adds those its quote names, lib/icp/ownWords.ts; a warning when one is also "never sell to"), `/results` ("Leads": table, filters, lead panel, bar for ticked leads, Export; shows the US example until there is a list), `/workspace` ("Saved lists"), `/import` (own CSV, read in the browser), `/settings` (webhook address, theme, delete everything), `/privacy`. `/profile` redirects to `/start`. Owner mode: access code in page memory only (app/session.tsx, which also holds the open list).
+- Prepared drafts (PF-17): `npm run demo:drafts` (lib/eval/demoDraftsRun.ts) writes accepted AI drafts for the demo leads to lib/demo/preparedDrafts.json; lib/demo/prepared.ts decides what is shown (demo lead, its example's own description, today's checks pass). The browser tests' build swaps in fixtures/demo/preparedDrafts.json (hand-written, next.config.ts).
 - Narrow screens (PF-9): the profile on /results folds (app/results/ProfileFold.tsx); below 640px a lead is a compact row (app/RankedList.tsx; app/useMedia.ts). The browser tests measure both (e2e/polish.e2e.ts) and print where the first row starts: on the Mac 357.5px (example) and 373.5px (searched, saved), limit 422; GitHub's Linux wraps text a little more. Their screenshots are in docs/rounds/pf-9/ (`--update-snapshots=all` takes them again). The contact on /privacy is `CONTACT` in app/privacy/text.ts.
 - Frame: app/Shell.tsx (sidebar; on a phone a drawer), app/TopBar.tsx, app/Drawer.tsx (modal dialog for the phone menu and the lead panel). Table logic: lib/results/table.ts; plain-words reasons: app/results/plainReason.ts.
 - Workspace (lib/workspace/store.ts): saved in the browser's storage under keys starting `pipefinch.`; a change to what is kept or sent changes app/privacy/text.ts too.
@@ -44,7 +46,9 @@ The reviewer writes the next round.
 
 ## Waiting for the owner
 
-- Merge `pf-16-launch-todos` once its checks are green.
+- Merge `pf-17-prepared-drafts` once its checks are green.
+- Run `npm run demo:drafts` with both switches (above).
+- Approve or change the label of a prepared draft, and the proposed sentences in docs/rounds/PF-17-REPORT.md.
 - The open boxes in docs/LAUNCH-CHECKLIST.md: rotate the access code (left for now, the owner's decision of 2026-12-05); try "Send to my CRM" with n8n on your own computer, and while doing it read and approve that section of docs/CRM-WEBHOOK.md, still DRAFT.
 - The GitHub token, renewed on 2026-12-05, runs for about 90 days from then (early March 2027).
 - In the example env file (the builder may not open it): check that it names `AI_DAILY_CALL_CAP`. The model comment of PF-9 part F is done (c6c06bb).

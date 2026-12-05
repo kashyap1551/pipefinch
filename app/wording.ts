@@ -175,6 +175,9 @@ export const UI = {
   drafting: "Drafting…",
   draftHeading: "Email draft for",
   draftAi: "Drafted by AI and checked by code. The checks can miss things: read it before you use it.",
+  draftPrepared: "Prepared in advance by AI for this invented lead, and checked by code. No AI was used just now.",
+  // The second sentence of draftAi, word for word: said under a prepared draft too.
+  draftReadIt: "The checks can miss things: read it before you use it.",
   draftTemplate: "Template made by code from the record's fields. No AI was used.",
   draftAiOff: "AI is switched off.",
   draftNoAccess: "A draft by AI needs the access code.",

@@ -188,6 +188,8 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | APPROVED (2026-12-04) | button while waiting | Drafting… |
 | APPROVED (2026-12-04) | heading, followed by the person's name | Email draft for |
 | APPROVED (2026-12-04) | above an AI draft | Drafted by AI and checked by code. The checks can miss things: read it before you use it. |
+| DRAFT (PF-17) | above a draft the AI wrote in advance for an invented demo lead; the next row's sentence follows it | Prepared in advance by AI for this invented lead, and checked by code. No AI was used just now. |
+| APPROVED (2026-12-04) | after that label: the second sentence of "above an AI draft", word for word | The checks can miss things: read it before you use it. |
 | APPROVED (2026-12-04) | above a template | Template made by code from the record's fields. No AI was used. |
 | APPROVED (2026-12-04) | why a template | AI is switched off. |
 | APPROVED (2026-12-04) | why a template | A draft by AI needs the access code. |
@@ -198,6 +200,8 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | APPROVED (2026-12-04) | button | Copy |
 | APPROVED (2026-12-04) | after copying | Copied. |
 | APPROVED (2026-12-04) | when copying is refused | Copying did not work. Select the text and copy it yourself. |
+
+PF-17: once the demo shows prepared drafts, some approved sentences stop being fully true (the line by the draft button, three on /privacy, one in README.md). They are unchanged; proposals, all DRAFT, are in docs/rounds/PF-17-REPORT.md.
 
 ## Working screens: download (app/wording.ts)
 

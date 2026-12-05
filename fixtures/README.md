@@ -4,6 +4,7 @@ Every person, company, address and key here is **invented**. Only reserved examp
 
 Shapes follow the official documentation (source URLs in docs/DECISIONS.md). Where the documentation does not show a shape, the fixture is our assumption:
 
+- `demo/preparedDrafts.json`: two **hand-written test drafts** in the shape of lib/demo/preparedDrafts.json, for the browser tests only. No AI wrote them, and they say so. A build shows them only when `PIPEFINCH_TEST_DRAFTS=invented` (read by next.config.ts, set in playwright.config.ts alone); never set it on a host.
 - `groq/`: invented model answers, in the shape of the AI SDK's model result (`LanguageModelV4GenerateResult`, bundled with `@ai-sdk/provider`); token counts are made up. `T1`–`T5` answer the five test businesses; `bad-quote` (a quote that is not in the description) and `bad-answer` (that, and a value that is not allowed) are wrong on purpose. No model was ever asked. `email-good-en` and `email-good-de` are drafts our checks accept; `email-made-up-fact` and `email-banned-phrase` are wrong on purpose.
 - `hunter/finder-200-no-email.json`: Hunter says no credit is charged when no email is found, but shows no example of that response. We assume status 200 with `data.email` null. To be confirmed on the first approved live call.
 - `hunter/error-401.json`, `403`, `429`, `500`: the error envelope (`errors[].id/code/details`) is documented; the `id` value `invented_id` is a placeholder because the docs do not list ids for these.

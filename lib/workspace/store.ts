@@ -27,6 +27,8 @@ export type KeyStore = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key
 export const LIST_SOURCES = ["demo", "live", "import"] as const;
 /** Where picked leads went: a file for a CRM, or the user's own webhook. Its address is not logged. */
 export const SENT_FORMATS = [...EXPORT_TARGETS, "webhook"] as const;
+/** Where a saved draft came from: asked of the AI, written by it in advance for a demo lead, or the template made by code. */
+const DRAFT_SOURCES = ["ai", "prepared", "template"] as const;
 
 const when = z.iso.datetime();
 const value = z.union([z.string(), z.array(z.string()), z.null()]);
@@ -50,7 +52,7 @@ const draftSchema = z.object({
   leadName: z.string().min(1),
   companyName: z.string().min(1),
   language: z.enum(LANGUAGES),
-  source: z.enum(["ai", "template"]),
+  source: z.enum(DRAFT_SOURCES),
   draft: z.object({ subject: z.string(), body: z.string(), factsUsed: z.array(z.object({ fieldPath: z.enum(DRAFT_FIELDS), value: z.string() })) }),
   savedAt: when,
 });
@@ -231,7 +233,7 @@ export type DraftToSave = {
   profileId: string;
   lead: Lead;
   language: Language;
-  source: "ai" | "template";
+  source: (typeof DRAFT_SOURCES)[number];
   draft: Draft;
   /** The template shown because the AI call failed: it never replaces a draft the AI wrote. */
   afterError?: boolean;
@@ -241,7 +243,7 @@ export function saveDraft(workspace: Workspace, { profileId, lead, language, sou
   if (!workspace.profiles.some((p) => p.id === profileId)) return workspace;
   const key = leadKey(lead);
   const same = (d: SavedDraft) => d.profileId === profileId && d.leadKey === key && d.language === language;
-  if (afterError && workspace.drafts.some((d) => same(d) && d.source === "ai")) return workspace;
+  if (afterError && workspace.drafts.some((d) => same(d) && d.source !== "template")) return workspace;
   const entry = draftSchema.parse({ profileId, leadKey: key, leadName: lead.person.fullName, companyName: lead.company.name, language, source, draft, savedAt: now.toISOString() });
   return { ...workspace, drafts: [entry, ...workspace.drafts.filter((d) => !same(d))].slice(0, MAX_DRAFTS) };
 }
