@@ -35,6 +35,19 @@ describe("the plans page", () => {
     expect(free.items.join(" ")).toContain("five example countries");
   });
 
+  // PF-27: what the demo has today is in Free; Pro holds the three live features.
+  it("gives to Free what the demo has today, and keeps three things for Pro", () => {
+    for (const has of ["Send to my CRM", "Saved lists", "An outreach board in your browser"]) {
+      expect(free.items).toContain(has);
+      expect(pro.items).not.toContain(has);
+    }
+    expect(pro.items).toEqual([
+      "Live lead search for your own customer profile",
+      "Email lookup",
+      "An AI first email for any lead, checked by code; if a draft fails the check, you get a template instead",
+    ]);
+  });
+
   it("does not promise an AI email where a rejected draft becomes a template", () => {
     expect(pro.items.find((item) => item.includes("AI first email"))).toContain("template");
   });

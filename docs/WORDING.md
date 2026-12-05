@@ -322,13 +322,13 @@ How Pipefinch could earn money. Nothing is sold: no price button, no form, and t
 | DRAFT | free | A fit for every lead with the reasons you can check |
 | DRAFT | free | Prepared first emails in English and German |
 | DRAFT | free | Export to CSV for HubSpot or Pipedrive |
+| DRAFT | free (moved from Pro, PF-27) | Send to my CRM |
+| DRAFT | free (moved from Pro, PF-27) | Saved lists |
 | DRAFT | free (PF-26) | An outreach board in your browser |
 | DRAFT | second column, heading | Pro, €29 per user per month (planned) |
 | DRAFT | pro | Live lead search for your own customer profile |
 | DRAFT | pro | Email lookup |
 | DRAFT | pro | An AI first email for any lead, checked by code; if a draft fails the check, you get a template instead |
-| DRAFT | pro | Send to my CRM |
-| DRAFT | pro | Saved lists |
 
 ## Saved lists (/workspace) and saving in the browser (app/wording.ts)
 
