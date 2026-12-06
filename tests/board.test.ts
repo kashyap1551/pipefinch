@@ -9,7 +9,7 @@ import { parseCsv } from "@/lib/csv/parse";
 import { DEMO_ICP } from "@/lib/demo/icp";
 import { DEMO_LEADS } from "@/lib/demo/leads";
 import { rankLeads } from "@/lib/ranking/rank";
-import { addToBoard, boardExportRows, boardRows, countByStatus, filterBoard, leadsOfLists, onBoardCount, setMark, sortBoard } from "@/lib/workspace/board";
+import { addToBoard, boardExportRows, boardRows, countByStatus, filterBoard, leadsOfLists, onBoardCount, rememberDraftKind, repliesByDraft, setMark, sortBoard } from "@/lib/workspace/board";
 import {
   BOARD_STATUSES,
   deleteEverything,
@@ -289,5 +289,82 @@ describe("putting the leads of selected saved lists on the board (PF-36)", () =>
     const added = addToBoard(other, leadsOfLists(other, [otherId]));
     expect(keys(added)).toEqual([first, second, third]);
     expect(markOf(added, first)).toEqual({ status: "to_contact" });
+  });
+});
+
+describe("replies by the kind of draft (PF-36)", () => {
+  const [a, b, c, d, e, f] = ranking.ranked.map((r) => leadKey(r.lead));
+  const mark = (workspace: Workspace, key: string, status: (typeof BOARD_STATUSES)[number]) => setMark(workspace, key, { status, nextStep: "", note: "" });
+
+  // Six leads on the board, worked by hand:
+  //   a  replied   AI draft          b  emailed   prepared draft (counts as AI)   c  not now  template
+  //   d  replied   template          e  to contact AI draft (not emailed)          f  emailed  no kind remembered
+  function worked(): Workspace {
+    let ws = addToBoard(save(emptyWorkspace(), input.description), everyLead);
+    for (const [key, status] of [[a, "replied"], [b, "emailed"], [c, "not_now"], [d, "replied"], [f, "emailed"]] as const) ws = mark(ws, key, status);
+    for (const [key, kind] of [[a, "ai"], [b, "prepared"], [c, "template"], [d, "template"], [e, "ai"]] as const) ws = rememberDraftKind(ws, key, kind);
+    return ws;
+  }
+
+  it("counts as emailed the leads at emailed, replied and not now, and as replied those at replied", () => {
+    // emailed: a, b, c, d, f = 5. replied: a, d = 2. e is still to contact.
+    const r = repliesByDraft(boardRows(worked()));
+    expect([r.emailed, r.replied]).toEqual([5, 2]);
+  });
+
+  it("counts a prepared draft as an AI draft, and leaves a lead of no known kind out of both groups", () => {
+    // AI drafts (ai or prepared) among the emailed: a (replied), b (not replied) = 2 emailed, 1 replied. e is not emailed.
+    // Templates among the emailed: c (not now), d (replied) = 2 emailed, 1 replied. f has no kind: only in the totals.
+    const r = repliesByDraft(boardRows(worked()));
+    expect(r.ai).toEqual({ emailed: 2, replied: 1 });
+    expect(r.template).toEqual({ emailed: 2, replied: 1 });
+    expect(r.ai.emailed + r.template.emailed).toBe(r.emailed - 1);
+  });
+
+  it("is all zeros for a board where nothing was emailed", () => {
+    const fresh = withList();
+    expect(repliesByDraft(boardRows(fresh))).toEqual({ emailed: 0, replied: 0, ai: { emailed: 0, replied: 0 }, template: { emailed: 0, replied: 0 } });
+  });
+
+  it("is the sentence the board shows, with those six numbers", () => {
+    const r = repliesByDraft(boardRows(worked()));
+    const line = UI.repliesLine.replace("{replied}", String(r.replied)).replace("{emailed}", String(r.emailed)).replace("{aiReplied}", String(r.ai.replied)).replace("{aiEmailed}", String(r.ai.emailed)).replace("{templateReplied}", String(r.template.replied)).replace("{templateEmailed}", String(r.template.emailed));
+    expect(line).toBe("Replied: 2 of 5 emailed. AI drafts: 1 of 2. Templates: 1 of 2.");
+  });
+
+  it("remembers the kind of the draft copied last, and only for a lead on the board", () => {
+    let ws = withList();
+    ws = rememberDraftKind(ws, a, "ai");
+    expect(markOf(ws, a).draftKind).toBe("ai");
+    ws = rememberDraftKind(ws, a, "template");
+    expect(markOf(ws, a).draftKind).toBe("template"); // the last one copied
+    expect(rememberDraftKind(ws, a, "template")).toBe(ws); // nothing new: the same workspace
+    const notOnBoard = save(emptyWorkspace(), input.description); // a saved list puts nothing on the board
+    expect(rememberDraftKind(notOnBoard, a, "ai")).toBe(notOnBoard);
+    expect(rememberDraftKind(ws, "nobody|nowhere", "ai")).toBe(ws);
+  });
+
+  it("is kept when the status, date or note change, and in the stored workspace", () => {
+    let ws = rememberDraftKind(withList(), a, "prepared");
+    ws = setMark(ws, a, { status: "emailed", nextStep: "2026-12-10", note: "Sent on Monday." });
+    expect(markOf(ws, a)).toEqual({ status: "emailed", nextStep: "2026-12-10", note: "Sent on Monday.", draftKind: "prepared" });
+    const { store } = memory();
+    expect(writeWorkspace(store, ws)).toBe(true);
+    expect(markOf(readWorkspace(store), a).draftKind).toBe("prepared");
+  });
+
+  it("forgets a kind it does not know without losing the lead from the board", () => {
+    const ws = rememberDraftKind(withList(), a, "ai");
+    const stored = JSON.parse(JSON.stringify(ws)) as { board: Record<string, { draftKind?: string }> };
+    stored.board[a].draftKind = "carrier pigeon";
+    const read = parseWorkspace(JSON.stringify(stored));
+    expect(markOf(read, a)).toEqual({ status: "to_contact" });
+    expect(keys(read)).toContain(a);
+  });
+
+  it("is not in the board's download", () => {
+    const ws = rememberDraftKind(withList(), a, "ai");
+    const csv = exportBoardCsv(boardExportRows(boardRows(ws), { to_contact: "To contact", emailed: "Emailed", replied: "Replied", not_now: "Not now" }), "hubspot");
+    expect(csv).not.toMatch(/draftKind|carrier|"ai"|prepared/);
   });
 });

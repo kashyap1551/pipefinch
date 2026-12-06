@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { exportBoardCsv, type ExportTarget } from "@/lib/csv/export";
-import { boardExportRows, boardRows, countByStatus, filterBoard, setMark, sortBoard, type BoardRow, type Change } from "@/lib/workspace/board";
+import { boardExportRows, boardRows, countByStatus, filterBoard, repliesByDraft, setMark, sortBoard, type BoardRow, type Change } from "@/lib/workspace/board";
 import { BOARD_STATUSES, logExport, MAX_NOTE, type BoardStatus } from "@/lib/workspace/store";
 import { downloadCsv } from "../download";
 import { Drawer } from "../Drawer";
@@ -89,6 +89,7 @@ export function OutreachScreen() {
   const all = snapshot ? sortBoard(boardRows(snapshot.workspace)) : [];
   const rows = filterBoard(all, filter);
   const counts = countByStatus(all);
+  const replies = repliesByDraft(all);
   const openRow = all.find((r) => r.key === openKey);
 
   // After the panel (a child, whose effect runs first) has closed.
@@ -142,6 +143,9 @@ export function OutreachScreen() {
                 </button>
               ))}
             </div>
+            <p className="mt-3">
+              {fill(UI.repliesLine, { replied: replies.replied, emailed: replies.emailed, aiReplied: replies.ai.replied, aiEmailed: replies.ai.emailed, templateReplied: replies.template.replied, templateEmailed: replies.template.emailed })}
+            </p>
             <h2 id="board-heading" className="section-heading mt-4">
               {UI.boardName}
             </h2>

@@ -1,0 +1,23 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"subject\": \"Eine Frage zur Kasse in Ihrer Bäckerei\", \"body\": \"Guten Tag Max Muster,\\n\\nAls Geschäftsführer der Bäckerei Beispiel in Leipzig führen Sie den Betrieb selbst. Das Angebot richtet sich an Cafés und Bäckereien mit 10 bis 50 Mitarbeitenden.\\n\\nHaben Sie nächste Woche 15 Minuten für ein Gespräch?\\n\\nMit freundlichen Grüßen\", \"factsUsed\": [{\"fieldPath\": \"person.fullName\", \"value\": \"Max Muster\"}, {\"fieldPath\": \"person.jobTitle\", \"value\": \"Geschäftsführer\"}, {\"fieldPath\": \"company.name\", \"value\": \"Bäckerei Beispiel\"}, {\"fieldPath\": \"company.hqCity\", \"value\": \"leipzig\"}]}"
+    }
+  ],
+  "finishReason": {
+    "unified": "stop",
+    "raw": "stop"
+  },
+  "usage": {
+    "inputTokens": {
+      "total": 100,
+      "noCache": 100
+    },
+    "outputTokens": {
+      "total": 50,
+      "text": 50
+    }
+  },
+  "warnings": []
+}

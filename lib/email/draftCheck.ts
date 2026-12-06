@@ -2,6 +2,7 @@ import { countryName, sizeName } from "../leads/display";
 import { COUNTRIES, INDUSTRIES } from "../leads/vocab";
 import { COUNTRY_ALIASES } from "../leads/vocabMap";
 import { DRAFT_REASONS } from "./draftMessages";
+import { startedInRoleIn } from "./months";
 import { DRAFT_FIELDS, factValue, type Draft, type DraftInput, type Language } from "./draftTypes";
 import { AUDIENCE_CLAIMS, BANNED_PHRASES, CITIES, EMPLOYEE_WORDS, FILLER_PHRASES, TARGETING_PHRASES, CLAIM_WORDS, DEMONYMS, ENGLISH_CAPITALS, ENGLISH_IN_GERMAN, GERMAN_AFTER_BEI, GERMAN_INDUSTRY_WORDS, GREETING_WORDS, OPENINGS, SAYS_FOR_WHOM, TITLE_PATTERNS } from "./draftWords";
 
@@ -38,6 +39,8 @@ function corpusOf({ lead, sellerDescription }: DraftInput): Corpus {
     ...DRAFT_FIELDS.map((field) => factValue(lead, field) ?? ""),
     lead.company.hqCountry ? countryName(lead.company.hqCountry) : "",
     lead.company.sizeRange ? sizeName(lead.company.sizeRange) : "",
+    // PF-36: the month of a start in role is a fact in the language of the draft too ("Oktober 2026").
+    lead.person.startedInRole ? startedInRoleIn(lead.person.startedInRole, "de") : "",
     sellerDescription,
   ].join("\n");
   return { text: words(raw), numbers: new Set(digits(raw).map(([n]) => plainNumber(n))) };
@@ -215,6 +218,15 @@ export function targetingReasons(text: string, input: DraftInput): string[] {
   return [...phrasesIn(words(text), TARGETING_PHRASES), ...sized].map((found) => named(DRAFT_REASONS.targeting, found));
 }
 
+/** PF-36: a draft that names the month the person started in their role must list it in `factsUsed`, as the instructions ask. */
+function startNotListed(draft: Draft, { lead }: DraftInput): string[] {
+  const fact = lead.person.startedInRole;
+  if (!fact) return [];
+  const said = words(`${draft.subject}\n${draft.body}`);
+  const used = [fact, startedInRoleIn(fact, "de")].some((month) => said.includes(words(month)));
+  return used && !draft.factsUsed.some(({ fieldPath }) => fieldPath === "person.startedInRole") ? [DRAFT_REASONS.startNotListed] : [];
+}
+
 /** Every reason against a draft, in plain words; none means it may be shown. */
 export function checkDraft(draft: Draft, input: DraftInput): string[] {
   const subject = draft.subject.trim();
@@ -235,6 +247,8 @@ export function checkDraft(draft: Draft, input: DraftInput): string[] {
     ...draft.factsUsed.flatMap(({ fieldPath, value }) => (factValue(input.lead, fieldPath) === value ? [] : [`${DRAFT_REASONS.fact}: ${fieldPath}.`])),
     ...(LINK.test(text) ? [DRAFT_REASONS.link] : []),
     ...BANNED_PHRASES.filter((phrase) => said.includes(words(phrase)) || said.includes(`${words(phrase).trimEnd()}s `)).map((phrase) => named(DRAFT_REASONS.banned, phrase)),
+    ...targetingReasons(text, input),
+    ...startNotListed(draft, input),
     ...claims(text, input),
     ...(german ? englishInGerman(text, input) : []),
     ...matches(text, ADDRESS, corpus, DRAFT_REASONS.address),

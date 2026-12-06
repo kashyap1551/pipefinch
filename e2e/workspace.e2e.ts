@@ -60,7 +60,8 @@ test("save → reload → still there → delete everything", async ({ page, bas
   await page.goto("/workspace", { waitUntil: "networkidle" });
   await page.reload({ waitUntil: "networkidle" });
   await expect(profiles(page)).toHaveCount(1);
-  await expect(profiles(page).first().getByRole("cell").nth(0)).toHaveText(String(shown.length));
+  // PF-36: the first cell is now the tick box of the list (Add to outreach); the number of leads is the second.
+  await expect(profiles(page).first().getByRole("cell").nth(1)).toHaveText(String(shown.length));
   const template = templateDraft(leadForDraft(lead), "en");
   const savedDraft = page.getByRole("region", { name: `${UI.savedDraftFor} ${name} (${UI.langEn})` });
   await expect(savedDraft).toContainText(template.subject);

@@ -6,7 +6,8 @@ import { buildPayload } from "@/lib/crm/webhook";
 import { EXPORT_TARGETS, exportCsv, type ExportTarget } from "@/lib/csv/export";
 import { demoEmail } from "@/lib/demo/emails";
 import { draftOnPress, type PreparedDraft } from "@/lib/demo/prepared";
-import { leadForDraft } from "@/lib/email/draftRequest";
+import { draftRequestBody } from "@/lib/email/draftRequest";
+import { readSignature, signDraft } from "@/lib/email/signature";
 import type { Language } from "@/lib/email/draftTypes";
 import type { DraftAnswer } from "@/lib/email/draftView";
 import { emailLookupFor } from "@/lib/email/lookup";
@@ -16,7 +17,7 @@ import type { RankedLead } from "@/lib/ranking/rank";
 import { exportRows } from "@/lib/results/rows";
 import { ALL_FILTER, DEFAULT_SORT, filterChoices, filterRows, sortRows, tableRows, type Filters, type Sort, type TableRow } from "@/lib/results/table";
 import { addToBoard, boardRows } from "@/lib/workspace/board";
-import { leadKey, logExport, profileIdOf, saveDraft, saveRanking } from "@/lib/workspace/store";
+import { browserStorage, leadKey, logExport, profileIdOf, saveDraft, saveRanking } from "@/lib/workspace/store";
 import { downloadCsv } from "../download";
 import { Drawer } from "../Drawer";
 import { fill } from "../fill";
@@ -103,8 +104,11 @@ export function Results({ list, title, children, prepared = NONE_PREPARED }: Pro
 
   async function draft({ id, item: { lead } }: TableRow, language: Language) {
     setDraft(id, { busy: true });
-    const ask = () => post<DraftAnswer>("/api/draft", { lead: leadForDraft(lead), icp, sellerDescription: description, language }, accessCode);
-    const { view, afterError } = await draftOnPress({ lead, language, sellerDescription: description, prepared }, ask);
+    const ask = () => post<DraftAnswer>("/api/draft", draftRequestBody(lead, icp, description, language), accessCode);
+    const answered = await draftOnPress({ lead, language, sellerDescription: description, prepared }, ask);
+    const { afterError } = answered;
+    // The user's sign-off name goes on after the answer, in this browser (PF-36); it was never part of the request.
+    const view = { ...answered.view, draft: signDraft(answered.view.draft, language, readSignature(browserStorage())) };
     let taken = false;
     const written = changeWorkspace((workspace) => {
       const next = saveDraft(workspace, { profileId, lead, language, source: view.source, draft: view.draft, afterError }, new Date());

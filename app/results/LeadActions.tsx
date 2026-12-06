@@ -5,6 +5,7 @@ import { LANGUAGES, type Language } from "@/lib/email/draftTypes";
 import { emailLookupFor } from "@/lib/email/lookup";
 import { linkedInOf } from "@/lib/leads/linkedin";
 import type { EmailStatus, Lead, LeadEmail } from "@/lib/leads/types";
+import { leadKey } from "@/lib/workspace/store";
 import { Consent } from "../Consent";
 import { UI } from "../wording";
 import { DraftPanel, type OpenDraft } from "./DraftPanel";
@@ -84,7 +85,7 @@ export function LeadActions({ lead, lookup, onFindEmail, draft, onLanguage, onDr
         <Consent id={`${group}-draft`}>{UI.draftNotice}</Consent>
       </div>
 
-      {draft.open ? <DraftPanel name={lead.person.fullName} shown={draft.open} saved={draft.saved} /> : kept && <DraftPanel name={lead.person.fullName} shown={kept} heading={UI.savedDraftFor} />}
+      {draft.open ? <DraftPanel name={lead.person.fullName} shown={draft.open} saved={draft.saved} leadKey={leadKey(lead)} /> : kept && <DraftPanel name={lead.person.fullName} shown={kept} heading={UI.savedDraftFor} leadKey={leadKey(lead)} />}
     </div>
   );
 }

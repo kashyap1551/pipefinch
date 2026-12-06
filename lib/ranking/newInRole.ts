@@ -14,6 +14,14 @@ function monthNumber(date: string | undefined): number | null {
   return month >= 1 && month <= 12 ? Number(found[1]) * 12 + (month - 1) : null;
 }
 
+/** The year and the month (1 to 12) the record's start date states, or null when it states no month (PF-36: the email names them). */
+export function startMonth(jobStartDate: string | undefined): { year: number; month: number } | null {
+  const found = jobStartDate ? MONTH.exec(jobStartDate) : null;
+  if (!found) return null;
+  const month = Number(found[2]);
+  return month >= 1 && month <= 12 ? { year: Number(found[1]), month } : null;
+}
+
 export function newInRole(jobStartDate: string | undefined, now: Date): boolean {
   const started = monthNumber(jobStartDate);
   if (started === null) return false;

@@ -73,8 +73,11 @@ const exportSchema = z.object({ at: when, format: z.enum(SENT_FORMATS), count: z
 /** The outreach board (lib/workspace/board.ts): where a saved lead stands. The first status is the start. */
 export const BOARD_STATUSES = ["to_contact", "emailed", "replied", "not_now"] as const;
 export const MAX_NOTE = 200;
-const markSchema = z.object({ status: z.enum(BOARD_STATUSES), nextStep: z.iso.date().optional(), note: z.string().min(1).max(MAX_NOTE).optional() });
+// PF-36: the kind of the draft last copied for the lead ("ai", "prepared" or "template"). A value we do not know is forgotten, not the mark.
+const markSchema = z.object({ status: z.enum(BOARD_STATUSES), nextStep: z.iso.date().optional(), note: z.string().min(1).max(MAX_NOTE).optional(), draftKind: z.enum(DRAFT_SOURCES).optional().catch(undefined) });
 export type BoardStatus = (typeof BOARD_STATUSES)[number];
+/** Where a draft came from, as the board remembers it: an AI draft, a prepared draft (an AI draft written in advance), or a template. */
+export type DraftKind = (typeof DRAFT_SOURCES)[number];
 export type BoardMark = z.infer<typeof markSchema>;
 
 export type SavedProfile = { id: string; name: string; description: string; icp: Icp; savedAt: string };

@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { checkWebhookUrl, forgetWebhook, readWebhook, saveWebhook } from "@/lib/crm/webhook";
+import { cleanSignature, MAX_SIGNATURE, readSignature, saveSignature } from "@/lib/email/signature";
 import { browserStorage } from "@/lib/workspace/store";
 import { Consent } from "../Consent";
 import { ADDRESS_PROBLEM } from "../results/CrmSend";
@@ -20,11 +21,16 @@ function subscribe(listener: () => void) {
 }
 
 const savedAddress = () => readWebhook(browserStorage()) ?? "";
+const savedName = () => readSignature(browserStorage());
 
 export function SettingsScreen() {
   const { reset } = useSession();
   const saved = useSyncExternalStore(subscribe, savedAddress, () => "");
   const ownComputer = useOwnComputer();
+  const name = useSyncExternalStore(subscribe, savedName, () => "");
+  // Null: the box shows what is saved.
+  const [typedName, setTypedName] = useState<string | null>(null);
+  const [nameNote, setNameNote] = useState("");
   // Null: the box shows what is saved.
   const [typed, setTyped] = useState<string | null>(null);
   const [problem, setProblem] = useState("");
@@ -49,6 +55,12 @@ export function SettingsScreen() {
     setNote(UI.settingsForgotten);
   }
 
+  function keepName(text: string) {
+    const kept = saveSignature(browserStorage(), text);
+    setTypedName(null);
+    setNameNote(!kept ? UI.saveFailed : cleanSignature(text) ? UI.signSaved : UI.signForgotten);
+  }
+
   function erase() {
     const done = eraseWorkspace();
     setErasing(false);
@@ -58,6 +70,8 @@ export function SettingsScreen() {
       setTyped(null);
       setProblem("");
       setNote("");
+      setTypedName(null);
+      setNameNote("");
     }
     setErased(done ? UI.erased : UI.eraseFailed);
   }
@@ -116,6 +130,53 @@ export function SettingsScreen() {
           <Consent>{UI.settingsCrmNote}</Consent>
           <p role="status" className="font-medium">
             {note}
+          </p>
+        </form>
+      </section>
+
+      <section aria-labelledby="sign-heading" className="card">
+        <h2 id="sign-heading" className="card-heading">
+          {UI.signHeading}
+        </h2>
+        <form
+          noValidate
+          className="mt-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            keepName(typedName ?? name);
+          }}
+        >
+          <label htmlFor="sign-name" className="block">
+            {UI.signLabel}
+          </label>
+          <input
+            id="sign-name"
+            type="text"
+            autoComplete="off"
+            maxLength={MAX_SIGNATURE}
+            aria-describedby="sign-note"
+            className="input mt-1 w-full"
+            value={typedName ?? name}
+            onChange={(e) => {
+              setTypedName(e.target.value);
+              setNameNote("");
+            }}
+          />
+          <p id="sign-note" className="mt-1 text-muted">
+            {UI.signNote}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="submit" className="btn-primary">
+              {UI.signSave}
+            </button>
+            {name && (
+              <button type="button" className="btn" onClick={() => keepName("")}>
+                {UI.signForget}
+              </button>
+            )}
+          </div>
+          <p role="status" className="font-medium">
+            {nameNote}
           </p>
         </form>
       </section>

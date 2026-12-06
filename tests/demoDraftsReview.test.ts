@@ -10,6 +10,7 @@ import type { Draft, DraftInput, Language } from "@/lib/email/draftTypes";
 import { bakeryCase, warehouseCase } from "@/lib/eval/emailCases";
 import { emailRequestHash } from "@/lib/eval/emailRun";
 import { leadKey } from "@/lib/workspace/store";
+import { beforePf36 } from "./helpers";
 import { jobOf, runDraft, runDrafts } from "./helpersRun";
 
 // PF-18: better draft checks, tried on the drafts of the owner's run of 2026-12-05, and the reviewer's read of those drafts.
@@ -26,7 +27,8 @@ const NO_GREETING = "It does not start with a greeting.";
 /** What today's checks say against a draft of the run, with the inputs it was asked with. */
 function judged(name: string, language: Language, change: Partial<DraftInput> = {}, draft?: Draft): string[] {
   const run = runDraft(name, language);
-  return checkDraft(draft ?? run.draft, { ...jobOf(run.leadId, language).input, ...change });
+  // PF-36: the checks of PF-18 only; part E below says what the later checks make of these drafts.
+  return beforePf36(checkDraft(draft ?? run.draft, { ...jobOf(run.leadId, language).input, ...change }));
 }
 
 const warehouseEn = warehouseCase("en"); // its description says neither "for" nor whom it sells to
@@ -222,7 +224,7 @@ describe("C: all 48 drafts of the run under today's checks", () => {
   it("rejects eight of them now, each for these reasons", () => {
     const now = Object.fromEntries(
       runDrafts().flatMap((r) => {
-        const reasons = checkDraft(r.draft, jobOf(r.leadId, r.language).input);
+        const reasons = beforePf36(checkDraft(r.draft, jobOf(r.leadId, r.language).input));
         return reasons.length ? [[`${r.leadId.split("|")[0]} ${r.language}`, reasons]] : [];
       }),
     );
@@ -254,8 +256,9 @@ describe("D: the reviewer's read", () => {
     expect(new Set([...listed(KEPT), ...listed(LEFT_OUT)].map(key)).size).toBe(48);
   });
 
-  it("keeps only drafts that pass today's checks", () => {
-    for (const r of listed(KEPT)) expect(checkDraft(r.draft, jobOf(r.leadId, r.language).input), `${r.leadId} ${r.language}`).toEqual([]);
+  // PF-36: the reviewer read these under the checks of PF-18. The checks of PF-36 refuse 16 of the 33 (part E); the demo shows those with the template.
+  it("keeps only drafts that pass the checks of PF-18", () => {
+    for (const r of listed(KEPT)) expect(beforePf36(checkDraft(r.draft, jobOf(r.leadId, r.language).input)), `${r.leadId} ${r.language}`).toEqual([]);
   });
 
   // The label says "read by an AI reviewer before publishing": the file may hold nothing the reviewer has not kept. A new run of
@@ -268,7 +271,11 @@ describe("D: the reviewer's read", () => {
     for (const entry of file()) {
       const run = runDrafts().find((r) => key(r) === key(entry))!;
       expect({ subject: entry.subject, body: entry.body, factsUsed: entry.factsUsed }, key(entry)).toEqual(run.draft);
-      expect(entry.requestHash, key(entry)).toBe(emailRequestHash(MODEL, [jobOf(entry.leadId, entry.language).input]));
+      // PF-36: the file's hash is that of the request the run answered, on 2026-12-05. The request has changed since (rules 17 to 19 in
+      // the instructions, a new field in the answer format), so today's request hash differs for every one of them. The drafts stay,
+      // shown only where today's checks pass, until the owner's next `npm run demo:drafts` replaces them.
+      expect(entry.requestHash, key(entry)).toMatch(/^[0-9a-f]{10}$/);
+      expect(entry.requestHash, key(entry)).not.toBe(emailRequestHash(MODEL, [jobOf(entry.leadId, entry.language).input]));
       expect([entry.model, entry.date]).toEqual([MODEL, "2026-12-05"]);
     }
   });
@@ -280,7 +287,8 @@ describe("D: the reviewer's read", () => {
       const count = (language: Language) => EXAMPLE_LEADS[id].filter((lead) => preparedDraft(lead, language, description, PREPARED_DRAFTS)).length;
       shown[id] = { en: count("en"), de: count("de") };
     }
-    expect(shown).toEqual({ US: { en: 7, de: 0 }, UK: { en: 6, de: 0 }, IN: { en: 4, de: 0 }, SE: { en: 5, de: 0 }, DE: { en: 7, de: 4 } });
+    // PF-36: was { US 7, UK 6, IN 4, SE 5, DE 7 and 4 }. The new checks refuse 16 of the 33: the demo shows the template for those (part E).
+    expect(shown).toEqual({ US: { en: 1, de: 0 }, UK: { en: 5, de: 0 }, IN: { en: 1, de: 0 }, SE: { en: 1, de: 0 }, DE: { en: 7, de: 2 } });
     const left = new Set(listed(LEFT_OUT).map(key));
     for (const id of EXAMPLE_IDS) {
       for (const lead of EXAMPLE_LEADS[id]) {
@@ -295,5 +303,58 @@ describe("D: the reviewer's read", () => {
     const review = readFileSync(REVIEW, "utf8");
     for (const r of listed(KEPT)) expect(review).toContain(`| ${r.leadId.replace("|", ", ")} | ${r.language} | kept |`);
     for (const r of listed(LEFT_OUT)) expect(review).toMatch(new RegExp(`\\| ${r.leadId.replace("|", ", ").replace(/\./g, "\\.")} \\| ${r.language} \\| left out \\| \\S[^|]+\\|`));
+  });
+});
+
+// PF-36 (docs/quality/EMAIL-2-PLAN.md, section 4): what the two new checks make of the 33 kept drafts. The numbers of the plan were taken with
+// no AI before the checks were used; these are the same numbers, now from checkDraft itself.
+describe("E: the checks of PF-36 on the 33 kept drafts", () => {
+  const filler = (found: string) => `${DRAFT_REASONS.banned}: “${found}”.`;
+  const targeting = (found: string) => `${DRAFT_REASONS.targeting}: “${found}”.`;
+
+  const REFUSED: Record<string, string[]> = {
+    "Alex Sample en": [filler("reaching out"), filler("aligns with the responsibilities")],
+    "Astrid Test en": [filler("reaching out")],
+    "Avery Test en": [filler("reaching out")],
+    "Drew Sample en": [filler("reaching out")],
+    "Erik Demo en": [filler("reaching out")],
+    "Jamie Sample en": [filler("reaching out")],
+    "Karin Sample en": [filler("reaching out")],
+    "Morgan Test en": [filler("reaching out")],
+    "Riya Sample en": [filler("reaching out")],
+    "Rohan Test en": [filler("reaching out")],
+    "Sofia Test en": [filler("reaching out")],
+    "Vikram Sample en": [filler("reaching out")],
+    "Frankie Sample en": [targeting("201"), targeting("500")],
+    "Riley Example en": [targeting("501"), targeting("1000")],
+    "Lena Beispiel de": [targeting("201"), targeting("500")],
+    "Max Muster de": [targeting("richtet sich an"), targeting("200"), targeting("5 000")],
+  };
+
+  const refusedNow = () =>
+    Object.fromEntries(
+      listed(KEPT).flatMap((r) => {
+        const reasons = checkDraft(r.draft, jobOf(r.leadId, r.language).input);
+        return reasons.length ? [[`${r.leadId.split("|")[0]} ${r.language}`, reasons]] : [];
+      }),
+    );
+
+  it("refuses 16 of the 33, each for these reasons: 12 for a filler opening and 4 for the targeting sentence", () => {
+    expect(refusedNow()).toEqual(REFUSED);
+    expect(Object.keys(REFUSED)).toHaveLength(16);
+    expect(Object.values(REFUSED).filter((r) => r[0].startsWith(DRAFT_REASONS.banned))).toHaveLength(12);
+    expect(Object.values(REFUSED).filter((r) => r[0].startsWith(DRAFT_REASONS.targeting))).toHaveLength(4);
+  });
+
+  it("shows the 17 others as before, and the template for the 16", () => {
+    const shownBy = (r: { leadId: string; language: Language }) => {
+      const { id, description } = EXAMPLES.find((e) => EXAMPLE_LEADS[e.id].some((l) => leadKey(l) === r.leadId))!;
+      const lead = EXAMPLE_LEADS[id].find((l) => leadKey(l) === r.leadId)!;
+      return preparedDraft(lead, r.language, description, PREPARED_DRAFTS) !== null;
+    };
+    const name = (r: { leadId: string; language: Language }) => `${r.leadId.split("|")[0]} ${r.language}`;
+    const kept = listed(KEPT);
+    expect(kept.filter(shownBy)).toHaveLength(17);
+    for (const r of kept) expect(shownBy(r), name(r)).toBe(!(name(r) in REFUSED));
   });
 });

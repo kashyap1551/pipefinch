@@ -224,7 +224,7 @@ export function WorkspaceScreen() {
           {workspace.drafts.map((d) => (
             <div key={`${d.profileId}|${d.leadKey}|${d.language}`} className="min-w-0">
               <p className="text-xs text-muted">{nameOf(d.profileId)}</p>
-              <DraftPanel heading={UI.savedDraftFor} name={`${d.leadName} (${LANGUAGE[d.language]}), ${nameOf(d.profileId)}`} shown={{ source: d.source, draft: d.draft, language: d.language }} />
+              <DraftPanel heading={UI.savedDraftFor} name={`${d.leadName} (${LANGUAGE[d.language]}), ${nameOf(d.profileId)}`} shown={{ source: d.source, draft: d.draft, language: d.language }} leadKey={d.leadKey} />
             </div>
           ))}
         </div>

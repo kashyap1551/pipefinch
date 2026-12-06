@@ -1,0 +1,23 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"subject\": \"Lighting costs in your halls\", \"body\": \"Hello Jane Sample,\\n\\nI'm reaching out because you are Head of Operations at Kestrel Sample Logistics. Lagerlicht retrofits warehouses with motion-sensing LED lighting that cuts energy bills.\\n\\nWould a 15-minute call next week be useful to see whether this fits your halls?\\n\\nKind regards\", \"factsUsed\": [{\"fieldPath\": \"person.fullName\", \"value\": \"Jane Sample\"}, {\"fieldPath\": \"person.jobTitle\", \"value\": \"Head of Operations\"}, {\"fieldPath\": \"company.name\", \"value\": \"Kestrel Sample Logistics\"}]}"
+    }
+  ],
+  "finishReason": {
+    "unified": "stop",
+    "raw": "stop"
+  },
+  "usage": {
+    "inputTokens": {
+      "total": 100,
+      "noCache": 100
+    },
+    "outputTokens": {
+      "total": 50,
+      "text": 50
+    }
+  },
+  "warnings": []
+}

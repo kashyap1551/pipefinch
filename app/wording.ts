@@ -308,6 +308,8 @@ export const UI = {
   onOutreach: "On the outreach board",
   addedToOutreach: "Added to the outreach board: {count}.",
   boardFilter: "Show by status",
+  // DRAFT (PF-36): above the board. Emailed is every lead at Emailed, Replied or Not now; a prepared draft counts as an AI draft.
+  repliesLine: "Replied: {replied} of {emailed} emailed. AI drafts: {aiReplied} of {aiEmailed}. Templates: {templateReplied} of {templateEmailed}.",
   statusToContact: "To contact",
   statusEmailed: "Emailed",
   statusReplied: "Replied",
@@ -367,6 +369,14 @@ export const UI = {
   settingsForget: "Remove address",
   settingsSaved: "Address saved in this browser.",
   settingsForgotten: "Address removed from this browser.",
+  // DRAFT (PF-36): the sign-off name of email drafts.
+  signHeading: "Email sign-off",
+  signLabel: "Your name for the sign-off",
+  signNote: "Put on its own line under the closing phrase of every draft, and in place of “[Your name]” in a template.",
+  signSave: "Save name",
+  signForget: "Remove name",
+  signSaved: "Name saved in this browser.",
+  signForgotten: "Name removed from this browser.",
   appearance: "Appearance",
   yourData: "Your data",
   eraseEverything: "Delete everything",

@@ -1,3 +1,4 @@
+import { leadForDraft } from "../email/draftRequest";
 import type { DraftInput } from "../email/draftTypes";
 import { formToIcp, proposalToForm } from "../icp/form";
 import type { Lead } from "../leads/types";
@@ -24,9 +25,22 @@ export const BAKERY_LEAD: Lead = {
   source: "demo",
 };
 
+/**
+ * PF-36: an invented lead who is new in role. Her start, October 2026, is within three months of the demo's fixed day (6 December
+ * 2026; she is an invented "demo" lead), so a draft request for her carries `person.startedInRole` = "October 2026".
+ */
+export const COLDCHAIN_LEAD: Lead = {
+  person: { fullName: "Priya Sample", firstName: "Priya", lastName: "Sample", jobTitle: "Head of Operations", role: "operations", levels: ["director"] },
+  company: { name: "Frostline Sample Cold Chain Ltd", domain: "frostline.example.org", sizeRange: "201-500", industry: "logistics and supply chain", hqCountry: "united kingdom", hqCity: "leeds" },
+  jobStartDate: "2026-10",
+  source: "demo",
+};
+
 export type EmailCase = DraftInput & { id: string };
 
 export const warehouseCase = (language: DraftInput["language"]): EmailCase => ({ id: `warehouse-${language}`, lead: WAREHOUSE_LEAD, language, ...seller("T2") });
+/** The lead goes through `leadForDraft`, as a page's request does: that is what gives her the start in role. */
+export const coldChainCase = (): EmailCase => ({ id: "coldchain-en", lead: leadForDraft(COLDCHAIN_LEAD), language: "en", ...seller("T2") });
 export const bakeryCase = (language: DraftInput["language"]): EmailCase => ({ id: `bakery-${language}`, lead: BAKERY_LEAD, language, ...seller("T1") });
 
 /** The saved answers of fixtures/groq, the case each answers, and whether our checks must let it through. */
@@ -35,7 +49,11 @@ export const SAVED_EMAILS: { file: string; input: EmailCase; accepted: boolean }
   { file: "email-good-de", input: bakeryCase("de"), accepted: true },
   { file: "email-made-up-fact", input: warehouseCase("en"), accepted: false },
   { file: "email-banned-phrase", input: bakeryCase("de"), accepted: false },
+  // PF-36: an answer that opens with the start in role and lists it; an opening that talks about the writer; a sentence that says whom the seller sells to.
+  { file: "email-good-coldchain-en", input: coldChainCase(), accepted: true },
+  { file: "email-filler-opening", input: warehouseCase("en"), accepted: false },
+  { file: "email-targeting-sentence", input: bakeryCase("de"), accepted: false },
 ];
 
-/** What a real run asks: both people, both languages. */
-export const REAL_CASES: EmailCase[] = [warehouseCase("en"), warehouseCase("de"), bakeryCase("de"), bakeryCase("en")];
+/** What a real run asks: both people, both languages, and (PF-36) a lead who is new in role. */
+export const REAL_CASES: EmailCase[] = [warehouseCase("en"), warehouseCase("de"), bakeryCase("de"), bakeryCase("en"), coldChainCase()];

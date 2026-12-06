@@ -52,6 +52,7 @@ describe("the privacy page", () => {
       "person.jobTitle",
       "person.role",
       "person.levels",
+      "person.startedInRole", // PF-36: only for a lead that is new in role; the page says so in its own sentence
       "company.name",
       "company.sizeRange",
       "company.industry",
@@ -59,6 +60,8 @@ describe("the privacy page", () => {
       "company.hqCity",
     ]);
     expect(text).toContain("name, job title, role, level, company name, company size, industry and headquarters");
+    expect(text).toContain("For a person who started in their role in the last three months, Groq also receives the month and year of the start.");
+    expect(text).toContain("Your sign-off name is kept in this browser and is never sent to our server.");
   });
 
   it("makes no legal or compliance claim, here or anywhere on the screens", () => {

@@ -566,6 +566,7 @@ Shown after the "rejected" sentence, at most four. Where a thing was found, it f
 | APPROVED (2026-12-04) | informal | The German text says “du”. It must use the formal “Sie”. |
 | APPROVED (2026-12-04) | noSie | The German text never uses the formal “Sie”. |
 | DRAFT (PF-36) | targeting | It tells the person whom you sell to |
+| DRAFT (PF-36) | startNotListed | It names the month the person started in the role, but does not list it among the facts it used. |
 
 The banned phrases themselves (flattery, invented familiarity, English and German) are the list BANNED_PHRASES in lib/email/draftWords.ts. **APPROVED (2026-12-04)** by the owner.
 
@@ -610,17 +611,17 @@ The list ENGLISH_IN_GERMAN in lib/email/draftWords.ts, from the round file PF-13
 
 ## Email template without AI (lib/email/template.ts)
 
-The pieces of the email that code builds from the record. It reads: greeting + full name; why + (as + job title +) at + company + end; the gap in [brackets] for the user to write; the question; closing and name gap. The subject is "subject" + company, or "short" when that would be too long.
+The pieces of the email that code builds from the record. It reads: greeting + full name; the reason to write, one sentence (PF-36: the start in role when the lead is new in role, else the job; it replaces "I am writing to you because …" and "ich schreibe Ihnen, weil …"); the gap in [brackets] for the user to write; the question; closing and name gap. {title}, {company} and {month} are filled from the record (the month in the language of the draft: "October 2026", "Oktober 2026"). The subject is "subject" + company, or "short" when that is longer than 100 characters. The sign-off name of Settings takes the place of the name gap (PF-36).
 
 | Status | Piece | English | German |
 | - | - | - | - |
 | APPROVED (2026-12-04) | subject | "A question for" | "Eine Frage zu" |
 | APPROVED (2026-12-04) | short | "A short question" | "Eine kurze Frage" |
 | APPROVED (2026-12-04) | greeting | "Hello" | "Guten Tag" |
-| APPROVED (2026-12-04) | why | "I am writing to you because you work" | "ich schreibe Ihnen, weil Sie" |
-| APPROVED (2026-12-04) | as | "as" | "als" |
-| APPROVED (2026-12-04) | at | "at" | "bei" |
-| APPROVED (2026-12-04) | end | "." | "tätig sind." |
+| DRAFT (PF-36; replaces the approved "why", "as", "at" and "end") | startedAs: the lead is new in role, with a job title | "You started as {title} at {company} in {month}." | "Sie sind seit {month} als {title} bei {company} tätig." |
+| DRAFT (PF-36) | startedAt: new in role, no job title in the record | "You started at {company} in {month}." | "Sie sind seit {month} bei {company} tätig." |
+| DRAFT (PF-36) | worksAs: not new in role, with a job title | "You work as {title} at {company}." | "Sie sind als {title} bei {company} tätig." |
+| DRAFT (PF-36) | worksAt: not new in role, no job title | "You work at {company}." | "Sie sind bei {company} tätig." |
 | APPROVED (2026-12-04) | gap | "[Add one sentence about what you offer and why it matters for this job.]" | "[Ergänzen Sie einen Satz zu Ihrem Angebot und dazu, warum es für diese Aufgabe zählt.]" |
 | APPROVED (2026-12-04) | ask | "Would a 15-minute call next week be useful?" | "Passt Ihnen nächste Woche ein Gespräch von 15 Minuten?" |
 | APPROVED (2026-12-04) | closing | "Kind regards" | "Mit freundlichen Grüßen" |
@@ -720,6 +721,22 @@ Every sentence row here was **APPROVED by the reviewer on 2026-12-06** (PF-36), 
 | APPROVED (2026-12-06, the reviewer; PF-35) | "Facts from the record used in this draft": a country and a city are written as names (United Kingdom, Stuttgart) | no new words |
 | APPROVED (2026-12-06, the reviewer; PF-35) | country names: capitals by rule, except "and", "of", "the" inside a name; four exceptions (Côte d'Ivoire, U.S. Virgin Islands, Cocos (Keeling) Islands, Heard Island and McDonald Islands) | no new words |
 
+## PF-36: the sign-off name, the empty profile card, and the privacy lines (app/wording.ts, app/privacy/text.ts)
+
+Every row here is a **DRAFT** until the owner approves it, except the empty profile card with AI off, approved by the reviewer (listed with the other first-page sentences above).
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-36) | Settings, heading of the new section | Email sign-off |
+| DRAFT (PF-36) | Settings, the field's label | Your name for the sign-off |
+| DRAFT (PF-36) | Settings, under the field | Put on its own line under the closing phrase of every draft, and in place of “[Your name]” in a template. |
+| DRAFT (PF-36) | Settings, buttons | Save name, Remove name |
+| DRAFT (PF-36) | Settings, after saving or removing | Name saved in this browser. / Name removed from this browser. |
+| DRAFT (PF-36) | Privacy page, "Owner mode, with live features", after the line about an email draft | For a person who started in their role in the last three months, Groq also receives the month and year of the start. |
+| DRAFT (PF-36) | Outreach page, one line above the board's table. Emailed counts every lead at Emailed, Replied or Not now; a prepared draft counts as an AI draft; a lead whose draft kind is not known counts in the first numbers only | Replied: {replied} of {emailed} emailed. AI drafts: {aiReplied} of {aiEmailed}. Templates: {templateReplied} of {templateEmailed}. |
+| DRAFT (PF-36) | Privacy page, "What is kept", after the line about the outreach board | For a lead on the board, the kind of draft you last copied (AI draft, prepared draft or template) is kept there too, to count replies by kind. It is never sent, and not in the CSV file. |
+| DRAFT (PF-36) | Privacy page, "What is kept", before the line about the theme | Your sign-off name is kept in this browser and is never sent to our server. |
+
 ## AI instruction texts
 
 **No real run until the owner approves the text.** Approval is one dated line in docs/DECISIONS.md.
@@ -729,6 +746,6 @@ Every sentence row here was **APPROVED by the reviewer on 2026-12-06** (PF-36), 
 | APPROVED (2026-12-04, second version) | Customer-profile instructions. The body is sent, with the industry list of lib/leads/vocab.ts put in its place; the title line is not sent. SHA-256, first 10 hex: `e51de7b701` for what is sent, `1070d2a3b4` for the file (both pinned in tests/aiModel.test.ts) | docs/wording/ICP-INSTRUCTIONS.md |
 | APPROVED (2026-12-04) | The description is sent after it, between a line `<description>` and a line `</description>`, with nothing else added | lib/icp/propose.ts |
 | APPROVED (2026-12-04) | The answer format: our field names and allowed values, no sentences | lib/icp/proposal.ts |
-| APPROVED (rules 1 to 12 on 2026-12-03, 13 and 14 on 2026-12-04, 15 on 2026-12-04; rule 14 changed and rule 16 added on 2026-12-04, PF-13) | First-email instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `bc1431f8bf` for what is sent, `b937630c80` for the file (both pinned in tests/draft.test.ts). Request hash of the eval's four drafts with `openai/gpt-oss-120b`: `7b874ff92b` (pinned in tests/emailEval.test.ts) | docs/wording/EMAIL-INSTRUCTIONS.md |
+| **DRAFT (PF-36): rules 17 to 19 are new and need the owner's approval; no real run before it.** Rules 1 to 12 were APPROVED on 2026-12-03, 13 and 14 on 2026-12-04, 15 on 2026-12-04; rule 14 changed and rule 16 added on 2026-12-04 (PF-13) | First-email instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `674da7041d` for what is sent, `2a10a53789` for the file (both pinned in tests/draft.test.ts; the text the owner approved with rules 1 to 16 had `bc1431f8bf` and `b937630c80`). Request hash of the eval's five drafts with `openai/gpt-oss-120b`: `e5e5a2e609` (pinned in tests/emailEval.test.ts; it was `7b874ff92b` for the four drafts with rules 1 to 16) | docs/wording/EMAIL-INSTRUCTIONS.md |
 | APPROVED (2026-12-04) | After it: the lead's facts between `<facts>` lines, the seller's description between `<seller>` lines, the buyers between `<buyers>` lines, and the language between `<language>` tags | lib/email/draft.ts |
 | APPROVED (2026-12-04) | The email answer format: subject, body, factsUsed with a fixed list of field names, no sentences | lib/email/draft.ts |

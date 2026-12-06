@@ -25,6 +25,11 @@ export const personSchema = z.strictObject({
   role: text.nullable(),
   levels: z.array(text),
   linkedinUrl: z.url().optional(),
+  /**
+   * PF-36: set only on the copy of a lead a draft request carries (lib/email/draftRequest.ts), and only when the ranking calls the lead
+   * "New in role": the month and year the job started, "October 2026". A provider or a file never gives it.
+   */
+  startedInRole: z.string().regex(/^(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/).optional(),
 });
 
 export const companySchema = z.strictObject({
