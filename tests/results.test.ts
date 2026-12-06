@@ -145,9 +145,11 @@ describe("the rows of a download", () => {
 
   it("are the picked leads in the order of the list, with fit, reasons and the email found", () => {
     const rows = exportRows(ranked, new Set([ids[3], ids[0]]), { [ids[3]]: found });
+    // PF-35: a row also carries the lead's notes (how a point was met, "new in role") when it has any; ranked[0] is new in role.
+    expect(ranked[0].notes).toBeDefined();
     expect(rows).toEqual([
-      { lead: ranked[0].lead, fit: ranked[0].fit, reasons: ranked[0].reasons },
-      { lead: { ...ranked[3].lead, email: found }, fit: ranked[3].fit, reasons: ranked[3].reasons },
+      { lead: ranked[0].lead, fit: ranked[0].fit, reasons: ranked[0].reasons, notes: ranked[0].notes },
+      { lead: { ...ranked[3].lead, email: found }, fit: ranked[3].fit, reasons: ranked[3].reasons, ...(ranked[3].notes ? { notes: ranked[3].notes } : {}) },
     ]);
   });
 

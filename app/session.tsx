@@ -5,7 +5,7 @@ import type { SkippedRow } from "@/lib/csv/import";
 import type { Icp } from "@/lib/icp/types";
 import type { Lead } from "@/lib/leads/types";
 import type { Ranking } from "@/lib/ranking/rank";
-import type { ListSource } from "@/lib/workspace/store";
+import type { ListSlot, ListSource } from "@/lib/workspace/store";
 import type { BuilderDraft } from "./profile/ProfileBuilder";
 import type { DraftState, LookupState } from "./results/LeadActions";
 
@@ -14,7 +14,7 @@ import type { DraftState, LookupState } from "./results/LeadActions";
 // (What is saved in the browser on purpose, ranked lists and drafts, is the workspace: lib/workspace/store.ts.)
 
 export type Confirmed = { icp: Icp; description: string };
-export type Imported = { leads: Lead[]; skipped: SkippedRow[]; ignored: string[]; run: number };
+export type Imported = { leads: Lead[]; skipped: SkippedRow[]; ignored: string[]; run: number; /** The file's name, for the name of its saved list. */ fileName: string };
 
 /** A ranked list as a screen shows it, wherever it came from. */
 export type OpenList = Ranking & {
@@ -30,6 +30,10 @@ export type OpenList = Ranking & {
   notes: string[];
   /** Saves this list as the profile's latest, saying where it came from. Not set for the example list or a saved one. */
   keepAs?: ListSource;
+  /** Where this list is kept when it is not the profile's own search list: an imported file has its own entry among the saved lists. */
+  slot?: ListSlot;
+  /** A profile of the user's own was ranked against the invented demo leads and none came out High or Medium: the Low rows wait behind a button. */
+  nothingFits?: boolean;
 };
 
 /** What has been done with the leads of one list: picked, looked up, drafted. */

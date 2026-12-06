@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { EXAMPLES, type Example, type ExampleId } from "@/lib/demo/examples";
@@ -12,6 +13,7 @@ import type { LeadList } from "@/lib/leads/source";
 import type { Industry } from "@/lib/leads/vocab";
 import type { Ranking } from "@/lib/ranking/rank";
 import { Consent } from "../Consent";
+import { useFlags } from "../flags";
 import { OwnerAccess } from "../OwnerAccess";
 import { post, type Problem } from "../post";
 import { nextSerial, useSession } from "../session";
@@ -44,7 +46,12 @@ const OFFERS_EXAMPLES = ["ai_off", "access", "daily_cap"];
 /** A fixed example as the form shows it. */
 const exampleShown = ({ id, proposal }: Example): Shown => ({ source: "example", proposal, form: proposalToForm(proposal), set: id });
 
+/**
+ * Without AI on the server (the public demo) nothing can suggest a profile, so the page does not offer to: it leads with the
+ * examples, then filling the form in, then ranking one's own CSV list.
+ */
 export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
+  const { aiOn } = useFlags();
   const router = useRouter();
   const { accessCode, confirmed, setConfirmed, setList, builder, setBuilder } = useSession();
   const start = EXAMPLES.find((e) => e.id === startWith);
@@ -148,6 +155,8 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
       profileHeading: UI.resultsProfile,
       notes: demo ? [`${UI.notice} ${shown.set ? UI.demoForExample : UI.demoFit}`] : [],
       keepAs: result.mode,
+      // The invented leads were not made for this profile, and not one comes close: say so instead of listing a wall of Low rows.
+      nothingFits: demo && !shown.set && !result.ranked.some((r) => r.fit !== "low"),
     });
     router.push("/results");
   }
@@ -157,61 +166,74 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
         <div className="flex min-w-0 flex-col gap-3">
           <form
-            className="card"
+            className="card flex flex-col"
             onSubmit={(e) => {
               e.preventDefault();
-              void suggest();
+              if (aiOn) void suggest();
             }}
           >
-            <label htmlFor="description" className="block font-semibold">
-              {UI.descriptionLabel}
-            </label>
-            <textarea
-              id="description"
-              className="input mt-1 w-full py-2"
-              rows={5}
-              maxLength={DESCRIPTION_MAX}
-              aria-describedby="count"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-            />
-            <p id="count" className="text-right text-xs text-muted">
-              {description.length.toLocaleString("en-US")} / {DESCRIPTION_MAX.toLocaleString("en-US")} {UI.characters}
-            </p>
+            {!aiOn && <p className="mb-3 text-muted">{UI.noAiLine}</p>}
+            {/* The examples come first when nothing can suggest a profile: they are what a visitor can try at once. */}
+            <div className={aiOn ? "order-2" : "order-1"}>
+              <label htmlFor="example" className="block font-semibold">
+                {UI.exampleLabel}
+              </label>
+              <select
+                id="example"
+                className="input mt-1 w-full"
+                value={EXAMPLES.find((e) => e.description === description)?.id ?? ""}
+                onChange={(e) => {
+                  const example = EXAMPLES.find((x) => x.id === e.target.value);
+                  if (example) chooseExample(example);
+                }}
+              >
+                <option value="">{UI.exampleChoose}</option>
+                {EXAMPLES.map((example) => (
+                  <option key={example.id} value={example.id}>
+                    {example.name}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-            <label htmlFor="example" className="block font-semibold">
-              {UI.exampleLabel}
-            </label>
-            <select
-              id="example"
-              className="input mt-1 w-full"
-              value={EXAMPLES.find((e) => e.description === description)?.id ?? ""}
-              onChange={(e) => {
-                const example = EXAMPLES.find((x) => x.id === e.target.value);
-                if (example) chooseExample(example);
-              }}
-            >
-              <option value="">{UI.exampleChoose}</option>
-              {EXAMPLES.map((example) => (
-                <option key={example.id} value={example.id}>
-                  {example.name}
-                </option>
-              ))}
-            </select>
+            <div className={`flex flex-col ${aiOn ? "order-1" : "order-2 mt-3"}`}>
+              <label htmlFor="description" className="block font-semibold">
+                {UI.descriptionLabel}
+              </label>
+              <textarea
+                id="description"
+                className="input mt-1 w-full py-2"
+                rows={5}
+                maxLength={DESCRIPTION_MAX}
+                aria-describedby="count"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+              />
+              <p id="count" className="text-right text-xs text-muted">
+                {description.length.toLocaleString("en-US")} / {DESCRIPTION_MAX.toLocaleString("en-US")} {UI.characters}
+              </p>
+            </div>
 
-            <div className="mt-2">
+            <div className="order-3 mt-2">
               <IndustryPicker label={UI.knownIndustries} name={UI.knownIndustries} hint={UI.knownIndustriesNote} chosen={picks} onChange={choosePicks} show={plainName} max={MAX_INDUSTRIES} />
             </div>
 
-            <div className="mt-3 flex flex-wrap gap-2">
-              <button type="submit" aria-describedby="send-notice" disabled={busy === "suggest"} className="btn-primary">
-                {busy === "suggest" ? UI.suggesting : UI.suggest}
-              </button>
-              <button type="button" className="btn" onClick={fillMyself}>
+            <div className="order-4 mt-3 flex flex-wrap items-center gap-2">
+              {aiOn ? (
+                <button type="submit" aria-describedby="send-notice" disabled={busy === "suggest"} className="btn-primary">
+                  {busy === "suggest" ? UI.suggesting : UI.suggest}
+                </button>
+              ) : null}
+              <button type="button" className={aiOn ? "btn" : "btn-primary"} onClick={fillMyself}>
                 {UI.fillMyself}
               </button>
+              {!aiOn && (
+                <Link href="/import" className="btn">
+                  {UI.rankOwnList}
+                </Link>
+              )}
             </div>
-            <Consent id="send-notice">{UI.sendNotice}</Consent>
+            {aiOn && <Consent id="send-notice">{UI.sendNotice}</Consent>}
           </form>
 
           {problem && (

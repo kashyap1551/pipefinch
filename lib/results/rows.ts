@@ -12,6 +12,6 @@ export function exportRows(ranked: readonly RankedLead[], picked: ReadonlySet<st
     const id = leadId(item, index);
     if (!picked.has(id)) return [];
     const email = found[id];
-    return [{ lead: email ? { ...item.lead, email } : item.lead, fit: item.fit, reasons: item.reasons }];
+    return [{ lead: email ? { ...item.lead, email } : item.lead, fit: item.fit, reasons: item.reasons, ...(item.notes ? { notes: item.notes } : {}) }];
   });
 }

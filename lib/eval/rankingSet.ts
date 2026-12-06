@@ -15,7 +15,7 @@ import { rankLeads, type Fit, type Ranking } from "../ranking/rank";
 export const SET_CLOCK = new Date(`${file.clock}T12:00:00Z`);
 
 export type Ranker = (leads: readonly Lead[], icp: Icp) => Ranking;
-const today: Ranker = (leads, icp) => rankLeads(leads, icp);
+const today: Ranker = (leads, icp) => rankLeads(leads, icp, { now: SET_CLOCK });
 
 type Part2Row = { n: number; name: string; title: string; industry: string; employees: number | null; country: string; jobStart: string | null; expected: Fit; junior?: true; firstAmongHighs?: true };
 const part2Rows = file.part2.leads as Part2Row[];

@@ -29,7 +29,8 @@ describe("the example profile of the demo", () => {
   });
 
   it("shows every kind of fit and one lead left out", () => {
-    expect(withFit("high")).toEqual(["David Muster", "Elif Probe", "Greta Musterfrau", "Hannes Sample", "Katrin Mustermann", "Luca Probst"]);
+    // PF-35: Hannes (started 2026-10, new in the role against the fixed day) now leads the High rows; the rest keep their order.
+    expect(withFit("high")).toEqual(["Hannes Sample", "David Muster", "Elif Probe", "Greta Musterfrau", "Katrin Mustermann", "Luca Probst"]);
     expect(withFit("medium")).toEqual(["Noah Exemple"]);
     expect(withFit("low")).toHaveLength(12);
     expect(withFit("low")).toContain("Tilda Example");

@@ -1,7 +1,7 @@
 import { cityName, countryName } from "../leads/display";
 import { NAME_SPLIT_NOTE, namesForExport } from "../leads/names";
 import type { Lead } from "../leads/types";
-import type { Fit, Reason } from "../ranking/rank";
+import type { Fit, RankNote, Reason } from "../ranking/rank";
 import { neutralizeFormulas } from "./formulas";
 import { hubspotIndustry } from "./hubspotIndustry";
 
@@ -12,19 +12,38 @@ export type ExportRow = {
   lead: Lead;
   fit?: Fit;
   reasons?: Reason[];
+  /** How some points were met, and "new in role" (lib/ranking/rank.ts). */
+  notes?: RankNote[];
   /** Only in a download of the outreach board. */
   board?: { status: string; nextStep?: string; note?: string };
 };
 
 type Column = [header: string, value: (row: ExportRow) => string | null | undefined];
 
-/** One reason as a line of text, in a download and in what is sent to a webhook. */
-export function reasonText({ criterion, fieldPath, outcome, value, inferred, anyIndustry, anyRole }: Reason): string {
+/** How a note reads inside a reason's brackets. */
+function noteText(note: RankNote): string {
+  if (note.kind === "levelAbove") return `above ${note.with}, which counts as a match`;
+  if (note.kind === "muchMoreSenior") return "much more senior than the levels chosen";
+  if (note.kind === "sameFamily") return `same family as ${note.with}`;
+  return "";
+}
+
+/** One reason as a line of text, in a download and in what is sent to a webhook. A note on the same point adds how it was met. */
+export function reasonText({ criterion, fieldPath, outcome, value, inferred, anyIndustry, anyRole }: Reason, note?: RankNote): string {
   const stated = Array.isArray(value) ? value.join(", ") : (value ?? "");
   // Role and level read from a title both name person.jobTitle, so the note says which of the two it is.
-  const notes = [inferred && `${criterion} from job title`, anyIndustry && "any industry accepted", anyRole && "any role accepted at this level"];
+  const notes = [inferred && `${criterion} from job title`, anyIndustry && "any industry accepted", anyRole && "any role accepted at this level", note && noteText(note)];
   const shown = [stated, ...notes].filter(Boolean).join(", ");
   return `${fieldPath}: ${outcome}${shown ? ` (${shown})` : ""}`;
+}
+
+/** Every reason of a lead as lines of text: the points, each with its note, and "new in role" when the record says so. */
+export function reasonLines(reasons: readonly Reason[], notes: readonly RankNote[] = []): string[] {
+  const fresh = notes.find((n) => n.kind === "newInRole");
+  return [
+    ...reasons.map((reason) => reasonText(reason, notes.find((n) => n.criterion === reason.criterion))),
+    ...(fresh ? [`jobStartDate: new in role (${fresh.value}${fresh.asOf ? `, as of ${fresh.asOf}` : ""})`] : []),
+  ];
 }
 
 /** What neither CRM has a standard column for. The same in both files, and import reads them back. */
@@ -39,7 +58,7 @@ const OWN_COLUMNS: Column[] = [
   ["Pipefinch job start date", ({ lead }) => lead.jobStartDate],
   ["Pipefinch last verified", ({ lead }) => lead.lastVerified],
   ["Pipefinch fit", ({ fit }) => fit],
-  ["Pipefinch reasons", ({ reasons }) => reasons?.map(reasonText).join("; ")],
+  ["Pipefinch reasons", ({ reasons, notes }) => reasons && reasonLines(reasons, notes).join("; ")],
   ["Pipefinch email status", ({ lead }) => lead.email?.status],
   // Says that the first and last name in this row were not in the record: they were split off the full name (lib/leads/names.ts).
   ["Pipefinch name split", ({ lead }) => (namesForExport(lead.person).split ? NAME_SPLIT_NOTE : null)],

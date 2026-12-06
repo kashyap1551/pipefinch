@@ -68,7 +68,9 @@ describe("reasons", () => {
 
   it("asks about the level of the buyer with the lead's own role", () => {
     const two = exampleIcp({ buyers: [{ role: "sales", levels: ["director"] }, { role: "marketing", levels: ["manager"] }] });
-    expect(outcomes(reasonsFor(withPerson({ role: "marketing", levels: ["director"] }), two)).level).toBe("not met");
+    // PF-35: a level above the lowest one asked counts as met (was "not met"). What is asked is still the marketing buyer's, not the sales buyer's.
+    expect(outcomes(reasonsFor(withPerson({ role: "marketing", levels: ["director"] }), two)).level).toBe("met");
+    expect(outcomes(reasonsFor(withPerson({ role: "marketing", levels: ["entry"] }), two)).level).toBe("not met");
     expect(outcomes(reasonsFor(withPerson({ role: "marketing", levels: ["manager"] }), two)).level).toBe("met");
     expect(outcomes(reasonsFor(withPerson({ role: "sales", levels: ["manager"] }), two)).level).toBe("not met");
   });
@@ -122,8 +124,10 @@ describe("ranking the invented leads", () => {
     const { ranked, excluded } = rankLeads(DEMO_LEADS, icp);
     expect(excluded).toEqual([]);
     expect(ranked).toHaveLength(DEMO_LEADS.length);
-    expect(names(ranked).slice(0, 5)).toEqual(["Greta Musterfrau", "Hannes Sample", "Ines Beispielhuber", "Jonas Testmann", "Luca Probst"]);
-    expect(ranked.slice(0, 5).map((r) => [r.fit, r.metCount])).toEqual([["high", 5], ["low", 4], ["low", 4], ["low", 4], ["low", 3]]);
+    // PF-35: within a fit, a lead new in the role comes first. Against the fixed day (6 December 2026) Hannes (2026-10), Paul (2026-09)
+    // and Tilda (2026-10) are new, so they lead the Low rows; before, the order was Greta, Hannes, Ines, Jonas, Luca.
+    expect(names(ranked).slice(0, 5)).toEqual(["Greta Musterfrau", "Hannes Sample", "Paul Beispielmann", "Tilda Example", "Ines Beispielhuber"]);
+    expect(ranked.slice(0, 5).map((r) => [r.fit, r.metCount])).toEqual([["high", 5], ["low", 4], ["low", 2], ["low", 0], ["low", 4]]);
   });
 
   it("ranks the weak-fit demo lead low", () => {

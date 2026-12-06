@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { part2Lead, scoreRankingSet, sizeBandOf } from "@/lib/eval/rankingSet";
+import { readFileSync } from "node:fs";
+import { barsOf, part2Lead, renderBars, renderScore, scoreRankingSet, sizeBandOf } from "@/lib/eval/rankingSet";
 import { leadSchema } from "@/lib/leads/types";
 import file from "../fixtures/ranking/ranking-set.json";
 
@@ -25,6 +26,28 @@ describe("the ranking set", () => {
     expect([sizeBandOf(null), sizeBandOf(51), sizeBandOf(120), sizeBandOf(200), sizeBandOf(201), sizeBandOf(250), sizeBandOf(500), sizeBandOf(10001), sizeBandOf(50000)]).toEqual([
       null, "51-200", "51-200", "51-200", "201-500", "201-500", "201-500", "10001+", "10001+",
     ]);
+  });
+
+  it("passes all four bars after the changes of PF-35", () => {
+    const scored = scoreRankingSet();
+    expect(barsOf(scored).map((bar) => [bar.id, bar.pass, bar.pass ? "" : bar.detail])).toEqual([[1, true, ""], [2, true, ""], [3, true, ""], [4, true, ""]]);
+  });
+
+  it("puts every Part 2 row in its expected band, and row 16 first among the Highs", () => {
+    const wrong = scoreRankingSet().part2.filter((r) => r.got !== r.expected || !r.firstOk);
+    expect(wrong.map((r) => `${r.where} ${r.name}: ${r.got}`)).toEqual([]);
+  });
+
+  it("keeps all 40 example leads in the band they had", () => {
+    const moved = scoreRankingSet().part1.filter((r) => r.got !== r.expected);
+    expect(moved.map((r) => `${r.where} ${r.name}: ${r.expected} -> ${r.got}`)).toEqual([]);
+  });
+
+  it("is printed, score for score, in docs/quality/RANKING-SET-AFTER.md", () => {
+    const scored = scoreRankingSet();
+    const doc = readFileSync("docs/quality/RANKING-SET-AFTER.md", "utf8");
+    expect(doc).toContain(renderScore(scored));
+    expect(doc).toContain(renderBars(barsOf(scored)));
   });
 
   it("takes the expected band of Part 1 from the 40 leads the reviewer checked, and of Part 2 from the table", () => {

@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { plainReason } from "../app/results/plainReason";
+import { noteFor, plainNote, plainReason } from "../app/results/plainReason";
 import { UI } from "../app/wording";
 import { EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
 import { EXAMPLES } from "../lib/demo/examples";
@@ -36,23 +36,29 @@ test("the leads page shows the invented demo leads as a table, best fit first, e
   await expect(rows.first().getByText(UI.bandHigh, { exact: true })).toBeVisible();
   await accessible(page);
 
-  const { lead, reasons } = ranked[0];
+  const { lead, reasons, notes } = ranked[0];
   const open = await openLead(page, lead.person.fullName);
   await expect(open.getByText(UI.fitHigh)).toBeVisible();
-  // A reason is readable first, and checkable: under it the field of the record and its value.
+  // A reason is readable first: one sentence per point (and one for "new in role"). The sentence says no more than the record does.
   const shown = open.getByRole("list", { name: UI.whyFit }).getByRole("listitem");
-  await expect(shown).toHaveCount(reasons.length);
-  await expect(shown.first()).toContainText(plainReason(reasons[0]));
-  await expect(shown.first().getByText("company.industry", { exact: true })).toBeVisible();
-  await expect(shown.first()).toContainText(`company.industry = ${lead.company.industry}`);
+  const fresh = notes?.some((n) => n.kind === "newInRole") ? 1 : 0;
+  await expect(shown).toHaveCount(reasons.length + fresh);
+  const firstNote = noteFor(notes, reasons[0].criterion);
+  await expect(shown.first()).toContainText(firstNote ? plainNote(firstNote, lead) : plainReason(reasons[0]));
+  // It is checkable: "Show the record" opens the field of the record and its value, for every sentence.
+  await expect(open.getByText("company.industry", { exact: true })).toBeHidden();
+  await open.getByText(UI.showRecord, { exact: true }).click();
+  await expect(open.getByText("company.industry", { exact: true })).toBeVisible();
+  await expect(open).toContainText(`company.industry = ${lead.company.industry}`);
   await accessible(page);
   await closeLead(page);
 
-  // A role that was read from the job title says so.
+  // A role that was read from the job title says so, in the sentence and in the lines of the Person section.
   const read = ranked.find((r) => r.reasons.some((reason) => reason.inferred))!;
   await openLead(page, read.lead.person.fullName);
   await expect(panel(page).getByRole("list", { name: UI.whyFit })).toContainText(`(${UI.fromJobTitle})`);
-  await expect(panel(page).getByRole("list", { name: UI.whyFit })).toContainText(`person.jobTitle = ${read.lead.person.jobTitle}`);
+  await panel(page).getByText(UI.showRecord, { exact: true }).click();
+  await expect(panel(page)).toContainText(`person.jobTitle = ${read.lead.person.jobTitle}`);
 
   expect(asked, "looking at the example sends nothing").toEqual([]);
   expect(seen.outside, "requests to other hosts").toEqual([]);

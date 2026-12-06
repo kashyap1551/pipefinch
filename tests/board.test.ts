@@ -9,7 +9,7 @@ import { parseCsv } from "@/lib/csv/parse";
 import { DEMO_ICP } from "@/lib/demo/icp";
 import { DEMO_LEADS } from "@/lib/demo/leads";
 import { rankLeads } from "@/lib/ranking/rank";
-import { boardExportRows, boardRows, countByStatus, filterBoard, setMark, sortBoard } from "@/lib/workspace/board";
+import { addToBoard, boardExportRows, boardRows, countByStatus, filterBoard, onBoardCount, setMark, sortBoard } from "@/lib/workspace/board";
 import {
   BOARD_STATUSES,
   deleteEverything,
@@ -48,22 +48,44 @@ const ranking = rankLeads(DEMO_LEADS, DEMO_ICP);
 const input = { icp: DEMO_ICP, description: "We sell an invented till app to invented cafés.", source: "demo" as const, ...ranking };
 const id = profileIdOf(input.icp, input.description);
 const save = (workspace: Workspace, description: string, ranked = ranking.ranked) => saveRanking(workspace, { ...input, description, ranked }, now);
-const withList = () => save(emptyWorkspace(), input.description);
+const everyLead = ranking.ranked.map((r) => r.lead);
+// PF-35: a saved list no longer puts its leads on the board; they get there through "Add to outreach". These tests start from a board
+// that holds all of the list's leads, as it used to once a list was saved.
+const withList = () => addToBoard(save(emptyWorkspace(), input.description), everyLead);
 const keys = (workspace: Workspace) => boardRows(workspace).map((row) => row.key);
 const [first, second, third] = ranking.ranked.map((r) => leadKey(r.lead));
 const markOf = (workspace: Workspace, key: string) => boardRows(workspace).find((row) => row.key === key)!.mark;
 
 describe("the leads on the board", () => {
-  it("are those of the saved lists, each to contact at the start, in the list's order", () => {
-    const rows = boardRows(withList());
+  it("are only those put on it, each to contact at the start, in the list's order", () => {
+    const saved = save(emptyWorkspace(), input.description);
+    // PF-35: saving a list puts no lead on the board (it used to put them all).
+    expect(boardRows(saved)).toEqual([]);
+    const rows = boardRows(addToBoard(saved, everyLead));
     expect(rows.map((r) => r.key)).toEqual(ranking.ranked.map((r) => leadKey(r.lead)));
     expect(rows.map((r) => r.item)).toEqual(ranking.ranked);
     for (const row of rows) expect(row.mark).toEqual({ status: "to_contact" });
     expect(boardRows(emptyWorkspace())).toEqual([]);
   });
 
+  it("put only the leads named on the board, leave the others off, and keep a lead's marks when it is added again", () => {
+    const saved = save(emptyWorkspace(), input.description);
+    const one = addToBoard(saved, [ranking.ranked[1].lead]);
+    expect(keys(one)).toEqual([second]);
+    const marked = setMark(one, second, { status: "emailed", nextStep: "2026-12-12", note: "Asked for a call." });
+    expect(addToBoard(marked, [ranking.ranked[1].lead])).toBe(marked);
+    expect(markOf(addToBoard(marked, [ranking.ranked[0].lead]), second)).toEqual({ status: "emailed", nextStep: "2026-12-12", note: "Asked for a call." });
+    expect(onBoardCount(marked, everyLead)).toBe(1);
+  });
+
+  it("cannot put a lead on the board that no saved list holds", () => {
+    const saved = save(emptyWorkspace(), input.description, ranking.ranked.slice(0, 3));
+    expect(addToBoard(saved, [ranking.ranked[5].lead])).toBe(saved);
+    expect(addToBoard(emptyWorkspace(), everyLead)).toEqual(emptyWorkspace());
+  });
+
   it("stand once, even when two lists hold them: the newest list first", () => {
-    const two = save(save(emptyWorkspace(), input.description, ranking.ranked.slice(0, 3)), "Another invented business.", ranking.ranked.slice(1, 4));
+    const two = addToBoard(save(save(emptyWorkspace(), input.description, ranking.ranked.slice(0, 3)), "Another invented business.", ranking.ranked.slice(1, 4)), everyLead);
     expect(keys(two)).toEqual([second, third, leadKey(ranking.ranked[3].lead), first]);
   });
 });
@@ -89,10 +111,11 @@ describe("status, next step date and note", () => {
     expect(markOf(setMark(withList(), first, { status: "replied", nextStep: "2026-02-30", note: "" }), first)).toEqual({ status: "replied" });
   });
 
-  it("keeps nothing for a lead that is back at the start", () => {
+  it("keeps the lead on the board when it is back at the start", () => {
     const set = setMark(withList(), first, { status: "not_now", nextStep: "", note: "" });
-    expect(Object.keys(set.board)).toEqual([first]);
-    expect(setMark(set, first, { status: "to_contact", nextStep: "", note: "   " }).board).toEqual({});
+    expect(Object.keys(set.board)).toContain(first);
+    // PF-35: the entry stays (it used to go), because having one is what puts a lead on the board.
+    expect(setMark(set, first, { status: "to_contact", nextStep: "", note: "   " }).board[first]).toEqual({ status: "to_contact" });
   });
 
   it("changes nothing for a lead that is in no saved list, or when nothing is different", () => {
@@ -104,7 +127,8 @@ describe("status, next step date and note", () => {
   });
 
   it("drops a damaged entry from the storage, and keeps the rest", () => {
-    const set = setMark(setMark(withList(), first, { status: "emailed", nextStep: "", note: "" }), second, { status: "replied", nextStep: "", note: "" });
+    const two = addToBoard(save(emptyWorkspace(), input.description), [ranking.ranked[0].lead, ranking.ranked[1].lead]);
+    const set = setMark(setMark(two, first, { status: "emailed", nextStep: "", note: "" }), second, { status: "replied", nextStep: "", note: "" });
     const damaged = JSON.parse(JSON.stringify(set));
     damaged.board[first].status = "invented";
     damaged.board[second].accessCode = "invented-secret";
@@ -171,7 +195,8 @@ describe("export", () => {
 });
 
 describe("clearing", () => {
-  const marked = () => setMark(withList(), first, { status: "emailed", nextStep: "", note: "Invented note." });
+  // PF-35: only the first lead is on the board (a lead is on it only once added), where before every lead of the saved list was.
+  const marked = () => setMark(addToBoard(save(emptyWorkspace(), input.description), [ranking.ranked[0].lead]), first, { status: "emailed", nextStep: "", note: "Invented note." });
 
   it("goes with 'Delete everything'", () => {
     const { store, kept } = memory();
@@ -183,10 +208,11 @@ describe("clearing", () => {
 
   it("takes a lead off the board when its list is deleted, and keeps one that another list holds", () => {
     const other = "Another invented business.";
-    let ws = save(marked(), other, ranking.ranked.slice(1, 3));
+    let ws = addToBoard(save(marked(), other, ranking.ranked.slice(1, 3)), [ranking.ranked[1].lead]);
     ws = setMark(ws, second, { status: "replied", nextStep: "", note: "" });
     const after = deleteProfile(ws, id);
-    expect(keys(after)).toEqual([second, third]);
+    // PF-35: [second] (was [second, third]): the third lead of the other list was never put on the board.
+    expect(keys(after)).toEqual([second]);
     expect(after.board).toEqual({ [second]: { status: "replied" } });
   });
 
@@ -194,8 +220,8 @@ describe("clearing", () => {
     const after = save(marked(), input.description, ranking.ranked.slice(1));
     expect(keys(after)).not.toContain(first);
     expect(after.board).toEqual({});
-    // And coming back later, it starts again.
-    expect(markOf(save(after, input.description), first)).toEqual({ status: "to_contact" });
+    // PF-35: and coming back later, it is not on the board until it is added again (it used to start again at "to contact").
+    expect(keys(save(after, input.description))).not.toContain(first);
   });
 
   it("forgets the leads of a list pushed out by newer ones", () => {
@@ -214,7 +240,9 @@ describe("the words of the board", () => {
   });
 
   it("are listed as approved, with the new column names", () => {
-    for (const sentence of [UI.navOutreach, UI.outreachTitle, UI.outreachNote, UI.boardName, UI.boardEmpty, UI.boardPanel, UI.boardNext, UI.boardNote, UI.boardNoDate]) expect(approved(sentence), sentence).toBe(true);
+    for (const sentence of [UI.navOutreach, UI.outreachTitle, UI.outreachNote, UI.boardName, UI.boardPanel, UI.boardNext, UI.boardNote, UI.boardNoDate]) expect(approved(sentence), sentence).toBe(true);
+    // PF-35: boardEmpty is new wording (the board no longer fills itself), so it is listed as a DRAFT, not as approved.
+    expect(list.some((row) => row.startsWith("| DRAFT (PF-35") && row.includes(UI.boardEmpty))).toBe(true);
     for (const header of BOARD_HEADERS) expect(approved(`"${header}"`), header).toBe(true);
   });
 

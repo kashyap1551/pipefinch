@@ -3,18 +3,29 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 import { UI } from "../app/wording";
 import { ALL_EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
 import { TEST_BUSINESSES } from "../lib/eval/businesses";
-import { PROFILE_MESSAGES } from "../lib/icp/messages";
 import { checkProposal } from "../lib/icp/proposal";
 import type { Icp } from "../lib/icp/types";
 import { INDUSTRY_GROUPS } from "../lib/leads/industryGroups";
 import { INDUSTRIES, type Industry } from "../lib/leads/vocab";
 import { rankLeads } from "../lib/ranking/rank";
-import { accessible, apiRequests, goTo, names, rowsOf, watch } from "./helpers";
+import { accessible, apiRequests, goTo, names, rowsOf, serverAiOn, watch } from "./helpers";
 
 /** A demo search that no example's own leads belong to ranks the invented leads of all five markets, and gives twenty. */
 const demoSearch = (icp: Icp) => rankLeads(ALL_EXAMPLE_LEADS, icp).ranked.slice(0, 20);
 
 // Choosing industries oneself (PF-6a), with AI and data off in the server. Every person and company here is invented.
+
+/**
+ * A demo search that no demo lead fits (every one is Low) shows one sentence and three ways on (PF-35). Where the ranking says so, this
+ * checks the sentence and takes "Show them anyway", so that the list can be read.
+ */
+async function showAnyway(page: Page, ranked: { fit: string }[]) {
+  if (ranked.some((r) => r.fit !== "low")) return;
+  await expect(page.getByText(UI.noDemoFit)).toBeVisible();
+  await accessible(page);
+  await page.screenshot({ path: `e2e/screenshots/pf-35/no-demo-fit-${page.viewportSize()?.width}.png`, fullPage: true });
+  await page.getByRole("button", { name: UI.showAnyway }).click();
+}
 
 const group = (page: Page, name: string) => page.getByRole("group", { name, exact: true });
 const picker = (scope: Page | Locator, name: string) => scope.getByRole("combobox", { name, exact: true });
@@ -77,6 +88,7 @@ test("fill it in myself → the same form, empty → search (demo), with no AI c
 
   const ranked = demoSearch(theRest(["industrial automation"]));
   await page.waitForURL("**/results");
+  await showAnyway(page, ranked);
   await expect(names(rowsOf(page, UI.listName))).toHaveText(ranked.map((r) => r.lead.person.fullName));
   await expect(page.getByText(`${UI.notice} ${UI.demoFit}`)).toBeVisible();
   await accessible(page);
@@ -189,6 +201,8 @@ test("pick before the AI: the picks win over a saved fake AI answer, and are not
   const checked = checkProposal(JSON.parse(saved.content[0].text), description);
   expect(checked.proposal.industriesNote).toBe("any industry");
   await page.route("**/api/profile", (route) => route.fulfill({ json: { ok: true, ...checked } }));
+  // The test server has AI off, which hides the button; this page is made as a server with AI on makes it.
+  await serverAiOn(page);
 
   await page.goto("/start", { waitUntil: "networkidle" });
   await page.getByLabel(UI.descriptionLabel).fill(description);
@@ -222,7 +236,8 @@ test("pick before the AI: the picks win over a saved fake AI answer, and are not
   expect(icp.industriesNote).toBeUndefined();
 
   expect(seen.outside, "requests to other hosts").toEqual([]);
-  expect(seen.problems, "console errors and page errors").toEqual([]);
+  // The one line that faking the flag causes: the page came as "AI off" and was told "AI on" (React's hydration notice, #418).
+  expect(seen.problems.filter((p) => !p.includes("#418")), "console errors and page errors").toEqual([]);
 });
 
 test("with AI off, the picks carry into the form filled in by hand; five industries, and no sixth", async ({ page, baseURL }, testInfo) => {
@@ -233,8 +248,8 @@ test("with AI off, the picks carry into the form filled in by hand; five industr
   await page.getByLabel(UI.descriptionLabel).fill("We sell invented lighting to invented warehouses in Germany.");
   await choose(picker(page, UI.knownIndustries), "industrial automation");
   await choose(picker(page, UI.knownIndustries), "logistics and supply chain");
-  await page.getByRole("button", { name: UI.suggest }).click();
-  await expect(page.getByRole("alert").filter({ hasText: PROFILE_MESSAGES.ai_off })).toBeVisible();
+  // With AI off there is no button that suggests a profile; the picks wait in the page for the form filled in by hand.
+  await expect(page.getByRole("button", { name: UI.suggest })).toHaveCount(0);
 
   await page.getByRole("button", { name: UI.fillMyself }).click();
   const industries = group(page, UI.profileIndustries);
@@ -266,13 +281,13 @@ test("with AI off, the picks carry into the form filled in by hand; five industr
   const sent = (JSON.parse(asked.at(-1)!.body) as { icp: Icp }).icp;
   expect([...sent.industries].sort()).toEqual([...five].sort());
   const ranked = demoSearch(theRest(sent.industries));
+  await showAnyway(page, ranked);
   await expect(names(rowsOf(page, UI.listName))).toHaveText(ranked.map((r) => r.lead.person.fullName));
   await accessible(page);
 
-  expect(asked.map((r) => r.path)).toEqual(["/api/profile", "/api/search"]);
+  expect(asked.map((r) => r.path), "no call for the AI: only the search").toEqual(["/api/search"]);
   expect(seen.outside, "requests to other hosts").toEqual([]);
-  // The one expected line: the browser notes that "AI is switched off" came with status 503.
-  expect(seen.problems.filter((p) => !p.includes("503"))).toEqual([]);
+  expect(seen.problems, "console errors and page errors").toEqual([]);
 });
 
 test("an industry both chosen and never sold to: a warning by both fields, and the search still runs", async ({ page, baseURL }, testInfo) => {
