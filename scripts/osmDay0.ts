@@ -115,6 +115,18 @@ function report() {
     "",
     bullets(BAR_GROUPS.map((g) => `${g.name}: ${g.tags.join(", ")}`)),
     "",
+    "What each group is made of (named companies per tag; tags with none in all cities are left out):",
+    "",
+    table(
+      ["Group", "Tag", ...cities],
+      BAR_GROUPS.flatMap((g) =>
+        g.tags
+          .map((tag) => ({ tag, counts: saved.map((s) => mergeByName(s.entries).filter((e) => e.tags.includes(tag)).length) }))
+          .filter(({ counts }) => counts.some((n) => n > 0))
+          .map(({ tag, counts }) => [g.name, tag, ...counts]),
+      ),
+    ),
+    "",
     "## All named entries",
     "",
     "A company is counted once per name and city. These totals also hold public offices, associations, parties and other entries that are not companies.",

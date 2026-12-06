@@ -22,7 +22,8 @@ const KEYS = ["office", "industrial", "craft"] as const;
 /** The first "out tags" returns the boundary itself, so that the answer shows which city was searched. */
 export function cityQuery(city: City): string {
   return [
-    "[out:json][timeout:180][maxsize:268435456];",
+    // Less than the server's defaults (180 seconds, 512 MiB): the public server is shared, and a smaller claim is easier to place.
+    "[out:json][timeout:120][maxsize:134217728];",
     `rel["boundary"="administrative"]["admin_level"="${city.adminLevel}"]["name"="${city.name}"];`,
     "out tags;",
     "map_to_area->.city;",

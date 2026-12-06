@@ -671,6 +671,12 @@ Read on GitHub; not shown by the app. The whole file, with the descriptions of i
 | APPROVED (2026-12-05) | The whole one-page go-to-market case | docs/BUSINESS-CASE.md |
 | APPROVED (2026-12-05) | The line that links it, at the end of "What is left" in the approved case study: "How it could earn money: a one-page business case." (PF-30 took out "as a draft", by the reviewer's decision; the owner's approval of the case study stands, as the round file says) | docs/CASE-STUDY.md |
 
+## Real companies for visitors (PF-32, proposed, not built)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT | none of them is in the app | The visitor's words and the privacy sentences proposed in docs/PLAN-REAL-COMPANIES.md, sections 8 and 12 |
+
 ## AI instruction texts
 
 **No real run until the owner approves the text.** Approval is one dated line in docs/DECISIONS.md.
