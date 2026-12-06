@@ -9,7 +9,7 @@ import { parseCsv } from "@/lib/csv/parse";
 import { DEMO_ICP } from "@/lib/demo/icp";
 import { DEMO_LEADS } from "@/lib/demo/leads";
 import { rankLeads } from "@/lib/ranking/rank";
-import { addToBoard, boardExportRows, boardRows, countByStatus, filterBoard, onBoardCount, setMark, sortBoard } from "@/lib/workspace/board";
+import { addToBoard, boardExportRows, boardRows, countByStatus, filterBoard, leadsOfLists, onBoardCount, setMark, sortBoard } from "@/lib/workspace/board";
 import {
   BOARD_STATUSES,
   deleteEverything,
@@ -241,8 +241,8 @@ describe("the words of the board", () => {
 
   it("are listed as approved, with the new column names", () => {
     for (const sentence of [UI.navOutreach, UI.outreachTitle, UI.outreachNote, UI.boardName, UI.boardPanel, UI.boardNext, UI.boardNote, UI.boardNoDate]) expect(approved(sentence), sentence).toBe(true);
-    // PF-35: boardEmpty is new wording (the board no longer fills itself), so it is listed as a DRAFT, not as approved.
-    expect(list.some((row) => row.startsWith("| DRAFT (PF-35") && row.includes(UI.boardEmpty))).toBe(true);
+    // PF-35: boardEmpty is new wording (the board no longer fills itself). It was a DRAFT; PF-36 Part A1: the reviewer approved it on 2026-12-06.
+    expect(list.some((row) => row.startsWith("| APPROVED (2026-12-06, the reviewer; PF-35") && row.includes(UI.boardEmpty))).toBe(true);
     for (const header of BOARD_HEADERS) expect(approved(`"${header}"`), header).toBe(true);
   });
 
@@ -267,5 +267,27 @@ describe("the board sends nothing", () => {
   it("has no code that could", () => {
     const files = ["lib/workspace/board.ts", ...readdirSync("app/outreach").map((f) => join("app/outreach", f))];
     for (const file of files) expect(readFileSync(file, "utf8"), file).not.toMatch(/\bfetch\s*\(|\bpost\b|sendBeacon|XMLHttpRequest|sendToWebhook|\/api\//);
+  });
+});
+
+describe("putting the leads of selected saved lists on the board (PF-36)", () => {
+  const other = save(save(emptyWorkspace(), input.description), "A second invented description.", ranking.ranked.slice(0, 3));
+  const otherId = profileIdOf(input.icp, "A second invented description.");
+
+  it("takes the leads of the lists named, each once, in the order of the lists", () => {
+    expect(leadsOfLists(other, [id]).map(leadKey)).toEqual(ranking.ranked.map((r) => leadKey(r.lead)));
+    expect(leadsOfLists(other, [otherId, id]).map(leadKey)).toEqual([...ranking.ranked.slice(0, 3), ...ranking.ranked.slice(3)].map((r) => leadKey(r.lead)));
+    expect(leadsOfLists(other, [otherId]).map(leadKey)).toEqual([first, second, third]);
+  });
+
+  it("takes nothing for no list, and for a list that is not saved", () => {
+    expect(leadsOfLists(other, [])).toEqual([]);
+    expect(leadsOfLists(other, ["no-such-list"])).toEqual([]);
+  });
+
+  it("puts exactly those leads on the board at the start, and no others", () => {
+    const added = addToBoard(other, leadsOfLists(other, [otherId]));
+    expect(keys(added)).toEqual([first, second, third]);
+    expect(markOf(added, first)).toEqual({ status: "to_contact" });
   });
 });

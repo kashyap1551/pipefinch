@@ -38,6 +38,12 @@ export function addToBoard(workspace: Workspace, leads: readonly Lead[]): Worksp
   return Object.keys(added).length === 0 ? workspace : { ...workspace, board: { ...workspace.board, ...added } };
 }
 
+/** The leads of the saved lists named, once each, in the order of the lists. (PF-36: the Saved lists page puts a selection on the board.) */
+export function leadsOfLists(workspace: Workspace, ids: readonly string[]): Lead[] {
+  const seen = new Set<string>();
+  return ids.flatMap((id) => workspace.lists[id]?.ranked ?? []).flatMap(({ lead }) => (seen.has(leadKey(lead)) ? [] : (seen.add(leadKey(lead)), [lead])));
+}
+
 /** How many of these leads are on the board. */
 export const onBoardCount = (workspace: Workspace, leads: readonly Lead[]): number => leads.filter((lead) => workspace.board[leadKey(lead)]).length;
 

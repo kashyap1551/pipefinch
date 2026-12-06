@@ -16,6 +16,7 @@ export const DRAFT_REASONS = {
   name: "It uses a name that is not in the record or your description",
   number: "It states a number that is not in the record or your description",
   banned: "It uses a phrase Pipefinch does not allow",
+  targeting: "It tells the person whom you sell to",
   link: "It contains a link, a web address or an email address.",
   address: "It guesses a form of address, which the record does not state",
   claim: "It claims something about your offer that your description does not say",

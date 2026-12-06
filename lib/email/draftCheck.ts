@@ -3,7 +3,7 @@ import { COUNTRIES, INDUSTRIES } from "../leads/vocab";
 import { COUNTRY_ALIASES } from "../leads/vocabMap";
 import { DRAFT_REASONS } from "./draftMessages";
 import { DRAFT_FIELDS, factValue, type Draft, type DraftInput, type Language } from "./draftTypes";
-import { AUDIENCE_CLAIMS, BANNED_PHRASES, CITIES, CLAIM_WORDS, DEMONYMS, ENGLISH_CAPITALS, ENGLISH_IN_GERMAN, GERMAN_AFTER_BEI, GERMAN_INDUSTRY_WORDS, GREETING_WORDS, OPENINGS, SAYS_FOR_WHOM, TITLE_PATTERNS } from "./draftWords";
+import { AUDIENCE_CLAIMS, BANNED_PHRASES, CITIES, EMPLOYEE_WORDS, FILLER_PHRASES, TARGETING_PHRASES, CLAIM_WORDS, DEMONYMS, ENGLISH_CAPITALS, ENGLISH_IN_GERMAN, GERMAN_AFTER_BEI, GERMAN_INDUSTRY_WORDS, GREETING_WORDS, OPENINGS, SAYS_FOR_WHOM, TITLE_PATTERNS } from "./draftWords";
 
 // The checks our code runs on a draft after the model. The model is never trusted: one reason is enough to reject. Pure.
 //
@@ -184,6 +184,35 @@ function isEnglish(word: string): boolean {
  */
 function englishInGerman(text: string, input: DraftInput): string[] {
   return [...withoutOwnNames(text, input).matchAll(COMPOUND)].flatMap(([word]) => (isEnglish(word) ? [named(DRAFT_REASONS.english, word)] : []));
+}
+
+/** Is any phrase of the list in the text, as whole words (a plural "s" allowed)? Gives each one found. */
+const phrasesIn = (said: string, list: readonly string[]) => list.filter((phrase) => said.includes(words(phrase)) || said.includes(`${words(phrase).trimEnd()}s `));
+
+/** PF-36: an opening that talks about the writer ("I'm reaching out", "my name is") instead of giving a reason. One reason for each phrase. */
+export function fillerReasons(text: string): string[] {
+  return phrasesIn(words(text), FILLER_PHRASES).map((phrase) => named(DRAFT_REASONS.banned, phrase));
+}
+
+/** The numbers that bound the profile's company sizes: each band's lowest and highest, and the round number just below its lowest ("200" for 201–500). */
+function sizeBounds(input: DraftInput): Set<string> {
+  const bounds = input.icp.sizeBands.flatMap((band) => {
+    const [low, high] = band.match(/\d+/g)?.map(Number) ?? [];
+    return [low, low - 1, ...(high === undefined ? [] : [high])];
+  });
+  return new Set(bounds.filter((n) => n > 1).map(String));
+}
+
+/**
+ * PF-36: a draft may not tell the person whom the seller is looking for. Refused: a bound of the profile's company sizes in one
+ * sentence with a word for the people of a company ("200 bis 5 000 Mitarbeitenden"), and the words of TARGETING_PHRASES. A number
+ * that is no bound of the profile ("a team of 300 people") is left to the number check.
+ */
+export function targetingReasons(text: string, input: DraftInput): string[] {
+  const bounds = sizeBounds(input);
+  const sentences = plainJoins(text).split(/(?<=[.!?])\s+|\n+/);
+  const sized = sentences.flatMap((sentence) => (EMPLOYEE_WORDS.test(sentence) ? digits(sentence).filter(([n]) => bounds.has(plainNumber(n))).map(([n]) => n) : []));
+  return [...phrasesIn(words(text), TARGETING_PHRASES), ...sized].map((found) => named(DRAFT_REASONS.targeting, found));
 }
 
 /** Every reason against a draft, in plain words; none means it may be shown. */

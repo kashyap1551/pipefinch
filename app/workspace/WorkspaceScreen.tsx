@@ -4,7 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { Language } from "@/lib/email/draftTypes";
-import { deleteProfile, profileIdOf, renameProfile, type SavedList, type SavedProfile, type SentFormat } from "@/lib/workspace/store";
+import { addToBoard, boardRows, leadsOfLists } from "@/lib/workspace/board";
+import { deleteProfile, leadKey, profileIdOf, renameProfile, type SavedList, type SavedProfile, type SentFormat } from "@/lib/workspace/store";
+import { fill } from "../fill";
+import { AddToOutreach } from "../results/AddToOutreach";
 import { DraftPanel } from "../results/DraftPanel";
 import { useSession } from "../session";
 import { UI } from "../wording";
@@ -19,14 +22,17 @@ const FORMAT: Record<SentFormat, string> = { hubspot: UI.hubspot, pipedrive: UI.
 /** A saved moment, to the minute, in UTC. */
 const moment = (at: string) => `${at.slice(0, 10)} ${at.slice(11, 16)}`;
 
-type RowProps = { profile: SavedProfile; list?: SavedList; onOpen: () => void; onDelete: () => void };
+type RowProps = { profile: SavedProfile; list?: SavedList; picked: boolean; onPick: (on: boolean) => void; onOpen: () => void; onDelete: () => void };
 
-function ProfileRow({ profile, list, onOpen, onDelete }: RowProps) {
+function ProfileRow({ profile, list, picked, onPick, onOpen, onDelete }: RowProps) {
   const [step, setStep] = useState<"rest" | "rename" | "delete">("rest");
   const [name, setName] = useState(profile.name);
 
   return (
     <tr>
+      <td className="border-t border-line align-middle">
+        <input type="checkbox" className="size-4 accent-accent" aria-label={`${UI.pick}: ${profile.name}`} checked={picked} onChange={(e) => onPick(e.target.checked)} />
+      </td>
       <th scope="row" className="border-t border-line py-2 align-middle text-sm font-medium whitespace-normal text-ink break-words">
         {step !== "rename" ? (
           profile.name
@@ -109,6 +115,8 @@ export function WorkspaceScreen() {
   const router = useRouter();
   const snapshot = useWorkspace();
   const { confirmed, setConfirmed, setImported, setList, builder, setBuilder } = useSession();
+  const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
+  const [added, setAdded] = useState<number | null>(null);
 
   if (!snapshot) return <p>{UI.workspaceReading}</p>;
   const { workspace, available, failed } = snapshot;
@@ -131,6 +139,28 @@ export function WorkspaceScreen() {
       slot: { id: profile.id, name: profile.name },
     });
     router.push("/results");
+  }
+
+  // The ticked lists that still exist; a deleted list is no longer one of them.
+  const pickedIds = workspace.profiles.map((p) => p.id).filter((id) => picked.has(id));
+  const pickedLeads = leadsOfLists(workspace, pickedIds);
+  const onBoard = new Set(boardRows(workspace).map((row) => row.key));
+
+  function pick(id: string, on: boolean) {
+    setAdded(null);
+    setPicked((now) => {
+      const next = new Set(now);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
+  }
+
+  /** The leads of the ticked lists go on the outreach board, as on the Leads page. */
+  function addToOutreach() {
+    const fresh = pickedLeads.filter((lead) => !onBoard.has(leadKey(lead))).length;
+    const kept = changeWorkspace((w) => addToBoard(w, pickedLeads));
+    setAdded(kept ? fresh : null);
   }
 
   function remove(profile: SavedProfile) {
@@ -163,15 +193,26 @@ export function WorkspaceScreen() {
         ) : (
           <div className="table-box mt-2">
             <table aria-labelledby="profiles-heading" className="data-table">
-              <Headings names={[UI.savedColName, UI.savedColLeads, UI.savedColOn, UI.savedColActions]} />
+              <Headings names={[UI.pick, UI.savedColName, UI.savedColLeads, UI.savedColOn, UI.savedColActions]} />
               <tbody>
                 {workspace.profiles.map((profile) => (
-                  <ProfileRow key={profile.id} profile={profile} list={workspace.lists[profile.id]} onOpen={() => open(profile)} onDelete={() => remove(profile)} />
+                  <ProfileRow key={profile.id} profile={profile} list={workspace.lists[profile.id]} picked={picked.has(profile.id)} onPick={(on) => pick(profile.id, on)} onOpen={() => open(profile)} onDelete={() => remove(profile)} />
                 ))}
               </tbody>
             </table>
           </div>
         )}
+        {pickedIds.length > 0 && (
+          <div role="region" aria-label={UI.bulkName} className="card mt-2 flex flex-wrap items-center gap-2 border-accent">
+            <strong>
+              {pickedIds.length} {UI.pickedCount}
+            </strong>
+            {pickedLeads.length > 0 && <AddToOutreach onBoard={pickedLeads.every((lead) => onBoard.has(leadKey(lead)))} onAdd={addToOutreach} />}
+          </div>
+        )}
+        <p role="status" className="mt-2">
+          {added === null ? "" : fill(UI.addedToOutreach, { count: added })}
+        </p>
       </section>
 
       <section aria-labelledby="drafts-heading" className="mt-6">

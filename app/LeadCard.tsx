@@ -3,7 +3,7 @@ import { emailLookupFor } from "@/lib/email/lookup";
 import { countryName, NOT_STATED, plainName, sizeName } from "@/lib/leads/display";
 import type { LeadFieldPath, LeadFieldValue } from "@/lib/leads/types";
 import { shownValue } from "@/lib/ranking/display";
-import type { Fit, RankedLead } from "@/lib/ranking/rank";
+import type { Fit, RankedLead, RankNote, Reason } from "@/lib/ranking/rank";
 import { readTitle } from "@/lib/ranking/titleRules";
 import { noteFor, plainNote, plainReason } from "./results/plainReason";
 import { UI } from "./wording";
@@ -70,6 +70,18 @@ function statedOrRead(stated: string[], fromTitle: string[]): string {
   return fromTitle.length ? `${fromTitle.map(plainName).join(", ")} (${UI.fromJobTitle})` : NOT_STATED;
 }
 
+/**
+ * The fields the sentences rest on, each once (PF-36): a role and a level read from the same job title name `person.jobTitle` twice,
+ * and a line that says the same as the one above it adds nothing.
+ */
+export function recordFields(reasons: readonly Reason[], fresh?: RankNote): { fieldPath: LeadFieldPath; value: LeadFieldValue }[] {
+  const seen = new Set<string>();
+  return [...reasons, ...(fresh ? [fresh] : [])].filter(({ fieldPath, value }) => {
+    const key = `${fieldPath}|${JSON.stringify(value)}`;
+    return seen.has(key) ? false : (seen.add(key), true);
+  });
+}
+
 export function LeadCard({ ranked: { lead, fit, reasons, notes }, children }: { ranked: RankedLead; children?: ReactNode }) {
   const lookup = emailLookupFor(lead);
   const { person, company } = lead;
@@ -123,16 +135,11 @@ export function LeadCard({ ranked: { lead, fit, reasons, notes }, children }: { 
         <details className="mt-2">
           <summary className="cursor-pointer font-medium">{UI.showRecord}</summary>
           <ul className="mt-1 flex flex-col gap-1 text-xs text-muted">
-            {reasons.map((reason) => (
-              <li key={reason.criterion}>
-                <Field path={reason.fieldPath} value={reason.value} />
+            {recordFields(reasons, fresh).map(({ fieldPath, value }) => (
+              <li key={`${fieldPath}|${String(value)}`}>
+                <Field path={fieldPath} value={value} />
               </li>
             ))}
-            {fresh && (
-              <li key="newInRole">
-                <Field path={fresh.fieldPath} value={fresh.value} />
-              </li>
-            )}
           </ul>
         </details>
       </section>

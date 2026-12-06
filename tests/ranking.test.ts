@@ -127,7 +127,9 @@ describe("ranking the invented leads", () => {
     // PF-35: within a fit, a lead new in the role comes first. Against the fixed day (6 December 2026) Hannes (2026-10), Paul (2026-09)
     // and Tilda (2026-10) are new, so they lead the Low rows; before, the order was Greta, Hannes, Ines, Jonas, Luca.
     expect(names(ranked).slice(0, 5)).toEqual(["Greta Musterfrau", "Hannes Sample", "Paul Beispielmann", "Tilda Example", "Ines Beispielhuber"]);
-    expect(ranked.slice(0, 5).map((r) => [r.fit, r.metCount])).toEqual([["high", 5], ["low", 4], ["low", 2], ["low", 0], ["low", 4]]);
+    // PF-36: "mechanical or industrial engineering" is now in the family "machinery and automation", so the industry point is met for
+    // Paul (2 to 3) and Tilda (0 to 1), whose company is in it. Neither fit changes.
+    expect(ranked.slice(0, 5).map((r) => [r.fit, r.metCount])).toEqual([["high", 5], ["low", 4], ["low", 3], ["low", 1], ["low", 4]]);
   });
 
   it("ranks the weak-fit demo lead low", () => {
@@ -136,7 +138,7 @@ describe("ranking the invented leads", () => {
     expect(tilda.lead.person.fullName).toBe("Tilda Example");
     expect(tilda.fit).toBe("low");
     expect(found("Tilda Example").fit).toBe("low");
-    expect(found("Tilda Example").metCount).toBe(0);
+    expect(found("Tilda Example").metCount).toBe(1); // PF-36: the industry family point (was 0)
   });
 
   it("marks the Switzerland headquarters of the fixture as not met for a profile of Germany", () => {

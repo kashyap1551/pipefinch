@@ -278,7 +278,7 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
               <ProfileForm proposal={shown.proposal} industriesPicked={Boolean(shown.picked)} form={shown.form} onChange={change} />
             </section>
           ) : (
-            <p className="card text-muted">{UI.profileEmpty}</p>
+            <p className="card text-muted">{aiOn ? UI.profileEmpty : UI.profileEmptyNoAi}</p>
           )}
         </div>
       </div>
