@@ -1,5 +1,7 @@
 # Plan: real companies for visitors
 
+**Not built. The first-day test did not meet its bar (docs/day0/OSM-DAY0.md, 2026-12-06). Kept as a record.**
+
 **Status: DRAFT for the reviewer. Nothing here is built. The first-day test did not meet its pass bar (docs/day0/OSM-DAY0.md), so by the rule of round PF-32 nothing is built unless the feature is first narrowed and a new bar is set.** Written on 2026-12-06. Nothing in it is legal advice.
 
 ## 0. Recommendation

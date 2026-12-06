@@ -2,14 +2,14 @@
 
 ## START HERE
 
-- **Branch:** `pf-32-osm-day0`, made from `main` at 3f626d4, holds PF-32 (the first-day test for "real companies for visitors"). Pushed, not merged.
-- **PF-32 in short:** the pass bar is **not met** (1 of 4 cities), so nothing of the feature is built. Report: docs/day0/OSM-DAY0.md. Plan, DRAFT, recommending to drop it: docs/PLAN-REAL-COMPANIES.md, with its open questions in section 13. New code, used by no page: lib/osm/ and scripts/osmDay0.ts (`--go` asks the public Overpass server and **needs the owner's go**; `--report` rewrites the report and removes its hand-written parts). The trimmed answers are in local-data/ on the owner's Mac only.
+- **Branch:** `pf-32-osm-day0`, made from `main` at 3f626d4, holds PF-32 (the first-day test for "real companies for visitors") and PF-33 (the decision to drop it). Pushed, not merged; the reviewer opens one pull request for both and merges it.
+- **"Real companies for visitors" is dropped (PF-33, the reviewer, 2026-12-06):** the first-day test's pass bar was not met (1 of 4 cities), and a version for Mannheim alone would not serve visitors elsewhere. Nothing of it is built. Records: docs/day0/OSM-DAY0.md, docs/PLAN-REAL-COMPANIES.md (marked "Not built"; its open questions are closed), and a DRAFT paragraph in docs/CASE-STUDY.md. The test's code stays, used by no page: lib/osm/ and scripts/osmDay0.ts (`--go` asks the public Overpass server and **needs the owner's go**; `--report` rewrites the report and removes its hand-written parts). The trimmed answers are in local-data/ on the owner's Mac only.
 - **GitHub:** https://github.com/kashyap1551/pipefinch.git, **public**. PRs #8 (PF-9) to #22 (PF-31) are merged into `main`, now at 3f626d4, which deploys the demo at https://pipefinch.vercel.app. On 2026-12-05, about 14:35 Berlin time, the reviewer sent one invented demo lead from the live site to a webhook.site test address: passed (docs/CRM-WEBHOOK.md). On 2026-12-05, about 10:50 Berlin time, after the merge of PR #19 at 10:48, the reviewer checked /plans and /outreach on the live address: both passed (docs/DECISIONS.md, PF-29, with the time corrected under PF-30). On 2026-12-05, about 05:02, the reviewer checked a prepared draft on the live address after PR #16: shown with its label of that time, no request to /api; about 05:45 the template for a lead without a prepared draft; about 07:00, after PR #17, the prepared draft under its new label (docs/LAUNCH-CHECKLIST.md). **Launch target: 10 December 2026.**
 - **State on 2026-12-05:** round PF-19 done: records, the approved greeting sentence, both eval switches denied to Claude Code, a shorter case study (still DRAFT; changes in docs/PF-19-CHANGED-SENTENCES.md). Round PF-20 done: the label over a prepared draft now says it was "read by an AI reviewer" (approved), and the case study holds the owner's two approved sentences on why this problem. Round PF-21 done: **the owner approved the whole case study**, with one correction ("a product management student"). Round PF-22 done: the owner confirmed the one reason still marked in the case study, README.md no longer calls it a draft, and CLAUDE.md calls the owner a product management student. Round PF-23 done: records of the merge of PR #17, the reviewer's live check of the new label, and the deleted leftover test file. Round PF-24 done: the owner's approved shorter sentence in the case study, "What is left". Round PF-25 done: **the owner approved the ranking rules and word tables**; a Plans page (/plans) and a one-page business case (docs/BUSINESS-CASE.md). Round PF-26 done: an outreach board (/outreach) for the leads of the saved lists, kept in the browser. Round PF-27 done: on the Plans page "Send to my CRM" and "Saved lists" moved to Free, the reviewer accepted the business case, the README's pictures were retaken, and a panel reopened at once no longer shuts itself (app/Drawer.tsx). Round PF-28 done: Pro on the Plans page starts with "Everything in Free, and:", and the two delete questions name the board's notes. Round PF-29 done: **the owner approved every wording of PF-25 to PF-28**; records of the merge of PR #19 and of the reviewer's live check. Round PF-30 done: records of the merge of PR #20, the live check's time corrected, and "as a draft" taken out of the case study's line on the business case. Round PF-31 done: by the owner's decision there is no n8n test; "Send to my CRM" was tried for real with a webhook.site test address, and the docs say so. **lib/demo/preparedDrafts.json holds the 33 drafts that pass the checks and the reviewer's read**: US 7, UK 6, India 4, Sweden 5, Germany 7 English and 4 German. Claude Code has never called a lead, email or AI provider.
 - **Do not just run the generator again:** it would add drafts nobody has read, and `npm run verify` fails until they are read and listed in tests/demoDraftsReview.test.ts. Claude Code is denied any command that sets a real-run switch (`DEMO_DRAFTS_GO`, `EMAIL_EVAL_GO`, `ICP_EVAL_GO`).
 - **Owner's decisions (2026-12-05):** the email instructions do not change before the launch. The checks changed once more in PF-18, by the owner's decision.
 - **Last measured runs (owner; console output not in the repo):** email, 2026-12-05 about 00:10 Berlin time, with rules 14 and 16: **3 of 4 accepted** (request `7b874ff92b`); warehouse-de rejected for the English word "motion-sensing". Known limits for the launch: "more efficiently" in the accepted English bakery draft (a claim no listed word catches), "POS" and "Supply‑Chain" in German, a capital after the greeting's comma. Profile, after PF-6b (date not recorded): T1 to T5 3 of 5, held-out 3 of 3, 46 of 48 checks (request `4aee38700a`); target 4 of 5 not reached, accepted by the owner.
-- **Next:** the owner's list below, then the reviewer's next round. Never tune the instructions to H1 to H3. Rounds are run with `/next-round`.
+- **Next:** the one open owner step before 10 December, the new access code ("Before 10 December" below), then the reviewer's next round. Never tune the instructions to H1 to H3. Rounds are run with `/next-round`.
 
 ## Done
 
@@ -51,7 +51,7 @@ The reviewer writes the next round.
 
 ## Before 10 December
 
-The owner's own step, still open (docs/LAUNCH-CHECKLIST.md):
+The only open owner step before 10 December (docs/LAUNCH-CHECKLIST.md):
 
 - **Rotate the access code** (left for now, the owner's decision of 2026-12-05).
 
@@ -59,7 +59,8 @@ The n8n try of "Send to my CRM" is closed (PF-31): the owner chose a real test w
 
 ## Waiting for the owner
 
-- "Real companies for visitors": the reviewer's and your answer to docs/PLAN-REAL-COMPANIES.md, section 13. Merging `pf-32-osm-day0` (the reviewer, on your go) puts the test, its report and the plan on `main`; it changes nothing on the site.
+None of these is a step that has to happen before 10 December.
+
 - The GitHub token, renewed on 2026-12-05, runs for about 90 days from then (early March 2027).
 - In the example env file (the builder may not open it): check that it names `AI_DAILY_CALL_CAP`. The model comment of PF-9 part F is done (c6c06bb).
 - Make sure the access code in `.env.local`, if set, has at least 24 characters.
