@@ -84,8 +84,6 @@ With changed checks, 40 of the 48 pass [docs/rounds/PF-18-REPORT.md]. The demo s
 
 ## Real companies for visitors, tested and dropped
 
-*DRAFT for the reviewer.*
-
 The question: can a visitor get 5 to 10 real companies for free? The source tried was OpenStreetMap. The bar was fixed before the first query: in at least 3 of 4 German cities, each of transport and logistics, software and IT, and manufacturing needs at least 10 named companies, at least 40% of them with a website. **Result: 1 of 4 cities passed,** so the feature was dropped and nothing of it is on the site. 4 of the 8 requests, among them the first three, were refused because the public OpenStreetMap server was at capacity. What the query asks for did not change; after the third refusal it claimed less of the server's time and memory. What would change the answer is a company database that records industry and size, which costs money and is out of scope [docs/day0/OSM-DAY0.md; docs/DECISIONS.md, PF-32 and PF-33].
 
 ## Decisions that changed

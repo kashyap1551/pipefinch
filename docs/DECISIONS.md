@@ -526,3 +526,10 @@ No AI call and no paid provider. Nothing in the app changed. Pages below were re
 Docs only. No AI call, no provider call and no OpenStreetMap query. No instruction text or hash changed.
 
 - 2026-12-06 — **Reviewer's decision** (in chat, as the round file PF-33 reports it), after reading docs/day0/OSM-DAY0.md: **"real companies for visitors" is dropped, not narrowed.** The bar fixed before the first query was missed (1 of 4 cities, 3 needed), and a version for Mannheim alone would not serve visitors anywhere else, while Pipefinch is for businesses everywhere. docs/PLAN-REAL-COMPANIES.md is marked "Not built" at its top and kept as a record; its open questions are closed by this decision. scripts/osmDay0.ts, lib/osm/ and the report stay as the record of the test. The new paragraph of docs/CASE-STUDY.md and the line at the top of the plan are **DRAFT** (docs/WORDING.md). **Builder's note:** the round asked to say that the query did not change; what it asks for did not, but after the third refusal it claimed less of the server (PF-32 above), and the case study says both.
+
+## PF-33's sentences approved (PF-34)
+
+Docs only. No AI call, no provider call and no OpenStreetMap query. No instruction text or hash changed.
+
+- 2026-12-06 — **Reviewer's approval** (in chat, as the round file PF-34 reports it), after reading docs/rounds/PF-33-REPORT.md, **as written**: the "Not built" line at the top of docs/PLAN-REAL-COMPANIES.md, the section "Real companies for visitors, tested and dropped" in docs/CASE-STUDY.md, and the changed date range in its first paragraph. The builder's note on the query is accepted: its search did not change, its claim on the server did, and the case study says both. The line "*DRAFT for the reviewer.*" is gone from the case study; the rows in docs/WORDING.md are marked approved. The visitor's words proposed in the plan stay DRAFT; the feature is not built.
+
