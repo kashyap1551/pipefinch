@@ -8,11 +8,11 @@ Each lead is checked against the confirmed profile, one point at a time.
 
 | Point | Field of the lead record | Met when |
 | - | - | - |
-| Company industry | `company.industry` | it is one of the profile's industries, or the profile accepts any industry |
+| Company industry | `company.industry` | it is one of the profile's industries, is in the same family as one (below), or the profile accepts any industry |
 | Company size | `company.sizeRange` | it is one of the profile's size bands |
 | Company headquarters country | `company.hqCountry` | it is one of the profile's countries (where the company sits, not where the person lives) |
 | Buyer role | `person.role` | it is the role of one of the profile's buyers |
-| Buyer level | `person.levels` | at least one of the person's levels is asked for that role |
+| Buyer level | `person.levels` | at least one of the person's levels is asked for that role, or is above the highest asked by no more than two steps (below) |
 
 Each point gets one of three answers:
 
@@ -26,7 +26,11 @@ Every answer shows the field it came from and the value in that field.
 
 **A gap filled from the job title:** when the record states no role, or no level, it may be read from the job title with the written rule below. The reason then names `person.jobTitle`, shows the title and says "from job title". What a record states itself is never overridden, not even by a clearer title, and not even when it is a value we do not know. A title the rule cannot read stays "no evidence".
 
+**Industry names and families (PF-35):** "&" and "and" are the same (a record's "wine & spirits" is "wine and spirits"), and capitals and spaces do not matter. Our own plain grouping of the 147 industries into 33 families (`lib/leads/industryFamilies.ts`, written by hand, one family at most per industry) lets "dairy" meet a profile that asks for "food production": both are in "food and drink". The reason then says which industry of the profile it was met by, and the note is kept with the reason. An industry in no family stands alone and only its own name matches it. Exclusions do not use families: they match the industry's own name only, with "&" and "and" the same.
+
 **Level:** the levels asked are those of the buyer with the person's role, together with those of a buyer without a role. If the person's role matches no buyer, the levels of all buyers are used, unless a buyer without a role asks for the person's level (then that buyer's levels). If a buyer used here accepts any level, level is not checked at all.
+
+**Levels have an order (PF-35):** training and unpaid (0), entry (1), senior (2), manager (3), director (4), vp (5), cxo, owner and partner (6). A person whose known level is at or above the lowest level asked **meets** the level point when it is no more than **two steps above the highest level asked**; the reason then says "a level above" and names the level asked it is above. A person further above (for example a CEO where directors are asked) **does not meet** the point but is not counted as the wrong person either: the fit can still be Medium, and a note says "much more senior than the levels asked". A level below the lowest asked, or in training, stays not met, and is Low.
 
 **A buyer without a role** (allowed only with level owner or cxo among its levels) means "this level, whatever the department". A person whose role no buyer names still **meets** the role point when their level is one of that buyer's levels; the reason shows the field the level came from and says "any role accepted at this level". Where such a buyer exists and the person's level is unknown, the role point is **no evidence**. Where the level is known and not asked for, it is **not met**.
 
@@ -43,29 +47,29 @@ The table lives in `lib/ranking/titleRules.ts`; the copy here is checked by a te
 | 5 | engineering | engineering, software engineer, software developer, softwareentwickler, softwareentwicklerin, cto, chief technology officer, head of it, it leiter, it leiterin, leiter it, leiterin it |
 | 6 | finance | finance, cfo, chief financial officer, controller, controlling, finanzen, buchhaltung |
 | 7 | product | product manager, product managerin, product owner, head of product, produktmanager, produktmanagerin |
-| 8 | operations | operations, coo, chief operating officer |
+| 8 | operations | operations, ops, opérations, operaciones, operazioni, coo, chief operating officer |
 | 9 | legal | legal, general counsel, rechtsabteilung, justiziar, justiziarin |
 | 10 | support | customer support, technical support, customer service, kundendienst |
 
 | # | Level | Words in the job title |
 | - | - | - |
-| 1 | training | werkstudent, werkstudentin, working student, praktikant, praktikantin, internship, sales intern, marketing intern, trainee, auszubildende, auszubildender, azubi |
+| 1 | training | werkstudent, werkstudentin, working student, praktikant, praktikantin, intern, internship, sales intern, marketing intern, stagiaire, becario, becaria, stagista, trainee, auszubildende, auszubildender, azubi |
 | 2 | nothing | assistant, assistent, assistentin, assistenz |
 | 3 | nothing | product owner, process owner, system owner, art director |
 | 4 | owner, cxo | founder ceo, founder and ceo, ceo founder, ceo and founder, inhaber geschäftsführer, inhaberin geschäftsführerin, geschäftsführender gesellschafter, geschäftsführende gesellschafterin |
 | 5 | owner | owner, founder, cofounder, inhaber, inhaberin, gründer, gründerin, mitgründer, mitgründerin |
 | 6 | vp | vp, svp, evp, vice president, vizepräsident, vizepräsidentin |
-| 7 | cxo | ceo, cfo, cto, coo, cmo, cro, cso, cio, chief executive officer, chief financial officer, chief technology officer, chief operating officer, chief marketing officer, chief revenue officer, chief sales officer, chief information officer, chief commercial officer, managing director, geschäftsführer, geschäftsführerin, vorstand, vorständin |
-| 8 | director | director, direktor, direktorin, head of, leiter, leiterin, vertriebsleiter, vertriebsleiterin, verkaufsleiter, verkaufsleiterin, marketingleiter, marketingleiterin, personalleiter, personalleiterin, abteilungsleiter, abteilungsleiterin, bereichsleiter, bereichsleiterin |
+| 7 | cxo | ceo, cfo, cto, coo, cmo, cro, cso, cio, chief executive officer, chief financial officer, chief technology officer, chief operating officer, chief marketing officer, chief revenue officer, chief sales officer, chief information officer, chief commercial officer, managing director, geschäftsführer, geschäftsführerin, vorstand, vorständin, pdg, vd |
+| 8 | director | director, direktor, direktorin, directeur, directrice, directora, direttore, direttrice, direktör, head of, leiter, leiterin, vertriebsleiter, vertriebsleiterin, verkaufsleiter, verkaufsleiterin, marketingleiter, marketingleiterin, personalleiter, personalleiterin, abteilungsleiter, abteilungsleiterin, bereichsleiter, bereichsleiterin |
 | 9 | entry | junior |
-| 10 | manager | manager, managerin, team lead, teamlead, teamleiter, teamleiterin, gruppenleiter, gruppenleiterin |
+| 10 | manager | manager, managerin, responsable, responsabile, team lead, teamlead, teamleiter, teamleiterin, gruppenleiter, gruppenleiterin |
 | 11 | senior | senior |
 | 12 | entry | sdr, bdr, sales development representative, business development representative |
 
 ## Fit
 
 - **High:** every point checked is met.
-- **Medium:** the buyer role is met, exactly one other point is not met or has no evidence, and the level is not a known one outside the profile.
+- **Medium:** the buyer role is met, exactly one other point is not met or has no evidence, and the level is not a known one outside the profile. (A level much more senior than those asked is not counted as outside the profile.)
 - **Low:** everything else.
 
 A level that is **known** and not asked for (stated by the record, or read from the title) is always **low**, even with the right department at a matching company. An **unknown** level with the right department stays **medium**.
@@ -73,9 +77,12 @@ A level that is **known** and not asked for (stated by the record, or read from 
 ## Order of the list
 
 1. Fit: high, then medium, then low.
-2. Within the same fit: more points met comes first.
-3. Then the record checked most recently (`lastVerified`); records without a date come last.
-4. Then name, A to Z.
+2. Within the same fit: **new in role** first (below).
+3. Then more points met comes first.
+4. Then the record checked most recently (`lastVerified`); records without a date come last.
+5. Then name, A to Z.
+
+**New in role (PF-35):** the record's `jobStartDate` is a year and a month (a full date is read as its month) in the current month or the three full months before it. A year alone, a date that cannot be read, no date, or a date still to come: not new. The reason is its own sentence ("New in role: started Nov 2026"), kept apart from the five points, so that it changes the order within a fit and never the fit. For the invented demo leads the clock is fixed at **6 December 2026** (`DEMO_DAY`), so that they do not age; the sentence then adds that it is measured from that day. Other lists use today's date.
 
 The same leads and the same profile always give the same list.
 

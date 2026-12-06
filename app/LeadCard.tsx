@@ -4,7 +4,8 @@ import { countryName, NOT_STATED, plainName, sizeName } from "@/lib/leads/displa
 import type { LeadFieldPath, LeadFieldValue } from "@/lib/leads/types";
 import { shownValue } from "@/lib/ranking/display";
 import type { Fit, RankedLead } from "@/lib/ranking/rank";
-import { plainReason } from "./results/plainReason";
+import { readTitle } from "@/lib/ranking/titleRules";
+import { noteFor, plainNote, plainReason } from "./results/plainReason";
 import { UI } from "./wording";
 
 // One ranked lead in full, as the panel beside the table shows it: the person, the company, and why this fit.
@@ -63,9 +64,17 @@ function Facts({ heading, rows }: { heading: string; rows: [term: string, value:
   );
 }
 
-export function LeadCard({ ranked: { lead, fit, reasons }, children }: { ranked: RankedLead; children?: ReactNode }) {
+/** What the record states, or else what its job title says, marked as read from the title. */
+function statedOrRead(stated: string[], fromTitle: string[]): string {
+  if (stated.length) return stated.map(plainName).join(", ");
+  return fromTitle.length ? `${fromTitle.map(plainName).join(", ")} (${UI.fromJobTitle})` : NOT_STATED;
+}
+
+export function LeadCard({ ranked: { lead, fit, reasons, notes }, children }: { ranked: RankedLead; children?: ReactNode }) {
   const lookup = emailLookupFor(lead);
   const { person, company } = lead;
+  const title = readTitle(person.jobTitle);
+  const fresh = notes?.find((n) => n.kind === "newInRole");
   return (
     <div className="flex flex-col gap-4">
       <div>
@@ -79,8 +88,8 @@ export function LeadCard({ ranked: { lead, fit, reasons }, children }: { ranked:
       <Facts
         heading={UI.personHeading}
         rows={[
-          [UI.criterionRole, person.role ? plainName(person.role) : NOT_STATED],
-          [UI.criterionLevel, person.levels.length ? person.levels.map(plainName).join(", ") : NOT_STATED],
+          [UI.criterionRole, statedOrRead(person.role ? [person.role] : [], title.role ? [title.role] : [])],
+          [UI.criterionLevel, statedOrRead(person.levels, title.levels)],
         ]}
       />
       <Facts
@@ -96,15 +105,36 @@ export function LeadCard({ ranked: { lead, fit, reasons }, children }: { ranked:
       <section>
         <h3 className="card-heading">{UI.whyFit}</h3>
         <ul aria-label={UI.whyFit} className="mt-1 flex flex-col gap-2">
-          {reasons.map((reason) => (
-            <li key={reason.criterion} className="border-t border-line pt-2">
-              <p className="break-words">{plainReason(reason)}</p>
-              <p className="text-xs text-muted">
-                <Field path={reason.fieldPath} value={reason.value} />
-              </p>
+          {reasons.map((reason) => {
+            const note = noteFor(notes, reason.criterion);
+            return (
+              <li key={reason.criterion} className="border-t border-line pt-2">
+                <p className="break-words">{note ? plainNote(note, lead) : plainReason(reason)}</p>
+              </li>
+            );
+          })}
+          {fresh && (
+            <li key="newInRole" className="border-t border-line pt-2">
+              <p className="break-words">{plainNote(fresh, lead)}</p>
             </li>
-          ))}
+          )}
         </ul>
+        {/* The sentences above are for reading; the fields they rest on are here, to check them against the record. */}
+        <details className="mt-2">
+          <summary className="cursor-pointer font-medium">{UI.showRecord}</summary>
+          <ul className="mt-1 flex flex-col gap-1 text-xs text-muted">
+            {reasons.map((reason) => (
+              <li key={reason.criterion}>
+                <Field path={reason.fieldPath} value={reason.value} />
+              </li>
+            ))}
+            {fresh && (
+              <li key="newInRole">
+                <Field path={fresh.fieldPath} value={fresh.value} />
+              </li>
+            )}
+          </ul>
+        </details>
       </section>
 
       {!lookup.offered && <p>{lookup.message}</p>}

@@ -8,7 +8,7 @@ import { EXAMPLES } from "../lib/demo/examples";
 import { formToIcp, proposalToForm } from "../lib/icp/form";
 import { rankLeads } from "../lib/ranking/rank";
 import { PREFIX, WORKSPACE_KEY } from "../lib/workspace/store";
-import { accessible, apiRequests, confirmExample, goTo, names, rowsOf, watch } from "./helpers";
+import { accessible, apiRequests, bulkBar, confirmExample, goTo, names, rowsOf, watch } from "./helpers";
 
 // The outreach board (PF-26) over a saved list of invented leads. Screenshots go to e2e/screenshots/pf-26/ (not kept in git).
 
@@ -37,11 +37,15 @@ const save = async (page: Page) => {
   await expect(panel(page)).toHaveCount(0);
 };
 
-/** The example's list, saved in this browser, and the board opened by the side menu. */
+/** The example's list, saved in this browser, every lead of it added to outreach, and the board opened by the side menu. */
 async function board(page: Page) {
   await page.goto("/start", { waitUntil: "networkidle" });
   await confirmExample(page, "US");
   await expect(page.getByText(UI.savedHere, { exact: true })).toBeVisible();
+  // Leads reach the board only by "Add to outreach" (PF-35): here all of them, through the bar for ticked leads.
+  await page.getByRole("checkbox", { name: UI.selectAll }).check();
+  await bulkBar(page).getByRole("button", { name: UI.addToOutreach, exact: true }).click();
+  await expect(page.getByText(UI.addedToOutreach.replace("{count}", String(leads.length)))).toBeVisible();
   await goTo(page, UI.navOutreach);
   await expect(rows(page)).toHaveCount(leads.length);
 }

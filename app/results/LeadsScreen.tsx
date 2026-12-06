@@ -52,7 +52,7 @@ export function LeadsScreen({ example, prepared }: { example: OpenList; prepared
         <details className="card py-0 md:py-1">
           <summary className="min-h-8 cursor-pointer content-center font-semibold md:min-h-9">{UI.ruleHeading}</summary>
           <div className="pb-2">
-            {[UI.ruleHigh, UI.ruleMedium, UI.ruleLow, UI.ruleEvidence].map((rule) => (
+            {[UI.ruleHigh, UI.ruleMedium, UI.ruleLow, UI.ruleEvidence, UI.ruleLevelAbove].map((rule) => (
               <p key={rule} className="py-0.5">
                 {rule}
               </p>

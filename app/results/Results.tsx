@@ -15,6 +15,7 @@ import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import type { RankedLead } from "@/lib/ranking/rank";
 import { exportRows } from "@/lib/results/rows";
 import { ALL_FILTER, DEFAULT_SORT, filterChoices, filterRows, sortRows, tableRows, type Filters, type Sort, type TableRow } from "@/lib/results/table";
+import { addToBoard, boardRows } from "@/lib/workspace/board";
 import { leadKey, logExport, profileIdOf, saveDraft, saveRanking } from "@/lib/workspace/store";
 import { downloadCsv } from "../download";
 import { Drawer } from "../Drawer";
@@ -27,6 +28,7 @@ import { useSession, type OpenList, type Work } from "../session";
 import { TopBar } from "../TopBar";
 import { UI } from "../wording";
 import { changeWorkspace, useWorkspace } from "../workspace/useWorkspace";
+import { AddToOutreach } from "./AddToOutreach";
 import { CrmSend } from "./CrmSend";
 import { ExportMenu, TARGET_NAME } from "./ExportMenu";
 import { LeadActions, type DraftState, type LookupState } from "./LeadActions";
@@ -52,18 +54,23 @@ const NONE_PREPARED: readonly PreparedDraft[] = [];
 export function Results({ list, title, children, prepared = NONE_PREPARED }: Props) {
   const { accessCode, workOf, changeWork } = useSession();
   const saved = useWorkspace();
-  const { key, ranked, excluded, icp, description, keepAs } = list;
-  const profileId = profileIdOf(icp, description);
+  const { key, ranked, excluded, icp, description, keepAs, slot } = list;
+  const profileId = slot?.id ?? profileIdOf(icp, description);
   const { picked, lookups, drafts } = workOf(key);
 
   useEffect(() => {
-    if (keepAs) changeWorkspace((workspace) => saveRanking(workspace, { icp, description, source: keepAs, ranked, excluded }, new Date()));
-  }, [keepAs, icp, description, ranked, excluded]);
+    if (keepAs) changeWorkspace((workspace) => saveRanking(workspace, { icp, description, source: keepAs, ranked, excluded, slot }, new Date()));
+  }, [keepAs, icp, description, ranked, excluded, slot]);
 
   const [sort, setSort] = useState<Sort>(DEFAULT_SORT);
   const [filters, setFilters] = useState<Filters>(ALL_FILTER);
   const [openId, setOpenId] = useState<string | null>(null);
   const [target, setTarget] = useState<ExportTarget>("hubspot");
+  const [anyway, setAnyway] = useState(false);
+  const lowHidden = Boolean(list.nothingFits) && !anyway;
+  /** How many leads the last "Add to outreach" put on the board; null before one, or when the browser did not keep it. */
+  const [outreachAdded, setOutreachAdded] = useState<number | null>(null);
+  const onBoardKeys = new Set(saved ? boardRows(saved.workspace).map((row) => row.key) : []);
 
   const all = tableRows(ranked);
   const rows = sortRows(filterRows(all, filters), sort);
@@ -110,6 +117,16 @@ export function Results({ list, title, children, prepared = NONE_PREPARED }: Pro
   const draftOf = (item: RankedLead, language?: Language) =>
     saved?.workspace.drafts.find((d) => d.profileId === profileId && d.leadKey === leadKey(item.lead) && (!language || d.language === language));
 
+  /** Puts leads on the outreach board. The list is saved first when it is not yet (the example list is never saved by itself). */
+  function addToOutreach(items: readonly RankedLead[]) {
+    const fresh = items.filter((item) => !onBoardKeys.has(leadKey(item.lead))).length;
+    const kept = changeWorkspace((workspace) => {
+      const base = workspace.lists[profileId] ? workspace : saveRanking(workspace, { icp, description, source: keepAs ?? "demo", ranked, excluded, slot }, new Date());
+      return addToBoard(base, items.map((item) => item.lead));
+    });
+    setOutreachAdded(kept ? fresh : null);
+  }
+
   /** A file of the leads named, in the ranking's order. */
   function download(to: ExportTarget, ids: ReadonlySet<string>) {
     const found = Object.fromEntries(Object.entries(lookups).flatMap(([id, { email }]) => (email ? [[id, email]] : [])));
@@ -147,6 +164,7 @@ export function Results({ list, title, children, prepared = NONE_PREPARED }: Pro
             onDraft={() => void draft(row, state.language)}
             kept={kept && { source: kept.source, draft: kept.draft, language: kept.language }}
           />
+          <AddToOutreach onBoard={onBoardKeys.has(leadKey(item.lead))} onAdd={() => addToOutreach([item])} />
         </LeadCard>
       </div>
     );
@@ -154,20 +172,40 @@ export function Results({ list, title, children, prepared = NONE_PREPARED }: Pro
 
   const body = (
     <>
-      <LeadTable
-        listName={list.listName}
-        rows={rows}
-        total={all.length}
-        sort={sort}
-        onSort={setSort}
-        filters={filters}
-        onFilters={setFilters}
-        choices={filterChoices(ranked)}
-        picked={picked}
-        onPick={pick}
-        openId={openId}
-        onOpen={setOpenId}
-      />
+      {lowHidden ? (
+        <section aria-labelledby="no-fit-heading" className="card">
+          <h2 id="no-fit-heading" className="sr-only">
+            {list.listName}
+          </h2>
+          <p className="font-medium">{UI.noDemoFit}</p>
+          <p className="mt-2 flex flex-wrap items-center gap-2">
+            <Link href="/import" className="btn-primary">
+              {UI.rankOwnList}
+            </Link>
+            <Link href="/start" className="btn">
+              {UI.exampleLabel}
+            </Link>
+            <button type="button" className="btn" onClick={() => setAnyway(true)}>
+              {UI.showAnyway}
+            </button>
+          </p>
+        </section>
+      ) : (
+        <LeadTable
+          listName={list.listName}
+          rows={rows}
+          total={all.length}
+          sort={sort}
+          onSort={setSort}
+          filters={filters}
+          onFilters={setFilters}
+          choices={filterChoices(ranked)}
+          picked={picked}
+          onPick={pick}
+          openId={openId}
+          onOpen={setOpenId}
+        />
+      )}
 
       {/* Under the table, so that the leads start higher. */}
       {(notKept || (keepAs && listKept)) && (
@@ -199,12 +237,19 @@ export function Results({ list, title, children, prepared = NONE_PREPARED }: Pro
               {UI.download}
             </button>
           </div>
+          <button type="button" className="btn" onClick={() => addToOutreach(all.filter((r) => picked.has(r.id)).map((r) => r.item))}>
+            {UI.addToOutreach}
+          </button>
           <CrmSend payload={crmPayload} disabled={picked.size === 0} onSent={(count) => changeWorkspace((workspace) => logExport(workspace, { format: "webhook", count }, new Date()))} />
           <button type="button" className="btn" onClick={() => set(() => ({ picked: new Set() }))}>
             {UI.clearPicks}
           </button>
         </div>
       )}
+
+      <p role="status" className="mt-2">
+        {outreachAdded === null ? "" : fill(UI.addedToOutreach, { count: outreachAdded })}
+      </p>
 
       <ExcludedList excluded={excluded} name={list.excludedName} />
 

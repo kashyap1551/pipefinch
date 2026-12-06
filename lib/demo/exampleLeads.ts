@@ -10,6 +10,8 @@ import { company, people } from "./leads";
 // - one person's job title names a country the profile asks for, while the company's headquarters are elsewhere;
 // - one record states no role and no level, so both are read from the job title;
 // - one Low fit has no profile address, so the panel is also seen without "Open on LinkedIn".
+// PF-35: the record without a role and a level, a High fit in each market, started in October or November 2026, so that "New in role"
+// shows. The demo measures start dates from a fixed day, 6 December 2026 (lib/ranking/rank.ts, DEMO_DAY).
 
 // United States.
 const freight = company("Sample Freight Inc.", "samplefreight.example.com", "201-500", "transportation/trucking/railroad", "united states", "columbus");
@@ -49,7 +51,7 @@ const handel = company("Beispiel Handel GmbH", "beispielhandel.example.net", "11
 export const EXAMPLE_LEADS: Record<ExampleId, Lead[]> = {
   US: [
     ...people(freight, [["Alex", "Sample", "VP of Operations", "operations", ["vp"], "2022-04"]]),
-    ...people(logistics, [["Taylor", "Example", "Director of Operations", null, []]]),
+    ...people(logistics, [["Taylor", "Example", "Director of Operations", null, [], "2026-11"]]),
     ...people(cartage, [["Casey", "Demo", "Director of Operations", "operations", ["director"], "2019-09"]]),
     ...people(haulage, [["Morgan", "Test", "Operations Director, United States", "operations", ["director"]]]),
     ...people(freight, [["Jamie", "Sample", "Operations, Dispatch", "operations", [], "2024-11"]]),
@@ -59,7 +61,7 @@ export const EXAMPLE_LEADS: Record<ExampleId, Lead[]> = {
   ],
   UK: [
     ...people(foods, [["Jordan", "Example", "Operations Director", "operations", ["director"], "2021-08"]]),
-    ...people(dairy, [["Sam", "Sample", "Operations Manager", null, []]]),
+    ...people(dairy, [["Sam", "Sample", "Operations Manager", null, [], "2026-10"]]),
     ...people(bakehouse, [["Charlie", "Test", "Operations Director", "operations", ["director"], "2018-02"]]),
     ...people(drinks, [["Ellis", "Example", "Operations Manager, Ireland", "operations", ["manager"]]]),
     ...people(foods, [["Frankie", "Sample", "Operations, Cold Rooms", "operations", [], "2025-01"]]),
@@ -69,7 +71,7 @@ export const EXAMPLE_LEADS: Record<ExampleId, Lead[]> = {
   ],
   IN: [
     ...people(fintech, [["Riya", "Sample", "Chief Financial Officer", "finance", ["cxo"], "2020-07"]]),
-    ...people(lending, [["Arjun", "Example", "Finance Director", null, []]]),
+    ...people(lending, [["Arjun", "Example", "Finance Director", null, [], "2026-11"]]),
     ...people(payments, [["Priya", "Test", "Finance Director", "finance", ["director"], "2022-10"]]),
     ...people(remit, [["Vikram", "Sample", "Finance Director, India", "finance", ["director"]]]),
     ...people(fintech, [["Neha", "Example", "Finance, Treasury", "finance", [], "2024-03"]]),
@@ -79,7 +81,7 @@ export const EXAMPLE_LEADS: Record<ExampleId, Lead[]> = {
   ],
   SE: [
     ...people(energi, [["Lars", "Exempel", "Head of Operations", "operations", ["director"], "2021-03"]]),
-    ...people(vind, [["Astrid", "Test", "Engineering Director", null, []]]),
+    ...people(vind, [["Astrid", "Test", "Engineering Director", null, [], "2026-10"]]),
     ...people(kraft, [["Nils", "Exempel", "Engineering Director", "engineering", ["director"], "2017"]]),
     ...people(sol, [["Karin", "Sample", "Head of Operations, Sweden", "operations", ["director"]]]),
     ...people(energi, [["Johan", "Exempel", "Operations, Grid", "operations", [], "2024-08"]]),
@@ -89,7 +91,7 @@ export const EXAMPLE_LEADS: Record<ExampleId, Lead[]> = {
   ],
   DE: [
     ...people(maschinenbau, [["Max", "Muster", "Head of Operations", "operations", ["director"], "2020-05"]]),
-    ...people(automation, [["Lena", "Beispiel", "Leiterin Engineering", null, []]]),
+    ...people(automation, [["Lena", "Beispiel", "Leiterin Engineering", null, [], "2026-11"]]),
     ...people(antriebe, [["Tom", "Muster", "Director of Engineering", "engineering", ["director"], "2019-01"]]),
     ...people(meccanica, [["Paula", "Beispiel", "Head of Operations, Austria", "operations", ["director"]]]),
     ...people(maschinenbau, [["Jonas", "Muster", "Operations, Instandhaltung", "operations", [], "2024-11"]]),

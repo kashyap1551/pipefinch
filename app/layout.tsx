@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { readSwitches } from "@/lib/config/switches";
 import { THEME_SCRIPT } from "@/lib/theme";
+import { FlagsProvider } from "./flags";
 import { Footer } from "./Footer";
 import "./globals.css";
 import { SessionProvider } from "./session";
@@ -21,17 +22,20 @@ const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-inter",
 // preventing-flash-before-hydration.md). It changes <html> before React reads it, hence suppressHydrationWarning there.
 // The "Demo data" badge says what the data switch was where this was rendered: for a page made at build time, at build time.
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const switches = readSwitches(process.env);
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="min-h-full">
-        <SessionProvider>
-          <Shell footer={<Footer />} demo={!readSwitches(process.env).dataEnabled}>
-            {children}
-          </Shell>
-        </SessionProvider>
+        <FlagsProvider aiOn={switches.aiEnabled}>
+          <SessionProvider>
+            <Shell footer={<Footer />} demo={!switches.dataEnabled}>
+              {children}
+            </Shell>
+          </SessionProvider>
+        </FlagsProvider>
       </body>
     </html>
   );

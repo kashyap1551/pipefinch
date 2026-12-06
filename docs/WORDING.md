@@ -43,7 +43,7 @@ On every screen but the first page: a sidebar (a drawer on a phone), a top bar w
 | APPROVED (2026-12-04) | profile row | Left out: job titles containing |
 | APPROVED (2026-12-04) | rule heading, opens the rule | How fit is decided |
 | APPROVED (2026-12-04) | rule | High: every point is met. |
-| APPROVED (2026-12-04) | rule | Medium: the buyer role is met, and exactly one other point is not met or has no evidence. A known buyer level that is not asked for is always Low. |
+| DRAFT (PF-35; replaces the sentence approved on 2026-12-04, which ended "A known buyer level that is not asked for is always Low.") | rule | Medium: the buyer role is met, and exactly one other point is not met or has no evidence. A known buyer level below the levels asked is always Low. |
 | APPROVED (2026-12-04) | rule | Low: everything else. |
 | APPROVED (2026-12-04) | rule | “No evidence” means the record does not say. It never counts as met. |
 | APPROVED (2026-12-04) | table name, demo leads | Demo leads (invented) |
@@ -374,7 +374,7 @@ The leads of the saved lists, with where each stands, a next step date and a not
 | APPROVED (2026-12-05) | tab title | Pipefinch — outreach |
 | APPROVED (2026-12-05) | **the line at the top** | Pipefinch never sends emails. You send them yourself, from your own email. |
 | APPROVED (2026-12-05) | table heading and name | Saved leads and where they stand |
-| APPROVED (2026-12-05) | no lead saved | No leads yet. The leads of your saved lists appear here: confirm a customer profile, or import a CSV file. |
+| DRAFT (PF-35; replaces the sentence approved on 2026-12-05, "No leads yet. The leads of your saved lists appear here: confirm a customer profile, or import a CSV file.": the board no longer fills itself) | no lead on the board | No leads yet. Open a lead on the Leads page and choose “Add to outreach”. |
 | APPROVED (2026-12-05) | name of the status buttons, for screen readers (each shows a status and its count) | Show by status |
 | APPROVED (2026-12-05) | statuses, also written into the exported file | "To contact", "Emailed", "Replied", "Not now" |
 | APPROVED (2026-12-05) | column and field | Status |
@@ -680,6 +680,39 @@ Read on GitHub; not shown by the app. The whole file, with the descriptions of i
 | APPROVED (2026-12-06, by the reviewer) | docs/CASE-STUDY.md, heading (PF-33; the mark under it was removed by PF-34) | Real companies for visitors, tested and dropped |
 | APPROVED (2026-12-06, by the reviewer) | docs/CASE-STUDY.md, under that heading (PF-33) | The question: can a visitor get 5 to 10 real companies for free? The source tried was OpenStreetMap. The bar was fixed before the first query: in at least 3 of 4 German cities, each of transport and logistics, software and IT, and manufacturing needs at least 10 named companies, at least 40% of them with a website. Result: 1 of 4 cities passed, so the feature was dropped and nothing of it is on the site. 4 of the 8 requests, among them the first three, were refused because the public OpenStreetMap server was at capacity. What the query asks for did not change; after the third refusal it claimed less of the server's time and memory. What would change the answer is a company database that records industry and size, which costs money and is out of scope. |
 | APPROVED (2026-12-06, by the reviewer) | docs/CASE-STUDY.md, first paragraph, one number changed (PF-33) | The records cover 3 to 6 December 2026 |
+
+## PF-35: ranking reasons, the demo's front door, the import page, the outreach board and polish (app/wording.ts, lib/workspace/store.ts, lib/eval)
+
+Every row here is a **DRAFT** until the owner approves it (the two rows that replace an approved sentence are marked where that sentence stood: "How fit is decided" and "Outreach board"). The new title words are in docs/RANKING.md and are a DRAFT too, as is each family of lib/leads/industryFamilies.ts, the order of the levels and the "new in role" window.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-35) | a reason: the lead's level is above the one asked ({title} is the job title, or the level the record states; {level} the level asked) | {title} is above {level}, which counts as a match |
+| DRAFT (PF-35) | a reason: the lead is far above the levels asked | Much more senior than the levels you chose |
+| DRAFT (PF-35) | a reason: the industry is in the same family as one of the profile's | {industry} is in the same family as {with} |
+| DRAFT (PF-35) | a reason: the job started lately, with a month and a year; for an invented demo lead it adds the next row after it | New in role: started {month} |
+| DRAFT (PF-35) | after that reason, for an invented demo lead | (as of 6 Dec 2026) |
+| DRAFT (PF-35) | the one line in "How fit is decided" about levels above | A buyer level above the levels asked counts as a match, up to two steps above the highest one. Further above than that is Medium at best. |
+| DRAFT (PF-35) | in a lead's panel, opens the fields the reasons rest on | Show the record |
+| DRAFT (PF-35) | Person facts in a lead's panel: the role and level read from the title, after the value | (from job title) (the existing words "from job title", approved with the reasons) |
+| DRAFT (PF-35) | first page when the server has AI off | On this public demo AI is switched off, so nothing can suggest a profile. Try an example, fill the profile in yourself, or rank your own list. |
+| DRAFT (PF-35) | first page, button that opens the import page | Rank your own list (CSV) |
+| DRAFT (PF-35) | leads page, when no invented lead is High or Medium for a profile of the visitor's own | None of the 40 invented demo leads fit this profile. Rank your own list instead, or try an example. |
+| DRAFT (PF-35) | the button that shows the Low rows after that | Show them anyway |
+| DRAFT (PF-35) | import page, opens the list of columns | Which columns are read |
+| DRAFT (PF-35) | import page, the list of columns | Needed: a name (Full Name, or First Name and Last Name) and a Company. |
+| DRAFT (PF-35) | import page, the list of columns | Read when present: Job Title (also Title, Position), Company Domain (also Website), Company Size (a head count such as 250, also # Employees), Industry, Company Country (the country where the company has its headquarters), Company City, Role, Levels, LinkedIn URL, Email, Job Start Date and Last Verified. |
+| DRAFT (PF-35) | import page, the list of columns | A plain Country or City column is not read: in most files it says where the person lives, not where the company is. |
+| DRAFT (PF-35) | import page, the list of columns | Any other column is left out. |
+| DRAFT (PF-35) | import page, button; the file holds five invented rows (lib/csv/sample.ts) | Download a sample file |
+| DRAFT (PF-35) | import page, when no profile is confirmed in this tab and some are saved: field name and its first choice | "Use a saved profile", "Choose a saved profile" |
+| DRAFT (PF-35) | name of an imported file's saved list (lib/workspace/store.ts, `IMPORT_NAME_PREFIX`) | Imported: {file name} |
+| DRAFT (PF-35) | a lead's panel and the bar over ticked leads, button | Add to outreach |
+| DRAFT (PF-35) | a lead's panel, when the lead is already on the board | On the outreach board |
+| DRAFT (PF-35) | under the table, after "Add to outreach" | Added to the outreach board: {count}. |
+| DRAFT (PF-35) | the page for an address that matches nothing: tab title, heading, text, second link | "Pipefinch — page not found", "Page not found", "There is no page at this address. Go to Find leads, or back to the first page.", "First page" |
+| DRAFT (PF-35) | "Facts from the record used in this draft": a country and a city are written as names (United Kingdom, Stuttgart) | no new words |
+| DRAFT (PF-35) | country names: capitals by rule, except "and", "of", "the" inside a name; four exceptions (Côte d'Ivoire, U.S. Virgin Islands, Cocos (Keeling) Islands, Heard Island and McDonald Islands) | no new words |
 
 ## AI instruction texts
 

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Language } from "@/lib/email/draftTypes";
 import type { DraftView } from "@/lib/email/draftView";
+import { factShown } from "@/lib/leads/display";
 import { UI } from "../wording";
 
 // One email draft: where it came from, the text, the facts of the record it rests on, the consent note, and Copy. Nothing is sent.
@@ -60,7 +61,7 @@ export function DraftPanel({ name, shown, saved, heading = UI.draftHeading }: Pr
       <ul aria-label={UI.draftFacts} className="text-xs text-muted">
         {draft.factsUsed.map((fact) => (
           <li key={fact.fieldPath} className="break-words">
-            <code className="font-mono">{fact.fieldPath}</code> = {fact.value}
+            <code className="font-mono">{fact.fieldPath}</code> = {factShown(fact.fieldPath, fact.value)}
           </li>
         ))}
       </ul>

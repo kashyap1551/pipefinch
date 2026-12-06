@@ -13,9 +13,11 @@ export const UI = {
 
   ruleHeading: "How fit is decided",
   ruleHigh: "High: every point is met.",
-  ruleMedium: "Medium: the buyer role is met, and exactly one other point is not met or has no evidence. A known buyer level that is not asked for is always Low.",
+  // DRAFT (PF-35): ruleMedium now says "below the levels asked" (was "that is not asked for"); ruleLevelAbove is new.
+  ruleMedium: "Medium: the buyer role is met, and exactly one other point is not met or has no evidence. A known buyer level below the levels asked is always Low.",
   ruleLow: "Low: everything else.",
   ruleEvidence: "“No evidence” means the record does not say. It never counts as met.",
+  ruleLevelAbove: "A buyer level above the levels asked counts as a match, up to two steps above the highest one. Further above than that is Medium at best.",
 
   listName: "Demo leads (invented)",
   excludedHeading: "Left out by the example profile",
@@ -42,6 +44,13 @@ export const UI = {
   fromJobTitle: "from job title",
   reasonAnyIndustry: "Any industry is accepted",
   reasonAnyRole: "Any role is accepted at this level",
+  // DRAFT (PF-35): how a point was met in a looser way, and a start date that is recent. The record's field is shown behind "Show the record".
+  reasonLevelAbove: "{title} is above {level}, which counts as a match",
+  reasonMuchMoreSenior: "Much more senior than the levels you chose",
+  reasonSameFamily: "{industry} is in the same family as {with}",
+  reasonNewInRole: "New in role: started {month}",
+  reasonAsOf: "(as of 6 Dec 2026)",
+  showRecord: "Show the record",
 
   // The frame of the app: sidebar, top bar, drawers.
   navName: "Main",
@@ -76,6 +85,9 @@ export const UI = {
   exampleLabel: "Try an example",
   exampleChoose: "Choose an example",
   sendNotice: "Sends your text to Pipefinch's server, and to Groq if AI is on. Leave out names and contact details.",
+  // DRAFT (PF-35): the first page when the server has AI switched off (the public demo).
+  noAiLine: "On this public demo AI is switched off, so nothing can suggest a profile. Try an example, fill the profile in yourself, or rank your own list.",
+  rankOwnList: "Rank your own list (CSV)",
   suggest: "Suggest my customer profile",
   suggesting: "Suggesting a profile…",
   examplesOffered: "Examples you can try",
@@ -109,6 +121,9 @@ export const UI = {
   liveListName: "Leads",
   demoFit: "The demo leads were not made for your profile, so many may fit poorly.",
   demoForExample: "These demo leads were invented to go with the example you chose.",
+  // DRAFT (PF-35): an own profile against the 40 invented leads, none of which comes out High or Medium.
+  noDemoFit: "None of the 40 invented demo leads fit this profile. Rank your own list instead, or try an example.",
+  showAnyway: "Show them anyway",
   excludedByYours: "Left out by your profile",
 
   // Choosing industries oneself.
@@ -126,6 +141,12 @@ export const UI = {
   // A buyer without a role.
   openBuyer: "any role (owners and top managers)",
   openBuyerNeeds: "a buyer without a role needs the level owner or cxo",
+
+  // DRAFT (PF-35): the page for an address that matches nothing.
+  notFoundTitle: "Pipefinch — page not found",
+  notFoundHeading: "Page not found",
+  notFoundText: "There is no page at this address. Go to Find leads, or back to the first page.",
+  notFoundHome: "First page",
 
   // The leads table (/results).
   leadsTitle: "Pipefinch — leads",
@@ -225,6 +246,16 @@ export const UI = {
   importNoLeads: "No leads could be read from this file.",
   importProfile: "Ranked against your confirmed profile",
   importListName: "Imported leads",
+  // DRAFT (PF-35): what the file may hold, a sample, and a saved profile to rank against. The saved list's name is "Imported: {file name}" (lib/workspace/store.ts).
+  importColumnsHeading: "Which columns are read",
+  importColumnsNeeded: "Needed: a name (Full Name, or First Name and Last Name) and a Company.",
+  importColumnsRead:
+    "Read when present: Job Title (also Title, Position), Company Domain (also Website), Company Size (a head count such as 250, also # Employees), Industry, Company Country (the country where the company has its headquarters), Company City, Role, Levels, LinkedIn URL, Email, Job Start Date and Last Verified.",
+  importColumnsCountry: "A plain Country or City column is not read: in most files it says where the person lives, not where the company is.",
+  importColumnsOther: "Any other column is left out.",
+  importSample: "Download a sample file",
+  importUseSaved: "Use a saved profile",
+  importUseSavedChoose: "Choose a saved profile",
   importReady: "The file has been read.",
   profileBuyersAny: "any level",
 
@@ -269,7 +300,11 @@ export const UI = {
   outreachTitle: "Pipefinch — outreach",
   outreachNote: "Pipefinch never sends emails. You send them yourself, from your own email.",
   boardName: "Saved leads and where they stand",
-  boardEmpty: "No leads yet. The leads of your saved lists appear here: confirm a customer profile, or import a CSV file.",
+  // DRAFT (PF-35): boardEmpty changed (the board no longer fills itself); the next three are new.
+  boardEmpty: "No leads yet. Open a lead on the Leads page and choose “Add to outreach”.",
+  addToOutreach: "Add to outreach",
+  onOutreach: "On the outreach board",
+  addedToOutreach: "Added to the outreach board: {count}.",
   boardFilter: "Show by status",
   statusToContact: "To contact",
   statusEmailed: "Emailed",

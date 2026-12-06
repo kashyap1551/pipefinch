@@ -4,7 +4,7 @@ import { DRAFT_FIELDS, LANGUAGES, type Draft, type Language } from "../email/dra
 import { ANY_INDUSTRY, icpSchema, type Icp } from "../icp/types";
 import { countryName, plainName } from "../leads/display";
 import { LEAD_FIELD_PATHS, leadSchema, type Lead } from "../leads/types";
-import { CRITERIA, FITS, OUTCOMES, type ExcludedLead, type RankedLead } from "../ranking/rank";
+import { CRITERIA, FITS, NOTE_KINDS, OUTCOMES, type ExcludedLead, type RankedLead } from "../ranking/rank";
 
 // What Pipefinch keeps in THIS BROWSER and nowhere else: confirmed profiles, the last ranked list of each, email drafts, a log of
 // downloads, and the outreach board's marks on saved leads. Safe to load in the browser. Every touch of the storage is inside
@@ -22,6 +22,8 @@ export const MAX_EXPORTS = 100;
 /** The longest name of a list: one the user gives, and one code makes. */
 const MAX_NAME = 80;
 export const MAX_AUTO_NAME = 48;
+/** DRAFT (PF-35): the start of the name of an imported file's list, "Imported: {file name}". */
+export const IMPORT_NAME_PREFIX = "Imported: ";
 
 export type KeyStore = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key" | "length">;
 
@@ -42,7 +44,16 @@ const reasonSchema = z.object({
   anyIndustry: z.literal(true).optional(),
   anyRole: z.literal(true).optional(),
 });
-const rankedSchema = z.object({ lead: leadSchema, fit: z.enum(FITS), metCount: z.number().int().min(0), reasons: z.array(reasonSchema) });
+const noteSchema = z.object({
+  kind: z.enum(NOTE_KINDS),
+  criterion: z.enum(CRITERIA).optional(),
+  fieldPath: z.enum(LEAD_FIELD_PATHS),
+  value,
+  with: z.string().optional(),
+  family: z.string().optional(),
+  asOf: z.iso.date().optional(),
+});
+const rankedSchema = z.object({ lead: leadSchema, fit: z.enum(FITS), metCount: z.number().int().min(0), reasons: z.array(reasonSchema), notes: z.array(noteSchema).optional() });
 const excludedSchema = z.object({ lead: leadSchema, field: z.enum(LEAD_FIELD_PATHS), value, matched: z.string() });
 
 const profileSchema = z.object({ id: z.string().min(1), name: z.string().min(1).max(MAX_NAME), description: z.string(), icp: icpSchema, savedAt: when });
@@ -217,11 +228,26 @@ function profileName(icp: Icp): string {
   return room >= LEAST_INDUSTRY ? cut(industry, room) + rest : cut(industry + rest, MAX_AUTO_NAME);
 }
 
-export type RankingToSave = { icp: Icp; description: string; source: ListSource; ranked: readonly RankedLead[]; excluded: readonly ExcludedLead[] };
+/** Where a list is kept when it is not the profile's own search list: an imported file has an entry of its own (PF-35). */
+export type ListSlot = { id: string; name: string };
 
-/** Saves the profile and its latest ranked list; the newest comes first. Gives the same workspace back when nothing changed. */
-export function saveRanking(workspace: Workspace, { icp, description, source, ranked, excluded }: RankingToSave, now: Date): Workspace {
-  const id = profileIdOf(icp, description);
+/** The entry of an imported file: the profile it was ranked against, and the file's name. The same file name takes the same entry. */
+export function importSlot(icp: Icp, description: string, fileName: string): ListSlot {
+  const name = cut(`${IMPORT_NAME_PREFIX}${fileName.trim() || "file"}`, MAX_NAME);
+  return { id: `${profileIdOf(icp, description)}+import:${profileIdOf(icp, name)}`, name };
+}
+
+/** The saved profiles, without the entries of imported files. */
+export const realProfiles = (workspace: Workspace): SavedProfile[] => workspace.profiles.filter((p) => p.id === profileIdOf(p.icp, p.description));
+
+export type RankingToSave = { icp: Icp; description: string; source: ListSource; ranked: readonly RankedLead[]; excluded: readonly ExcludedLead[]; slot?: ListSlot };
+
+/**
+ * Saves the profile and its latest ranked list; the newest comes first. Gives the same workspace back when nothing changed.
+ * With a `slot` the list is kept under the slot's own entry and never replaces the profile's search list.
+ */
+export function saveRanking(workspace: Workspace, { icp, description, source, ranked, excluded, slot }: RankingToSave, now: Date): Workspace {
+  const id = slot?.id ?? profileIdOf(icp, description);
   const list = readList({
     source,
     savedAt: now.toISOString(),
@@ -233,7 +259,7 @@ export function saveRanking(workspace: Workspace, { icp, description, source, ra
   const before = workspace.lists[id];
   if (known && before && JSON.stringify({ ...before, savedAt: "" }) === JSON.stringify({ ...list, savedAt: "" })) return workspace;
 
-  const profile = known ?? { id, name: profileName(icp), description: description.trim(), icp: icpSchema.parse(icp), savedAt: now.toISOString() };
+  const profile = known ?? { id, name: slot?.name ?? profileName(icp), description: description.trim(), icp: icpSchema.parse(icp), savedAt: now.toISOString() };
   const profiles = [profile, ...workspace.profiles.filter((p) => p.id !== id)].slice(0, MAX_PROFILES);
   const kept = new Set(profiles.map((p) => p.id));
   const lists = Object.fromEntries(Object.entries({ ...workspace.lists, [id]: list }).filter(([key]) => kept.has(key)));

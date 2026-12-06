@@ -1,10 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
-import { plainReason } from "../app/results/plainReason";
+import { noteFor, plainNote, plainReason } from "../app/results/plainReason";
 import { UI } from "../app/wording";
 import { EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
 import { EXAMPLES, type ExampleId } from "../lib/demo/examples";
 import { formToIcp, proposalToForm } from "../lib/icp/form";
-import { PROFILE_MESSAGES } from "../lib/icp/messages";
 import { rankLeads } from "../lib/ranking/rank";
 import { accessible, apiRequests, goTo, names, openLead, rowsOf, watch } from "./helpers";
 
@@ -31,10 +30,14 @@ test("example → profile → confirm → ranked leads with reasons, with AI and
 
   await page.goto("/start", { waitUntil: "networkidle" });
   await expect(page.getByRole("heading", { level: 1, name: UI.findHeading })).toBeVisible();
-  await expect(page.getByText(UI.sendNotice)).toBeVisible();
+  // With AI off in the server there is nothing to suggest a profile: the page says so, and offers what works.
+  await expect(page.getByText(UI.noAiLine)).toBeVisible();
+  await expect(page.getByRole("button", { name: UI.suggest })).toHaveCount(0);
+  await expect(page.getByText(UI.sendNotice)).toHaveCount(0);
+  await expect(page.getByRole("link", { name: UI.rankOwnList })).toHaveAttribute("href", "/import");
   await expect(page.getByText(UI.profileEmpty)).toBeVisible();
   await expect(page.getByRole("button", { name: UI.confirm })).toHaveCount(0);
-  await readable(page, UI.suggest);
+  await readable(page, UI.fillMyself);
   await accessible(page);
 
   const { example, ranked } = expected("IN");
@@ -66,8 +69,9 @@ test("example → profile → confirm → ranked leads with reasons, with AI and
   await expect(names(rows)).toHaveText(ranked.map((r) => r.lead.person.fullName));
   const open = await openLead(page, ranked[0].lead.person.fullName);
   const reasons = open.getByRole("list", { name: UI.whyFit }).getByRole("listitem");
-  await expect(reasons).toHaveCount(ranked[0].reasons.length);
-  await expect(reasons.first()).toContainText(plainReason(ranked[0].reasons[0]));
+  await expect(reasons).toHaveCount(ranked[0].reasons.length + (ranked[0].notes?.some((n) => n.kind === "newInRole") ? 1 : 0));
+  const firstNote = noteFor(ranked[0].notes, ranked[0].reasons[0].criterion);
+  await expect(reasons.first()).toContainText(firstNote ? plainNote(firstNote, ranked[0].lead) : plainReason(ranked[0].reasons[0]));
   await page.keyboard.press("Escape");
   await expect(page.getByText(`${UI.notice} ${UI.demoForExample}`)).toBeVisible();
   await expect(page.getByRole("heading", { name: UI.resultsProfile })).toBeVisible();
@@ -121,32 +125,34 @@ test("a profile that takes any industry says so in each reason", async ({ page }
   await expect(open.getByRole("list", { name: UI.whyFit }).getByRole("listitem").first()).toContainText(UI.reasonAnyIndustry);
 });
 
-test("with AI off, own text is answered plainly and the examples are offered", async ({ page, baseURL }) => {
+test("with AI off, the examples come first, nothing is sent for a text, and an example is confirmed", async ({ page, baseURL }) => {
   const seen = watch(page, baseURL!);
   await seen.start();
+  const asked = apiRequests(page);
   await page.goto("/start", { waitUntil: "networkidle" });
 
-  await page.getByLabel(UI.descriptionLabel).fill("Too short.");
-  await page.getByRole("button", { name: UI.suggest }).click();
-  await expect(page.getByRole("alert").filter({ hasText: PROFILE_MESSAGES.bad_request })).toBeVisible();
+  // The example is the first thing on the page, above the box for the description.
+  const exampleBox = (await page.getByLabel(UI.exampleLabel).boundingBox())!;
+  const textBox = (await page.getByLabel(UI.descriptionLabel).boundingBox())!;
+  expect(exampleBox.y).toBeLessThan(textBox.y);
+  await expect(page.getByRole("button", { name: UI.suggest })).toHaveCount(0);
 
+  // A text of one's own can be typed, but nothing is asked of the AI: there is no button that asks.
   await page.getByLabel(UI.descriptionLabel).fill("We sell invented lighting to invented warehouses in Germany.");
-  await page.getByRole("button", { name: UI.suggest }).click();
-  await expect(page.getByRole("alert").filter({ hasText: PROFILE_MESSAGES.ai_off })).toBeVisible();
-  const offered = page.getByRole("list", { name: UI.examplesOffered });
-  await expect(offered.getByRole("button")).toHaveCount(EXAMPLES.length);
+  await page.getByLabel(UI.descriptionLabel).press("Enter");
+  await expect(page.getByRole("heading", { name: UI.proposalHeading })).toHaveCount(0);
+  expect(asked, "Enter in the box sends nothing").toEqual([]);
   await accessible(page);
 
   const { example, ranked } = expected("DE");
-  await offered.getByRole("button", { name: example.name }).click();
+  await page.getByLabel(UI.exampleLabel).selectOption(example.id);
   await expect(page.getByLabel(UI.descriptionLabel)).toHaveValue(example.description);
   await page.getByRole("button", { name: UI.confirm }).click();
   await page.waitForURL("**/results");
   await expect(names(rowsOf(page, UI.listName))).toHaveText(ranked.map((r) => r.lead.person.fullName));
   await accessible(page);
 
+  expect(asked.map((r) => r.path), "no call for the AI, only the search").toEqual(["/api/search"]);
   expect(seen.outside, "requests to other hosts").toEqual([]);
-  // The one expected line: the browser notes that "AI is switched off" came with status 503.
-  expect(seen.problems.filter((p) => !p.includes("503"))).toEqual([]);
-  expect(seen.problems).toHaveLength(1);
+  expect(seen.problems, "console errors and page errors").toEqual([]);
 });

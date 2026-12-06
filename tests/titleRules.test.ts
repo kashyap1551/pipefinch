@@ -165,7 +165,8 @@ describe("showing that a reason was read from the title", () => {
 
   it("says so on the page, next to the field", () => {
     const html = card(person({ jobTitle: "Vertriebsleiter", role: null, levels: [] }));
-    expect(html.split(UI.fromJobTitle)).toHaveLength(3); // twice: role and level
+    // PF-35: four times (was twice): role and level in the reasons, and now also in the Person facts, where "Not stated" used to be.
+    expect(html.split(UI.fromJobTitle)).toHaveLength(5);
     expect(html).toContain("person.jobTitle");
   });
 

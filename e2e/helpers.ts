@@ -22,6 +22,19 @@ export async function confirmExample(page: Page, id: ExampleId) {
   await page.waitForURL("**/results");
 }
 
+/**
+ * The test server has AI switched off, so "Find leads" hides "Suggest my customer profile". A test of the AI path needs the page as a server
+ * with AI on would make it: this turns the one flag in the page's own data on, for the pages loaded after this call. Nothing else changes.
+ */
+export async function serverAiOn(page: Page) {
+  await page.route("**/start", async (route) => {
+    if (route.request().resourceType() !== "document") return route.fallback();
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/aiOn(\\*)":false/g, 'aiOn$1":true');
+    await route.fulfill({ response, body });
+  });
+}
+
 // The leads table and the panel of one lead.
 
 export const rowsOf = (page: Page, table: string) => page.getByRole("table", { name: table }).locator("tbody > tr");

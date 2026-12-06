@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { PRIVACY } from "../app/privacy/text";
 import { UI } from "../app/wording";
-import { accessible, apiRequests, watch } from "./helpers";
+import { accessible, apiRequests, serverAiOn, watch } from "./helpers";
 
 test("every page has a footer link to the privacy page", async ({ page, baseURL }) => {
   const seen = watch(page, baseURL!);
@@ -21,12 +21,14 @@ test("every page has a footer link to the privacy page", async ({ page, baseURL 
   }
   await accessible(page);
 
-  // "What is sent?" by a button that sends data leads here too.
+  // "What is sent?" by a button that sends data leads here too. That button is there when the server has AI on.
+  await serverAiOn(page);
   await page.goto("/start", { waitUntil: "networkidle" });
   await page.getByRole("link", { name: UI.whatSent }).first().click();
   await expect(page.getByRole("heading", { level: 1, name: PRIVACY.heading })).toBeVisible();
 
   expect(asked, "reading the privacy page sends nothing").toEqual([]);
   expect(seen.outside, "requests to other hosts").toEqual([]);
-  expect(seen.problems, "console errors and page errors").toEqual([]);
+  // The one line that faking the flag causes: the page came as "AI off" and was told "AI on" (React's hydration notice, #418).
+  expect(seen.problems.filter((p) => !p.includes("#418")), "console errors and page errors").toEqual([]);
 });

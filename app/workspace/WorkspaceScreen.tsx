@@ -128,6 +128,7 @@ export function WorkspaceScreen() {
       excludedName: UI.excludedByYours,
       profileHeading: `${UI.openedHeading}: ${profile.name}`,
       notes: [UI.openedNote, ...(list?.source === "demo" ? [UI.savedDemo] : []), ...(list && list.total > list.ranked.length ? [UI.savedListCut] : [])],
+      slot: { id: profile.id, name: profile.name },
     });
     router.push("/results");
   }
@@ -139,7 +140,7 @@ export function WorkspaceScreen() {
       setConfirmed(null);
       setImported(null);
     }
-    setList((list) => (list && profileIdOf(list.icp, list.description) === profile.id ? null : list));
+    setList((list) => (list && (list.slot?.id ?? profileIdOf(list.icp, list.description)) === profile.id ? null : list));
     if (builder && builder.description.trim() === profile.description) setBuilder(null);
   }
 

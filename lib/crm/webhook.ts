@@ -1,4 +1,4 @@
-import { reasonText } from "../csv/export";
+import { reasonLines } from "../csv/export";
 import type { Draft } from "../email/draftTypes";
 import { countryName } from "../leads/display";
 import type { RankedLead } from "../ranking/rank";
@@ -56,7 +56,7 @@ export type CrmPayload = { source: "pipefinch"; leads: CrmLead[] };
 export type CrmItem = { item: RankedLead; draft?: Draft };
 
 /** Every field is named here, one by one: nothing else of a record can ride along. No email address is sent. */
-function crmLead({ item: { lead, reasons }, draft }: CrmItem): CrmLead {
+function crmLead({ item: { lead, reasons, notes }, draft }: CrmItem): CrmLead {
   const { person, company } = lead;
   return {
     fullName: person.fullName,
@@ -67,7 +67,7 @@ function crmLead({ item: { lead, reasons }, draft }: CrmItem): CrmLead {
     companyDomain: company.domain,
     companyCountry: company.hqCountry ? countryName(company.hqCountry) : null,
     linkedinUrl: person.linkedinUrl ?? null,
-    reasons: reasons.map(reasonText),
+    reasons: reasonLines(reasons, notes),
     draftSubject: draft?.subject ?? null,
     draftBody: draft?.body ?? null,
   };
