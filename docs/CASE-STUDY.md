@@ -1,6 +1,6 @@
 # Pipefinch: a case study
 
-Square brackets name the document in this repository that backs a number. The records cover 3 to 5 December 2026 [docs/DECISIONS.md]. They hold no user interviews, no market figures and no sales results, and none are claimed here.
+Square brackets name the document in this repository that backs a number. The records cover 3 to 6 December 2026 [docs/DECISIONS.md]. They hold no user interviews, no market figures and no sales results, and none are claimed here.
 
 **Live demo: https://pipefinch.vercel.app** (invented people and companies only).
 
@@ -81,6 +81,10 @@ On 5 December one run asked for 48 drafts: English for all 40 demo leads, German
 - **Too loose:** the read found drafts with no greeting and invented features that the checks had let through. It left out 9 of the 28 accepted drafts [docs/rounds/PF-18-REPORT.md].
 
 With changed checks, 40 of the 48 pass [docs/rounds/PF-18-REPORT.md]. The demo shows 33, those that pass both the new checks and the read; 7 that pass the checks are left out by the read alone [docs/quality/demo-drafts-review-2026-12-05.md].
+
+## Real companies for visitors, tested and dropped
+
+The question: can a visitor get 5 to 10 real companies for free? The source tried was OpenStreetMap. The bar was fixed before the first query: in at least 3 of 4 German cities, each of transport and logistics, software and IT, and manufacturing needs at least 10 named companies, at least 40% of them with a website. **Result: 1 of 4 cities passed,** so the feature was dropped and nothing of it is on the site. 4 of the 8 requests, among them the first three, were refused because the public OpenStreetMap server was at capacity. What the query asks for did not change; after the third refusal it claimed less of the server's time and memory. What would change the answer is a company database that records industry and size, which costs money and is out of scope [docs/day0/OSM-DAY0.md; docs/DECISIONS.md, PF-32 and PF-33].
 
 ## Decisions that changed
 

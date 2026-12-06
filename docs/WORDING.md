@@ -671,6 +671,16 @@ Read on GitHub; not shown by the app. The whole file, with the descriptions of i
 | APPROVED (2026-12-05) | The whole one-page go-to-market case | docs/BUSINESS-CASE.md |
 | APPROVED (2026-12-05) | The line that links it, at the end of "What is left" in the approved case study: "How it could earn money: a one-page business case." (PF-30 took out "as a draft", by the reviewer's decision; the owner's approval of the case study stands, as the round file says) | docs/CASE-STUDY.md |
 
+## Real companies for visitors (PF-32, dropped in PF-33, not built)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT, never to be used: the feature is not built | none of them is in the app | The visitor's words and the privacy sentences proposed in docs/PLAN-REAL-COMPANIES.md, sections 8 and 12 |
+| APPROVED (2026-12-06, by the reviewer) | docs/PLAN-REAL-COMPANIES.md, at the top (PF-33, the reviewer's words) | Not built. The first-day test did not meet its bar (docs/day0/OSM-DAY0.md, 2026-12-06). Kept as a record. |
+| APPROVED (2026-12-06, by the reviewer) | docs/CASE-STUDY.md, heading (PF-33; the mark under it was removed by PF-34) | Real companies for visitors, tested and dropped |
+| APPROVED (2026-12-06, by the reviewer) | docs/CASE-STUDY.md, under that heading (PF-33) | The question: can a visitor get 5 to 10 real companies for free? The source tried was OpenStreetMap. The bar was fixed before the first query: in at least 3 of 4 German cities, each of transport and logistics, software and IT, and manufacturing needs at least 10 named companies, at least 40% of them with a website. Result: 1 of 4 cities passed, so the feature was dropped and nothing of it is on the site. 4 of the 8 requests, among them the first three, were refused because the public OpenStreetMap server was at capacity. What the query asks for did not change; after the third refusal it claimed less of the server's time and memory. What would change the answer is a company database that records industry and size, which costs money and is out of scope. |
+| APPROVED (2026-12-06, by the reviewer) | docs/CASE-STUDY.md, first paragraph, one number changed (PF-33) | The records cover 3 to 6 December 2026 |
+
 ## AI instruction texts
 
 **No real run until the owner approves the text.** Approval is one dated line in docs/DECISIONS.md.

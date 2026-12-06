@@ -1,0 +1,30 @@
+{
+  "version": 0.6,
+  "generator": "invented fixture in the shape of an Overpass JSON answer",
+  "osm3s": { "timestamp_osm_base": "2026-01-02T03:04:05Z", "copyright": "invented" },
+  "elements": [
+    { "type": "relation", "id": 900000001, "tags": { "boundary": "administrative", "admin_level": "6", "name": "Sampletown" } },
+    {
+      "type": "node",
+      "id": 900000101,
+      "tags": {
+        "name": "Sample Freight GmbH",
+        "office": "logistics",
+        "website": "https://freight.example.com",
+        "phone": "+49 30 0000000",
+        "email": "jane.sample@example.com",
+        "contact:phone": "+49 30 0000000",
+        "contact:email": "recruiter@example.org",
+        "opening_hours": "Mo-Fr 09:00-17:00"
+      }
+    },
+    { "type": "way", "id": 900000102, "tags": { "name": "sample freight gmbh ", "industrial": "warehouse", "landuse": "industrial" } },
+    { "type": "node", "id": 900000103, "tags": { "name": "Example Software AG", "office": "it", "contact:website": "https://software.example.net" } },
+    { "type": "node", "id": 900000104, "tags": { "name": "Invented Metal Works", "craft": "metal_construction;toolmaker", "website": "metal.example.org" } },
+    { "type": "node", "id": 900000105, "tags": { "name": "Empty Room", "office": "vacant" } },
+    { "type": "node", "id": 900000106, "tags": { "name": "Plain Office", "office": "yes", "website": "mailto:jane.sample@example.com" } },
+    { "type": "node", "id": 900000107, "tags": { "office": "it" } },
+    { "type": "node", "id": 900000108, "tags": { "name": "Write jane.sample@example.com", "office": "it" } },
+    { "type": "node", "id": 900000109, "tags": { "name": "Call +49 30 0000000", "craft": "printer" } }
+  ]
+}
