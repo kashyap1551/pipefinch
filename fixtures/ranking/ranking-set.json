@@ -1,0 +1,35 @@
+{
+  "note": "INVENTED. The ranking set of round PF-35 (docs/quality/RANKING-SET.md). Part 2 is ranked against the UK example's profile, with the clock at 6 December 2026. Written by the reviewer before any rule changed.",
+  "clock": "2026-12-06",
+  "part1": {
+    "note": "The 40 example leads, each ranked against its own example's profile. The expected band is the band of the code before PF-35 (the reviewer checked them); it must not change.",
+    "bands": {
+      "US": { "Alex Sample": "high", "Taylor Example": "high", "Casey Demo": "medium", "Morgan Test": "medium", "Jamie Sample": "medium", "Riley Example": "low", "Drew Sample": "low", "Avery Test": "low" },
+      "UK": { "Jordan Example": "high", "Sam Sample": "high", "Charlie Test": "medium", "Ellis Example": "medium", "Frankie Sample": "medium", "Harper Demo": "low", "Kit Example": "low", "Rowan Test": "low" },
+      "IN": { "Riya Sample": "high", "Arjun Example": "high", "Priya Test": "medium", "Vikram Sample": "medium", "Neha Example": "medium", "Karan Demo": "low", "Anika Sample": "low", "Rohan Test": "low" },
+      "SE": { "Lars Exempel": "high", "Astrid Test": "high", "Nils Exempel": "medium", "Karin Sample": "medium", "Johan Exempel": "medium", "Sofia Test": "low", "Erik Demo": "low", "Linnea Sample": "low" },
+      "DE": { "Max Muster": "high", "Lena Beispiel": "high", "Tom Muster": "medium", "Paula Beispiel": "medium", "Jonas Muster": "medium", "Sarah Beispiel": "low", "Leon Muster": "low", "Emma Beispiel": "low" }
+    }
+  },
+  "part2": {
+    "note": "16 invented leads. Each states a job title only (no role, no level), as a CSV import would. The company name and web address are made up for the set.",
+    "leads": [
+      { "n": 1, "name": "Jamie Test", "title": "Operations Director", "industry": "food & beverages", "employees": 250, "country": "united kingdom", "jobStart": null, "expected": "high" },
+      { "n": 2, "name": "Sam Demo", "title": "Chief Operating Officer", "industry": "food production", "employees": 300, "country": "united kingdom", "jobStart": null, "expected": "high" },
+      { "n": 3, "name": "Alex Example", "title": "VP Operations", "industry": "wine & spirits", "employees": 400, "country": "united kingdom", "jobStart": null, "expected": "high" },
+      { "n": 4, "name": "Jo Sample", "title": "Ops Director", "industry": "food production", "employees": 180, "country": "united kingdom", "jobStart": null, "expected": "high" },
+      { "n": 5, "name": "Robin Sample", "title": "Head of Operations", "industry": "dairy", "employees": 120, "country": "ireland", "jobStart": null, "expected": "high" },
+      { "n": 6, "name": "Kim Test", "title": "Operations Manager", "industry": "food production", "employees": null, "country": "united kingdom", "jobStart": null, "expected": "medium" },
+      { "n": 7, "name": "Chris Demo", "title": "Operations Director", "industry": "logistics & supply chain", "employees": 300, "country": "united kingdom", "jobStart": null, "expected": "medium" },
+      { "n": 8, "name": "Pat Example", "title": "Operations Intern", "industry": "food & beverages", "employees": 250, "country": "united kingdom", "jobStart": null, "expected": "low", "junior": true },
+      { "n": 9, "name": "Dana Test", "title": "Directrice des opérations", "industry": "dairy", "employees": 200, "country": "france", "jobStart": null, "expected": "medium" },
+      { "n": 10, "name": "Lee Sample", "title": "Marketing Director", "industry": "food & beverages", "employees": 250, "country": "united kingdom", "jobStart": null, "expected": "low" },
+      { "n": 11, "name": "Noa Sample", "title": "Head of Ops", "industry": "food production", "employees": 250, "country": "united kingdom", "jobStart": null, "expected": "high" },
+      { "n": 12, "name": "Ines Test", "title": "Directora de Operaciones", "industry": "food & beverages", "employees": 300, "country": "united kingdom", "jobStart": null, "expected": "high" },
+      { "n": 13, "name": "Luc Demo", "title": "Responsable des opérations", "industry": "food production", "employees": 200, "country": "ireland", "jobStart": null, "expected": "high" },
+      { "n": 14, "name": "Mia Example", "title": "Stagiaire opérations", "industry": "food production", "employees": 250, "country": "united kingdom", "jobStart": null, "expected": "low", "junior": true },
+      { "n": 15, "name": "Ren Sample", "title": "VP, Marketing", "industry": "food & beverages", "employees": 250, "country": "united kingdom", "jobStart": null, "expected": "low" },
+      { "n": 16, "name": "Kai Test", "title": "Operations Director", "industry": "food production", "employees": 220, "country": "united kingdom", "jobStart": "2026-11", "expected": "high", "firstAmongHighs": true }
+    ]
+  }
+}
