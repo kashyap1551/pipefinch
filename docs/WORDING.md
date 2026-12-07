@@ -820,3 +820,14 @@ Nothing here is shown on a page: these are lines the owner reads in the Terminal
 | DRAFT (PF-42) | Terminal, `--review-file` | Wrote local-data/demo-drafts-review.md ({n} jobs). It is a local working file and is not committed. No call was made. |
 | DRAFT (PF-42) | the reading file, under each draft | Our checks on the old draft: pass / refused. {reasons} |
 
+
+## PF-43: asking again for the drafts today's checks refuse (lib/eval/demoDraftsRun.ts, lib/eval/demoDraftsArgs.ts)
+
+Nothing here is shown on a page: these are lines the owner reads in the Terminal. They are DRAFT until the owner has read them. The reason "It tells the person whom you sell to: “{words}”." is the existing, approved one (PF-36); the round file approved its reuse for the offer part (PF-43, B2).
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-43) | Terminal, `--redo-refused`, after the plan | In the file already: {n}. Refused by today's checks: {n}. Calls to make: {n}. |
+| DRAFT (PF-43) | Terminal, `--redo-refused`, after that | Already asked with this request: {n}. They are not asked for again. |
+| DRAFT (PF-43) | Terminal, `--redo-all` with `--redo-refused` | --redo-all and --redo-refused cannot be used together: the first asks for every draft, the second only for those today's checks refuse. Nothing was asked. |
+| DRAFT (PF-43) | Terminal, an option that does not exist | Unknown option "{option}". Nothing was asked. Options: --redo-all, --redo-refused, --dry, --review-file. |

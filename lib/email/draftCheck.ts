@@ -2,6 +2,7 @@ import { countryName, sizeName } from "../leads/display";
 import { COUNTRIES, INDUSTRIES } from "../leads/vocab";
 import { COUNTRY_ALIASES } from "../leads/vocabMap";
 import { DRAFT_REASONS } from "./draftMessages";
+import { offerReasons } from "./draftOffer";
 import { startedInRoleIn } from "./months";
 import { DRAFT_FIELDS, factValue, type Draft, type DraftInput, type Language } from "./draftTypes";
 import { AUDIENCE_CLAIMS, BANNED_PHRASES, CITIES, CLOSING_PHRASES, EMPLOYEE_WORDS, FILLER_PHRASES, TARGETING_PHRASES, CLAIM_WORDS, DEMONYMS, ENGLISH_CAPITALS, ENGLISH_IN_GERMAN, GERMAN_AFTER_BEI, GERMAN_INDUSTRY_WORDS, GREETING_WORDS, OPENINGS, SAYS_FOR_WHOM, TITLE_PATTERNS } from "./draftWords";
@@ -259,6 +260,7 @@ export function checkDraft(draft: Draft, input: DraftInput): string[] {
     ...(LINK.test(text) ? [DRAFT_REASONS.link] : []),
     ...BANNED_PHRASES.filter((phrase) => said.includes(words(phrase)) || said.includes(`${words(phrase).trimEnd()}s `)).map((phrase) => named(DRAFT_REASONS.banned, phrase)),
     ...targetingReasons(text, input),
+    ...offerReasons(draft, input),
     ...startNotListed(draft, input),
     ...claims(text, input),
     ...(german ? englishInGerman(text, input) : []),

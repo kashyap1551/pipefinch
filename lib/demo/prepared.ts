@@ -31,6 +31,8 @@ export const preparedSchema = z.array(
     reviewed: z.boolean().optional(),
     /** PF-42: the request hash a `--redo-all` run has already asked for this job; the same run started again does not ask (or pay) twice. */
     redone: z.string().regex(/^[0-9a-f]{10}$/).optional(),
+    /** PF-43: the request hash a `--redo-refused` run has already asked for this job; set where the new draft was refused too, so that the same run started again does not pay twice. */
+    redoneRefused: z.string().regex(/^[0-9a-f]{10}$/).optional(),
   }),
 );
 

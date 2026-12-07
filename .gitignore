@@ -17,6 +17,9 @@
 /blob-report/
 /e2e/screenshots/
 
+# vitest's own report folder
+/.vitest/
+
 # local data (searches, exports, saved leads): may hold real people, never commit
 /data/
 /.data/

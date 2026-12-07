@@ -9,6 +9,8 @@ import { reviewFileText } from "../lib/eval/demoDraftsReviewFile";
 // AI_ENABLED=true DEMO_DRAFTS_GO=yes npm run demo:drafts          a REAL run against the AI service. Only the owner sets these.
 // npm run demo:drafts -- --redo-all --dry                         PF-42: the plan, the cost estimate and the hash for asking again for every draft in the file; no call.
 // AI_ENABLED=true DEMO_DRAFTS_GO=yes npm run demo:drafts -- --redo-all   a REAL run that asks again for each of them. Only the owner sets these.
+// npm run demo:drafts -- --redo-refused --dry                     PF-43: the plan for asking once more only for the drafts today's checks refuse; no call.
+// AI_ENABLED=true DEMO_DRAFTS_GO=yes npm run demo:drafts -- --redo-refused   a REAL run that asks once more for those. Only the owner sets these.
 // npm run demo:drafts -- --review-file                            PF-42: writes local-data/demo-drafts-review.md for the reviewer; no call.
 
 const FILE = "lib/demo/preparedDrafts.json";
@@ -49,6 +51,7 @@ async function main() {
       read: () => (existsSync(FILE) ? readFileSync(FILE, "utf8") : null),
       write: (text) => writeWhole(FILE, text),
       redoAll: args.redoAll,
+      redoRefused: args.redoRefused,
       dry: args.dry,
       store: { read: () => (existsSync(REDO) ? readFileSync(REDO, "utf8") : null), write: (text) => writeWhole(REDO, text) },
     },
