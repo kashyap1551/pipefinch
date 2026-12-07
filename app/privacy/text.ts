@@ -35,6 +35,7 @@ export const PRIVACY: { title: string; heading: string; intro: string; sections:
         "Groq, an AI service, receives your business description when a profile is suggested.",
         "When the AI is asked for an email draft, Groq receives the lead's name, job title, role, level, company name, company size, industry and headquarters, with your business description, your buyers and the language. Pipefinch's instructions to the AI go with each request.",
         "For a person who started in their role in the last three months, Groq also receives the month and year of the start.",
+        "If the owner has set OpenRouter for email drafts on their own computer, the details above go to OpenRouter, and to the company that runs the model there, instead of Groq. Every such request asks for no data collection and for Zero Data Retention. The profile suggestion stays with Groq. This public site has no such setting and sends nothing to OpenRouter.",
         "People Data Labs, a lead database, receives the search filters from your confirmed profile: industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out, with the number of leads asked for. It does not receive your description.",
         "Hunter, an email service, receives one picked person's first name, last name and company web address.",
         "The keys for these services are kept in the server's settings. They are never sent to your browser.",

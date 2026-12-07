@@ -1,8 +1,8 @@
 import { APICallError, NoObjectGeneratedError, RetryError, type LanguageModel } from "ai";
 import { OWNER_RUN } from "../ai/allowance";
 import { sentSchema } from "../ai/answerFormat";
-import { evalAiReport } from "../ai/failure";
-import { modelName } from "../ai/model";
+import { draftApiKey, draftModelName, draftProvider } from "../ai/draftProvider";
+import { evalAiReport, isSpendStop } from "../ai/failure";
 import { GENERATION_SETTINGS } from "../ai/settings";
 import { DEMO_DRAFT_JOBS, preparedSchema, type DemoDraftJob, type PreparedDraft } from "../demo/prepared";
 import { buildDraftPrompt, draftEmail, draftSchema, serverDraftDeps, type DraftResult } from "../email/draft";
@@ -125,9 +125,10 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
   }
   const drafts = new Map(kept.map((d) => [keyOf(d), d]));
   const missing = DEMO_DRAFT_JOBS.filter((job) => !drafts.has(keyOf(job)));
-  const name = modelName(env);
+  const name = draftModelName(env); // PF-38: the model of the provider the drafts are asked of (DRAFT_PROVIDER)
+  const provider = draftProvider(env);
   const [english, german] = LANGUAGES.map((language) => DEMO_DRAFT_JOBS.filter((j) => j.language === language).length);
-  log(`Prepared drafts for the demo leads: ${DEMO_DRAFT_JOBS.length} drafts (${english} English, ${german} German). Model: ${name}`);
+  log(`Prepared drafts for the demo leads: ${DEMO_DRAFT_JOBS.length} drafts (${english} English, ${german} German). Provider: ${provider}. Model: ${name}`);
   log(`In the file already: ${DEMO_DRAFT_JOBS.length - missing.length}. Calls to make: ${missing.length}.`);
   log(`Expected run time: ${expectedRunTime(missing.length)}.`);
   log(`Limits kept to, per minute: ${GROQ_LIMITS.requestsPerMinute} requests and ${GROQ_LIMITS.tokensPerMinute} tokens; per day: ${GROQ_LIMITS.tokensPerDay} tokens.`);
@@ -147,6 +148,7 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
   let rejected = 0;
   let unanswered = 0;
   let stopped: string | null = null;
+  let refusedForMoney = false; // PF-38: OpenRouter's 402 (no credits) or 403 (the key's limit is spent)
 
   for (const [index, job] of missing.entries()) {
     const reserve = requestReserve(job.input);
@@ -160,7 +162,7 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
       let draft: Draft | undefined;
       let tokens: number | undefined;
       let wait = DEFAULT_WAIT_MS;
-      const line = evalAiReport((text) => failures.push(`${job.leadId} (${job.language}): ${text}`), env.GROQ_API_KEY);
+      const line = evalAiReport((text) => failures.push(`${job.leadId} (${job.language}): ${text}`), draftApiKey(env));
       const result = await draftEmail(job.input, {
         ...real,
         ...(model ? { model } : {}),
@@ -171,6 +173,7 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
           tokens = spent;
         },
         report: (error, context) => {
+          if (provider === "openrouter" && isSpendStop(error)) refusedForMoney = true;
           wait = waitAsked(error);
           if (NoObjectGeneratedError.isInstance(error)) tokens = error.usage?.totalTokens;
           line(error, context);
@@ -191,7 +194,7 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
     const { result, draft, wait } = answer;
     const at = `[${index + 1}/${missing.length}] ${job.leadId} (${job.language})`;
     if (result.ok && result.source === "ai") {
-      drafts.set(keyOf(job), { leadId: job.leadId, language: job.language, ...result.draft, requestHash: emailRequestHash(name, [job.input]), model: name, date: new Date(now()).toISOString().slice(0, 10) });
+      drafts.set(keyOf(job), { leadId: job.leadId, language: job.language, ...result.draft, requestHash: emailRequestHash(name, [job.input], provider), model: name, date: new Date(now()).toISOString().slice(0, 10) });
       write(`${JSON.stringify(sorted(drafts.values()), null, 2)}\n`);
       added++;
       log(`${at}: accepted`);
@@ -207,6 +210,7 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
       results.set(keyOf(job), `no answer (${kind})`);
       log(`${at}: no answer (${kind})`);
       if (kind === "not_set_up") stopped = "The AI service is not set up: check the key and the model name in your local settings file.";
+      if (refusedForMoney) stopped = "OpenRouter refused the request for money (HTTP 402, no credits left, or 403, the key's limit is spent). No further call was made. Check the credits and the key's limit on openrouter.ai, then run the same command again: drafts in the file are not asked for again.";
       if (kind === "rate_limited") {
         const asked = wait > MAX_WAIT_MS ? `It asks to wait ${Math.ceil(wait / 60_000)} minutes. ` : "";
         stopped = `The AI service keeps refusing for now. ${asked}Run the same command again later: drafts in the file are not asked for again.`;

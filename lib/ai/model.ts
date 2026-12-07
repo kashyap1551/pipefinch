@@ -12,6 +12,14 @@ export class MissingSettingError extends Error {
   }
 }
 
+/** A setting that is set, but to something not allowed (PF-38: DRAFT_PROVIDER). Names the setting, never its value. */
+export class InvalidSettingError extends Error {
+  constructor(name: string, allowed: string) {
+    super(`${name} must be ${allowed}`);
+    this.name = "InvalidSettingError";
+  }
+}
+
 type Env = Record<string, string | undefined>;
 
 export const modelName = (env: Env = process.env) => env.GROQ_MODEL?.trim() || DEFAULT_GROQ_MODEL;

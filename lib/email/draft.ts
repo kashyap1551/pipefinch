@@ -3,8 +3,8 @@ import { z } from "zod";
 import { NO_ALLOWANCE, type AiAllowance } from "../ai/allowance";
 import { answerFormat } from "../ai/answerFormat";
 import { aiFailureKind, aiReport, type AiReport } from "../ai/failure";
-import { getModel } from "../ai/model";
-import { AI_TIMEOUT_MS, GENERATION_SETTINGS } from "../ai/settings";
+import { draftApiKey, draftProvider, getDraftModel } from "../ai/draftProvider";
+import { AI_TIMEOUT_MS, generationSettings, type GenerationSettings } from "../ai/settings";
 import { readSwitches, type Switches } from "../config/switches";
 import type { Icp } from "../icp/types";
 import { DESCRIPTION_MAX, DESCRIPTION_MIN } from "../icp/proposal";
@@ -22,6 +22,8 @@ export type DraftDeps = AiAllowance & {
   switches: Switches;
   /** Built only when it is about to be asked. */
   model: () => LanguageModel;
+  /** How the model is asked (PF-38: each provider has its own). Unset: Groq's. */
+  settings?: () => GenerationSettings;
   instructions: () => string;
   /** Told about a call that failed. */
   report?: AiReport;
@@ -32,7 +34,15 @@ export type DraftDeps = AiAllowance & {
 };
 
 export function serverDraftDeps(env: Record<string, string | undefined> = process.env, allowance: AiAllowance = NO_ALLOWANCE): DraftDeps {
-  return { ...allowance, switches: readSwitches(env), model: () => getModel(env), instructions: readEmailInstructions, report: aiReport(console.error, env.GROQ_API_KEY) };
+  // PF-38: DRAFT_PROVIDER picks Groq (the default) or OpenRouter for the drafts; the profile step stays on Groq.
+  return {
+    ...allowance,
+    switches: readSwitches(env),
+    model: () => getDraftModel(env),
+    settings: () => generationSettings(draftProvider(env)),
+    instructions: readEmailInstructions,
+    report: aiReport(console.error, draftApiKey(env)),
+  };
 }
 
 export type DraftResult =
@@ -91,6 +101,7 @@ export async function draftEmail(input: DraftInput, deps: DraftDeps = serverDraf
   try {
     const model = deps.model(); // before the cap: a server without a key spends nothing
     if (!(await deps.takeCall())) return failed("daily_cap");
+    const settings = deps.settings?.() ?? generationSettings("groq");
     const instructions = deps.instructions();
     sent.push(instructions);
     const result = await generateText({
@@ -100,7 +111,7 @@ export async function draftEmail(input: DraftInput, deps: DraftDeps = serverDraf
       output: Output.object({ schema: answerFormat(draftSchema) }),
       timeout: AI_TIMEOUT_MS,
       maxRetries: deps.maxRetries,
-      ...GENERATION_SETTINGS,
+      ...settings,
     });
     finishReason = result.finishReason;
     const { output } = result;

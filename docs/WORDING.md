@@ -741,6 +741,22 @@ Every row here is a **DRAFT** until the owner approves it, except the empty prof
 | DRAFT (PF-36) | Privacy page, "What is kept", after the line about the outreach board | For a lead on the board, the kind of draft you last copied (AI draft, prepared draft or template) is kept there too, to count replies by kind. It is never sent, and not in the CSV file. |
 | DRAFT (PF-36) | Privacy page, "What is kept", before the line about the theme | Your sign-off name is kept in this browser and is never sent to our server. |
 
+## PF-38: OpenRouter for the email drafts (app/privacy/text.ts, lib/eval/emailRun.ts, lib/eval/cost.ts)
+
+Every row here is a **DRAFT** until the owner approves it. The first row is on a page; the others are printed by the owner's eval command on the owner's computer.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-38) | Privacy page, "Owner mode, with live features", after the line about the month of the start | If the owner has set OpenRouter for email drafts on their own computer, the details above go to OpenRouter, and to the company that runs the model there, instead of Groq. Every such request asks for no data collection and for Zero Data Retention. The profile suggestion stays with Groq. This public site has no such setting and sends nothing to OpenRouter. |
+| DRAFT (PF-38) | eval, first line | Request hash: {hash} (provider {provider}, model {model}, {n} drafts) |
+| DRAFT (PF-38) | eval, OpenRouter only, before any call | Cost estimate: {n} calls, about {tokens} input tokens at $0.10 per million and answers at $0.50 per million (prices read 2026-12-07; they may change). |
+| DRAFT (PF-38) | eval, OpenRouter only, before any call | Likely cost about ${x}; at most ${y} if every answer used all 4096 tokens it may. Hard cap for this run: ${cap}: a call that could take the run past it is not made. |
+| DRAFT (PF-38) | eval, OpenRouter only, after the calls | Counted cost of this run: about ${x} (cap ${cap}; every token counted at the output price of $0.50 per million). |
+| DRAFT (PF-38) | eval, after a refusal for money | Stopped after {case}: OpenRouter refused the request for money (HTTP 402, no credits left, or 403, the key's limit is spent). No further call was made. Check the credits and the key's limit on openrouter.ai. |
+| DRAFT (PF-38) | eval, when the cap would be passed | Stopped before {case}: this run has cost about ${x}, and one more call could take it past its cap of ${cap}. No further call was made. |
+| DRAFT (PF-38) | eval, a wrong DRAFT_PROVIDER | No call was made. DRAFT_PROVIDER must be groq or openrouter. |
+| DRAFT (PF-38) | prepared-drafts run, after a refusal for money | OpenRouter refused the request for money (HTTP 402, no credits left, or 403, the key's limit is spent). No further call was made. Check the credits and the key's limit on openrouter.ai, then run the same command again: drafts in the file are not asked for again. |
+
 ## AI instruction texts
 
 **No real run until the owner approves the text.** Approval is one dated line in docs/DECISIONS.md.
