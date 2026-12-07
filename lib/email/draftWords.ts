@@ -50,6 +50,38 @@ export const TARGETING_PHRASES: readonly string[] = [
   "richtet sich an", "is aimed at", "aimed at companies", "target group", "zielgruppe", "zielgruppen", "ideal customer", "idealkunde", "idealkunden",
 ];
 
+/**
+ * PF-43 (the reviewer's reading of 2026-12-07, rule 19 of the instructions): how the OFFER part of a draft may not name whom the
+ * seller sells to. The plain forms of an industry of the profile, besides its label as shown ("food & beverages"): a small, written
+ * list, ours, and NOT complete. A label with no row here is matched as shown only. Lowercase.
+ */
+export const OFFER_INDUSTRY_FORMS: Readonly<Record<string, readonly string[]>> = {
+  "food & beverages": ["food and beverage", "food and drink", "food producers", "drink makers", "food manufacturers"],
+  "food production": ["food and beverage", "food and drink", "food producers", "drink makers", "food manufacturers"],
+  "financial services": ["fintech", "lenders"],
+  banking: ["fintech", "lenders"],
+  "renewables & environment": ["renewable energy"],
+};
+
+/**
+ * PF-43: phrases that name an audience, found in the offer part only. Whole words, any case. "built for", "designed for" and "made
+ * for" are NOT on their own a hit (the reviewer passed "built for finance teams that handle payments"): they count where the
+ * audience is a kind of company ("for … companies") or an industry, country or size of the profile, which are looked for apart.
+ */
+export const OFFER_AUDIENCE_PATTERNS: readonly RegExp[] = [
+  /(?<!\p{L})mid-?\s?siz(?:e|ed)(?!\p{L})/giu,
+  /(?<!\p{L})small and (?:medium|mid)[\p{L}-]*/giu,
+  /(?<!\p{L})(?:for|to|at)\s+(?:[\p{L}&'’-]+\s+){0,6}?(?:companies|firms|businesses|enterprises)(?!\p{L})/giu,
+  // German
+  /(?<!\p{L})für\s+(?:\p{L}[\p{L}-]*\s+){0,6}?(?:Unternehmen|Firmen|Betriebe)(?!\p{L})/giu,
+  /(?<!\p{L})für den Mittelstand(?!\p{L})/giu,
+  /(?<!\p{L})mittelständisch\p{L}*/giu,
+];
+
+/** PF-43: a sentence that says where the SELLER is ("based in Gothenburg, Sweden"): a country in it is no audience. */
+export const OFFER_OWN_PLACE =
+  /(?<!\p{L})(?:(?:based|located|headquartered|founded|established)\s+in|(?:company|firm|team|office)(?:\s+(?:is|are))?\s+in|mit sitz in|sitz in|ansässig in)(?!\p{L})/iu;
+
 /** The words that mean the people who work at a company, in one sentence with a size bound. German forms: "Mitarbeitenden", "Beschäftigten". */
 export const EMPLOYEE_WORDS = /(?<!\p{L})(?:employees?|people|staff|mitarbeit\p{L}*|beschäftigt\p{L}*)(?!\p{L})/iu;
 

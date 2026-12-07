@@ -17,14 +17,18 @@ const factsOf = (line: string): FactUsed[] =>
     return { fieldPath: fact.slice(0, at) as FactUsed["fieldPath"], value: fact.slice(at + 3) };
   });
 
+// PF-43: read and parsed once for the whole test file; it was read again on every call, 33 times in one test, and that test came near its limit.
+let parsed: RunDraft[] | null = null;
+
 export function runDrafts(): RunDraft[] {
-  return [...readFileSync(RUN_FILE, "utf8").matchAll(BLOCK)].map(([, leadId, language, result, reason = "", subject, body, facts]) => ({
+  parsed ??= [...readFileSync(RUN_FILE, "utf8").matchAll(BLOCK)].map(([, leadId, language, result, reason = "", subject, body, facts]) => ({
     leadId,
     language: LANGUAGES.find((l) => l === language)!,
     accepted: result === "accepted",
     reason,
     draft: { subject, body, factsUsed: factsOf(facts) },
   }));
+  return parsed;
 }
 
 export const jobOf = (leadId: string, language: Language): DemoDraftJob => DEMO_DRAFT_JOBS.find((j) => j.leadId === leadId && j.language === language)!;

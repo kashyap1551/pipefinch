@@ -11,6 +11,7 @@ import { bakeryCase, warehouseCase } from "@/lib/eval/emailCases";
 import { emailRequestHash } from "@/lib/eval/emailRun";
 import { leadKey } from "@/lib/workspace/store";
 import { beforePf36 } from "./helpers";
+import { draftOf, FLAW, nameOf, NO, redoRun, REFUSED_AT_THE_TIME, SEND } from "./helpersRead";
 import { jobOf, runDraft, runDrafts } from "./helpersRun";
 
 // PF-18: better draft checks, tried on the drafts of the owner's run of 2026-12-05, and the reviewer's read of those drafts.
@@ -30,6 +31,9 @@ function judged(name: string, language: Language, change: Partial<DraftInput> = 
   // PF-36: the checks of PF-18 only; part E below says what the later checks make of these drafts.
   return beforePf36(checkDraft(draft ?? run.draft, { ...jobOf(run.leadId, language).input, ...change }));
 }
+
+/** PF-43: what the demo shows per example after the reviewer's read of 2026-12-07 (part F): US 5, UK 3, IN 3, SE 5, DE 3 English and 4 German = 23. */
+const SHOWN_PF43: Partial<Record<ExampleId, Record<Language, number>>> = { US: { en: 5, de: 0 }, UK: { en: 3, de: 0 }, IN: { en: 3, de: 0 }, SE: { en: 5, de: 0 }, DE: { en: 3, de: 4 } };
 
 const warehouseEn = warehouseCase("en"); // its description says neither "for" nor whom it sells to
 const bakeryDe = bakeryCase("de"); // described in English: "We sell a tablet till app … to independent cafés, …"
@@ -268,8 +272,9 @@ describe("D: the reviewer's read", () => {
   });
 
   it("holds each draft letter for letter as the run printed it, with its request, model and day", () => {
-    // PF-42: a draft that `--redo-all` wrote is marked `reviewed: false`, is never shown (tests/preparedDrafts.test.ts) and is not the run's draft; every other entry is.
-    for (const entry of file().filter((e) => e.reviewed !== false)) {
+    // PF-42: a draft that `--redo-all` wrote carries its `provider` and is not a draft of the run of 2026-12-05; part F holds it to its own run.
+    // Every other entry is held to the run of 2026-12-05.
+    for (const entry of file().filter((e) => e.provider === undefined)) {
       const run = runDrafts().find((r) => key(r) === key(entry))!;
       expect({ subject: entry.subject, body: entry.body, factsUsed: entry.factsUsed }, key(entry)).toEqual(run.draft);
       // PF-36: the file's hash is that of the request the run answered, on 2026-12-05. The request has changed since (rules 17 to 19 in
@@ -290,7 +295,8 @@ describe("D: the reviewer's read", () => {
     }
     // PF-36: was { US 7, UK 6, IN 4, SE 5, DE 7 and 4 }. The new checks refuse 16 of the 33: the demo shows the template for those (part E).
     // PF-37: the closing-phrase check refuses one more, Max Muster's English draft: DE English was 7, now 6 (17 of the 33 now fall back).
-    expect(shown).toEqual({ US: { en: 1, de: 0 }, UK: { en: 5, de: 0 }, IN: { en: 1, de: 0 }, SE: { en: 1, de: 0 }, DE: { en: 6, de: 2 } });
+    // PF-43: the 23 new drafts the reviewer read on 2026-12-07 are shown (part F says which); the other 10 show the template.
+    expect(shown).toEqual(SHOWN_PF43);
     const left = new Set(listed(LEFT_OUT).map(key));
     for (const id of EXAMPLE_IDS) {
       for (const lead of EXAMPLE_LEADS[id]) {
@@ -358,15 +364,73 @@ describe("E: the checks of PF-36 on the 33 kept drafts", () => {
     expect(Object.keys(refusedNow(true))).toHaveLength(17);
   });
 
-  it("shows the 16 others as before, and the template for the 17", () => {
-    const shownBy = (r: { leadId: string; language: Language }) => {
-      const { id, description } = EXAMPLES.find((e) => EXAMPLE_LEADS[e.id].some((l) => leadKey(l) === r.leadId))!;
-      const lead = EXAMPLE_LEADS[id].find((l) => leadKey(l) === r.leadId)!;
-      return preparedDraft(lead, r.language, description, PREPARED_DRAFTS) !== null;
-    };
-    const name = (r: { leadId: string; language: Language }) => `${r.leadId.split("|")[0]} ${r.language}`;
-    const kept = listed(KEPT);
-    expect(kept.filter(shownBy)).toHaveLength(16);
-    for (const r of kept) expect(shownBy(r), name(r)).toBe(!(name(r) in refusedNow(true)));
+  // PF-43: "shows the 16 others as before, and the template for the 17" held while the file held the 33 drafts of 2026-12-05. The file now
+  // holds the new drafts of 2026-12-07: what the demo shows is counted in part F.
+  it("still refuses the draft of 2026-12-05 that stays in the file, Frankie Sample's English draft, as it did", () => {
+    expect(refusedNow(true)["Frankie Sample en"]).toEqual(REFUSED["Frankie Sample en"]);
+  });
+});
+
+// PF-43: the owner's run of `npm run demo:drafts -- --redo-all` on 2026-12-07, and the reviewer's reading of it (docs/DECISIONS.md).
+describe("F: the reviewer's read of the 32 new drafts, 2026-12-07", () => {
+  const file = () => preparedSchema.parse(JSON.parse(readFileSync(FILE, "utf8")));
+  const byName = (name: string) => file().find((e) => nameOf(e) === name)!;
+  const input = (name: string) => jobOf(byName(name).leadId, byName(name).language).input;
+  const shown = (name: string) => {
+    const entry = byName(name);
+    const { id, description } = EXAMPLES.find((e) => EXAMPLE_LEADS[e.id].some((l) => leadKey(l) === entry.leadId))!;
+    return preparedDraft(EXAMPLE_LEADS[id].find((l) => leadKey(l) === entry.leadId)!, entry.language, description, PREPARED_DRAFTS) !== null;
+  };
+
+  it("holds the new drafts letter for letter as the run printed them, with the run's model, provider and day", () => {
+    const entries = file().filter((e) => e.provider !== undefined);
+    expect(entries.map(nameOf).sort()).toEqual(redoRun().map(nameOf).sort());
+    for (const entry of entries) {
+      const run = redoRun().find((r) => nameOf(r) === nameOf(entry))!;
+      expect({ subject: entry.subject, body: entry.body, factsUsed: entry.factsUsed }, nameOf(entry)).toEqual(draftOf(run));
+      expect([entry.model, entry.provider, entry.date], nameOf(entry)).toEqual(["anthropic/claude-haiku-5.5", "openrouter", "2026-12-07"]);
+      expect(entry.requestHash, nameOf(entry)).toMatch(/^[0-9a-f]{10}$/);
+      expect(entry.redone, nameOf(entry)).toMatch(/^[0-9a-f]{10}$/);
+    }
+  });
+
+  it("marks the 23 the reviewer passed as read, and the 9 'No' drafts as not read", () => {
+    for (const name of [...SEND, ...FLAW]) expect(byName(name).reviewed, name).toBe(true);
+    for (const name of NO) expect(byName(name).reviewed, name).toBe(false);
+  });
+
+  it("keeps Frankie Sample's English draft of 2026-12-05, which the new run's checks refused", () => {
+    const frankie = byName(REFUSED_AT_THE_TIME);
+    expect([frankie.date, frankie.provider, frankie.reviewed]).toEqual(["2026-12-05", undefined, undefined]);
+    expect(frankie.model).toBe(MODEL);
+  });
+
+  it("shows the 23 read drafts, and the template for the 9 'No' drafts and for Frankie Sample", () => {
+    for (const name of [...SEND, ...FLAW]) expect(shown(name), name).toBe(true);
+    for (const name of [...NO, REFUSED_AT_THE_TIME]) expect(shown(name), name).toBe(false);
+  });
+
+  it("refuses the 9 'No' drafts by our own checks, not only by the mark: each for whom the seller sells to", () => {
+    for (const name of NO) {
+      const entry = byName(name);
+      const reasons = checkDraft({ subject: entry.subject, body: entry.body, factsUsed: entry.factsUsed }, input(name));
+      expect(reasons.some((r) => r.startsWith(DRAFT_REASONS.targeting)), name).toBe(true);
+    }
+  });
+
+  it("is written down with a line for every one of the 32, with the reading", () => {
+    const review = readFileSync("docs/quality/demo-drafts-review-2026-12-07.md", "utf8");
+    for (const [list, read] of [[SEND, "send as written"], [FLAW, "small flaw"], [NO, "no"]] as const) {
+      for (const name of list) {
+        const entry = byName(name);
+        expect(review, name).toContain(`| ${entry.leadId.replace("|", ", ")} | ${entry.language} | ${read} |`);
+      }
+    }
+  });
+
+  it("counts what the demo shows: 23 drafts, 10 demo leads on the template", () => {
+    expect(Object.values(SHOWN_PF43).reduce((sum, count) => sum + count!.en + count!.de, 0)).toBe(23);
+    expect(file()).toHaveLength(33);
+    expect(file().filter((e) => e.reviewed !== true)).toHaveLength(10);
   });
 });
