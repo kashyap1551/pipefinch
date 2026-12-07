@@ -798,10 +798,25 @@ The sentences of the round file are approved as written (2026-12-07, the owner, 
 | Status | Where | Sentence |
 | - | - | - |
 | APPROVED (2026-12-07, PF-41 round file, B) | on the leads page, when nothing is chosen after a reload and a real search is kept in this browser | Your last search was kept in this browser. |
-| DRAFT (PF-41) | the button beside that sentence (app/wording.ts, lastSearchOpen); it opens the kept list | Open the saved leads |
+| APPROVED (2026-12-07, the reviewer, PF-42 round file, A2) | the button beside that sentence (app/wording.ts, lastSearchOpen); it opens the kept list | Open the saved leads |
 | APPROVED (2026-12-07, PF-41 round file, D2) | the title of the box for the access code on "Find leads" and "Leads" (it was "Owner mode") | Access code |
 | APPROVED (2026-12-07, PF-41 round file, D1) | the note by "Draft first email" (the words after "to Pipefinch's server, and to" were "Groq") | A draft prepared in advance for an invented lead is shown without sending anything. Otherwise this sends the lead's details and your description and buyers to Pipefinch's server, and to the AI service named on the privacy page if AI is on and your code is right. |
 | APPROVED (2026-12-07, PF-41 round file, E2) | on the leads page, in the notice of a real search, under "Real leads left this month"; "Plans" is a link to /plans | Free version: up to 5 real leads per search, from a small monthly allowance shared by everyone. Want more? See Plans: a Pro plan and bring-your-own-key are planned. |
 | APPROVED (2026-12-07, PF-41 round file, E3) | on the Plans page, after Pro | Bring your own key (planned): use your own People Data Labs or Hunter key, within your own credits. |
-| DRAFT (PF-41) | APP_MESSAGES.search_too_many: a real search with the shared key asks for more than 5 leads (the page offers 1 and 5, so only a changed request can meet it) | A real search asks for 1 to 5 leads. Ask for fewer and try again. |
-| DRAFT (PF-41; "at most 10" became "at most 5") | Privacy page, "With an access code", what People Data Labs receives | When you press 'Search', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 5. It does not receive your description. |
+| APPROVED (2026-12-07, the reviewer, PF-42 round file, A2) | APP_MESSAGES.search_too_many: a real search with the shared key asks for more than 5 leads (the page offers 1 and 5, so only a changed request can meet it) | A real search asks for 1 to 5 leads. Ask for fewer and try again. |
+| APPROVED (2026-12-07, the reviewer, PF-42 round file, A2; "at most 10" became "at most 5") | Privacy page, "With an access code", what People Data Labs receives | When you press 'Search', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 5. It does not receive your description. |
+
+## PF-42: better example emails in the public demo (scripts/demo-drafts.ts, lib/eval/demoDraftsRun.ts, lib/eval/demoDraftsReviewFile.ts)
+
+Nothing here is shown on a page: these are lines the owner reads in the Terminal and in the reviewer's local reading file. They are DRAFT until the owner has read them. The mark "Mark: [ ] send as written [ ] small flaw [ ] no" is the reviewer's own wording from the round file (approved).
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-42) | Terminal, `--redo-all`, after the plan | Already redone with this request: {n}. They are not asked for again. |
+| DRAFT (PF-42) | Terminal, `--redo-all`, after a draft our checks refused | rejected. The old draft stays |
+| DRAFT (PF-42) | Terminal, `--redo-all`, after a draft our checks accepted | accepted (replaces the old draft; not shown in the demo until read) |
+| DRAFT (PF-42) | Terminal, `--dry` | Dry run: no call was made. |
+| DRAFT (PF-42) | Terminal, an option that does not exist | Unknown option "{option}". Nothing was asked. Options: --redo-all, --dry, --review-file. |
+| DRAFT (PF-42) | Terminal, `--review-file` | Wrote local-data/demo-drafts-review.md ({n} jobs). It is a local working file and is not committed. No call was made. |
+| DRAFT (PF-42) | the reading file, under each draft | Our checks on the old draft: pass / refused. {reasons} |
+

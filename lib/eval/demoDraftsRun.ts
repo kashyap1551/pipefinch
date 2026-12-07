@@ -11,12 +11,18 @@ import { DRAFT_MESSAGES } from "../email/draftMessages";
 import { LANGUAGES, type Draft, type DraftInput } from "../email/draftTypes";
 import { readEmailInstructions } from "../email/instructions";
 import { dollars, estimateLines, PRICE_PER_MILLION, RUN_CAP_USD, usd, worstCallUsd } from "./cost";
+import { readRedo, type RedoRecord, type RedoStore } from "./demoDraftsRedo";
 import { emailRequestHash } from "./emailRun";
 
 // `npm run demo:drafts`: the AI writes one first email for each invented demo lead, ONCE, and our checks judge each. Accepted drafts
 // are kept in lib/demo/preparedDrafts.json; a rejected one is printed with its reasons and not kept. Each call goes the way of
 // POST /api/draft (draftEmail: the approved instructions, the same request, model, settings and checks). A real run needs
 // AI_ENABLED=true and DEMO_DRAFTS_GO=yes, which only the owner sets. It can be stopped and started again.
+//
+// PF-42: `--redo-all` asks once more for every job that has an entry in the file, with the provider the settings name. A new draft
+// replaces the old one only if today's checks pass it; it is marked `reviewed: false` (the demo shows it only once the reviewer has
+// read it), and the old draft goes to a side file first. A refused new draft is printed, the old one stays, and both are marked with
+// the hash of the request so that the same run started again does not ask (or pay) twice. `--dry` makes no call.
 
 const FILE = "lib/demo/preparedDrafts.json";
 const COMMAND = "AI_ENABLED=true DEMO_DRAFTS_GO=yes npm run demo:drafts";
@@ -115,30 +121,49 @@ export type DemoDraftOptions = {
   now?: () => number;
   /** Replaces the cost cap of a run with OpenRouter, in US dollars (tests). */
   capUsd?: number;
+  /** PF-42: ask once more for every job the file holds. */
+  redoAll?: boolean;
+  /** PF-42: print the plan, the estimate and the hash, and make no call. */
+  dry?: boolean;
+  /** PF-42: where a redo keeps the old and the refused drafts (local-data/demo-drafts-redo.json). */
+  store?: RedoStore;
 };
 
 const sleep = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
 
 export async function runDemoDrafts(env: Record<string, string | undefined>, options: DemoDraftOptions): Promise<number> {
-  const { log, read, write, model, pause = sleep, now = Date.now, capUsd = RUN_CAP_USD } = options;
+  const { log, read, write, model, pause = sleep, now = Date.now, capUsd = RUN_CAP_USD, redoAll = false, dry = false, store } = options;
   const kept = readFile(read());
   if (!kept) {
     log(`No call was made. ${FILE} does not have the expected shape: it was left as it is.`);
     return 1;
   }
   const drafts = new Map(kept.map((d) => [keyOf(d), d]));
-  const missing = DEMO_DRAFT_JOBS.filter((job) => !drafts.has(keyOf(job)));
   const name = draftModelName(env); // PF-38: the model of the provider the drafts are asked of (DRAFT_PROVIDER)
   const provider = draftProvider(env);
+  const requestOf = (job: DemoDraftJob) => emailRequestHash(name, [job.input], provider);
+  // PF-42: with --redo-all the jobs are those that have an entry; those already redone with this very request are not asked again.
+  const inFile = DEMO_DRAFT_JOBS.filter((job) => drafts.has(keyOf(job)));
+  const redoneAlready = redoAll ? inFile.filter((job) => drafts.get(keyOf(job))!.redone === requestOf(job)) : [];
+  const missing = redoAll ? inFile.filter((job) => !redoneAlready.includes(job)) : DEMO_DRAFT_JOBS.filter((job) => !drafts.has(keyOf(job)));
   const [english, german] = LANGUAGES.map((language) => DEMO_DRAFT_JOBS.filter((j) => j.language === language).length);
   log(`Prepared drafts for the demo leads: ${DEMO_DRAFT_JOBS.length} drafts (${english} English, ${german} German). Provider: ${provider}. Model: ${name}`);
-  log(`In the file already: ${DEMO_DRAFT_JOBS.length - missing.length}. Calls to make: ${missing.length}.`);
+  if (redoAll) {
+    log(`In the file already: ${inFile.length}. Calls to make: ${missing.length}.`);
+    log(`Already redone with this request: ${redoneAlready.length}. They are not asked for again.`);
+  } else log(`In the file already: ${DEMO_DRAFT_JOBS.length - missing.length}. Calls to make: ${missing.length}.`);
   // PF-40: Groq's minute and day limits are Groq's. With OpenRouter nothing waits for them; the run prints its cost estimate first and keeps a cap.
   const paid = provider === "openrouter";
   if (paid) estimateLines(missing.map((job) => job.input), capUsd).forEach(log);
   else {
     log(`Expected run time: ${expectedRunTime(missing.length)}.`);
     log(`Limits kept to, per minute: ${GROQ_LIMITS.requestsPerMinute} requests and ${GROQ_LIMITS.tokensPerMinute} tokens; per day: ${GROQ_LIMITS.tokensPerDay} tokens.`);
+  }
+
+  if (dry) {
+    if (missing.length) log(`Request hash of the first job: ${requestOf(missing[0])} (each draft keeps the hash of its own request). All ${missing.length} requests together: ${emailRequestHash(name, missing.map((job) => job.input), provider)}.`);
+    log("Dry run: no call was made.");
+    return 0;
   }
 
   const real = serverDraftDeps(env, OWNER_RUN);
@@ -156,6 +181,12 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
   let rejected = 0;
   let unanswered = 0;
   let stopped: string | null = null;
+  // PF-42: the old drafts and the refused new ones, kept on the side before the file changes; what was replaced and what was refused.
+  const records = new Map<string, RedoRecord>(readRedo(store?.read() ?? null).map((r) => [keyOf(r), r]));
+  const keepRecords = () => store?.write(`${JSON.stringify([...records.values()].sort((a, b) => compare(a.leadId, b.leadId) || compare(a.language, b.language)), null, 2)}\n`);
+  const replaced = new Set<string>();
+  const refusedNew = new Map<string, string>();
+  const notAgain = redoAll ? "jobs already redone with this request are not asked for again" : "drafts in the file are not asked for again";
   let refusedForMoney = false; // PF-38: OpenRouter's 402 (no credits) or 403 (the key's limit is spent)
   let spentUsd = 0; // PF-40: US dollars, counted high; only with OpenRouter
 
@@ -166,7 +197,7 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
       break;
     }
     if (!paid && used + reserve > GROQ_LIMITS.tokensPerDay) {
-      stopped = `This run has used ${used} of the day's ${GROQ_LIMITS.tokensPerDay} tokens. Run the same command tomorrow: drafts in the file are not asked for again.`;
+      stopped = `This run has used ${used} of the day's ${GROQ_LIMITS.tokensPerDay} tokens. Run the same command tomorrow: ${notAgain}.`;
       break;
     }
     let answer: { result: DraftResult; draft?: Draft; wait: number };
@@ -208,27 +239,43 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
 
     const { result, draft, wait } = answer;
     const at = `[${index + 1}/${missing.length}] ${job.leadId} (${job.language})`;
+    const key = keyOf(job);
+    const old = drafts.get(key);
     if (result.ok && result.source === "ai") {
-      drafts.set(keyOf(job), { leadId: job.leadId, language: job.language, ...result.draft, requestHash: emailRequestHash(name, [job.input], provider), model: name, date: new Date(now()).toISOString().slice(0, 10) });
+      const entry = { leadId: job.leadId, language: job.language, ...result.draft, requestHash: requestOf(job), model: name, date: new Date(now()).toISOString().slice(0, 10) };
+      if (redoAll && old) {
+        // The old draft goes to the side file before the file changes. The first old draft is the one kept: the one the reviewer read.
+        records.set(key, { leadId: job.leadId, language: job.language, before: records.get(key)?.before ?? draftOf(old) });
+        keepRecords();
+        drafts.set(key, { ...entry, provider, reviewed: false, redone: requestOf(job) });
+        replaced.add(key);
+      } else drafts.set(key, entry);
       write(`${JSON.stringify(sorted(drafts.values()), null, 2)}\n`);
       added++;
-      log(`${at}: accepted`);
+      log(`${at}: accepted${redoAll ? " (replaces the old draft; not shown in the demo until read)" : ""}`);
     } else if (!result.ok && result.error.kind === "rejected" && draft) {
       const reasons = checkDraft(draft, job.input);
       rejected++;
-      results.set(keyOf(job), `rejected: ${reasons.join(" ")}`);
-      log(`${at}: rejected`);
+      results.set(key, `rejected: ${reasons.join(" ")}`);
+      log(`${at}: rejected${redoAll ? ". The old draft stays" : ""}`);
       log(printed(job, draft, reasons));
+      if (redoAll && old) {
+        records.set(key, { leadId: job.leadId, language: job.language, before: records.get(key)?.before ?? draftOf(old), refused: { draft, reasons, model: name, requestHash: requestOf(job) } });
+        keepRecords();
+        drafts.set(key, { ...old, redone: requestOf(job) }); // marked: the same run started again does not ask for it twice
+        refusedNew.set(key, reasons.join(" "));
+        write(`${JSON.stringify(sorted(drafts.values()), null, 2)}\n`);
+      }
     } else {
       const kind = result.ok ? "ai_off" : result.error.kind;
       unanswered++;
       results.set(keyOf(job), `no answer (${kind})`);
       log(`${at}: no answer (${kind})`);
       if (kind === "not_set_up") stopped = "The AI service is not set up: check the key and the model name in your local settings file.";
-      if (refusedForMoney) stopped = "OpenRouter refused the request for money (HTTP 402, no credits left, or 403, the key's limit is spent). No further call was made. Check the credits and the key's limit on openrouter.ai, then run the same command again: drafts in the file are not asked for again.";
+      if (refusedForMoney) stopped = `OpenRouter refused the request for money (HTTP 402, no credits left, or 403, the key's limit is spent). No further call was made. Check the credits and the key's limit on openrouter.ai, then run the same command again: ${notAgain}.`;
       if (kind === "rate_limited") {
         const asked = wait > MAX_WAIT_MS ? `It asks to wait ${Math.ceil(wait / 60_000)} minutes. ` : "";
-        stopped = `The AI service keeps refusing for now. ${asked}Run the same command again later: drafts in the file are not asked for again.`;
+        stopped = `The AI service keeps refusing for now. ${asked}Run the same command again later: ${notAgain}.`;
       }
       if (stopped) break;
     }
@@ -245,7 +292,16 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
     if (entry) {
       const reasons = checkDraft(draftOf(entry), job.input);
       const earlier = !missing.includes(job);
-      if (reasons.length) outcome = `in the file, but today's checks reject it (delete the entry to ask again): ${reasons.join(" ")}`;
+      if (replaced.has(keyOf(job))) {
+        outcome = "replaced by the new draft (not shown in the demo until read)";
+        accepted.push([job, draftOf(entry)]);
+      } else if (refusedNew.has(keyOf(job))) {
+        outcome = `new draft refused, the old draft stays${reasons.length ? " (today's checks reject it too: the demo shows the template)" : ""}: ${refusedNew.get(keyOf(job))}`;
+      } else if (redoAll && redoneAlready.includes(job)) {
+        outcome = "already redone with this request";
+      } else if (redoAll) {
+        outcome ??= "not asked in this run; the old draft is still in the file";
+      } else if (reasons.length) outcome = `in the file, but today's checks reject it (delete the entry to ask again): ${reasons.join(" ")}`;
       else {
         outcome = earlier ? "accepted (from an earlier run)" : "accepted";
         accepted.push([job, draftOf(entry)]);
@@ -256,7 +312,8 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
     }
     log(`| ${job.leadId.replace("|", ", ")} | ${job.language} | ${outcome.replace(DRAFT_MESSAGES.rejected, "").replaceAll("|", "/")} |`);
   }
-  log(`\nAccepted: ${accepted.length} of ${DEMO_DRAFT_JOBS.length} (new in this run: ${added}). Rejected in this run: ${rejected}. No answer: ${unanswered}. Not asked: ${notAsked}.`);
+  if (redoAll) log(`\nRedone in this run: replaced: ${replaced.size}, refused: ${refusedNew.size}. Already redone before: ${redoneAlready.length}. No answer: ${unanswered}. Not asked: ${missing.length - replaced.size - refusedNew.size - unanswered}. (Jobs with no entry in the file are not part of --redo-all.)`);
+  else log(`\nAccepted: ${accepted.length} of ${DEMO_DRAFT_JOBS.length} (new in this run: ${added}). Rejected in this run: ${rejected}. No answer: ${unanswered}. Not asked: ${notAsked}.`);
   log(`Requests sent: ${calls}. Tokens counted: ${used}.`);
   if (paid) log(`Counted cost of this run: about ${usd(spentUsd)} (cap ${usd(capUsd)}; every token counted at the output price of $${PRICE_PER_MILLION.output.toFixed(2)} per million).`);
   log("The checks do not judge how good a draft is: read them.");
