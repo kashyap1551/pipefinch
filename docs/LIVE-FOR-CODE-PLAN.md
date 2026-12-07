@@ -1,6 +1,6 @@
 # Real leads for people with the owner's access code: the plan
 
-Written 2026-12-07 by Claude Code for the reviewer's round PF-39 (parts B to E). **Status: planned, not built. Part C is stopped on a question for the owner (below), so no code for it was written, and nothing here switches anything on.** The public site is still the demo.
+Written 2026-12-07 by Claude Code for the reviewer's round PF-39 (parts B to E); updated in PF-40. **Status: built in PF-40** (branch `pf-40-launch`; not merged, not deployed, nothing set on the public host). Section 3 below is kept as the record of what was asked; **no shared store is needed** (decided 2026-12-07, docs/DECISIONS.md). The public site is still the demo until the owner sets the names of section 4.
 
 ## 1. The decision and the money rule
 
@@ -11,13 +11,17 @@ On 2026-12-07 the owner decided, in chat: people who have his access code should
 ## 2. The limits (fixed by the reviewer, part D)
 
 - One search returns at most **10 real records**.
-- **Monthly reserve:** a search is refused when People Data Labs has fewer than **10 records** left, and an email lookup when Hunter has fewer than **2** left. The words (DRAFT): "This month's free real leads are used up. Try an example, or rank your own list."
+- **Monthly reserve:** a search is refused when People Data Labs has fewer than **10 records** left, and an email lookup when Hunter has fewer than **2** left. The words (APPROVED 2026-12-07): "This month's free real leads are used up. Try an example, or rank your own list."
 - The existing daily caps stay: `pdl` 20 records, `hunter` 5 lookups, `ai` 20 calls (settings `PDL_DAILY_RECORD_CAP`, `HUNTER_DAILY_LOOKUP_CAP`, `AI_DAILY_CALL_CAP`). They are counted in one server's memory today (lib/limits/memoryStore.ts) and must count across servers and restarts before any of this is switched on.
 - The access code needs at least 24 characters (enforced in instrumentation.ts). The owner gives a new one only to people he chooses.
 - AI: the profile step stays on Groq. Drafts use the template unless live check 4 passes; then the owner may set OpenRouter on Vercel too (prepaid, with the key's own limit).
-- The page shows one plain line for code holders, "Real leads left this month: about {n}" (DRAFT), from the number part C reads. With no number, nothing is shown.
+- The page shows one plain line for code holders, "Real leads left this month: about {n}" (APPROVED 2026-12-07), from the number part C reads. With no number, nothing is shown.
 
-## 3. How the counter is shared (part C): what the docs say, and why it stops here
+## 3. How the counter is shared: **not needed** (decided 2026-12-07)
+
+**The owner's answer: no shared store.** Every provider account is a free plan with no payment card, and each stops at its own limit (Hunter: 429; Groq: 429; People Data Labs: 402; OpenRouter, if set: prepaid credits and the key's own $2 limit, 402 or 403). So **our daily caps are fairness limits, not the money guard**: they stay counted in each server instance's memory (lib/limits/memoryStore.ts), and a restart or a second instance counts from zero. What PF-40 built instead of a store: the monthly numbers are read from the providers' own answers (section 3.1: PDL's `x-totallimit-remaining` from the search's own response, never an extra request; Hunter's free `GET /v2/account`, at most once every 10 minutes). The rest of this section is the PF-39 record of what the docs say.
+
+### What the docs said (PF-39, the record)
 
 The round says: first try to read what is left from the providers; only if that is impossible, a free shared store; and if that store's free plan needs a payment card, stop and ask.
 
@@ -55,11 +59,11 @@ The round's rule is: if its free plan needs a card, stop. The docs neither say i
 2. **Or read the provider's number instead:** a real run of one header read on PDL needs your explicit go (rule 2). It would show whether `x-totallimit-remaining` is free to read and equals the dashboard's "total credits remaining". The reset each month stays unconfirmed unless PDL's support says so; an email to them is the other way.
 3. **Or leave it:** the public site stays demo-only for everyone, as today, and the 2026-12-07 decision waits.
 
-Nothing below this line is switched on until one of these is answered.
+(Answered by the owner on 2026-12-07: no shared store, see the start of this section.)
 
 ## 4. What the owner sets on Vercel (names only, never values)
 
-Only after the question above is answered and the next round is built and merged. Not set today.
+Only after PF-40 is merged. Not set today.
 
 | Name | What it is | Set to |
 | - | - | - |
@@ -70,27 +74,27 @@ Only after the question above is answered and the next round is built and merged
 | `PDL_API_KEY`, `HUNTER_API_KEY`, `GROQ_API_KEY` | The free keys | free-plan keys |
 | `PDL_DAILY_RECORD_CAP`, `HUNTER_DAILY_LOOKUP_CAP`, `AI_DAILY_CALL_CAP` | The daily caps | optional; defaults 20, 5 and 20 |
 | `DRAFT_PROVIDER`, `DRAFT_MODEL`, `OPENROUTER_API_KEY` | Only if live check 4 passes: OpenRouter for the drafts, with a prepaid key that has its own spending limit | optional |
-| The shared store's settings | Names are given by the store the owner creates, if option 2 is chosen | decided in the next round |
+| (none) | No shared store: nothing else is set | |
 
 ## 5. What happens when each free allowance is used up
 
 | Allowance | What the provider does (source) | What Pipefinch shows |
 | - | - | - |
-| People Data Labs, 100 records a month | At zero credits "all API requests will return `402` errors" (https://docs.peopledatalabs.com/docs/usage-limits.md; "`payment_required` means your account has used all of its available credits", https://docs.peopledatalabs.com/support/troubleshooting/out-of-credits.md). Overage credits are mentioned in the header's definition; whether a free account can have any is NOT STATED. | Today: the search's own error message for a refused request. After the build: the reserve (10 records) refuses before this, with "This month's free real leads are used up. Try an example, or rank your own list." (DRAFT) |
-| Hunter, free credits | `429` "You have reached your usage limit" (https://hunter.io/api-documentation, errors table). | After the build: refused below 2 left, with the same sentence. |
+| People Data Labs, 100 records a month | At zero credits "all API requests will return `402` errors" (https://docs.peopledatalabs.com/docs/usage-limits.md; "`payment_required` means your account has used all of its available credits", https://docs.peopledatalabs.com/support/troubleshooting/out-of-credits.md). Overage credits are mentioned in the header's definition; whether a free account can have any is NOT STATED. | Built in PF-40: the reserve (under 10 records left, from the last response's header) refuses before this, and a 402 gives the same words: "This month's free real leads are used up. Try an example, or rank your own list." (APPROVED 2026-12-07) |
+| Hunter, free credits | `429` "You have reached your usage limit" (https://hunter.io/api-documentation, errors table). | Built in PF-40: refused below 2 left (from the free account call, at most once every 10 minutes), with "This month's free email lookups are used up."; a 429 gives the same words. |
 | Groq (profile) | The free plan limits requests and tokens (docs/DECISIONS.md, "Groq"); a limit gives a 429, shown as "The AI service is busy." | The existing message. |
 | OpenRouter (drafts, if used) | Prepaid: no credits gives `402`, a spent key limit `403` (https://openrouter.ai/docs/api-reference/errors); the eval stops cleanly on both (PF-38). | The template, as with any failed draft call. |
 | The daily caps | Ours: "Today's AI calls with the shared key are used up." and its search and lookup twins. | Existing messages (lib/search/messages.ts, lib/email/draftMessages.ts). |
 
-## 6. Words and pages (part E) — prepared, not applied
+## 6. Words and pages (applied in PF-40)
 
-The privacy page (app/privacy/text.ts) says today, truthfully, that live features "are meant for the owner's own computer". Changing it now would make a public page say something that is not true, so **it was not changed in PF-39.** The sentences below are DRAFT and are to replace the line "They are meant for the owner's own computer." in the section "Owner mode, with live features" when the build is merged and switched on:
+The privacy page (app/privacy/text.ts) says today, truthfully, that live features "are meant for the owner's own computer". Changing it now would make a public page say something that is not true, so **it was not changed in PF-39.** The sentences below were approved by the owner on 2026-12-07 and replace the line "They are meant for the owner's own computer." in the section "Owner mode, with live features" when the build is merged and switched on:
 
-1. DRAFT: "Live features work only where they are switched on and only with an access code that the owner has given you. Without it, this site is the demo."
-2. DRAFT: "When you press 'Search', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 10. It does not receive your description."
-3. DRAFT: "When you press 'Find email', Hunter receives that person's first name, last name and company web address."
-4. DRAFT: "When you press 'Suggest a profile', Groq receives your business description. When you press 'Draft email', the AI service receives the lead's name, job title, role, level, company name, size, industry and headquarters, with your description, your buyers and the language."
-5. DRAFT: "Real leads left this month: about {n}" (on the page, only when a number is known).
+1. APPROVED: "Live features work only where they are switched on and only with an access code that the owner has given you. Without it, this site is the demo."
+2. APPROVED: "When you press 'Search', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 10. It does not receive your description."
+3. APPROVED: "When you press 'Find email', Hunter receives that person's first name, last name and company web address."
+4. APPROVED: "When you press 'Suggest a profile', Groq receives your business description. When you press 'Draft email', the AI service receives the lead's name, job title, role, level, company name, size, industry and headquarters, with your description, your buyers and the language."
+5. APPROVED: "Real leads left this month: about {n}" (on the page, only when a number is known).
 
 Most of this already stands in the privacy page for owner mode and is reused word for word; only sentences 1 and 5 are new, and sentence 2 adds "at most 10".
 
