@@ -6,6 +6,7 @@ import { DEFAULT_OPENROUTER_MODEL, draftApiKey, draftModelName, draftProvider, g
 import { aiFailureKind, describeAiFailure, isSpendStop } from "@/lib/ai/failure";
 import { DEFAULT_GROQ_MODEL, InvalidSettingError, MissingSettingError } from "@/lib/ai/model";
 import { GENERATION_SETTINGS, generationSettings, OPENROUTER_GENERATION_SETTINGS, OPENROUTER_PROVIDER_PREFERENCES, OPENROUTER_SUPPORTED_PARAMETERS } from "@/lib/ai/settings";
+import { DEMO_DRAFT_JOBS } from "@/lib/demo/prepared";
 import { draftEmail, serverDraftDeps } from "@/lib/email/draft";
 import { DRAFT_MESSAGES } from "@/lib/email/draftMessages";
 import { DRAFT_REASONS } from "@/lib/email/draftMessages";
@@ -369,5 +370,58 @@ describe("the prepared-drafts run with OpenRouter", () => {
     expect(log.text()).toContain("OpenRouter refused the request for money");
     expect(writes).toEqual([]);
     expect(log.text()).not.toContain(KEY);
+  });
+
+  // PF-40, part C.
+  it.each([402, 403])("stops cleanly on a %i after one request, with a plain line and nothing written", async (status) => {
+    const stub = stand(() => Response.json({ error: { code: status, message: "Invented: no credit." } }, { status }));
+    vi.stubGlobal("fetch", stub.fetchImpl);
+    const log = out();
+    const writes: string[] = [];
+    await expect(runDemoDrafts({ ...ENV, DEMO_DRAFTS_GO: "yes" }, { log: log.log, read: () => "[]", write: (text) => void writes.push(text), pause: async () => {} })).resolves.toBe(1);
+    expect(stub.calls).toHaveBeenCalledTimes(1);
+    expect(log.text()).toContain("OpenRouter refused the request for money (HTTP 402, no credits left, or 403, the key's limit is spent). No further call was made.");
+    expect(writes).toEqual([]);
+  });
+
+  it("waits for no Groq limit, and prints the cost estimate and the cap before the first call", async () => {
+    const events: string[] = [];
+    const stub = stand(() => {
+      events.push("call");
+      return Response.json(completion());
+    });
+    vi.stubGlobal("fetch", stub.fetchImpl);
+    const pause = vi.fn(async () => {});
+    await runDemoDrafts({ ...ENV, DEMO_DRAFTS_GO: "yes" }, { log: (line) => void events.push(line), read: () => "[]", write: () => {}, pause });
+    // 48 drafts, every one asked for; none of the minute waits of Groq's limits.
+    expect(stub.calls).toHaveBeenCalledTimes(48);
+    expect(pause).not.toHaveBeenCalled();
+    const estimate = events.findIndex((line) => line.startsWith("Cost estimate: 48 calls"));
+    expect(estimate).toBeGreaterThan(-1);
+    expect(estimate).toBeLessThan(events.indexOf("call"));
+    expect(events[estimate + 1]).toContain("Hard cap for this run: $0.5000");
+    const text = events.join("\n");
+    expect(text).not.toContain("Expected run time");
+    expect(text).not.toContain("Limits kept to");
+    expect(text).not.toContain("waiting");
+    expect(text).toMatch(/Counted cost of this run: about \$0\.\d{4} \(cap \$0\.5000;/);
+  });
+
+  it("keeps its cap: no call that could take the run past it, and the line says so", async () => {
+    const stub = stand(() => Response.json(completion()));
+    vi.stubGlobal("fetch", stub.fetchImpl);
+    const log = out();
+    const first = DEMO_DRAFT_JOBS[0];
+    // room for the first call's worst case, and not for a second one after the first has been counted
+    const capUsd = worstCallUsd(first.input) + 0.0005;
+    await expect(runDemoDrafts({ ...ENV, DEMO_DRAFTS_GO: "yes" }, { log: log.log, read: () => "[]", write: () => {}, pause: async () => {}, capUsd })).resolves.toBe(1);
+    expect(stub.calls.mock.calls.length).toBeGreaterThanOrEqual(1);
+    expect(stub.calls.mock.calls.length).toBeLessThan(48);
+    expect(log.text()).toMatch(/Stopped before .+ \((en|de)\): this run has cost about \$\d\.\d{4}, and one more call could take it past its cap of \$/);
+    expect(log.text()).toContain("No further call was made.");
+  });
+
+  it("makes the whole run's cap $0.50 by default", () => {
+    expect(RUN_CAP_USD).toBe(0.5);
   });
 });
