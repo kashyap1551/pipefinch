@@ -402,7 +402,8 @@ The leads of the saved lists, with where each stands, a next step date and a not
 | APPROVED (2026-12-04) | section heading | Appearance |
 | APPROVED (2026-12-04) | section heading | Your data |
 | APPROVED (2026-12-04) | button | Delete everything |
-| APPROVED (2026-12-05) | question before deleting everything (reworded, PF-28) | This deletes every saved profile, list, draft, outreach status, date and note, the log and the webhook address from this browser. It cannot be undone. |
+| **DRAFT (PF-37; replaces the approved sentence of PF-28, which lacked the sign-off name)** | question before deleting everything | This deletes every saved profile, list, draft, outreach status, date and note, the log, the webhook address and your sign-off name from this browser. It cannot be undone. |
+| (APPROVED, PF-28, replaced) | the earlier question, kept as a record | This deletes every saved profile, list, draft, outreach status, date and note, the log and the webhook address from this browser. It cannot be undone. |
 | APPROVED (2026-12-04) | button | Yes, delete everything |
 | APPROVED (2026-12-04) | after deleting | Everything Pipefinch saved in this browser was deleted. |
 | APPROVED (2026-12-04) | deleting failed | This could not be deleted. Clear this site's data in your browser's settings. |
@@ -567,8 +568,11 @@ Shown after the "rejected" sentence, at most four. Where a thing was found, it f
 | APPROVED (2026-12-04) | noSie | The German text never uses the formal “Sie”. |
 | DRAFT (PF-36) | targeting | It tells the person whom you sell to |
 | DRAFT (PF-36) | startNotListed | It names the month the person started in the role, but does not list it among the facts it used. |
+| DRAFT (PF-37) | noClosing | It does not end with a closing phrase such as “Kind regards” or “Mit freundlichen Grüßen”. |
 
 The banned phrases themselves (flattery, invented familiarity, English and German) are the list BANNED_PHRASES in lib/email/draftWords.ts. **APPROVED (2026-12-04)** by the owner.
+
+**DRAFT (PF-37), the list of the closing check (CLOSING_PHRASES in lib/email/draftWords.ts):** a draft must end with one of "kind regards", "best regards", "mit freundlichen grüßen" or "mit freundlichen grüssen", on its last line or on the one before it (a name may stand under it); a comma after it is fine. These are the closings the template and the 33 kept prepared drafts already use; either list serves either language.
 
 **DRAFT (PF-36), the lists of the two new checks (lib/email/draftWords.ts), until the owner approves the instruction text again:**
 - Filler openings, refused wherever they stand (FILLER_PHRASES, part of BANNED_PHRASES): English "reaching out", "i am writing to you because", "i'm writing to you because", "i wanted to", "my name is", "allow me to introduce", "aligns with the responsibilities"; German "ich wende mich an sie", "ich schreibe ihnen, weil", "mein name ist", "ich möchte mich kurz vorstellen", "erlauben sie mir".
@@ -746,6 +750,6 @@ Every row here is a **DRAFT** until the owner approves it, except the empty prof
 | APPROVED (2026-12-04, second version) | Customer-profile instructions. The body is sent, with the industry list of lib/leads/vocab.ts put in its place; the title line is not sent. SHA-256, first 10 hex: `e51de7b701` for what is sent, `1070d2a3b4` for the file (both pinned in tests/aiModel.test.ts) | docs/wording/ICP-INSTRUCTIONS.md |
 | APPROVED (2026-12-04) | The description is sent after it, between a line `<description>` and a line `</description>`, with nothing else added | lib/icp/propose.ts |
 | APPROVED (2026-12-04) | The answer format: our field names and allowed values, no sentences | lib/icp/proposal.ts |
-| **DRAFT (PF-36): rules 17 to 19 are new and need the owner's approval; no real run before it.** Rules 1 to 12 were APPROVED on 2026-12-03, 13 and 14 on 2026-12-04, 15 on 2026-12-04; rule 14 changed and rule 16 added on 2026-12-04 (PF-13) | First-email instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `674da7041d` for what is sent, `2a10a53789` for the file (both pinned in tests/draft.test.ts; the text the owner approved with rules 1 to 16 had `bc1431f8bf` and `b937630c80`). Request hash of the eval's five drafts with `openai/gpt-oss-120b`: `e5e5a2e609` (pinned in tests/emailEval.test.ts; it was `7b874ff92b` for the four drafts with rules 1 to 16) | docs/wording/EMAIL-INSTRUCTIONS.md |
+| **APPROVED (2026-12-07, the owner; PF-37): rules 1 to 20.** Rules 1 to 12 were APPROVED on 2026-12-03, 13 and 14 on 2026-12-04, 15 on 2026-12-04; rule 14 changed and rule 16 added on 2026-12-04 (PF-13); rules 17 to 19 added in PF-36 and approved on 2026-12-07 at 01:04; rules 17 and 18 reworded and rule 20 added in PF-37, approved on 2026-12-07 at 02:06 | First-email instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `1f2b67410c` for what is sent, `1c80f15c5c` for the file (both pinned in tests/draft.test.ts; PF-36's draft had `674da7041d` and `2a10a53789`, and the text the owner approved with rules 1 to 16 had `bc1431f8bf` and `b937630c80`). Request hash of the eval's five drafts with `openai/gpt-oss-120b`: `44e02048dc` (pinned in tests/emailEval.test.ts; it was `e5e5a2e609` for live check 1, with PF-36's wording, and `7b874ff92b` for the four drafts with rules 1 to 16) | docs/wording/EMAIL-INSTRUCTIONS.md |
 | APPROVED (2026-12-04) | After it: the lead's facts between `<facts>` lines, the seller's description between `<seller>` lines, the buyers between `<buyers>` lines, and the language between `<language>` tags | lib/email/draft.ts |
 | APPROVED (2026-12-04) | The email answer format: subject, body, factsUsed with a fixed list of field names, no sentences | lib/email/draft.ts |

@@ -288,7 +288,8 @@ describe("D: the reviewer's read", () => {
       shown[id] = { en: count("en"), de: count("de") };
     }
     // PF-36: was { US 7, UK 6, IN 4, SE 5, DE 7 and 4 }. The new checks refuse 16 of the 33: the demo shows the template for those (part E).
-    expect(shown).toEqual({ US: { en: 1, de: 0 }, UK: { en: 5, de: 0 }, IN: { en: 1, de: 0 }, SE: { en: 1, de: 0 }, DE: { en: 7, de: 2 } });
+    // PF-37: the closing-phrase check refuses one more, Max Muster's English draft: DE English was 7, now 6 (17 of the 33 now fall back).
+    expect(shown).toEqual({ US: { en: 1, de: 0 }, UK: { en: 5, de: 0 }, IN: { en: 1, de: 0 }, SE: { en: 1, de: 0 }, DE: { en: 6, de: 2 } });
     const left = new Set(listed(LEFT_OUT).map(key));
     for (const id of EXAMPLE_IDS) {
       for (const lead of EXAMPLE_LEADS[id]) {
@@ -331,10 +332,11 @@ describe("E: the checks of PF-36 on the 33 kept drafts", () => {
     "Max Muster de": [targeting("richtet sich an"), targeting("200"), targeting("5 000")],
   };
 
-  const refusedNow = () =>
+  // PF-37: the missing closing phrase is a third check, counted on its own below; the PF-36 numbers leave it out.
+  const refusedNow = (closing = false) =>
     Object.fromEntries(
       listed(KEPT).flatMap((r) => {
-        const reasons = checkDraft(r.draft, jobOf(r.leadId, r.language).input);
+        const reasons = checkDraft(r.draft, jobOf(r.leadId, r.language).input).filter((reason) => closing || reason !== DRAFT_REASONS.noClosing);
         return reasons.length ? [[`${r.leadId.split("|")[0]} ${r.language}`, reasons]] : [];
       }),
     );
@@ -346,7 +348,16 @@ describe("E: the checks of PF-36 on the 33 kept drafts", () => {
     expect(Object.values(REFUSED).filter((r) => r[0].startsWith(DRAFT_REASONS.targeting))).toHaveLength(4);
   });
 
-  it("shows the 17 others as before, and the template for the 16", () => {
+  // PF-37: two of the 33 end with no closing phrase ("Thank you." and nothing). Alex Sample's draft was refused already; Max Muster's English
+  // draft was not, so 17 of the 33 now fall back to the template, not 16.
+  it("refuses two of the 33 for ending with no closing phrase, one of them one that nothing else refused", () => {
+    const closing = Object.entries(refusedNow(true)).filter(([, reasons]) => reasons.includes(DRAFT_REASONS.noClosing));
+    expect(closing.map(([name]) => name)).toEqual(["Alex Sample en", "Max Muster en"]);
+    expect(refusedNow(true)["Max Muster en"]).toEqual([DRAFT_REASONS.noClosing]);
+    expect(Object.keys(refusedNow(true))).toHaveLength(17);
+  });
+
+  it("shows the 16 others as before, and the template for the 17", () => {
     const shownBy = (r: { leadId: string; language: Language }) => {
       const { id, description } = EXAMPLES.find((e) => EXAMPLE_LEADS[e.id].some((l) => leadKey(l) === r.leadId))!;
       const lead = EXAMPLE_LEADS[id].find((l) => leadKey(l) === r.leadId)!;
@@ -354,7 +365,7 @@ describe("E: the checks of PF-36 on the 33 kept drafts", () => {
     };
     const name = (r: { leadId: string; language: Language }) => `${r.leadId.split("|")[0]} ${r.language}`;
     const kept = listed(KEPT);
-    expect(kept.filter(shownBy)).toHaveLength(17);
-    for (const r of kept) expect(shownBy(r), name(r)).toBe(!(name(r) in REFUSED));
+    expect(kept.filter(shownBy)).toHaveLength(16);
+    for (const r of kept) expect(shownBy(r), name(r)).toBe(!(name(r) in refusedNow(true)));
   });
 });

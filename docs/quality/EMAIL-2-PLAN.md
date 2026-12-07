@@ -62,3 +62,19 @@ How the numbers were taken: a throwaway script in the session's scratch folder (
 ## 5. After the round
 
 The AFTER numbers (which prepared drafts fall back to the template once the new checks are wired) are in docs/rounds/PF-36-REPORT.md. The live run of the five cases is the owner's, after the round, and the reviewer reads its five drafts against the bars of section 3.
+
+## Live check 1 (not scored)
+
+Added 2026-12-07 by Claude Code for the reviewer's round PF-37, from the round file. The owner ran `AI_ENABLED=true EMAIL_EVAL_GO=yes npm run eval:email` on PF-36's rules (request hash `e5e5a2e609`, model `openai/gpt-oss-120b`, the five cases of section 2). **Our checks accepted 0 of 5.** The bars of section 3 were not applied to this run: its cause was in our instruction text, and the plan's rule ("run again only for a fault in our code") counts the instruction text as ours, so the next run is the scored one.
+
+| # | Case id | Result | Reason our checks gave |
+| - | - | - | - |
+| 1 | warehouse-en | refused | It does not start with a greeting. |
+| 2 | warehouse-de | refused | It does not start with a greeting; it also used the word "retrofitet" (the round file's reading: the English-in-German check). |
+| 3 | bakery-de | refused | It does not start with a greeting; it also claimed "integriert" (the round file's reading: the claims check). |
+| 4 | bakery-en | refused | It does not start with a greeting. |
+| 5 | coldchain-en | refused | It does not start with a greeting; it also ended with no closing phrase (no check of ours looked for one yet). |
+
+- **The cause of "no greeting" in all five:** our rule 17 said "Begin with the reason to write …", and the model began there, before the greeting. The fault is in our wording. PF-37 replaces rules 17 and 18, adds rule 20 (the order: greeting, reason, offer, ask, closing phrase), and adds a code check for the closing phrase.
+- **The hook worked:** coldchain-en's first sentence was the start in role as a plain fact, with its month and year.
+- No draft is quoted here beyond these reasons.

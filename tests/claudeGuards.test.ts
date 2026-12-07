@@ -1,7 +1,9 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-const settings = JSON.parse(readFileSync(".claude/settings.json", "utf8")) as { permissions: { deny: string[]; ask: string[]; allow: string[]; defaultMode: string } };
+type Settings = { permissions: { deny: string[]; ask: string[]; allow: string[]; defaultMode: string } };
+// PF-37: CLAUDE_SETTINGS_FILE lets the reviewer's "break check" point these tests at a copy of the file with one rule taken out.
+const settings = JSON.parse(readFileSync(process.env.CLAUDE_SETTINGS_FILE ?? ".claude/settings.json", "utf8")) as Settings;
 
 /** The deny list as PF-1 committed it. Rules may be added; none of these may be dropped. */
 const PF1_DENY = [
@@ -56,8 +58,8 @@ function matches(rule: string, command: string): boolean {
 }
 
 /** What the rules say about one simple command: deny is checked first, then ask, then allow. */
-function decide(command: string): "deny" | "ask" | "allow" | "unlisted" {
-  const { deny, ask, allow } = settings.permissions;
+function decide(command: string, rules: Settings = settings): "deny" | "ask" | "allow" | "unlisted" {
+  const { deny, ask, allow } = rules.permissions;
   if (deny.some((rule) => matches(rule, command))) return "deny";
   if (ask.some((rule) => matches(rule, command))) return "ask";
   if (allow.some((rule) => matches(rule, command))) return "allow";
@@ -91,7 +93,10 @@ const LATER_DENY = [
   "Bash(git fetch * --upload-pack*)",
 ];
 
-const ASK = ["Bash(git push*)", "Bash(rm *)", "Bash(rmdir *)", "Bash(sed *)", "Bash(git commit --amend*)", "Bash(git commit * --amend*)"];
+// PF-37: the owner's own edits of 2026-12-07 took "git push*" and "sed *" out of this list (a plain push is allowed; sed that writes into a file is denied).
+const ASK = ["Bash(rm *)", "Bash(rmdir *)", "Bash(git commit --amend*)", "Bash(git commit * --amend*)"];
+/** The four rules that deny `sed` writing into a file. */
+const SED_INPLACE = ["Bash(sed -i*)", "Bash(sed * -i*)", "Bash(sed --in-place*)", "Bash(sed * --in-place*)"];
 
 const DOC_HOSTS = [
   "docs.peopledatalabs.com",
@@ -121,24 +126,31 @@ describe("Claude Code guard rails", () => {
     );
   });
 
-  it("asks before any push", () => {
-    expect(settings.permissions.ask).toContain("Bash(git push*)");
+  // PF-37 (was "asks before any push"): the owner allowed a plain push; the force pushes and the deletes stay denied.
+  it("allows a plain git push, and still denies every push that forces, deletes or adds a ref with +", () => {
+    for (const command of ["git push", "git push origin pf-37-email-fix", "git push -u origin pf-37-email-fix"]) expect(decide(command), command).toBe("allow");
+    for (const command of ["git push --force", "git push -f", "git push origin main --force", "git push origin +main", "git push --delete origin old", "git push origin --delete old", "git push -d origin old"]) {
+      expect(decide(command), command).toBe("deny");
+    }
   });
 
   it("keeps every deny rule from PF-1", () => {
     expect(settings.permissions.deny).toEqual(expect.arrayContaining(PF1_DENY));
   });
 
-  it("never names a push, a delete, a download, an env file or a package install in the allow list", () => {
-    const forbidden = [/git push/, /\brm\b/, /\bcurl\b/, /\bwget\b/, /\.env/, /\bnpm (install|i)\b/];
+  // PF-37: "git push" left this list when the owner allowed a plain push; the allow list names it twice and nothing else of the kind.
+  it("never names a delete, a download, an env file or a package install in the allow list, and a push only as the plain one", () => {
+    const forbidden = [/\brm\b/, /\bcurl\b/, /\bwget\b/, /\.env/, /\bnpm (install|i)\b/];
     expect(settings.permissions.allow.length).toBeGreaterThan(0);
     expect(settings.permissions.allow.filter((rule) => forbidden.some((word) => word.test(rule)))).toEqual([]);
+    expect(settings.permissions.allow.filter((rule) => /git push/.test(rule))).toEqual(["Bash(git push)", "Bash(git push *)"]);
   });
 
   it("has no allow rule wide enough to cover those commands", () => {
     expect(matches("Bash(git *)", "git push origin main")).toBe(true);
     expect(matches("Bash(npm:*)", "npm install left-pad")).toBe(true);
-    const commands = ["git push", "git push origin main", "rm notes.txt", "curl https://example.com", "wget https://example.com", "npm install", "npm install left-pad", "npm i left-pad"];
+    // PF-37: the two "git push" commands left this list; they are allowed on purpose (see the push test above).
+    const commands = ["rm notes.txt", "curl https://example.com", "wget https://example.com", "npm install", "npm install left-pad", "npm i left-pad"];
     for (const command of commands) expect(settings.permissions.allow.filter((rule) => matches(rule, command)), command).toEqual([]);
   });
 
@@ -190,10 +202,26 @@ describe("Claude Code guard rails", () => {
     expect(settings.permissions.ask).toEqual(expect.arrayContaining(ASK));
   });
 
-  it("asks for deletes, sed, amends and pushes, even though acceptEdits is on", () => {
+  // PF-37 (was "asks for deletes, sed, amends and pushes"): deletes and amends still ask; a push is allowed, `sed -n` is allowed, and `sed` that writes is denied.
+  it("asks for deletes and amends, even though acceptEdits is on", () => {
     expect(settings.permissions.defaultMode).toBe("acceptEdits");
-    const commands = ["rm notes.txt", "rmdir old", "sed -n 1p notes.txt", "git commit --amend --no-edit", "git commit -a --amend", "git push", "git push -u origin main"];
+    const commands = ["rm notes.txt", "rmdir old", "git commit --amend --no-edit", "git commit -a --amend"];
     for (const command of commands) expect(decide(command), command).toBe("ask");
+  });
+
+  it("denies sed -i and sed --in-place in every spelling, and allows sed -n", () => {
+    expect(settings.permissions.deny).toEqual(expect.arrayContaining(SED_INPLACE));
+    const denied = ["sed -i s/a/b/ notes.txt", "sed -i.bak s/a/b/ notes.txt", "sed -n -i s/a/b/ notes.txt", "sed -e s/a/b/ -i notes.txt", "sed --in-place s/a/b/ notes.txt", "sed --in-place=.bak s/a/b/ notes.txt", "sed -e s/a/b/ --in-place notes.txt"];
+    for (const command of denied) expect(decide(command), command).toBe("deny");
+    for (const command of ["sed -n 1p notes.txt", "sed -n /a/p notes.txt"]) expect(decide(command), command).toBe("allow");
+  });
+
+  it("would let sed -i through without its deny rules, so the test above does bite (the break check)", () => {
+    const without: Settings = { permissions: { ...settings.permissions, deny: settings.permissions.deny.filter((rule) => !SED_INPLACE.includes(rule)) } };
+    for (const command of ["sed -i s/a/b/ notes.txt", "sed --in-place s/a/b/ notes.txt"]) {
+      expect(decide(command), command).toBe("deny");
+      expect(decide(command, without), command).not.toBe("deny");
+    }
   });
 
   it("denies every spelling that throws work away, deletes on GitHub or runs a helper program", () => {

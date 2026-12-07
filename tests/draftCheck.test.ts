@@ -95,7 +95,7 @@ describe("names that are neither in the record nor in the seller's description",
   });
 
   it.each(["Hi Jane,", "Hello there,", "Dear Jane Sample,"])("accepts the greeting %j", (greeting) => {
-    expect(against(draft(`${greeting}\n\nshall we talk?`))).toEqual([]);
+    expect(against(draft(`${greeting}\n\nshall we talk?\n\nKind regards`))).toEqual([]);
   });
 
   it.each([
@@ -155,7 +155,7 @@ describe("the length of a call, joined by any dash or space", () => {
 // The same look-alike characters elsewhere: they must not carry an invented name past a check that reads two words.
 describe("look-alike spaces and hyphens do not hide a name", () => {
   const titled = (jobTitle: string) => ({ ...de, lead: { ...de.lead, person: { ...de.lead.person, jobTitle } } });
-  const greeted = (greeting: string) => draft(`${greeting}\n\nhaben Sie Zeit?`, "Eine kurze Frage");
+  const greeted = (greeting: string) => draft(`${greeting}\n\nhaben Sie Zeit?\n\nMit freundlichen Grüßen`, "Eine kurze Frage");
 
   describe.each([
     ["U+00A0", " "],
@@ -225,18 +225,18 @@ describe("tone and form", () => {
 
   it("rejects German that says du, or never says Sie", () => {
     expect(against(german("Hast du Interesse an Ihrer Kasse?"), de).join("\n")).toContain(DRAFT_REASONS.informal);
-    expect(against(draft("Guten Tag Max Muster,\n\nein kurzes Gespräch wäre schön.", "Frage"), de)).toEqual([DRAFT_REASONS.noSie]);
+    expect(against(draft("Guten Tag Max Muster,\n\nein kurzes Gespräch wäre schön.\n\nMit freundlichen Grüßen", "Frage"), de)).toEqual([DRAFT_REASONS.noSie]);
   });
 
   it(`takes ${MAX_WORDS} words and no more`, () => {
-    const words = (count: number) => draft(["Hello", ...Array.from({ length: count - 1 }, () => "word")].join(" "));
+    const words = (count: number) => draft(`${["Hello", ...Array.from({ length: count - 3 }, () => "word")].join(" ")}\n\nKind regards`);
     expect(MAX_WORDS).toBe(120);
     expect(against(words(120))).toEqual([]);
     expect(against(words(121))).toEqual([DRAFT_REASONS.long]);
   });
 
   it("limits the subject, and wants both parts", () => {
-    expect(against(draft("Hello,\n\nshall we talk?", `Word ${"word ".repeat(29)}`))).toEqual([DRAFT_REASONS.subject]);
+    expect(against(draft("Hello,\n\nshall we talk?\n\nKind regards", `Word ${"word ".repeat(29)}`))).toEqual([DRAFT_REASONS.subject]);
     expect(against(draft("  ", "A question"))).toEqual([DRAFT_REASONS.empty]);
     expect(against(draft("shall we talk?", ""))).toEqual([DRAFT_REASONS.empty]);
   });

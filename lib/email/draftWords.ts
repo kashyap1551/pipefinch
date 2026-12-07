@@ -16,6 +16,12 @@ export const FILLER_PHRASES: readonly string[] = [
   "ich wende mich an sie", "ich schreibe ihnen, weil", "mein name ist", "ich möchte mich kurz vorstellen", "erlauben sie mir",
 ];
 
+/**
+ * PF-37 (DRAFT, docs/WORDING.md): the closing phrases a draft may end with, as the template and the kept prepared drafts use them.
+ * Lowercase. Either list serves either language: the language of a draft is checked by the English-words check, not here.
+ */
+export const CLOSING_PHRASES: readonly string[] = ["kind regards", "best regards", "mit freundlichen grüßen", "mit freundlichen grüssen"];
+
 /** Phrases no draft may use, whatever the language it was asked for in: flattery, invented familiarity, promises, attachments. */
 export const BANNED_PHRASES: readonly string[] = [
   // English

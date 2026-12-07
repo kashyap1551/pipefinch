@@ -4,7 +4,7 @@ import { COUNTRY_ALIASES } from "../leads/vocabMap";
 import { DRAFT_REASONS } from "./draftMessages";
 import { startedInRoleIn } from "./months";
 import { DRAFT_FIELDS, factValue, type Draft, type DraftInput, type Language } from "./draftTypes";
-import { AUDIENCE_CLAIMS, BANNED_PHRASES, CITIES, EMPLOYEE_WORDS, FILLER_PHRASES, TARGETING_PHRASES, CLAIM_WORDS, DEMONYMS, ENGLISH_CAPITALS, ENGLISH_IN_GERMAN, GERMAN_AFTER_BEI, GERMAN_INDUSTRY_WORDS, GREETING_WORDS, OPENINGS, SAYS_FOR_WHOM, TITLE_PATTERNS } from "./draftWords";
+import { AUDIENCE_CLAIMS, BANNED_PHRASES, CITIES, CLOSING_PHRASES, EMPLOYEE_WORDS, FILLER_PHRASES, TARGETING_PHRASES, CLAIM_WORDS, DEMONYMS, ENGLISH_CAPITALS, ENGLISH_IN_GERMAN, GERMAN_AFTER_BEI, GERMAN_INDUSTRY_WORDS, GREETING_WORDS, OPENINGS, SAYS_FOR_WHOM, TITLE_PATTERNS } from "./draftWords";
 
 // The checks our code runs on a draft after the model. The model is never trusted: one reason is enough to reject. Pure.
 //
@@ -218,6 +218,16 @@ export function targetingReasons(text: string, input: DraftInput): string[] {
   return [...phrasesIn(words(text), TARGETING_PHRASES), ...sized].map((found) => named(DRAFT_REASONS.targeting, found));
 }
 
+/**
+ * PF-37: a draft ends with a closing phrase. It is looked for at the start of the last line, or of the one before it (a name may
+ * stand under the closing phrase: the template's "[Your name]", or the user's own, added after the answer). Trailing commas are fine.
+ */
+export function closingReasons(body: string): string[] {
+  const lines = body.split("\n").map((line) => line.trim()).filter(Boolean).slice(-2);
+  const closed = lines.some((line) => CLOSING_PHRASES.some((phrase) => words(line).startsWith(words(phrase))));
+  return closed ? [] : [DRAFT_REASONS.noClosing];
+}
+
 /** PF-36: a draft that names the month the person started in their role must list it in `factsUsed`, as the instructions ask. */
 function startNotListed(draft: Draft, { lead }: DraftInput): string[] {
   const fact = lead.person.startedInRole;
@@ -244,6 +254,7 @@ export function checkDraft(draft: Draft, input: DraftInput): string[] {
     ...(subject.length > MAX_SUBJECT ? [DRAFT_REASONS.subject] : []),
     ...(noCapital(subject) ? [DRAFT_REASONS.subjectCase] : []),
     ...(startsWithGreeting(body, input.language) ? [] : [DRAFT_REASONS.noGreeting]),
+    ...closingReasons(body),
     ...draft.factsUsed.flatMap(({ fieldPath, value }) => (factValue(input.lead, fieldPath) === value ? [] : [`${DRAFT_REASONS.fact}: ${fieldPath}.`])),
     ...(LINK.test(text) ? [DRAFT_REASONS.link] : []),
     ...BANNED_PHRASES.filter((phrase) => said.includes(words(phrase)) || said.includes(`${words(phrase).trimEnd()}s `)).map((phrase) => named(DRAFT_REASONS.banned, phrase)),
