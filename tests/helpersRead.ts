@@ -9,6 +9,17 @@ export const REDO_RUN_FILE = "fixtures/demo/redoRun-2026-12-07.json";
 
 export type SavedRedo = { leadId: string; language: Language; subject: string; body: string; factsUsed: Draft["factsUsed"] };
 
+// PF-44: the owner's run of `npm run demo:drafts -- --redo-refused` on 2026-12-07 (10 calls: 6 drafts replaced, 4 refused again), as the
+// file holds the 6, and the reviewer's reading of them (docs/DECISIONS.md, PF-44). `redoRun-2026-12-07.json` stays what PF-43 read.
+export const REDO_REFUSED_FILE = "fixtures/demo/redoRefused-2026-12-07.json";
+
+let refusedRun: SavedRedo[] | null = null;
+/** The 6 drafts of the `--redo-refused` run, read from the file once. */
+export function redoRefusedRun(): SavedRedo[] {
+  refusedRun ??= JSON.parse(readFileSync(REDO_REFUSED_FILE, "utf8")) as SavedRedo[];
+  return refusedRun;
+}
+
 let run: SavedRedo[] | null = null;
 /** The 32 drafts of the run, read from the file once. */
 export function redoRun(): SavedRedo[] {
@@ -35,5 +46,9 @@ export const FLAW: readonly string[] = [
 export const NO: readonly string[] = [
   "Alex Sample en", "Jamie Sample en", "Charlie Test en", "Ellis Example en", "Anika Sample en", "Max Muster en", "Tom Muster en", "Leon Muster en", "Emma Beispiel en",
 ];
-/** The one draft of the run that our checks of that day refused: its old draft stays in the file. */
-export const REFUSED_AT_THE_TIME = "Frankie Sample en";
+/** PF-44: the 6 new drafts of the `--redo-refused` run that the reviewer passed. Send as written (1). */
+export const READ_AGAIN_SEND: readonly string[] = ["Leon Muster en"];
+/** PF-44: a small flaw, fine for the demo (5). */
+export const READ_AGAIN_FLAW: readonly string[] = ["Alex Sample en", "Anika Sample en", "Charlie Test en", "Frankie Sample en", "Tom Muster en"];
+/** PF-44: refused again by the checks, rightly (4): they keep the template and `reviewed: false`. No more asks for them. */
+export const REFUSED_AGAIN: readonly string[] = ["Ellis Example en", "Emma Beispiel en", "Jamie Sample en", "Max Muster en"];

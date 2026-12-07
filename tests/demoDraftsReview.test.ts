@@ -11,7 +11,7 @@ import { bakeryCase, warehouseCase } from "@/lib/eval/emailCases";
 import { emailRequestHash } from "@/lib/eval/emailRun";
 import { leadKey } from "@/lib/workspace/store";
 import { beforePf36 } from "./helpers";
-import { draftOf, FLAW, nameOf, NO, redoRun, REFUSED_AT_THE_TIME, SEND } from "./helpersRead";
+import { draftOf, FLAW, nameOf, NO, READ_AGAIN_FLAW, READ_AGAIN_SEND, redoRefusedRun, redoRun, REFUSED_AGAIN, SEND } from "./helpersRead";
 import { jobOf, runDraft, runDrafts } from "./helpersRun";
 
 // PF-18: better draft checks, tried on the drafts of the owner's run of 2026-12-05, and the reviewer's read of those drafts.
@@ -32,8 +32,8 @@ function judged(name: string, language: Language, change: Partial<DraftInput> = 
   return beforePf36(checkDraft(draft ?? run.draft, { ...jobOf(run.leadId, language).input, ...change }));
 }
 
-/** PF-43: what the demo shows per example after the reviewer's read of 2026-12-07 (part F): US 5, UK 3, IN 3, SE 5, DE 3 English and 4 German = 23. */
-const SHOWN_PF43: Partial<Record<ExampleId, Record<Language, number>>> = { US: { en: 5, de: 0 }, UK: { en: 3, de: 0 }, IN: { en: 3, de: 0 }, SE: { en: 5, de: 0 }, DE: { en: 3, de: 4 } };
+/** What the demo shows per example (part F). PF-43 had US 5, UK 3, IN 3, SE 5, DE 3 English and 4 German = 23. PF-44, after the reviewer's read of the `--redo-refused` run: US 6, UK 5, IN 4, SE 5, DE 5 English and 4 German = 29. */
+const SHOWN_PF44: Partial<Record<ExampleId, Record<Language, number>>> = { US: { en: 6, de: 0 }, UK: { en: 5, de: 0 }, IN: { en: 4, de: 0 }, SE: { en: 5, de: 0 }, DE: { en: 5, de: 4 } };
 
 const warehouseEn = warehouseCase("en"); // its description says neither "for" nor whom it sells to
 const bakeryDe = bakeryCase("de"); // described in English: "We sell a tablet till app … to independent cafés, …"
@@ -296,7 +296,8 @@ describe("D: the reviewer's read", () => {
     // PF-36: was { US 7, UK 6, IN 4, SE 5, DE 7 and 4 }. The new checks refuse 16 of the 33: the demo shows the template for those (part E).
     // PF-37: the closing-phrase check refuses one more, Max Muster's English draft: DE English was 7, now 6 (17 of the 33 now fall back).
     // PF-43: the 23 new drafts the reviewer read on 2026-12-07 are shown (part F says which); the other 10 show the template.
-    expect(shown).toEqual(SHOWN_PF43);
+    // PF-44: the 6 new drafts of the `--redo-refused` run are read and shown too: 29 of the 33; the 4 refused again show the template.
+    expect(shown).toEqual(SHOWN_PF44);
     const left = new Set(listed(LEFT_OUT).map(key));
     for (const id of EXAMPLE_IDS) {
       for (const lead of EXAMPLE_LEADS[id]) {
@@ -365,14 +366,16 @@ describe("E: the checks of PF-36 on the 33 kept drafts", () => {
   });
 
   // PF-43: "shows the 16 others as before, and the template for the 17" held while the file held the 33 drafts of 2026-12-05. The file now
-  // holds the new drafts of 2026-12-07: what the demo shows is counted in part F.
-  it("still refuses the draft of 2026-12-05 that stays in the file, Frankie Sample's English draft, as it did", () => {
+  // holds the new drafts of 2026-12-07: what the demo shows is counted in part F. (PF-44: the draft of 2026-12-05 below is the run's,
+  // read from docs/quality/, and no longer in the file: Frankie Sample's was replaced by the `--redo-refused` run.)
+  it("still refuses Frankie Sample's English draft of the run of 2026-12-05, as it did", () => {
     expect(refusedNow(true)["Frankie Sample en"]).toEqual(REFUSED["Frankie Sample en"]);
   });
 });
 
 // PF-43: the owner's run of `npm run demo:drafts -- --redo-all` on 2026-12-07, and the reviewer's reading of it (docs/DECISIONS.md).
-describe("F: the reviewer's read of the 32 new drafts, 2026-12-07", () => {
+// PF-44: the owner's run of `--redo-refused` the same day replaced 6 of the 10 drafts that were not shown; the 4 others were refused again.
+describe("F: the reviewer's read of the new drafts, 2026-12-07", () => {
   const file = () => preparedSchema.parse(JSON.parse(readFileSync(FILE, "utf8")));
   const byName = (name: string) => file().find((e) => nameOf(e) === name)!;
   const input = (name: string) => jobOf(byName(name).leadId, byName(name).language).input;
@@ -381,41 +384,65 @@ describe("F: the reviewer's read of the 32 new drafts, 2026-12-07", () => {
     const { id, description } = EXAMPLES.find((e) => EXAMPLE_LEADS[e.id].some((l) => leadKey(l) === entry.leadId))!;
     return preparedDraft(EXAMPLE_LEADS[id].find((l) => leadKey(l) === entry.leadId)!, entry.language, description, PREPARED_DRAFTS) !== null;
   };
+  const READ_AGAIN = [...READ_AGAIN_SEND, ...READ_AGAIN_FLAW];
+  const textOf = (e: { subject: string; body: string; factsUsed: Draft["factsUsed"] }): Draft => ({ subject: e.subject, body: e.body, factsUsed: e.factsUsed });
 
-  it("holds the new drafts letter for letter as the run printed them, with the run's model, provider and day", () => {
+  it("holds the new drafts letter for letter as the runs printed them, with the run's model, provider and day", () => {
+    // The 32 of `--redo-all` (PF-43's fixture, kept as the reviewer read it), 6 of them replaced by the `--redo-refused` run (PF-44's
+    // fixture), and Frankie Sample's, which only that run produced: 33 in all.
     const entries = file().filter((e) => e.provider !== undefined);
-    expect(entries.map(nameOf).sort()).toEqual(redoRun().map(nameOf).sort());
+    expect(redoRefusedRun().map(nameOf).sort()).toEqual([...READ_AGAIN].sort());
+    expect(entries.map(nameOf).sort()).toEqual([...redoRun().map(nameOf), "Frankie Sample en"].sort());
     for (const entry of entries) {
-      const run = redoRun().find((r) => nameOf(r) === nameOf(entry))!;
-      expect({ subject: entry.subject, body: entry.body, factsUsed: entry.factsUsed }, nameOf(entry)).toEqual(draftOf(run));
+      const run = (redoRefusedRun().find((r) => nameOf(r) === nameOf(entry)) ?? redoRun().find((r) => nameOf(r) === nameOf(entry)))!;
+      expect(textOf(entry), nameOf(entry)).toEqual(draftOf(run));
       expect([entry.model, entry.provider, entry.date], nameOf(entry)).toEqual(["anthropic/claude-haiku-5.5", "openrouter", "2026-12-07"]);
       expect(entry.requestHash, nameOf(entry)).toMatch(/^[0-9a-f]{10}$/);
       expect(entry.redone, nameOf(entry)).toMatch(/^[0-9a-f]{10}$/);
     }
   });
 
-  it("marks the 23 the reviewer passed as read, and the 9 'No' drafts as not read", () => {
-    for (const name of [...SEND, ...FLAW]) expect(byName(name).reviewed, name).toBe(true);
-    for (const name of NO) expect(byName(name).reviewed, name).toBe(false);
+  it("holds no draft of the run of 2026-12-05 any more", () => {
+    expect(file().filter((e) => e.provider === undefined)).toHaveLength(0);
   });
 
-  it("keeps Frankie Sample's English draft of 2026-12-05, which the new run's checks refused", () => {
-    const frankie = byName(REFUSED_AT_THE_TIME);
-    expect([frankie.date, frankie.provider, frankie.reviewed]).toEqual(["2026-12-05", undefined, undefined]);
-    expect(frankie.model).toBe(MODEL);
+  it("marks the 23 of the first read and the 6 of the second as read, and the 4 refused again as not read", () => {
+    for (const name of [...SEND, ...FLAW, ...READ_AGAIN]) expect(byName(name).reviewed, name).toBe(true);
+    for (const name of REFUSED_AGAIN) expect(byName(name).reviewed, name).toBe(false);
   });
 
-  it("shows the 23 read drafts, and the template for the 9 'No' drafts and for Frankie Sample", () => {
-    for (const name of [...SEND, ...FLAW]) expect(shown(name), name).toBe(true);
-    for (const name of [...NO, REFUSED_AT_THE_TIME]) expect(shown(name), name).toBe(false);
-  });
-
-  it("refuses the 9 'No' drafts by our own checks, not only by the mark: each for whom the seller sells to", () => {
-    for (const name of NO) {
-      const entry = byName(name);
-      const reasons = checkDraft({ subject: entry.subject, body: entry.body, factsUsed: entry.factsUsed }, input(name));
-      expect(reasons.some((r) => r.startsWith(DRAFT_REASONS.targeting)), name).toBe(true);
+  it("marks the 4 refused again with the request that was asked, and the 6 replaced only by what they were", () => {
+    for (const name of REFUSED_AGAIN) {
+      expect(byName(name).redoneRefused, name).toBe(byName(name).redone);
+      expect(byName(name).redoneRefused, name).toMatch(/^[0-9a-f]{10}$/);
     }
+  });
+
+  it("shows the 29 read drafts, and the template for the 4 refused again", () => {
+    for (const name of [...SEND, ...FLAW, ...READ_AGAIN]) expect(shown(name), name).toBe(true);
+    for (const name of REFUSED_AGAIN) expect(shown(name), name).toBe(false);
+  });
+
+  it("refuses the 9 'No' drafts of the first run by our own checks, not only by the mark: each for whom the seller sells to", () => {
+    for (const name of NO) {
+      const draft = draftOf(redoRun().find((r) => nameOf(r) === name)!);
+      expect(checkDraft(draft, input(name)).some((r) => r.startsWith(DRAFT_REASONS.targeting)), name).toBe(true);
+    }
+  });
+
+  it("refuses the 4 drafts that stay in the file by our own checks", () => {
+    for (const name of REFUSED_AGAIN) {
+      const reasons = checkDraft(textOf(byName(name)), input(name));
+      expect(reasons.length, name).toBeGreaterThan(0);
+    }
+    // Three tell whom the seller sells to; Max Muster's names the lead's company size as a number (the reviewer's reading, DECISIONS PF-44).
+    for (const name of ["Ellis Example en", "Emma Beispiel en", "Jamie Sample en"]) {
+      expect(checkDraft(textOf(byName(name)), input(name)).some((r) => r.startsWith(DRAFT_REASONS.targeting)), name).toBe(true);
+    }
+  });
+
+  it("passes the 6 new drafts under today's checks", () => {
+    for (const name of READ_AGAIN) expect(checkDraft(textOf(byName(name)), input(name)), name).toEqual([]);
   });
 
   it("is written down with a line for every one of the 32, with the reading", () => {
@@ -428,9 +455,20 @@ describe("F: the reviewer's read of the 32 new drafts, 2026-12-07", () => {
     }
   });
 
-  it("counts what the demo shows: 23 drafts, 10 demo leads on the template", () => {
-    expect(Object.values(SHOWN_PF43).reduce((sum, count) => sum + count!.en + count!.de, 0)).toBe(23);
+  it("is written down with a line for every one of the 6 of the second run, and for the 4 refused again", () => {
+    const review = readFileSync("docs/quality/demo-drafts-review-2026-12-07.md", "utf8");
+    const part = review.slice(review.indexOf("## The 10 drafts of the `--redo-refused` run"));
+    expect(part.length).toBeLessThan(review.length);
+    const line = (name: string, read: string) => `| ${byName(name).leadId.replace("|", ", ")} | ${byName(name).language} | ${read} |`;
+    for (const name of READ_AGAIN_SEND) expect(part, name).toContain(line(name, "send as written"));
+    for (const name of READ_AGAIN_FLAW) expect(part, name).toContain(line(name, "small flaw"));
+    for (const name of REFUSED_AGAIN) expect(part, name).toContain(line(name, "refused again"));
+  });
+
+  it("counts what the demo shows: 29 drafts, 4 demo leads on the template", () => {
+    expect(Object.values(SHOWN_PF44).reduce((sum, count) => sum + count!.en + count!.de, 0)).toBe(29);
     expect(file()).toHaveLength(33);
-    expect(file().filter((e) => e.reviewed !== true)).toHaveLength(10);
+    expect(file().filter((e) => e.reviewed === true)).toHaveLength(29);
+    expect(file().filter((e) => e.reviewed !== true).map(nameOf).sort()).toEqual([...REFUSED_AGAIN].sort());
   });
 });

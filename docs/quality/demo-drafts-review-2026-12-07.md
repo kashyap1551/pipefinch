@@ -42,3 +42,23 @@ tests/demoDraftsReview.test.ts (part F) holds the file to this list.
 | Leon Muster, Muster Maschinenbau GmbH | en | no | The offer tells the person whom the seller sells to (rule 19): "built for machinery and industrial automation". |
 | Max Muster, Muster Maschinenbau GmbH | en | no | The offer tells the person whom the seller sells to (rule 19): "built for machinery and industrial automation companies". |
 | Tom Muster, Muster Antriebe GmbH | en | no | The offer tells the person whom the seller sells to (rule 19): "for machinery and industrial automation companies". |
+
+## The 10 drafts of the `--redo-refused` run (2026-12-07)
+
+The owner's run of `npm run demo:drafts -- --redo-refused` (2026-12-07, Claude Haiku through OpenRouter): 10 calls, **6 drafts replaced, 4 refused again**. The reviewer read each of the 6 new drafts in full, as it is in lib/demo/preparedDrafts.json; they are saved as printed in fixtures/demo/redoRefused-2026-12-07.json. fixtures/demo/redoRun-2026-12-07.json stays what the reviewer read above. Written down by the builder from the PF-44 round file, part A.
+
+- **Send as written: 1.** **Small flaw, fine for the demo: 5.** Together the **6** that the demo now shows (`reviewed: true`). With the 23 above, **the demo shows 29 of the 33** prepared drafts.
+- **Refused again: 4**, rightly: three name whom the seller sells to, and Max Muster's names the lead's company size as a number. They keep the template and the mark `redoneRefused`, `reviewed: false`. **No more asks for them: the demo drafts are closed** (the reviewer's decision).
+
+| Lead | Language | Read | The reviewer's reason |
+| - | - | - | - |
+| Leon Muster, Muster Maschinenbau GmbH | en | send as written | — |
+| Alex Sample, Sample Freight Inc. | en | small flaw | The industry label with slashes. |
+| Anika Sample, Demo Fintech Pvt Ltd | en | small flaw | A general first sentence, and "more easily". |
+| Charlie Test, Test Bakehouse plc | en | small flaw | "Your work sits within food production", and the seller's staff count adds little. |
+| Frankie Sample, Example Foods Ltd | en | small flaw | The job title used as a phrase ("As Operations, Cold Rooms at …"). |
+| Tom Muster, Muster Antriebe GmbH | en | small flaw | "A machinery company like". |
+| Ellis Example, Demo Drinks SAS | en | refused again | The offer tells the person whom the seller sells to. |
+| Emma Beispiel, Beispiel Handel GmbH | en | refused again | The offer tells the person whom the seller sells to. |
+| Jamie Sample, Sample Freight Inc. | en | refused again | The offer tells the person whom the seller sells to. |
+| Max Muster, Muster Maschinenbau GmbH | en | refused again | The draft names the lead's company size as a number. |
