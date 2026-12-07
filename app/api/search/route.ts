@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { answer, PDL_KEY_HEADER, readBody, refusal, serverContext } from "@/lib/api/http";
+import { accessRefusal, answer, PDL_KEY_HEADER, readBody, refusal, serverContext } from "@/lib/api/http";
 import { EXAMPLE_IDS } from "@/lib/demo/examples";
 import { icpSchema } from "@/lib/icp/types";
 import { PDL_MAX_SIZE } from "@/lib/providers/pdl";
@@ -14,7 +14,8 @@ const bodySchema = z.strictObject({ icp: icpSchema, size: z.number().int().min(1
 
 export async function POST(request: Request) {
   const { access, deps } = serverContext(request);
-  if (access === "wrong") return refusal({ kind: "access", message: APP_MESSAGES.wrong_access_code });
+  const denied = accessRefusal(access);
+  if (denied) return denied;
 
   const body = await readBody(request, bodySchema);
   if (!body) return refusal({ kind: "bad_request", message: APP_MESSAGES.search_bad_request });

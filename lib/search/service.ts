@@ -4,11 +4,12 @@ import type { Icp } from "../icp/types";
 import { loadLeads } from "../leads/source";
 import type { Lead } from "../leads/types";
 import type { Caps, UsageStore } from "../limits/caps";
+import { LIVE_SEARCH_MAX, pdlUsedUp, type MonthlyState } from "../limits/monthly";
 import { takeFromCap } from "../limits/spend";
 import { looksLikeKey } from "../net/keys";
 import type { Fetcher } from "../net/send";
 import { failure, type ProviderError } from "../providers/errors";
-import { buildPdlSearchRequest, parsePdlSearchResponse, PDL_MAX_SIZE } from "../providers/pdl";
+import { buildPdlSearchRequest, parsePdlSearchResponse, PDL_MAX_SIZE, readPdlCreditsLeft } from "../providers/pdl";
 import { rankLeads, type Ranking } from "../ranking/rank";
 import { APP_MESSAGES } from "./messages";
 
@@ -32,6 +33,8 @@ export type SearchDeps = {
   ourKey?: string;
   caps: Caps;
   usage: UsageStore;
+  /** What is left of the free monthly allowance, as last seen. Without it, no reserve is kept. */
+  monthly?: MonthlyState;
   fetcher: Fetcher;
   now: () => Date;
 };
@@ -44,6 +47,8 @@ export type SearchResult =
       mode: "demo" | "live";
       /** How many people the lead database says match; null for demo leads. */
       total: number | null;
+      /** Real leads left this month, as the last search's own answer said; null for demo leads and while it is not known. */
+      realLeadsLeft: number | null;
     } & Ranking)
   | { ok: false; error: SearchError };
 
@@ -57,8 +62,10 @@ const stop = (kind: SearchError["kind"], message: string) => new Stopped({ kind,
 const stopFor = (error: ProviderError) => stop(error.kind, error.message);
 
 export async function findLeads({ icp, size, ownKey, demoSet }: SearchInput, deps: SearchDeps): Promise<SearchResult> {
-  const wanted = Math.min(size, PDL_MAX_SIZE);
   const own = ownKey?.trim() || undefined;
+  // A live search with the shared key returns at most LIVE_SEARCH_MAX records, whatever was asked; demo answers keep the size asked for.
+  const wantedDemo = Math.min(size, PDL_MAX_SIZE);
+  const wantedLive = own ? wantedDemo : Math.min(wantedDemo, LIVE_SEARCH_MAX);
   let total: number | null = null;
   // Refused out loud rather than ignored: ignoring it could spend the shared key when the user meant their own. With data off nothing is sent at all.
   if (own && deps.switches.dataEnabled && !deps.switches.ownKeysEnabled) return { ok: false, error: { kind: "own_keys_off", message: APP_MESSAGES.own_keys_off } };
@@ -67,9 +74,12 @@ export async function findLeads({ icp, size, ownKey, demoSet }: SearchInput, dep
     const key = own ?? deps.ourKey?.trim();
     if (!key) throw stop("not_set_up", APP_MESSAGES.search_not_set_up);
     if (!looksLikeKey(key)) throw stopFor(failure("pdl", "auth", 0).error);
-    const request = buildPdlSearchRequest(icp, key, { size: wanted }); // before the cap: a bad profile spends nothing
+    const request = buildPdlSearchRequest(icp, key, { size: wantedLive }); // before the cap: a bad profile spends nothing
 
-    const taken = own ? null : await takeFromCap(deps.usage, "pdl", wanted, deps.caps, deps.now());
+    // The monthly reserve: with the shared key, a search is not made when the last answer said fewer than PDL_RESERVE credits are left.
+    if (!own && deps.monthly && pdlUsedUp(deps.monthly)) throw stop("out_of_credits", APP_MESSAGES.search_used_up);
+
+    const taken = own ? null : await takeFromCap(deps.usage, "pdl", wantedLive, deps.caps, deps.now());
     if (taken && !taken.ok) throw stop("daily_cap", APP_MESSAGES.search_cap);
 
     let answer;
@@ -80,11 +90,21 @@ export async function findLeads({ icp, size, ownKey, demoSet }: SearchInput, dep
       throw stopFor(failure("pdl", "unreachable", 0).error);
     }
 
+    // What is left, from the headers of THIS answer (never from an extra request). A 402 means none is left.
+    if (!own && deps.monthly) {
+      const left = readPdlCreditsLeft(answer.headers) ?? (answer.status === 402 ? 0 : null);
+      if (left !== null) deps.monthly.pdl = { left, at: deps.now() };
+    }
+
     const result = parsePdlSearchResponse(answer.status, answer.body);
     if (result.ok) await taken?.settleWith(result.recordsReturned);
     // PDL bills per record returned, so an error answer cost nothing. A 200 we cannot read may have cost something: keep it counted.
     else if (answer.status !== 200) await taken?.settleWith(0);
-    if (!result.ok) throw stopFor(result.error);
+    if (!result.ok) {
+      // With the shared key a 402 is the free allowance running out: say it in the same words as the reserve.
+      if (!own && deps.monthly && result.error.kind === "out_of_credits") throw stop("out_of_credits", APP_MESSAGES.search_used_up);
+      throw stopFor(result.error);
+    }
     total = result.total;
     return result.leads;
   }
@@ -92,7 +112,15 @@ export async function findLeads({ icp, size, ownKey, demoSet }: SearchInput, dep
   try {
     const list = await loadLeads(deps.switches, own || deps.ownerAccess ? liveSearch : undefined, demoSet);
     const { ranked, excluded } = rankLeads(list.leads, icp);
-    return { ok: true, mode: list.mode, total, ranked: ranked.slice(0, wanted), excluded };
+    const live = list.mode === "live";
+    return {
+      ok: true,
+      mode: list.mode,
+      total,
+      realLeadsLeft: live && !own ? (deps.monthly?.pdl?.left ?? null) : null,
+      ranked: ranked.slice(0, live ? wantedLive : wantedDemo),
+      excluded,
+    };
   } catch (error) {
     if (error instanceof Stopped) return { ok: false, error: error.reason };
     throw error;

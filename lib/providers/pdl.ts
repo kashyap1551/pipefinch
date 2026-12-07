@@ -13,6 +13,18 @@ export const PDL_SEARCH_URL = "https://api.peopledatalabs.com/v5/person/search";
 /** The documented upper limit of `size`. Each returned record costs one credit. */
 export const PDL_MAX_SIZE = 100;
 
+/**
+ * The response header that tells how many credits are left in all (https://docs.peopledatalabs.com/docs/usage-limits.md: "The total
+ * number of credits that you have available to consume"; at zero "all API requests will return `402` errors"). Every API response includes it.
+ */
+export const PDL_CREDITS_LEFT_HEADER = "x-totallimit-remaining";
+
+/** The credits left, read from the headers of an answer we already have. Never asks for it. Null when the header is missing or is not a whole number. */
+export function readPdlCreditsLeft(headers: Record<string, string> | undefined): number | null {
+  const raw = headers?.[PDL_CREDITS_LEFT_HEADER]?.trim();
+  return raw && /^\d{1,9}$/.test(raw) ? Number(raw) : null;
+}
+
 /** Which PDL field each lead field is read from. */
 export const PDL_FIELD_MAP: Partial<Record<LeadFieldPath, string>> = {
   "person.fullName": "full_name",

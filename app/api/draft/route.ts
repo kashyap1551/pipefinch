@@ -1,13 +1,12 @@
 import { z } from "zod";
 import { serverAllowance } from "@/lib/ai/allowance";
-import { answer, readBody, refusal, serverContext } from "@/lib/api/http";
+import { accessRefusal, answer, readBody, refusal, serverContext } from "@/lib/api/http";
 import { draftEmail, serverDraftDeps } from "@/lib/email/draft";
 import { draftError } from "@/lib/email/draftMessages";
 import { LANGUAGES } from "@/lib/email/draftTypes";
 import { DESCRIPTION_MAX } from "@/lib/icp/proposal";
 import { icpSchema } from "@/lib/icp/types";
 import { leadSchema } from "@/lib/leads/types";
-import { APP_MESSAGES } from "@/lib/search/messages";
 
 // POST /api/draft: { lead, icp, sellerDescription, language } → a first email to read, copy and send yourself. NOTHING IS SENT.
 // With AI off, or without the owner's access code, it is a template made by code. With AI, our key has the daily cap.
@@ -25,7 +24,8 @@ const bodySchema = z.strictObject({
 
 export async function POST(request: Request) {
   const { access, deps } = serverContext(request);
-  if (access === "wrong") return refusal({ kind: "access", message: APP_MESSAGES.wrong_access_code });
+  const denied = accessRefusal(access);
+  if (denied) return denied;
 
   const body = await readBody(request, bodySchema);
   if (!body) return refusal(draftError("bad_request"));

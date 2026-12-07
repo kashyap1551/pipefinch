@@ -1,9 +1,12 @@
 import { checkAccess, type Access } from "../access/check";
 import { ACCESS_HEADER } from "../access/header";
+import { clientOf, sharedTries } from "../access/tries";
 import { readSwitches } from "../config/switches";
 import { readCaps } from "../limits/caps";
 import { sharedUsageStore } from "../limits/memoryStore";
+import { sharedMonthly } from "../limits/monthly";
 import { sendProviderRequest } from "../net/send";
+import { APP_MESSAGES } from "../search/messages";
 import type { SearchDeps } from "../search/service";
 
 // What the API routes share. This is where the server's environment is read; the services get it handed in.
@@ -13,16 +16,40 @@ export { ACCESS_HEADER };
 export const PDL_KEY_HEADER = "x-pipefinch-pdl-key";
 export const HUNTER_KEY_HEADER = "x-pipefinch-hunter-key";
 
-export function serverContext(request: Request): { access: Access; deps: Omit<SearchDeps, "ourKey" | "ownerAccess"> } {
+/** "locked": this client sent too many wrong codes lately, so a code from it is not looked at. */
+export type RouteAccess = Access | "locked";
+
+/**
+ * Every live route starts here, before it reads anything else: the access code is checked on the server on every request, and a wrong
+ * code is counted against the client that sent it. Without a code (or with the code left unset on the server) the answer is "none".
+ */
+export function serverContext(request: Request): { access: RouteAccess; deps: Omit<SearchDeps, "ourKey" | "ownerAccess"> } {
+  const now = new Date();
+  const sent = request.headers.get(ACCESS_HEADER);
+  const client = clientOf(request.headers);
+  let access: RouteAccess;
+  if (sent && sharedTries.locked(client, now)) access = "locked";
+  else {
+    access = checkAccess(process.env.PIPEFINCH_ACCESS_CODE, sent);
+    if (access === "wrong") sharedTries.wrong(client, now);
+  }
   return {
-    access: checkAccess(process.env.PIPEFINCH_ACCESS_CODE, request.headers.get(ACCESS_HEADER)),
-    deps: { switches: readSwitches(process.env), caps: readCaps(process.env), usage: sharedUsageStore, fetcher: sendProviderRequest, now: () => new Date() },
+    access,
+    deps: { switches: readSwitches(process.env), caps: readCaps(process.env), usage: sharedUsageStore, monthly: sharedMonthly, fetcher: sendProviderRequest, now: () => new Date() },
   };
+}
+
+/** The answer for a code that is wrong or locked out; null when the request may go on. */
+export function accessRefusal(access: RouteAccess): Response | null {
+  if (access === "wrong") return refusal({ kind: "access", message: APP_MESSAGES.wrong_access_code });
+  if (access === "locked") return refusal({ kind: "too_many_tries", message: APP_MESSAGES.too_many_tries });
+  return null;
 }
 
 const STATUS_BY_KIND: Record<string, number> = {
   bad_request: 400,
   access: 401,
+  too_many_tries: 429,
   auth: 401,
   own_keys_off: 403,
   out_of_credits: 402,

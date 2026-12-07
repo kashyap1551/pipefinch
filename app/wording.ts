@@ -219,6 +219,7 @@ export const UI = {
   ownerLabel: "Access code",
   ownerNote: "Unlocks live search, email lookup and AI drafts where the server allows them. The code is kept only in this page's memory and is forgotten when you reload.",
   ownerSize: "Leads to ask for (a live search costs one credit per lead)",
+  leadsLeft: "Real leads left this month: about {n}",
 
   // Downloading.
   exportTop: "Export",

@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { answer, HUNTER_KEY_HEADER, readBody, refusal, serverContext } from "@/lib/api/http";
+import { accessRefusal, answer, HUNTER_KEY_HEADER, readBody, refusal, serverContext } from "@/lib/api/http";
 import { unlockEmail } from "@/lib/email/unlock";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import { APP_MESSAGES } from "@/lib/search/messages";
@@ -15,7 +15,8 @@ const bodySchema = z.strictObject({
 
 export async function POST(request: Request) {
   const { access, deps } = serverContext(request);
-  if (access === "wrong") return refusal({ kind: "access", message: APP_MESSAGES.wrong_access_code });
+  const denied = accessRefusal(access);
+  if (denied) return denied;
 
   const body = await readBody(request, bodySchema);
   if (!body) return refusal({ kind: "bad_request", message: APP_MESSAGES.email_bad_request });
