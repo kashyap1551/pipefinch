@@ -14,6 +14,7 @@ import type { Industry } from "@/lib/leads/vocab";
 import type { Ranking } from "@/lib/ranking/rank";
 import { Consent } from "../Consent";
 import { useFlags } from "../flags";
+import { fill } from "../fill";
 import { OwnerAccess } from "../OwnerAccess";
 import { post, type Problem } from "../post";
 import { nextSerial, useSession } from "../session";
@@ -28,7 +29,7 @@ import { ProfileForm } from "./ProfileForm";
 /** How many leads a search asks for without an access code: only demo leads can come back then. */
 const DEMO_SIZE = 20;
 /** With a code a search may be live, and each lead it returns costs a credit: the owner chooses, and starts low. */
-const OWNER_SIZES = [1, 5, 10, 20] as const;
+const OWNER_SIZES = [1, 5, 10] as const; // PF-40: a live search returns at most 10 records
 
 /**
  * `proposal` is null for a form the user fills in themselves; `picked` says the industries are the ones picked beforehand.
@@ -138,7 +139,7 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
     const ticket = ++current.current;
     setBusy("search");
     const size = accessCode.trim() ? ownerSize : DEMO_SIZE;
-    const result = await post<Ranking & { ok: true; mode: LeadList["mode"] }>("/api/search", { icp: read.icp, size, demoSet: shown.set }, accessCode);
+    const result = await post<Ranking & { ok: true; mode: LeadList["mode"]; realLeadsLeft?: number | null }>("/api/search", { icp: read.icp, size, demoSet: shown.set }, accessCode);
     if (ticket !== current.current) return;
     setBusy(null);
     if (!result.ok) return setSearchProblem(result.error);
@@ -153,7 +154,8 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
       listName: demo ? UI.listName : UI.liveListName,
       excludedName: UI.excludedByYours,
       profileHeading: UI.resultsProfile,
-      notes: demo ? [`${UI.notice} ${shown.set ? UI.demoForExample : UI.demoFit}`] : [],
+      // Real leads left this month: only for a live search, and only when the server knows the number.
+      notes: demo ? [`${UI.notice} ${shown.set ? UI.demoForExample : UI.demoFit}`] : typeof result.realLeadsLeft === "number" ? [fill(UI.leadsLeft, { n: result.realLeadsLeft })] : [],
       keepAs: result.mode,
       // The invented leads were not made for this profile, and not one comes close: say so instead of listing a wall of Low rows.
       nothingFits: demo && !shown.set && !result.ranked.some((r) => r.fit !== "low"),

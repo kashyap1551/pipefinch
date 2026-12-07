@@ -9,6 +9,8 @@ import { requireKey, type ProviderRequest } from "./types";
 
 export const HUNTER_FINDER_URL = "https://api.hunter.io/v2/email-finder";
 export const HUNTER_VERIFIER_URL = "https://api.hunter.io/v2/email-verifier";
+/** "This call is free." https://hunter.io/api-documentation, "Account Information". */
+export const HUNTER_ACCOUNT_URL = "https://api.hunter.io/v2/account";
 
 export type EmailFinderInput = { firstName: string; lastName: string; domain: string };
 
@@ -20,7 +22,8 @@ export function emailFinderInput(lead: Lead): EmailFinderInput | null {
 }
 
 function get(url: string, params: Record<string, string>, apiKey: string): ProviderRequest {
-  return { method: "GET", url: `${url}?${new URLSearchParams(params)}`, headers: { "X-API-KEY": requireKey(apiKey) } };
+  const query = new URLSearchParams(params).toString();
+  return { method: "GET", url: query ? `${url}?${query}` : url, headers: { "X-API-KEY": requireKey(apiKey) } };
 }
 
 export function buildEmailFinderRequest(input: EmailFinderInput, apiKey: string): ProviderRequest {
@@ -31,6 +34,31 @@ export function buildEmailFinderRequest(input: EmailFinderInput, apiKey: string)
   if (!lastName) throw new Error("A last name is required");
   if (!domain) throw new Error("A company domain is required");
   return get(HUNTER_FINDER_URL, { domain, first_name: firstName, last_name: lastName }, apiKey);
+}
+
+export function buildHunterAccountRequest(apiKey: string): ProviderRequest {
+  return get(HUNTER_ACCOUNT_URL, {}, apiKey);
+}
+
+const requestCount = z.object({ remaining: z.number().nonnegative() });
+const accountSchema = z.object({
+  data: z.object({ requests: z.object({ credits: requestCount.nullish(), searches: requestCount.nullish() }) }),
+});
+
+export type HunterAccountResult = { ok: true; remaining: number } | Failure;
+
+/**
+ * What is left of the month's quota for the Email Finder. The docs: "Use `remaining` to know how many requests are left" (`available`
+ * does not drop as the quota is used); `requests.credits` is only present when the team has one credits pool, and then it is the one to
+ * plan with; without it, Email Finder requests use `searches`.
+ */
+export function parseHunterAccountResponse(httpStatus: number, body: unknown): HunterAccountResult {
+  if (httpStatus !== 200) return httpFailure(httpStatus, body);
+  const answer = accountSchema.safeParse(body);
+  if (!answer.success) return failure("hunter", "bad_response", httpStatus);
+  const { credits, searches } = answer.data.data.requests;
+  const remaining = credits?.remaining ?? searches?.remaining;
+  return remaining === undefined ? failure("hunter", "bad_response", httpStatus) : { ok: true, remaining: Math.floor(remaining) };
 }
 
 export function buildEmailVerifierRequest(email: string, apiKey: string): ProviderRequest {

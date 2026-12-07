@@ -116,3 +116,18 @@ Why our checks refused two:
 Also read by the reviewer: the German is correct now, and no English draft begins with a sentence about the writer.
 
 **What this says.** The cause of the two refusals is ours: the instructions gave the order of the parts but never asked for a line per part, while our check needs the closing on its own line. The plan allows another run for a fault in our code. **The owner's decision (2026-12-07):** fix the layout in code (PF-39: the model answers in five parts, our code puts each on its own line; rules 1 and 20 reworded, approved by the owner in chat), then one last run, live check 4. The bars are not changed. If live check 4 misses any bar, the template stays the default, the emails are closed as a known limit in the case study, and there are no further tries.
+
+## Live check 4 (scored)
+
+Added 2026-12-07 by Claude Code for the reviewer's round PF-40, from the round file. The owner ran the last try with `DRAFT_PROVIDER=openrouter DRAFT_MODEL=anthropic/claude-haiku-5.5` (request hash `febc63678f`, five drafts, the model answering in five parts after PF-39, counted cost at most $0.0078). **Our checks accepted 4 of 5. All four bars were met.**
+
+| Bar | Result |
+| - | - |
+| 1. Our checks accept at least 4 of 5 | **Met**: 4 of 5. warehouse-de was refused because its list of facts gave a value for `company.hqCity` that is not the record's; the email text itself was right. |
+| 2. None opens with filler, none tells the person whom the seller targets | **Met**: none opens with filler, and none tells the person whom the seller targets. |
+| 3. The new case opens with the start in role as a plain fact | **Met**: coldchain-en opens "You started as Head of Operations in October 2026." |
+| 4. The reviewer would send at least 4 of 5 as written | **Met**: the reviewer would send 4 of 5 as written (warehouse-en, bakery-de, bakery-en, coldchain-en). |
+
+Small weaknesses, flags and not failures: three drafts mention the seller's team size (it is in the seller's description, so it is allowed, but it adds little); bakery-en says "you oversee operations in food & beverages", the industry label as given; coldchain-en has one padding sentence ("this may be worth a look").
+
+**What this says, and the decision (the reviewer, 2026-12-07).** The emails are closed as working. With `DRAFT_PROVIDER=openrouter` and `DRAFT_MODEL=anthropic/claude-haiku-5.5`, Haiku writes the drafts; the template stays the fallback and the default when nothing is set. The bars were not changed, and no instruction was tuned to a single result.

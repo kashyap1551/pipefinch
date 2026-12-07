@@ -10,6 +10,7 @@ import { checkDraft } from "../email/draftCheck";
 import { DRAFT_MESSAGES } from "../email/draftMessages";
 import { LANGUAGES, type Draft, type DraftInput } from "../email/draftTypes";
 import { readEmailInstructions } from "../email/instructions";
+import { dollars, estimateLines, PRICE_PER_MILLION, RUN_CAP_USD, usd, worstCallUsd } from "./cost";
 import { emailRequestHash } from "./emailRun";
 
 // `npm run demo:drafts`: the AI writes one first email for each invented demo lead, ONCE, and our checks judge each. Accepted drafts
@@ -112,12 +113,14 @@ export type DemoDraftOptions = {
   /** Replace the waiting and the clock (tests). */
   pause?: (ms: number) => Promise<unknown>;
   now?: () => number;
+  /** Replaces the cost cap of a run with OpenRouter, in US dollars (tests). */
+  capUsd?: number;
 };
 
 const sleep = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
 
 export async function runDemoDrafts(env: Record<string, string | undefined>, options: DemoDraftOptions): Promise<number> {
-  const { log, read, write, model, pause = sleep, now = Date.now } = options;
+  const { log, read, write, model, pause = sleep, now = Date.now, capUsd = RUN_CAP_USD } = options;
   const kept = readFile(read());
   if (!kept) {
     log(`No call was made. ${FILE} does not have the expected shape: it was left as it is.`);
@@ -130,8 +133,13 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
   const [english, german] = LANGUAGES.map((language) => DEMO_DRAFT_JOBS.filter((j) => j.language === language).length);
   log(`Prepared drafts for the demo leads: ${DEMO_DRAFT_JOBS.length} drafts (${english} English, ${german} German). Provider: ${provider}. Model: ${name}`);
   log(`In the file already: ${DEMO_DRAFT_JOBS.length - missing.length}. Calls to make: ${missing.length}.`);
-  log(`Expected run time: ${expectedRunTime(missing.length)}.`);
-  log(`Limits kept to, per minute: ${GROQ_LIMITS.requestsPerMinute} requests and ${GROQ_LIMITS.tokensPerMinute} tokens; per day: ${GROQ_LIMITS.tokensPerDay} tokens.`);
+  // PF-40: Groq's minute and day limits are Groq's. With OpenRouter nothing waits for them; the run prints its cost estimate first and keeps a cap.
+  const paid = provider === "openrouter";
+  if (paid) estimateLines(missing.map((job) => job.input), capUsd).forEach(log);
+  else {
+    log(`Expected run time: ${expectedRunTime(missing.length)}.`);
+    log(`Limits kept to, per minute: ${GROQ_LIMITS.requestsPerMinute} requests and ${GROQ_LIMITS.tokensPerMinute} tokens; per day: ${GROQ_LIMITS.tokensPerDay} tokens.`);
+  }
 
   const real = serverDraftDeps(env, OWNER_RUN);
   if (env.DEMO_DRAFTS_GO !== "yes" || !real.switches.aiEnabled) {
@@ -149,16 +157,21 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
   let unanswered = 0;
   let stopped: string | null = null;
   let refusedForMoney = false; // PF-38: OpenRouter's 402 (no credits) or 403 (the key's limit is spent)
+  let spentUsd = 0; // PF-40: US dollars, counted high; only with OpenRouter
 
   for (const [index, job] of missing.entries()) {
     const reserve = requestReserve(job.input);
-    if (used + reserve > GROQ_LIMITS.tokensPerDay) {
+    if (paid && spentUsd + worstCallUsd(job.input) > capUsd) {
+      stopped = `Stopped before ${job.leadId} (${job.language}): this run has cost about ${usd(spentUsd)}, and one more call could take it past its cap of ${usd(capUsd)}. No further call was made.`;
+      break;
+    }
+    if (!paid && used + reserve > GROQ_LIMITS.tokensPerDay) {
       stopped = `This run has used ${used} of the day's ${GROQ_LIMITS.tokensPerDay} tokens. Run the same command tomorrow: drafts in the file are not asked for again.`;
       break;
     }
     let answer: { result: DraftResult; draft?: Draft; wait: number };
     for (let attempt = 0; ; attempt++) {
-      await pacer.room(reserve);
+      if (!paid) await pacer.room(reserve);
       let draft: Draft | undefined;
       let tokens: number | undefined;
       let wait = DEFAULT_WAIT_MS;
@@ -185,6 +198,8 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
       const counted = kind === "rate_limited" ? 0 : (tokens ?? reserve);
       pacer.spent(counted);
       used += counted;
+      // What the call cost, counted high as the eval counts it: every token used at the output price; the whole worst case where the tokens are unknown. A refused request cost nothing.
+      if (paid && kind !== "rate_limited") spentUsd += tokens === undefined ? worstCallUsd(job.input) : dollars(0, tokens);
       answer = { result, draft, wait };
       if (kind !== "rate_limited" || attempt >= RETRIES_429 || wait > MAX_WAIT_MS) break;
       log(`    the AI service asks to wait ${Math.ceil(wait / 1000)} s; then trying again (${attempt + 1} of ${RETRIES_429})`);
@@ -243,6 +258,7 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
   }
   log(`\nAccepted: ${accepted.length} of ${DEMO_DRAFT_JOBS.length} (new in this run: ${added}). Rejected in this run: ${rejected}. No answer: ${unanswered}. Not asked: ${notAsked}.`);
   log(`Requests sent: ${calls}. Tokens counted: ${used}.`);
+  if (paid) log(`Counted cost of this run: about ${usd(spentUsd)} (cap ${usd(capUsd)}; every token counted at the output price of $${PRICE_PER_MILLION.output.toFixed(2)} per million).`);
   log("The checks do not judge how good a draft is: read them.");
   failures.forEach(log);
   accepted.forEach(([job, draft]) => log(printed(job, draft, [])));

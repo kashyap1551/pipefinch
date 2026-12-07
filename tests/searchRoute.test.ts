@@ -117,14 +117,15 @@ describe("POST /api/search", () => {
   });
 
   it.each([
-    [402, "pdl/error-402.json", "out_of_credits"],
-    [429, "pdl/error-429.json", "rate_limited"],
-  ] as const)("passes on a %i as a plain message", async (status, file, kind) => {
+    // PF-40: with the shared key, a 402 (the free allowance is gone) is said in the words of the monthly reserve.
+    [402, "pdl/error-402.json", "out_of_credits", APP_MESSAGES.search_used_up],
+    [429, "pdl/error-429.json", "rate_limited", PROVIDER_MESSAGES.pdl.rate_limited],
+  ] as const)("passes on a %i as a plain message", async (status, file, kind, message) => {
     liveEnv();
     mockFetch(status, file);
     const response = await ask(undefined, withCode);
     expect(response.status).toBe(status);
-    expect(await response.json()).toEqual({ ok: false, error: { kind, message: PROVIDER_MESSAGES.pdl[kind] } });
+    expect(await response.json()).toEqual({ ok: false, error: { kind, message } });
   });
 
   it("lets a user's own key search without a code and past our caps", async () => {

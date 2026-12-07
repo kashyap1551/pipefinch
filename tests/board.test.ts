@@ -247,12 +247,12 @@ describe("the words of the board", () => {
   });
 
   // PF-28: deleting takes the board's marks with it, and both questions say so.
-  it("are named in the two questions before something is deleted (the first one a DRAFT again, PF-37)", () => {
+  it("are named in the two questions before something is deleted (the first one reworded in PF-37, approved by the owner on 2026-12-07)", () => {
     expect(UI.eraseAsk).toBe("This deletes every saved profile, list, draft, outreach status, date and note, the log, the webhook address and your sign-off name from this browser. It cannot be undone.");
     expect(UI.deleteProfileAsk).toBe("Delete this profile with its list, drafts and outreach notes?");
     expect(approved(UI.deleteProfileAsk), UI.deleteProfileAsk).toBe(true);
-    // PF-37: the first question now also names the sign-off name. Its new wording is a DRAFT until the owner approves it (docs/WORDING.md).
-    expect(list.some((row) => row.includes("DRAFT (PF-37") && row.includes(UI.eraseAsk))).toBe(true);
+    // PF-37: the first question now also names the sign-off name. It was a DRAFT; PF-40 part A2: the owner approved it on 2026-12-07 (docs/WORDING.md).
+    expect(list.some((row) => row.includes("APPROVED (2026-12-07, the owner; was DRAFT, PF-37") && row.includes(UI.eraseAsk))).toBe(true);
   });
 
   it("add one sentence to the privacy page and one line to the free plan, both approved", () => {

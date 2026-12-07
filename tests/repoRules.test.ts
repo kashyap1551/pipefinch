@@ -41,9 +41,12 @@ describe("the README", () => {
   const readme = readFileSync("README.md", "utf8");
 
   // Relative paths, so that GitHub shows them from the repository itself.
-  it("shows three pictures that are in the repository, linked by relative paths", () => {
+  // PF-40 D3: the pictures grew from three to eight: the pages wide and light, the dark theme, and a phone light and dark (e2e/readme.e2e.ts).
+  it("shows its pictures, which are in the repository, linked by relative paths", () => {
     const pictures = [...readme.matchAll(/!\[[^\]]+\]\(([^)]+)\)/g)].map(([, path]) => path);
-    expect(pictures).toEqual(["docs/img/first-page.png", "docs/img/leads.png", "docs/img/lead-panel.png"]);
+    expect(pictures).toEqual(
+      ["first-page", "start", "leads", "lead-panel", "leads-dark", "first-page-phone", "leads-phone", "leads-phone-dark"].map((name) => `docs/img/${name}.png`),
+    );
     for (const path of pictures) expect(readFileSync(path).subarray(1, 4).toString(), path).toBe("PNG");
   });
 

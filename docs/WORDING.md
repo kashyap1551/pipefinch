@@ -285,12 +285,17 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-04) | The public demo (new, PF-8) | Leave out names and contact details of people from your description. Choosing an example sends nothing. |
 | APPROVED (2026-12-04) | The public demo (new, PF-8) | 'Find email' on a demo lead shows an invented result made in your browser, and nothing is sent for it. |
 | APPROVED (2026-12-04) | The public demo | A CSV file you load is read in your browser and is not uploaded. Asking for an email address or a draft for one of its leads sends that lead's details to Pipefinch's server. |
-| APPROVED (2026-12-04) | section heading | Owner mode, with live features |
-| APPROVED (2026-12-04) | Owner mode | Live features work only where they are switched on and only with the owner's access code. They are meant for the owner's own computer. |
-| APPROVED (2026-12-04) | Owner mode | Groq, an AI service, receives your business description when a profile is suggested. |
+| REPLACED (PF-40, B6) | section heading, before | Owner mode, with live features |
+| APPROVED (2026-12-07, the owner; PF-40 round file, B6) | section heading | With an access code: live features |
+| REPLACED (PF-40, B6) | Owner mode, before | Live features work only where they are switched on and only with the owner's access code. They are meant for the owner's own computer. |
+| APPROVED (2026-12-07, the owner; docs/LIVE-FOR-CODE-PLAN.md, section 6, sentence 1) | With an access code | Live features work only where they are switched on and only with an access code that the owner has given you. Without it, this site is the demo. |
+| APPROVED (2026-12-07, the owner; plan sentence 2, "at most 10" new) | With an access code | When you press 'Search', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 10. It does not receive your description. |
+| APPROVED (2026-12-07, the owner; plan sentence 3) | With an access code | When you press 'Find email', Hunter receives that person's first name, last name and company web address. |
+| APPROVED (2026-12-07, the owner; plan sentence 4) | With an access code | When you press 'Suggest a profile', Groq receives your business description. When you press 'Draft email', the AI service receives the lead's name, job title, role, level, company name, size, industry and headquarters, with your description, your buyers and the language. |
+| REPLACED (PF-40, B6; its content is in the first half of the sentence about 'Suggest a profile') | Owner mode, before | Groq, an AI service, receives your business description when a profile is suggested. |
 | APPROVED (2026-12-05) | Owner mode (reworded, PF-18) | When the AI is asked for an email draft, Groq receives the lead's name, job title, role, level, company name, company size, industry and headquarters, with your business description, your buyers and the language. Pipefinch's instructions to the AI go with each request. |
-| APPROVED (2026-12-04) | Owner mode | People Data Labs, a lead database, receives the search filters from your confirmed profile: industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out, with the number of leads asked for. It does not receive your description. |
-| APPROVED (2026-12-04) | Owner mode | Hunter, an email service, receives one picked person's first name, last name and company web address. |
+| REPLACED (PF-40, B6; by the sentence about 'Search') | Owner mode, before | People Data Labs, a lead database, receives the search filters from your confirmed profile: industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out, with the number of leads asked for. It does not receive your description. |
+| REPLACED (PF-40, B6; by the sentence about 'Find email') | Owner mode, before | Hunter, an email service, receives one picked person's first name, last name and company web address. |
 | APPROVED (2026-12-04) | Owner mode | The keys for these services are kept in the server's settings. They are never sent to your browser. |
 | APPROVED (2026-12-04) | Owner mode | The access code you type is sent with your requests to Pipefinch's server and is kept only in the open page. Reloading forgets it. |
 | APPROVED (2026-12-04) | section heading | What is kept |
@@ -402,7 +407,7 @@ The leads of the saved lists, with where each stands, a next step date and a not
 | APPROVED (2026-12-04) | section heading | Appearance |
 | APPROVED (2026-12-04) | section heading | Your data |
 | APPROVED (2026-12-04) | button | Delete everything |
-| **DRAFT (PF-37; replaces the approved sentence of PF-28, which lacked the sign-off name)** | question before deleting everything | This deletes every saved profile, list, draft, outreach status, date and note, the log, the webhook address and your sign-off name from this browser. It cannot be undone. |
+| **APPROVED (2026-12-07, the owner; was DRAFT, PF-37; replaces the approved sentence of PF-28, which lacked the sign-off name)** | question before deleting everything | This deletes every saved profile, list, draft, outreach status, date and note, the log, the webhook address and your sign-off name from this browser. It cannot be undone. |
 | (APPROVED, PF-28, replaced) | the earlier question, kept as a record | This deletes every saved profile, list, draft, outreach status, date and note, the log and the webhook address from this browser. It cannot be undone. |
 | APPROVED (2026-12-04) | button | Yes, delete everything |
 | APPROVED (2026-12-04) | after deleting | Everything Pipefinch saved in this browser was deleted. |
@@ -566,16 +571,16 @@ Shown after the "rejected" sentence, at most four. Where a thing was found, it f
 | APPROVED (2026-12-04) | english (PF-13) | It uses an English word where German has a common one |
 | APPROVED (2026-12-04) | informal | The German text says “du”. It must use the formal “Sie”. |
 | APPROVED (2026-12-04) | noSie | The German text never uses the formal “Sie”. |
-| DRAFT (PF-36) | targeting | It tells the person whom you sell to |
-| DRAFT (PF-36) | startNotListed | It names the month the person started in the role, but does not list it among the facts it used. |
-| DRAFT (PF-37) | noClosing | It does not end with a closing phrase such as “Kind regards” or “Mit freundlichen Grüßen”. |
-| DRAFT (PF-39) | partMissing | It leaves out a part of the email: {part}. (the part is one of greeting, reason, offer, ask, closing) |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-36) | targeting | It tells the person whom you sell to |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-36) | startNotListed | It names the month the person started in the role, but does not list it among the facts it used. |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-37) | noClosing | It does not end with a closing phrase such as “Kind regards” or “Mit freundlichen Grüßen”. |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-39) | partMissing | It leaves out a part of the email: {part}. (the part is one of greeting, reason, offer, ask, closing) |
 
 The banned phrases themselves (flattery, invented familiarity, English and German) are the list BANNED_PHRASES in lib/email/draftWords.ts. **APPROVED (2026-12-04)** by the owner.
 
-**DRAFT (PF-37), the list of the closing check (CLOSING_PHRASES in lib/email/draftWords.ts):** a draft must end with one of "kind regards", "best regards", "mit freundlichen grüßen" or "mit freundlichen grüssen", on its last line or on the one before it (a name may stand under it); a comma after it is fine. These are the closings the template and the 33 kept prepared drafts already use; either list serves either language.
+**APPROVED (2026-12-07, the owner; was DRAFT, PF-37), the list of the closing check (CLOSING_PHRASES in lib/email/draftWords.ts):** a draft must end with one of "kind regards", "best regards", "mit freundlichen grüßen" or "mit freundlichen grüssen", on its last line or on the one before it (a name may stand under it); a comma after it is fine. These are the closings the template and the 33 kept prepared drafts already use; either list serves either language.
 
-**DRAFT (PF-36), the lists of the two new checks (lib/email/draftWords.ts), until the owner approves the instruction text again:**
+**APPROVED (2026-12-07, the owner; was DRAFT, PF-36), the lists of the two new checks (lib/email/draftWords.ts):**
 - Filler openings, refused wherever they stand (FILLER_PHRASES, part of BANNED_PHRASES): English "reaching out", "i am writing to you because", "i'm writing to you because", "i wanted to", "my name is", "allow me to introduce", "aligns with the responsibilities"; German "ich wende mich an sie", "ich schreibe ihnen, weil", "mein name ist", "ich möchte mich kurz vorstellen", "erlauben sie mir".
 - Telling the person whom the seller is looking for (TARGETING_PHRASES): "richtet sich an", "is aimed at", "aimed at companies", "target group", "zielgruppe", "zielgruppen", "ideal customer", "idealkunde", "idealkunden"; and, in one sentence, a bound of the profile's company sizes (each band's lowest and highest number, and the round number just below the lowest, "200" for 201–500) next to employees, people, staff, Mitarbeitende, Mitarbeiter or Beschäftigte (with their endings).
 
@@ -623,10 +628,10 @@ The pieces of the email that code builds from the record. It reads: greeting + f
 | APPROVED (2026-12-04) | subject | "A question for" | "Eine Frage zu" |
 | APPROVED (2026-12-04) | short | "A short question" | "Eine kurze Frage" |
 | APPROVED (2026-12-04) | greeting | "Hello" | "Guten Tag" |
-| DRAFT (PF-36; replaces the approved "why", "as", "at" and "end") | startedAs: the lead is new in role, with a job title | "You started as {title} at {company} in {month}." | "Sie sind seit {month} als {title} bei {company} tätig." |
-| DRAFT (PF-36) | startedAt: new in role, no job title in the record | "You started at {company} in {month}." | "Sie sind seit {month} bei {company} tätig." |
-| DRAFT (PF-36) | worksAs: not new in role, with a job title | "You work as {title} at {company}." | "Sie sind als {title} bei {company} tätig." |
-| DRAFT (PF-36) | worksAt: not new in role, no job title | "You work at {company}." | "Sie sind bei {company} tätig." |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-36; replaces the approved "why", "as", "at" and "end") | startedAs: the lead is new in role, with a job title | "You started as {title} at {company} in {month}." | "Sie sind seit {month} als {title} bei {company} tätig." |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-36) | startedAt: new in role, no job title in the record | "You started at {company} in {month}." | "Sie sind seit {month} bei {company} tätig." |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-36) | worksAs: not new in role, with a job title | "You work as {title} at {company}." | "Sie sind als {title} bei {company} tätig." |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-36) | worksAt: not new in role, no job title | "You work at {company}." | "Sie sind bei {company} tätig." |
 | APPROVED (2026-12-04) | gap | "[Add one sentence about what you offer and why it matters for this job.]" | "[Ergänzen Sie einen Satz zu Ihrem Angebot und dazu, warum es für diese Aufgabe zählt.]" |
 | APPROVED (2026-12-04) | ask | "Would a 15-minute call next week be useful?" | "Passt Ihnen nächste Woche ein Gespräch von 15 Minuten?" |
 | APPROVED (2026-12-04) | closing | "Kind regards" | "Mit freundlichen Grüßen" |
@@ -728,35 +733,37 @@ Every sentence row here was **APPROVED by the reviewer on 2026-12-06** (PF-36), 
 
 ## PF-36: the sign-off name, the empty profile card, and the privacy lines (app/wording.ts, app/privacy/text.ts)
 
-Every row here is a **DRAFT** until the owner approves it, except the empty profile card with AI off, approved by the reviewer (listed with the other first-page sentences above).
+Every row here was **APPROVED by the owner on 2026-12-07**, except the empty profile card with AI off, approved by the reviewer (listed with the other first-page sentences above).
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-36) | Settings, heading of the new section | Email sign-off |
-| DRAFT (PF-36) | Settings, the field's label | Your name for the sign-off |
-| DRAFT (PF-36) | Settings, under the field | Put on its own line under the closing phrase of every draft, and in place of “[Your name]” in a template. |
-| DRAFT (PF-36) | Settings, buttons | Save name, Remove name |
-| DRAFT (PF-36) | Settings, after saving or removing | Name saved in this browser. / Name removed from this browser. |
-| DRAFT (PF-36) | Privacy page, "Owner mode, with live features", after the line about an email draft | For a person who started in their role in the last three months, Groq also receives the month and year of the start. |
-| DRAFT (PF-36) | Outreach page, one line above the board's table. Emailed counts every lead at Emailed, Replied or Not now; a prepared draft counts as an AI draft; a lead whose draft kind is not known counts in the first numbers only | Replied: {replied} of {emailed} emailed. AI drafts: {aiReplied} of {aiEmailed}. Templates: {templateReplied} of {templateEmailed}. |
-| DRAFT (PF-36) | Privacy page, "What is kept", after the line about the outreach board | For a lead on the board, the kind of draft you last copied (AI draft, prepared draft or template) is kept there too, to count replies by kind. It is never sent, and not in the CSV file. |
-| DRAFT (PF-36) | Privacy page, "What is kept", before the line about the theme | Your sign-off name is kept in this browser and is never sent to our server. |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-36) | Settings, heading of the new section | Email sign-off |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-36) | Settings, the field's label | Your name for the sign-off |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-36) | Settings, under the field | Put on its own line under the closing phrase of every draft, and in place of “[Your name]” in a template. |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-36) | Settings, buttons | Save name, Remove name |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-36) | Settings, after saving or removing | Name saved in this browser. / Name removed from this browser. |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-36) | Privacy page, "Owner mode, with live features", after the line about an email draft | For a person who started in their role in the last three months, Groq also receives the month and year of the start. |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-36) | Outreach page, one line above the board's table. Emailed counts every lead at Emailed, Replied or Not now; a prepared draft counts as an AI draft; a lead whose draft kind is not known counts in the first numbers only | Replied: {replied} of {emailed} emailed. AI drafts: {aiReplied} of {aiEmailed}. Templates: {templateReplied} of {templateEmailed}. |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-36) | Privacy page, "What is kept", after the line about the outreach board | For a lead on the board, the kind of draft you last copied (AI draft, prepared draft or template) is kept there too, to count replies by kind. It is never sent, and not in the CSV file. |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-36) | Privacy page, "What is kept", before the line about the theme | Your sign-off name is kept in this browser and is never sent to our server. |
 
 ## PF-38: OpenRouter for the email drafts (app/privacy/text.ts, lib/eval/emailRun.ts, lib/eval/cost.ts)
 
-Every row here is a **DRAFT** until the owner approves it. The first row is on a page; the others are printed by the owner's eval command on the owner's computer.
+Every row here was **APPROVED by the owner on 2026-12-07**, except the first row, which PF-40 (part B6) replaced before it was ever approved. The others are printed by the owner's eval command on the owner's computer.
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-38) | Privacy page, "Owner mode, with live features", after the line about the month of the start | If the owner has set OpenRouter for email drafts on their own computer, the details above go to OpenRouter, and to the company that runs the model there, instead of Groq. Every such request asks for no data collection and for Zero Data Retention. The profile suggestion stays with Groq. This public site has no such setting and sends nothing to OpenRouter. |
-| DRAFT (PF-38) | eval, first line | Request hash: {hash} (provider {provider}, model {model}, {n} drafts) |
-| DRAFT (PF-38) | eval, OpenRouter only, before any call | Cost estimate: {n} calls, about {tokens} input tokens at $0.10 per million and answers at $0.50 per million (prices read 2026-12-07; they may change). |
-| DRAFT (PF-38) | eval, OpenRouter only, before any call | Likely cost about ${x}; at most ${y} if every answer used all 4096 tokens it may. Hard cap for this run: ${cap}: a call that could take the run past it is not made. |
-| DRAFT (PF-38) | eval, OpenRouter only, after the calls | Counted cost of this run: about ${x} (cap ${cap}; every token counted at the output price of $0.50 per million). |
-| DRAFT (PF-38) | eval, after a refusal for money | Stopped after {case}: OpenRouter refused the request for money (HTTP 402, no credits left, or 403, the key's limit is spent). No further call was made. Check the credits and the key's limit on openrouter.ai. |
-| DRAFT (PF-38) | eval, when the cap would be passed | Stopped before {case}: this run has cost about ${x}, and one more call could take it past its cap of ${cap}. No further call was made. |
-| DRAFT (PF-38) | eval, a wrong DRAFT_PROVIDER | No call was made. DRAFT_PROVIDER must be groq or openrouter. |
-| DRAFT (PF-38) | prepared-drafts run, after a refusal for money | OpenRouter refused the request for money (HTTP 402, no credits left, or 403, the key's limit is spent). No further call was made. Check the credits and the key's limit on openrouter.ai, then run the same command again: drafts in the file are not asked for again. |
+| REPLACED (PF-40, part B6; never approved) | Privacy page, "Owner mode, with live features", after the line about the month of the start | If the owner has set OpenRouter for email drafts on their own computer, the details above go to OpenRouter, and to the company that runs the model there, instead of Groq. Every such request asks for no data collection and for Zero Data Retention. The profile suggestion stays with Groq. This public site has no such setting and sends nothing to OpenRouter. |
+| APPROVED (2026-12-07, the owner; PF-40 round file, B6) | Privacy page, "With an access code: live features", replaces the PF-38 line above | If OpenRouter is set for email drafts, the details above go to OpenRouter, and to the company that runs the model there, instead of Groq. Every such request asks for no data collection and for Zero Data Retention. The profile suggestion stays with Groq. |
+| APPROVED (2026-12-07, the owner; PF-40 round file, B6) | Privacy page, "With an access code: live features", the last of the section's lines about the services | Each service has a free monthly allowance. When it is used up, the button says so and nothing is sent. |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-38) | eval, first line | Request hash: {hash} (provider {provider}, model {model}, {n} drafts) |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-38) | eval, OpenRouter only, before any call | Cost estimate: {n} calls, about {tokens} input tokens at $0.10 per million and answers at $0.50 per million (prices read 2026-12-07; they may change). |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-38) | eval, OpenRouter only, before any call | Likely cost about ${x}; at most ${y} if every answer used all 4096 tokens it may. Hard cap for this run: ${cap}: a call that could take the run past it is not made. |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-38) | eval, OpenRouter only, after the calls | Counted cost of this run: about ${x} (cap ${cap}; every token counted at the output price of $0.50 per million). |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-38) | eval, after a refusal for money | Stopped after {case}: OpenRouter refused the request for money (HTTP 402, no credits left, or 403, the key's limit is spent). No further call was made. Check the credits and the key's limit on openrouter.ai. |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-38) | eval, when the cap would be passed | Stopped before {case}: this run has cost about ${x}, and one more call could take it past its cap of ${cap}. No further call was made. |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-38) | eval, a wrong DRAFT_PROVIDER | No call was made. DRAFT_PROVIDER must be groq or openrouter. |
+| APPROVED (2026-12-07, the owner; was DRAFT, PF-38) | prepared-drafts run, after a refusal for money | OpenRouter refused the request for money (HTTP 402, no credits left, or 403, the key's limit is spent). No further call was made. Check the credits and the key's limit on openrouter.ai, then run the same command again: drafts in the file are not asked for again. |
 
 ## AI instruction texts
 
@@ -770,3 +777,16 @@ Every row here is a **DRAFT** until the owner approves it. The first row is on a
 | **APPROVED (2026-12-07, the owner; PF-37, PF-39): rules 1 to 20.** Rules 1 to 12 were APPROVED on 2026-12-03, 13 and 14 on 2026-12-04, 15 on 2026-12-04; rule 14 changed and rule 16 added on 2026-12-04 (PF-13); rules 17 to 19 added in PF-36 and approved on 2026-12-07 at 01:04; rules 17 and 18 reworded and rule 20 added in PF-37, approved on 2026-12-07 at 02:06; rules 1 and 20 reworded in PF-39 for the answer in five parts, approved by the owner in chat on 2026-12-07 | First-email instructions. The body is sent, the title line is not. SHA-256, first 10 hex: `c82fc81955` for what is sent, `7d1fa6be1b` for the file (both pinned in tests/draft.test.ts; PF-37's text, rules 1 to 20 before the PF-39 rewording, had `1f2b67410c` and `1c80f15c5c`; PF-36's draft had `674da7041d` and `2a10a53789`, and the text the owner approved with rules 1 to 16 had `bc1431f8bf` and `b937630c80`). Request hash of the eval's five drafts with `openai/gpt-oss-120b`: `ee24daacb1` (pinned in tests/emailEval.test.ts; with OpenRouter and `anthropic/claude-haiku-5.5`: `febc63678f`; before PF-39 they were `44e02048dc` and `58d82a2ba8`; it was `e5e5a2e609` for live check 1, with PF-36's wording, and `7b874ff92b` for the four drafts with rules 1 to 16) | docs/wording/EMAIL-INSTRUCTIONS.md |
 | APPROVED (2026-12-04) | After it: the lead's facts between `<facts>` lines, the seller's description between `<seller>` lines, the buyers between `<buyers>` lines, and the language between `<language>` tags | lib/email/draft.ts |
 | APPROVED (2026-12-04); fields changed in PF-39 | The email answer format: subject, greeting, reason, offer, ask, closing, factsUsed with a fixed list of field names, no sentences. Our code builds the body from the five parts (lib/email/draftParts.ts) | lib/email/draft.ts |
+
+
+## PF-40: real leads for code holders (lib/search/messages.ts, app/wording.ts, app/privacy/text.ts)
+
+The sentences of the round file are approved as written (2026-12-07, the owner, through the reviewer's round file). The rows marked DRAFT are new sentences of PF-40 that the owner has not read yet.
+
+| Status | Where | Sentence |
+| - | - | - |
+| APPROVED (2026-12-07, PF-40 round file) | APP_MESSAGES.search_used_up: a search is refused because the last answer of People Data Labs said fewer than 10 credits are left, or a 402 came back (shared key) | This month's free real leads are used up. Try an example, or rank your own list. |
+| APPROVED (2026-12-07, PF-40 round file) | APP_MESSAGES.email_used_up: an email lookup is refused because Hunter's account call said fewer than 2 are left, or a 429 came back (shared key) | This month's free email lookups are used up. |
+| APPROVED (2026-12-07, PF-40 round file; plan sentence 5) | on the leads page, above the list of a live search, only when a number is known; {n} is filled in by code | Real leads left this month: about {n} |
+| DRAFT (PF-40) | APP_MESSAGES.too_many_tries: ten wrong access codes from one network address within 15 minutes; a code from it is not looked at until the 15 minutes are over | Too many wrong codes. Try again in 15 minutes. |
+| DRAFT (PF-40) | Privacy page, "What is kept", after the line about today's count | It also keeps in its memory the last number of free monthly credits the lead database and the email service reported, and the number of wrong access codes sent from each network address in the last 15 minutes. |

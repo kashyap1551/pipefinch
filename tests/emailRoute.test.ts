@@ -25,6 +25,9 @@ function liveEnv() {
   vi.stubEnv("HUNTER_API_KEY", OUR_KEY);
 }
 
+/** PF-40: before a lookup with the shared key, the route also makes Hunter's free account call. These are the lookups only. */
+const lookups = (mock: { mock: { calls: unknown[][] } }) => mock.mock.calls.filter((call) => String(call[0]).includes("/v2/email-finder"));
+
 function mockFetch(status: number, file: string) {
   const mock = vi.fn(async (...call: Parameters<typeof fetch>) => {
     void call;
@@ -75,8 +78,8 @@ describe("POST /api/email", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect((await response.json()).email).toEqual({ address: "jane.sample@example.com", status: "verified", source: "hunter" });
-    expect(fetch).toHaveBeenCalledTimes(1);
-    expect(fetch.mock.calls[0][1]).toMatchObject({ method: "GET", headers: { "X-API-KEY": OUR_KEY } });
+    expect(lookups(fetch)).toHaveLength(1);
+    expect(lookups(fetch)[0][1]).toMatchObject({ method: "GET", headers: { "X-API-KEY": OUR_KEY } });
   });
 
   it("refuses a visitor and a wrong code", async () => {
@@ -97,19 +100,20 @@ describe("POST /api/email", () => {
     const second = await ask(undefined, withCode);
     expect(second.status).toBe(429);
     expect(await second.json()).toEqual({ ok: false, error: { kind: "daily_cap", message: APP_MESSAGES.email_cap } });
-    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(lookups(fetch)).toHaveLength(1);
   });
 
   it.each([
-    [429, "hunter/error-429.json", "out_of_credits", 402],
-    [403, "hunter/error-403.json", "rate_limited", 429],
-    [451, "hunter/error-451.json", "legal_block", 451],
-  ] as const)("passes on Hunter's %i as a plain message", async (status, file, kind, ours) => {
+    // PF-40: with the shared key, Hunter's 429 (the usage limit) is said in the words of the monthly reserve.
+    [429, "hunter/error-429.json", "out_of_credits", 402, APP_MESSAGES.email_used_up],
+    [403, "hunter/error-403.json", "rate_limited", 429, PROVIDER_MESSAGES.hunter.rate_limited],
+    [451, "hunter/error-451.json", "legal_block", 451, PROVIDER_MESSAGES.hunter.legal_block],
+  ] as const)("passes on Hunter's %i as a plain message", async (status, file, kind, ours, message) => {
     liveEnv();
     mockFetch(status, file);
     const response = await ask(undefined, withCode);
     expect(response.status).toBe(ours);
-    expect(await response.json()).toEqual({ ok: false, error: { kind, message: PROVIDER_MESSAGES.hunter[kind] } });
+    expect(await response.json()).toEqual({ ok: false, error: { kind, message } });
   });
 
   it("lets a user's own key look up without a code and past our cap", async () => {
