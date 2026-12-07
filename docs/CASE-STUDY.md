@@ -4,6 +4,8 @@ Square brackets name the document in this repository that backs a number. The re
 
 **Live demo: https://pipefinch.vercel.app** (invented people and companies only).
 
+This case study covers Pipefinch up to its demo version. Since then, people with an access code can run real searches. An updated version is being written.
+
 ## The problem and the user
 
 Why this problem, in the owner's words:
