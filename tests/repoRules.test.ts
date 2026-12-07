@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { UI } from "@/app/wording";
@@ -52,6 +52,24 @@ describe("the README", () => {
 
   it("links the live demo, its privacy page and the case study", () => {
     for (const link of ["https://pipefinch.vercel.app", "https://pipefinch.vercel.app/privacy", "(docs/CASE-STUDY.md)"]) expect(readme, link).toContain(link);
+  });
+});
+
+describe("the case study", () => {
+  const text = readFileSync("docs/CASE-STUDY.md", "utf8");
+
+  // PF-46: markdown links and pictures, and <img src>. Web addresses and anchors are not files.
+  it("links only to files in the repository", () => {
+    const targets = [...text.matchAll(/\]\(([^)\s]+)\)|<img\b[^>]*\bsrc="([^"]+)"/g)]
+      .map((m) => m[1] ?? m[2])
+      .filter((target) => !/^([a-z]+:|#)/i.test(target));
+    // So that the check cannot pass by finding nothing.
+    expect(targets).toEqual(expect.arrayContaining(["rounds/pf-9/results-1280x800-light.png", "rounds/pf-9/results-390x844-light.png", "BUSINESS-CASE.md"]));
+    for (const target of targets) {
+      const path = join("docs", target.split("#")[0]);
+      expect(path, target).not.toMatch(/^(\.\.|private)([\\/]|$)/); // private/ is not on GitHub
+      expect(existsSync(path), target).toBe(true);
+    }
   });
 });
 

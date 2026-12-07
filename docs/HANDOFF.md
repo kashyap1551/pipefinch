@@ -4,8 +4,9 @@
 
 - **Live:** `main` deploys https://pipefinch.vercel.app. The demo shows 29 of the 33 prepared drafts (Claude Haiku, each read by the reviewer) and the template for the rest. Real leads work for access-code holders, at most 5 a search.
 - **Emails: closed.** No more draft runs are planned (PF-44, the reviewer's decision).
-- **Waiting on the owner:** read `private/CASE-STUDY-DRAFT.md` (on the owner's Mac only, not on GitHub) and approve or correct it in chat; and the DRAFT sentences in docs/WORDING.md that are still open (PF-43's four Terminal lines among them).
-- **Next with the reviewer:** after that read, a round moves the approved text into docs/CASE-STUDY.md. Until then the public file holds the older approved text, parts of it out of date (docs/rounds/PF-45-REPORT.md).
+- **Case study: public and approved** by the owner (2026-12-08), docs/CASE-STUDY.md. One test count for the reviewer to confirm (docs/rounds/PF-46-REPORT.md).
+- **Waiting on the owner:** read the README changes of PF-40 and PF-41; the DRAFT sentences still open in docs/WORDING.md (PF-43's four Terminal lines among them); change the access code before it is given to anyone; check the People Data Labs credits on its dashboard.
+- **Next with the reviewer:** PF-47.
 - **Nothing for the owner to install.**
 - Older state: docs/HANDOFF-HISTORY.md.
 
@@ -28,7 +29,7 @@
 - Webhook (lib/crm/webhook.ts, docs/CRM-WEBHOOK.md): from the browser, after a confirm step; no email addresses, keys or access code. https only, except `http://localhost` or `127.0.0.1` from a page that itself runs there (PF-10; app/useOwnComputer.ts). Tried for real on 2026-12-05 with a webhook.site test address; the receiver must accept requests from a web page (CORS). No CRM and no n8n has been tried.
 - README.md (approved 2026-12-05) shows three pictures from docs/img/; to take them again: `npx playwright test e2e/readme.e2e.ts --project=desktop --update-snapshots=all`.
 - Downloads: a lead with only a full name is split (lib/leads/names.ts) and marked in "Pipefinch name split". A city the record holds in small letters is written with capitals (`cityName`, lib/leads/display.ts).
-- Documents: README.md, docs/CASE-STUDY.md (approved 2026-12-05; PF-31's changed sentences approved by the reviewer the same day), docs/BUSINESS-CASE.md (approved 2026-12-05; tests/businessCase.test.ts holds its numbers), docs/LAUNCH-CHECKLIST.md.
+- Documents: README.md, docs/CASE-STUDY.md (approved by the owner 2026-12-08), docs/BUSINESS-CASE.md (approved 2026-12-05; tests/businessCase.test.ts holds its numbers), docs/LAUNCH-CHECKLIST.md.
 - Demo data: five examples in five markets with 8 invented leads each (lib/demo/examples.ts, exampleLeads.ts); a demo search with the user's own profile ranks all 40. The older 20 leads (lib/demo/leads.ts) are for tests. T1 to T5 are in lib/eval/businesses.ts.
 - Eval: `npm run eval:icp -- --dry` and `npm run eval:email -- --dry` on saved answers (fixtures/groq). The profile eval asks about T1 to T5 and the held-out H1 to H3 (lib/eval/cases.ts) and counts them apart. Real runs need `ICP_EVAL_GO=yes` / `EMAIL_EVAL_GO=yes` from the owner. `--only <id>` runs one item (a real run: exactly one request). Under the profile table: the two match counts, the field score (checks passed), then one line for why each rule failed (lib/eval/explain.ts).
 - A failed AI call explains itself in one line (eval output and server log, lib/ai/failure.ts); the evals add the start of Groq's `failed_generation` when it comes. tests/answerFormat.test.ts guards what the answer formats may hold: no `null`, no unions. "No value" is `"none"` (lib/icp/proposal.ts).
@@ -45,7 +46,7 @@
 
 ## Next (docs/PLAN.md)
 
-The reviewer writes the next round. After PF-40 nothing is left to build for the launch; what remains is the owner's steps, the reviewer's read of new prepared drafts, and the items of "What I would do next, with a budget" in the case study draft (`private/`).
+The reviewer writes the next round. After PF-40 nothing is left to build for the launch; what remains is the owner's steps, the reviewer's read of new prepared drafts, and the items of "What I would do next, with a budget" in the case study.
 
 ## Before 10 December
 
@@ -53,7 +54,7 @@ The open owner steps before 10 December (docs/LAUNCH-CHECKLIST.md, "The owner's 
 
 - **Rotate the access code** (left for now, the owner's decision of 2026-12-05; it is needed before the code is given to anyone).
 - **If real leads for code holders are to be on at launch:** the settings on Vercel with the reviewer, then the first real check. If not, the public site is the demo, as today.
-- **Read the case study draft** (`private/CASE-STUDY-DRAFT.md`) and the new sentences of PF-40 (docs/rounds/PF-40-REPORT.md).
+- **Read the README changes** of PF-40 and PF-41 (docs/rounds/PF-40-REPORT.md).
 
 The n8n try of "Send to my CRM" is closed (PF-31): the owner chose a real test without n8n, and it passed. The n8n steps in docs/CRM-WEBHOOK.md stay unapproved by the owner: read by the reviewer, not by the owner, and not tried against a running n8n.
 

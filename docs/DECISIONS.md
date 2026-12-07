@@ -726,3 +726,13 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-08 — **The owner's rule** (as the round file PF-45 states it): a document waiting for the owner's approval must not be public on GitHub. It lives in `private/`, which git ignores, until approved in chat (CLAUDE.md, rule 11; tests/claudeGuards.test.ts).
 - 2026-12-08 — **docs/CASE-STUDY.md is back to its last approved text**, the file as of PF-34 (commit `477af5e`). Builder: PF-40 had changed more than its own note named (the note says two new lines each in "Decisions that changed" and "Honest mistakes"; there were three each, and sentences elsewhere changed too). The round asks for exactly the approved text, so all of PF-40's changes are out, not only the named ones. Parts of the approved text are out of date; they are listed in docs/rounds/PF-45-REPORT.md and were not rewritten, as new sentences would not be approved.
 - 2026-12-08 — **The draft**, brought up to date with PF-41 to PF-44, is `private/CASE-STUDY-DRAFT.md`, on the owner's Mac only. Earlier copies of the PF-40 draft stay readable in git history; history was not rewritten.
+
+## The approved case study goes public (PF-46)
+
+- 2026-12-08 — **PR #34 (PF-45) is merged:** merge commit `ebc5861`. PF-46 starts from it, on the branch `pf-46-case-study-public`.
+- 2026-12-08 — **The owner approved `private/CASE-STUDY-DRAFT.md` as a whole** ("approved, looks great as of now", as the round file PF-46 quotes it). That includes every item on its "Only you can confirm" list, among them the reviewer's decision to close the demo drafts with 4 on the template.
+- 2026-12-08 — **The owner chose first person ("I") for the whole public case study.**
+- 2026-12-08 — **Still open:** the search-credits question; the owner checks the People Data Labs dashboard. The round file says no sentence of the case study waits for it.
+- 2026-12-08 — **docs/CASE-STUDY.md is now the approved text**, without the draft's top block and without the reviewer's note under "Live demo". 16 voice changes on 13 lines (docs/rounds/PF-46-REPORT.md). Builder: "By a product management student" also became "By me, a product management student", though it is not one of the round file's examples.
+- 2026-12-08 — **A test count was not changed (builder, against the round file's B4; for the reviewer to confirm).** The only counts that differ from today's are in a dated sentence, "On 7 December, at the end of PF-44, 2,241 tests …", which cites docs/rounds/PF-44-REPORT.md. Today's 2,243 in that sentence would be untrue and would contradict its source.
+- 2026-12-08 — **New test:** every relative link and picture in docs/CASE-STUDY.md must be a file in the repository (tests/repoRules.test.ts).
