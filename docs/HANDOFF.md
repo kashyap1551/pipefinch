@@ -4,8 +4,8 @@
 
 - **Live:** `main` deploys https://pipefinch.vercel.app. The demo shows 29 of the 33 prepared drafts (Claude Haiku, each read by the reviewer) and the template for the rest. Real leads work for access-code holders, at most 5 a search.
 - **Emails: closed.** No more draft runs are planned (PF-44, the reviewer's decision).
-- **Waiting on the owner:** read the DRAFT parts of docs/CASE-STUDY.md (PF-40), and the DRAFT sentences in docs/WORDING.md that are still open (PF-43's four Terminal lines among them).
-- **Next with the reviewer:** after the owner's read, a round brings the case study up to date with PF-41 to PF-44.
+- **Waiting on the owner:** read `private/CASE-STUDY-DRAFT.md` (on the owner's Mac only, not on GitHub) and approve or correct it in chat; and the DRAFT sentences in docs/WORDING.md that are still open (PF-43's four Terminal lines among them).
+- **Next with the reviewer:** after that read, a round moves the approved text into docs/CASE-STUDY.md. Until then the public file holds the older approved text, parts of it out of date (docs/rounds/PF-45-REPORT.md).
 - **Nothing for the owner to install.**
 - Older state: docs/HANDOFF-HISTORY.md.
 
@@ -45,7 +45,7 @@
 
 ## Next (docs/PLAN.md)
 
-The reviewer writes the next round. After PF-40 nothing is left to build for the launch; what remains is the owner's steps, the reviewer's read of new prepared drafts, and the items of the case study's "What I would do next, with a budget".
+The reviewer writes the next round. After PF-40 nothing is left to build for the launch; what remains is the owner's steps, the reviewer's read of new prepared drafts, and the items of "What I would do next, with a budget" in the case study draft (`private/`).
 
 ## Before 10 December
 
@@ -53,7 +53,7 @@ The open owner steps before 10 December (docs/LAUNCH-CHECKLIST.md, "The owner's 
 
 - **Rotate the access code** (left for now, the owner's decision of 2026-12-05; it is needed before the code is given to anyone).
 - **If real leads for code holders are to be on at launch:** the settings on Vercel with the reviewer, then the first real check. If not, the public site is the demo, as today.
-- **Read the case study's new parts** (they are marked DRAFT) and the new sentences of PF-40 (docs/rounds/PF-40-REPORT.md).
+- **Read the case study draft** (`private/CASE-STUDY-DRAFT.md`) and the new sentences of PF-40 (docs/rounds/PF-40-REPORT.md).
 
 The n8n try of "Send to my CRM" is closed (PF-31): the owner chose a real test without n8n, and it passed. The n8n steps in docs/CRM-WEBHOOK.md stay unapproved by the owner: read by the reviewer, not by the owner, and not tried against a running n8n.
 

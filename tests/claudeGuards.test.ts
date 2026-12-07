@@ -280,4 +280,11 @@ describe("Claude Code guard rails", () => {
     const ignored = readFileSync(".gitignore", "utf8").split("\n");
     expect(ignored).toEqual(expect.arrayContaining([".env*", "/node_modules", "/.next/", "/playwright-report/", "/test-results/", "/data/"]));
   });
+
+  it("keeps documents waiting for the owner's approval out of git (private/)", () => {
+    const ignored = readFileSync(".gitignore", "utf8").split("\n");
+    expect(ignored).toContain("/private/");
+    // A later "!" line would let a file back in.
+    expect(ignored.filter((line) => line.startsWith("!") && line.includes("private"))).toEqual([]);
+  });
 });

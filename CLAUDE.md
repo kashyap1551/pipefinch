@@ -22,6 +22,7 @@ The owner (Chinmay) is a product management student, not a coder: plain words, s
 8. Career Co-pilot is a separate project. You may read files in `~/Desktop/career-copilot-auto` to copy patterns. Never write there, never run git or npm commands there, never touch `~/Desktop/career-copilot`.
 9. Every scope change or decision gets a dated line in docs/DECISIONS.md.
 10. User-facing sentences and AI instruction texts are drafts until the owner approves them; mark them DRAFT in docs/WORDING.md.
+11. A document waiting for the owner's approval lives in `private/` (git ignores it) until he approves it in chat; only then may a round move it into `docs/`.
 
 ## Folders
 

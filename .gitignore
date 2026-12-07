@@ -26,6 +26,9 @@
 /local-data/
 /exports/
 
+# documents waiting for the owner's approval: they move into docs/ only once approved
+/private/
+
 # local Claude Code settings (may hold pasted paths or tokens)
 .claude/settings.local.json
 
