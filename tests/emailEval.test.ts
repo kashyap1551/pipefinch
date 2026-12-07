@@ -15,9 +15,10 @@ describe("the email eval command", () => {
   // Pinned: the owner compares this value with the first line of a real run, to know that the run asked what was reviewed.
   // PF-36: five cases now (the fifth is the cold-chain lead who is new in role), rules 1 to 19, and a field more in the answer format.
   // It was 7b874ff92b for the four drafts with rules 1 to 16 (and d653919fb8 with rules 1 to 15).
+  // PF-37: rules 17, 18 and 20 as the owner approved them on 2026-12-07; e5e5a2e609 was the request of live check 1 (rules 17 to 19 of PF-36).
   it("has the pinned request hash for the five drafts with the default model", () => {
     expect(REAL_CASES).toHaveLength(5);
-    expect(emailRequestHash(DEFAULT_GROQ_MODEL)).toBe("e5e5a2e609");
+    expect(emailRequestHash(DEFAULT_GROQ_MODEL)).toBe("44e02048dc");
   });
 
   it("changes when the new case is left out, so the owner can tell which request a run asked", () => {

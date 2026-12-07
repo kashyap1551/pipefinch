@@ -380,7 +380,7 @@ export const UI = {
   appearance: "Appearance",
   yourData: "Your data",
   eraseEverything: "Delete everything",
-  eraseAsk: "This deletes every saved profile, list, draft, outreach status, date and note, the log and the webhook address from this browser. It cannot be undone.",
+  eraseAsk: "This deletes every saved profile, list, draft, outreach status, date and note, the log, the webhook address and your sign-off name from this browser. It cannot be undone.",
   eraseYes: "Yes, delete everything",
   erased: "Everything Pipefinch saved in this browser was deleted.",
   eraseFailed: "This could not be deleted. Clear this site's data in your browser's settings.",
