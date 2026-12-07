@@ -1,5 +1,5 @@
 import { APICallError, NoObjectGeneratedError, NoOutputGeneratedError, RetryError } from "ai";
-import { MissingSettingError } from "./model";
+import { InvalidSettingError, MissingSettingError } from "./model";
 
 // What went wrong with an AI call: one of a few kinds for the user, and one line of technical detail for the server log and the
 // evals. The line never holds the key, the answer, or what was sent. The evals, whose businesses and people are invented, add the
@@ -10,15 +10,53 @@ export type AiFailureKind = "not_set_up" | "bad_response" | "unreachable" | "rat
 /** The SDK retries a retryable failure and wraps the last one. */
 const lastOf = (raw: unknown) => (RetryError.isInstance(raw) && raw.lastError !== undefined ? raw.lastError : raw);
 
+/** The error object of a provider's answer: in the body of a failed request, or (OpenRouter, PF-38) in the body of a 200 answer. */
+type ProviderError = { message?: unknown; type?: unknown; code?: unknown; failed_generation?: unknown };
+
+function providerError(call: APICallError | null): ProviderError {
+  if (!call) return {};
+  try {
+    const parsed = JSON.parse(call.responseBody ?? "")?.error;
+    if (parsed && typeof parsed === "object") return parsed;
+  } catch {
+    // no JSON body: the error may be in `data`
+  }
+  const data = call.data as { error?: unknown } | undefined;
+  const found = data && typeof data === "object" && "error" in data ? data.error : data;
+  return found && typeof found === "object" ? (found as ProviderError) : {};
+}
+
+/**
+ * The HTTP status a failed call stands for. OpenRouter documents that "the returned HTTP response status will be `200`" when the error
+ * happens while the model writes, with the error in the body (https://openrouter.ai/docs/api-reference/errors, read 2026-12-07):
+ * then the status is the error's own `code`.
+ */
+function statusOf(call: APICallError): number | undefined {
+  if (call.statusCode !== 200) return call.statusCode;
+  const code = providerError(call).code;
+  return typeof code === "number" ? code : call.statusCode;
+}
+
+/**
+ * True when the provider refuses for money: 402 ("insufficient credits") or 403 (a spent key limit is "rejected with a `403` before it
+ * reaches a provider"), as a status or inside a 200 answer. A run of drafts stops on it and does not ask again (PF-38).
+ */
+export function isSpendStop(raw: unknown): boolean {
+  const error = lastOf(raw);
+  if (!APICallError.isInstance(error)) return false;
+  const status = statusOf(error);
+  return status === 402 || status === 403;
+}
+
 export function aiFailureKind(raw: unknown): AiFailureKind {
   const error = lastOf(raw);
-  if (error instanceof MissingSettingError) return "not_set_up";
+  if (error instanceof MissingSettingError || error instanceof InvalidSettingError) return "not_set_up";
   if (NoObjectGeneratedError.isInstance(error) || NoOutputGeneratedError.isInstance(error)) return "bad_response";
   if (APICallError.isInstance(error)) {
-    const status = error.statusCode;
+    const status = statusOf(error);
     if (status === undefined || status >= 500) return "unreachable";
     if (status === 429) return "rate_limited";
-    if (status === 401 || status === 403 || status === 404) return "not_set_up"; // the key or the model name
+    if (status === 401 || status === 402 || status === 403 || status === 404) return "not_set_up"; // the key, its credit or the model name
     return status === 400 ? "bad_response" : "unknown";
   }
   if (error instanceof Error || error instanceof DOMException) {
@@ -62,11 +100,12 @@ function withoutEchoes(text: string, sent: readonly string[]): string {
   return kept;
 }
 
-function safe(text: unknown, { key, sent = [], names = [] }: AiFailureContext, max: number): string {
+function safe(value: unknown, { key, sent = [], names = [] }: AiFailureContext, max: number): string {
+  const text = typeof value === "number" && Number.isFinite(value) ? String(value) : value; // OpenRouter's error code is a number
   if (typeof text !== "string" || !text.trim()) return "none";
   let clean = oneLine(text.slice(0, 5000));
   if (key?.trim()) clean = clean.replaceAll(key.trim(), "[key]");
-  clean = clean.replace(/gsk_[\w-]+/g, "[key]").replace(/Bearer\s+\S+/gi, "Bearer [key]");
+  clean = clean.replace(/gsk_[\w-]+/g, "[key]").replace(/sk-or-[\w-]+/g, "[key]").replace(/Bearer\s+\S+/gi, "Bearer [key]");
   clean = withoutEchoes(clean, sent);
   for (const name of [...names].sort((a, b) => b.length - a.length)) {
     if (name.trim().length >= 3) clean = clean.replaceAll(name.trim(), "[name]");
@@ -74,25 +113,13 @@ function safe(text: unknown, { key, sent = [], names = [] }: AiFailureContext, m
   return clean.slice(0, max);
 }
 
-/**
- * Groq's own error body: { error: { message, type, code } }. https://console.groq.com/docs/errors shows message and type.
- * `failed_generation` is on none of the pages read (docs/DECISIONS.md, "Unclear in the docs"): read only when it is there.
- */
-function groqError(body: string | undefined): { message?: unknown; type?: unknown; code?: unknown; failed_generation?: unknown } {
-  try {
-    return JSON.parse(body ?? "")?.error ?? {};
-  } catch {
-    return {};
-  }
-}
-
 export function describeAiFailure(raw: unknown, context: AiFailureContext = {}): string {
   const error = lastOf(raw);
   const call = APICallError.isInstance(error) ? error : null;
-  const groq = groqError(call?.responseBody);
+  const groq = providerError(call);
   const unusable = NoObjectGeneratedError.isInstance(error) ? error : null;
   // Only the library's own messages and Groq's: another error's text could repeat anything.
-  const ours = call || unusable || NoOutputGeneratedError.isInstance(error) || error instanceof MissingSettingError;
+  const ours = call || unusable || NoOutputGeneratedError.isInstance(error) || error instanceof MissingSettingError || error instanceof InvalidSettingError;
   const name = error instanceof Error || error instanceof DOMException ? error.name : "unknown";
   return [
     `AI call failed: error ${name}`,
@@ -107,7 +134,7 @@ export function describeAiFailure(raw: unknown, context: AiFailureContext = {}):
 /** The start of the answer Groq refused, blanked like the line above; null when Groq sent none. For the evals only. */
 export function describeFailedGeneration(raw: unknown, context: AiFailureContext = {}): string | null {
   const error = lastOf(raw);
-  const generated = APICallError.isInstance(error) ? groqError(error.responseBody).failed_generation : undefined;
+  const generated = APICallError.isInstance(error) ? providerError(error).failed_generation : undefined;
   if (typeof generated !== "string" || !generated.trim()) return null;
   return `failed_generation (first ${MAX_MESSAGE} characters): ${safe(generated, context, MAX_MESSAGE)}`;
 }

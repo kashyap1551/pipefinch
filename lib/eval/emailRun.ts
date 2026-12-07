@@ -4,14 +4,16 @@ import type { LanguageModel } from "ai";
 import { MockLanguageModelV4 } from "ai/test";
 import { OWNER_RUN } from "../ai/allowance";
 import { sentSchema } from "../ai/answerFormat";
-import { evalAiReport } from "../ai/failure";
-import { modelName } from "../ai/model";
-import { GENERATION_SETTINGS } from "../ai/settings";
+import { draftApiKey, draftModelName, draftProvider, type DraftProvider } from "../ai/draftProvider";
+import { evalAiReport, isSpendStop, type AiReport } from "../ai/failure";
+import { InvalidSettingError } from "../ai/model";
+import { generationSettings, OPENROUTER_PROVIDER_PREFERENCES } from "../ai/settings";
 import { buildDraftPrompt, draftEmail, draftSchema, serverDraftDeps, type DraftDeps } from "../email/draft";
 import { checkDraft } from "../email/draftCheck";
 import { DRAFT_MESSAGES } from "../email/draftMessages";
 import type { Draft, DraftInput } from "../email/draftTypes";
 import { readEmailInstructions } from "../email/instructions";
+import { dollars, estimateLines, PRICE_PER_MILLION, RUN_CAP_USD, usd, worstCallUsd } from "./cost";
 import { REAL_CASES, SAVED_EMAILS } from "./emailCases";
 import { onlyOf } from "./only";
 
@@ -32,11 +34,23 @@ export type EmailEvalOptions = {
   model?: () => LanguageModel;
   /** Replaces the waiting between real calls (tests). */
   pause?: (ms: number) => Promise<unknown>;
+  /** Replaces the run's cost cap in US dollars (tests). */
+  capUsd?: number;
 };
 
-/** A short fingerprint of everything that decides what a real run asks. */
-export function emailRequestHash(model: string, cases: readonly DraftInput[] = REAL_CASES): string {
-  const request = { model, instructions: readEmailInstructions(), schema: sentSchema(draftSchema), settings: GENERATION_SETTINGS, prompts: cases.map(buildDraftPrompt) };
+/**
+ * A short fingerprint of everything that decides what a real run asks. PF-38: with OpenRouter the provider and its routing options are
+ * part of it; with Groq (the default) the fingerprint is what it always was.
+ */
+export function emailRequestHash(model: string, cases: readonly DraftInput[] = REAL_CASES, provider: DraftProvider = "groq"): string {
+  const request = {
+    model,
+    instructions: readEmailInstructions(),
+    schema: sentSchema(draftSchema),
+    settings: generationSettings(provider),
+    prompts: cases.map(buildDraftPrompt),
+    ...(provider === "openrouter" ? { provider, routing: OPENROUTER_PROVIDER_PREFERENCES } : {}),
+  };
   return createHash("sha256").update(JSON.stringify(request), "utf8").digest("hex").slice(0, 10);
 }
 
@@ -75,14 +89,25 @@ async function dry({ log, model }: EmailEvalOptions, answers: typeof SAVED_EMAIL
 }
 
 export async function runEmailEval(argv: readonly string[], env: Record<string, string | undefined>, options: EmailEvalOptions): Promise<number> {
-  const { log, model, pause = wait } = options;
+  const { log, model, pause = wait, capUsd = RUN_CAP_USD } = options;
+  let provider: DraftProvider;
+  try {
+    provider = draftProvider(env);
+  } catch (error) {
+    if (!(error instanceof InvalidSettingError)) throw error;
+    log(`No call was made. ${error.message}.`);
+    return 1;
+  }
   const only = onlyOf(argv, SAVED_EMAILS, (saved) => saved.file);
   if (!only.ok) {
     log(`No call was made. ${only.message}`);
     return 1;
   }
   const cases = only.one ? [only.one.input] : REAL_CASES;
-  log(`Request hash: ${emailRequestHash(modelName(env), cases)} (model ${modelName(env)}, ${cases.length} ${cases.length === 1 ? "draft" : "drafts"})`);
+  const name = draftModelName(env);
+  log(`Request hash: ${emailRequestHash(name, cases, provider)} (provider ${provider}, model ${name}, ${cases.length} ${cases.length === 1 ? "draft" : "drafts"})`);
+  const paid = provider === "openrouter";
+  if (paid) estimateLines(cases, capUsd).forEach(log);
   if (argv.includes("--dry")) return dry(options, only.one ? [only.one] : SAVED_EMAILS);
 
   if (env.EMAIL_EVAL_GO !== "yes") {
@@ -94,22 +119,48 @@ export async function runEmailEval(argv: readonly string[], env: Record<string, 
     log("No call was made. AI is switched off: a real run also needs AI_ENABLED=true.");
     return 1;
   }
-  log(only.one ? "One case: one request, not sent again if it fails." : "A real run takes a little over three minutes: it waits a minute between two calls.");
+  log(only.one ? "One case: one request, not sent again if it fails." : paid ? "A real run asks the five cases one after the other." : "A real run takes a little over three minutes: it waits a minute between two calls.");
   log("| Case | Language | Result | Reason |");
   log("| - | - | - | - |");
   let accepted = 0;
   const drafts: string[] = [];
   const failures: string[] = [];
+  let spent = 0; // US dollars, counted high; only with OpenRouter
+  let stopped: string | null = null;
   for (const [index, input] of cases.entries()) {
-    if (index > 0) await pause(PAUSE_MS);
-    const report = evalAiReport((line) => failures.push(`${input.id}: ${line}`), env.GROQ_API_KEY);
-    const seen = (draft: Draft) => void drafts.push(shown(input.id, draft, input));
+    if (paid && spent + worstCallUsd(input) > capUsd) {
+      stopped = `Stopped before ${input.id}: this run has cost about ${usd(spent)}, and one more call could take it past its cap of ${usd(capUsd)}. No further call was made.`;
+      break;
+    }
+    if (index > 0 && !paid) await pause(PAUSE_MS);
+    let refusedForMoney = false;
+    const write = evalAiReport((line) => failures.push(`${input.id}: ${line}`), draftApiKey(env));
+    const report: AiReport = (error, context) => {
+      if (paid && isSpendStop(error)) refusedForMoney = true;
+      write(error, context);
+    };
+    let tokens: number | undefined;
+    const seen = (draft: Draft, used?: number) => {
+      tokens = used;
+      drafts.push(shown(input.id, draft, input));
+    };
     const result = await draftEmail(input, { ...real, ...(model ? { model } : {}), report, seen, ...(only.one ? { maxRetries: 0 } : {}) });
+    // What the call cost, counted high: every token used at the output price; where the answer's tokens are unknown, the whole worst case.
+    if (paid) spent += tokens === undefined ? worstCallUsd(input) : dollars(0, tokens);
     if (result.ok) accepted++;
     log(`| ${input.id} | ${input.language} | ${result.ok ? "accepted" : result.error.kind === "rejected" ? "rejected" : `no answer (${result.error.kind})`} | ${result.ok ? "" : why(result.error.message)} |`);
+    if (refusedForMoney) {
+      stopped = `Stopped after ${input.id}: OpenRouter refused the request for money (HTTP 402, no credits left, or 403, the key's limit is spent). No further call was made. Check the credits and the key's limit on openrouter.ai.`;
+      break;
+    }
   }
+  if (paid) log(`Counted cost of this run: about ${usd(spent)} (cap ${usd(capUsd)}; every token counted at the output price of $${PRICE_PER_MILLION.output.toFixed(2)} per million).`);
   log(`${accepted} of ${cases.length} accepted by our checks. Read the drafts: the checks do not judge how good they are.`);
   failures.forEach(log);
   drafts.forEach(log);
+  if (stopped) {
+    log(stopped);
+    return 1;
+  }
   return 0;
 }

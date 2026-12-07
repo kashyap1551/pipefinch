@@ -78,3 +78,22 @@ Added 2026-12-07 by Claude Code for the reviewer's round PF-37, from the round f
 - **The cause of "no greeting" in all five:** our rule 17 said "Begin with the reason to write …", and the model began there, before the greeting. The fault is in our wording. PF-37 replaces rules 17 and 18, adds rule 20 (the order: greeting, reason, offer, ask, closing phrase), and adds a code check for the closing phrase.
 - **The hook worked:** coldchain-en's first sentence was the start in role as a plain fact, with its month and year.
 - No draft is quoted here beyond these reasons.
+
+## Live check 2 (scored)
+
+Added 2026-12-07 by Claude Code for the reviewer's round PF-38, from the round file. The owner ran `AI_ENABLED=true EMAIL_EVAL_GO=yes npm run eval:email` on the approved rules 1 to 20 (request hash `44e02048dc`, `openai/gpt-oss-120b`, the five cases of section 2). This is the scored run: the plan's rule ("run again only for a fault in our code") allowed it after live check 1. **Our checks accepted 3 of 5, and the four bars of section 3 were missed.**
+
+| Bar | Result |
+| - | - |
+| 1. Our checks accept at least 4 of 5 | **Missed**: 3 of 5. |
+| 2. None opens with filler, none tells the person whom the seller targets | **Missed**: all three English drafts begin "I see you are …" or "I see you started …", which is a sentence about the writer (rule 18); bakery-en says "built for bakeries like yours" (rule 19). |
+| 3. The new case opens with the start in role as a plain fact | **Missed**: coldchain-en opens with "I see you started …", not with the fact itself (rule 18). |
+| 4. The reviewer would send at least 4 of 5 as written | **Missed**: none of the five. |
+
+Why our checks refused two:
+- warehouse-en: the closing phrase was not on its own line.
+- bakery-de: it invented the word "Inhaber".
+
+Also read by the reviewer: warehouse-de has wrong German ("Lagerlicht nachrüstet Lagerhäuser").
+
+**What this says.** The rules work; the free model does not follow them well enough, above all in German. The bars are not changed. By the owner's choice (2026-12-07), one more try follows with a stronger writer (`anthropic/claude-haiku-5.5` through OpenRouter, for the email drafts only); it is live check 3. If it also misses, the template stays the default and the emails are closed as a known limit in the case study.
