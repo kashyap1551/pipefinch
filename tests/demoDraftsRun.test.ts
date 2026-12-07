@@ -7,6 +7,7 @@ import { ACCESS_HEADER } from "@/lib/access/header";
 import { DEFAULT_GROQ_MODEL } from "@/lib/ai/model";
 import { DEMO_DRAFT_JOBS, preparedSchema, type DemoDraftJob, type PreparedDraft } from "@/lib/demo/prepared";
 import { DRAFT_REASONS } from "@/lib/email/draftMessages";
+import { buildDraft } from "@/lib/email/draftParts";
 import { createPacer, GROQ_LIMITS, requestReserve, runDemoDrafts } from "@/lib/eval/demoDraftsRun";
 import { emailRequestHash } from "@/lib/eval/emailRun";
 import { fixture } from "./helpers";
@@ -17,15 +18,17 @@ const GO = { AI_ENABLED: "true", DEMO_DRAFTS_GO: "yes" };
 const KEY = "invented-not-a-key";
 const START = Date.parse("2026-12-05T10:00:00Z");
 
-/** A draft our checks accept, made from the facts and the language in the prompt. Invented, by code. */
-function plainAnswer(prompt: string) {
+/** What the model answers, in parts, for a draft our checks accept: made from the facts and the language in the prompt. Invented, by code. */
+function plainParts(prompt: string) {
   const name = /person\.fullName: (.+)/.exec(prompt)![1];
   const german = prompt.includes("<language>German</language>");
-  const body = german
-    ? `Guten Tag ${name},\n\nPasst Ihnen nächste Woche ein Gespräch von 15 Minuten?\n\nMit freundlichen Grüßen`
-    : `Hello ${name},\n\nWould a 15-minute call next week be useful?\n\nKind regards`;
-  return { subject: german ? "Eine kurze Frage" : "A short question", body, factsUsed: [{ fieldPath: "person.fullName", value: name }] };
+  return german
+    ? { subject: "Eine kurze Frage", greeting: `Guten Tag ${name},`, reason: "Es geht um Ihre Aufgabe im Betrieb.", offer: "Wir bieten eine Lösung dafür.", ask: "Passt Ihnen nächste Woche ein Gespräch von 15 Minuten?", closing: "Mit freundlichen Grüßen", factsUsed: [{ fieldPath: "person.fullName" as const, value: name }] }
+    : { subject: "A short question", greeting: `Hello ${name},`, reason: "This is about your work at the company.", offer: "We offer a solution for it.", ask: "Would a 15-minute call next week be useful?", closing: "Kind regards", factsUsed: [{ fieldPath: "person.fullName" as const, value: name }] };
 }
+
+/** The same, as the draft the app builds from it (what a prepared entry holds). */
+const plainAnswer = (prompt: string) => buildDraft(plainParts(prompt));
 
 const result = (answer: unknown, tokens: number) => ({
   content: [{ type: "text" as const, text: JSON.stringify(answer) }],
@@ -41,7 +44,7 @@ type Reply = (prompt: string, call: number) => unknown;
 type Setup = { file?: PreparedDraft[] | string; reply?: Reply; tokens?: number };
 
 /** A run with a mock model, a clock that only waiting moves, and the file kept in memory. */
-function setup({ file = [], reply = plainAnswer, tokens = 1500 }: Setup = {}) {
+function setup({ file = [], reply = plainParts, tokens = 1500 }: Setup = {}) {
   let clock = START;
   let text: string | null = typeof file === "string" ? file : JSON.stringify(file);
   const lines: string[] = [];
@@ -178,7 +181,7 @@ describe("a run", () => {
   });
 
   it("prints a rejected draft in full with its reasons, and does not write it", async () => {
-    const reply: Reply = (prompt) => ({ ...plainAnswer(prompt), body: `${plainAnswer(prompt).body}\nWe have 900 customers.` });
+    const reply: Reply = (prompt) => ({ ...plainParts(prompt), offer: "We have 900 customers." });
     const run = setup({ file: allBut(first), reply });
     await expect(runDemoDrafts(GO, run.options)).resolves.toBe(0);
     expect(run.writes).toEqual([]);
@@ -214,7 +217,7 @@ describe("when the service says to wait (429)", () => {
       file: allBut(first),
       reply: (prompt, call) => {
         if (call < 3) throw refusal(429, { "retry-after": "7" });
-        return plainAnswer(prompt);
+        return plainParts(prompt);
       },
     });
     await expect(runDemoDrafts(GO, run.options)).resolves.toBe(0);
@@ -242,7 +245,7 @@ describe("when the service says to wait (429)", () => {
       file: allBut(first),
       reply: (prompt, call) => {
         if (call === 1) throw refusal(429);
-        return plainAnswer(prompt);
+        return plainParts(prompt);
       },
     });
     await runDemoDrafts(GO, run.options);
@@ -267,7 +270,7 @@ describe("when the service says to wait (429)", () => {
       file: allBut(first, last),
       reply: (prompt, call) => {
         if (call === 1) throw refusal(503);
-        return plainAnswer(prompt);
+        return plainParts(prompt);
       },
     });
     await expect(runDemoDrafts(GO, run.options)).resolves.toBe(0);

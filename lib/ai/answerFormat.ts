@@ -11,11 +11,14 @@ export function sentSchema(schema: z.ZodType): JSONSchema7 {
   return sent as JSONSchema7;
 }
 
-/** For `Output.object`: sends `sentSchema`, and our zod schema checks what comes back. */
-export function answerFormat<T>(schema: z.ZodType<T>) {
+/**
+ * For `Output.object`: sends `sentSchema`, and our zod schema checks what comes back. `reader` (PF-39) is for a format whose answer
+ * is read a little more kindly than it is asked: it is never sent.
+ */
+export function answerFormat<T>(schema: z.ZodType<T>, reader: z.ZodType<T> = schema) {
   return jsonSchema<T>(sentSchema(schema), {
     validate: (value) => {
-      const read = schema.safeParse(value);
+      const read = reader.safeParse(value);
       return read.success ? { success: true, value: read.data } : { success: false, error: read.error };
     },
   });

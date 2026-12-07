@@ -4,7 +4,7 @@ import { DEFAULT_GROQ_MODEL } from "@/lib/ai/model";
 import { DRAFT_REASONS } from "@/lib/email/draftMessages";
 import { emailRequestHash, runEmailEval } from "@/lib/eval/emailRun";
 import { REAL_CASES } from "@/lib/eval/emailCases";
-import { fixture } from "./helpers";
+import { fixture, savedDraft } from "./helpers";
 
 const collect = () => {
   const lines: string[] = [];
@@ -16,9 +16,10 @@ describe("the email eval command", () => {
   // PF-36: five cases now (the fifth is the cold-chain lead who is new in role), rules 1 to 19, and a field more in the answer format.
   // It was 7b874ff92b for the four drafts with rules 1 to 16 (and d653919fb8 with rules 1 to 15).
   // PF-37: rules 17, 18 and 20 as the owner approved them on 2026-12-07; e5e5a2e609 was the request of live check 1 (rules 17 to 19 of PF-36).
+  // PF-39: the answer in five parts and rules 1 and 20 reworded (the owner approved both on 2026-12-07); it was 44e02048dc before.
   it("has the pinned request hash for the five drafts with the default model", () => {
     expect(REAL_CASES).toHaveLength(5);
-    expect(emailRequestHash(DEFAULT_GROQ_MODEL)).toBe("44e02048dc");
+    expect(emailRequestHash(DEFAULT_GROQ_MODEL)).toBe("ee24daacb1");
   });
 
   it("changes when the new case is left out, so the owner can tell which request a run asked", () => {
@@ -128,7 +129,8 @@ describe("the email eval command", () => {
   });
 
   describe("every draft is printed", () => {
-    const answered = (name: string) => JSON.parse((fixture(`groq/${name}.json`) as { content: { text: string }[] }).content[0].text) as { subject: string; body: string };
+    // PF-39: the saved answers are in parts; what is printed is the draft built from them.
+    const answered = savedDraft;
     const answering = (name: string) => () => new MockLanguageModelV4({ doGenerate: async () => fixture(`groq/${name}.json`) as never });
     const GO = { EMAIL_EVAL_GO: "yes", AI_ENABLED: "true" };
 
@@ -161,8 +163,8 @@ describe("the email eval command", () => {
 
     it("prints a claim the description does not make like any other reason", async () => {
       const saved = fixture("groq/email-good-de.json") as { content: { type: string; text: string }[] };
-      const written = JSON.parse(saved.content[0].text) as { body: string };
-      const claiming = { ...written, body: written.body.replace("eine Tablet-Kasse", "eine nahtlos integrierte Tablet-Kasse") };
+      const written = JSON.parse(saved.content[0].text) as { offer: string };
+      const claiming = { ...written, offer: written.offer.replace("eine Tablet-Kasse", "eine nahtlos integrierte Tablet-Kasse") };
       const out = collect();
       const model = () => new MockLanguageModelV4({ doGenerate: async () => ({ ...saved, content: [{ type: "text", text: JSON.stringify(claiming) }] }) as never });
       await runEmailEval(["--only", "email-good-de"], GO, { log: out.log, model });

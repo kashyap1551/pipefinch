@@ -1,11 +1,18 @@
 import { readFileSync } from "node:fs";
 import { DRAFT_REASONS } from "@/lib/email/draftMessages";
+import { buildDraft } from "@/lib/email/draftParts";
+import type { Draft } from "@/lib/email/draftTypes";
 import { FILLER_PHRASES } from "@/lib/email/draftWords";
 import type { Icp } from "@/lib/icp/types";
 import type { Lead } from "@/lib/leads/types";
 
 export function fixture(path: string): unknown {
   return JSON.parse(readFileSync(`fixtures/${path}`, "utf8"));
+}
+
+/** PF-39: a saved model answer of fixtures/groq/email-*.json, in parts, as the app builds the draft from it (the five parts, one on each line). */
+export function savedDraft(name: string): Draft {
+  return buildDraft(JSON.parse((fixture(`groq/${name}.json`) as { content: { text: string }[] }).content[0].text));
 }
 
 export function exampleIcp(change: Partial<Icp> = {}): Icp {

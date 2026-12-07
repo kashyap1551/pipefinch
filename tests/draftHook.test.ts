@@ -12,7 +12,7 @@ import { cleanSignature, MAX_SIGNATURE, readSignature, saveSignature, SIGNATURE_
 import { bakeryCase, COLDCHAIN_LEAD, coldChainCase, warehouseCase } from "@/lib/eval/emailCases";
 import { leadSchema, type Lead } from "@/lib/leads/types";
 import { deleteEverything, type KeyStore } from "@/lib/workspace/store";
-import { fixture } from "./helpers";
+import { savedDraft } from "./helpers";
 
 // PF-36: the first email's reason to write now. The start in role as one fact, the two new checks inside checkDraft, and the user's
 // sign-off name, which stays in the browser. Everything is invented; no call is made.
@@ -85,7 +85,7 @@ describe("the start in role, as one fact", () => {
   });
 
   it("is a field of the answer format, so that a draft can list it", () => {
-    const answer = { subject: "A question", body: "Hello", factsUsed: started };
+    const answer = { subject: "A question", greeting: "Hello", reason: "A reason.", offer: "An offer.", ask: "An ask?", closing: "Kind regards", factsUsed: started };
     expect(draftSchema.safeParse(answer).success).toBe(true);
     expect(draftSchema.safeParse({ ...answer, factsUsed: [{ fieldPath: "person.startedInRole" }] }).success).toBe(false);
     expect(draftSchema.safeParse({ ...answer, factsUsed: [{ fieldPath: "jobStartDate", value: "2026-10" }] }).success).toBe(false);
@@ -107,7 +107,7 @@ describe("checks for the start in role", () => {
   });
 
   it("accepts the saved answer that does, and takes its fact from the record exactly", () => {
-    const saved = JSON.parse((fixture("groq/email-good-coldchain-en.json") as { content: { text: string }[] }).content[0].text) as Draft;
+    const saved = savedDraft("email-good-coldchain-en");
     expect(checkDraft(saved, cold)).toEqual([]);
     expect(saved.factsUsed).toContainEqual(started[0]);
     expect(checkDraft({ ...saved, factsUsed: [{ fieldPath: "person.startedInRole", value: "Oct 2026" }] }, cold)).toEqual([`${DRAFT_REASONS.fact}: person.startedInRole.`]);
@@ -151,7 +151,7 @@ describe("filler openings, inside the checks", () => {
   });
 
   it("refuses the filler of the saved answer, and that alone", () => {
-    const saved = JSON.parse((fixture("groq/email-filler-opening.json") as { content: { text: string }[] }).content[0].text) as Draft;
+    const saved = savedDraft("email-filler-opening");
     expect(checkDraft(saved, en)).toEqual([`${DRAFT_REASONS.banned}: “reaching out”.`]);
   });
 
@@ -186,7 +186,7 @@ describe("the sentence that tells whom the seller is looking for, inside the che
   });
 
   it("refuses the saved answer that tells the baker whom the seller sells to", () => {
-    const saved = JSON.parse((fixture("groq/email-targeting-sentence.json") as { content: { text: string }[] }).content[0].text) as Draft;
+    const saved = savedDraft("email-targeting-sentence");
     expect(checkDraft(saved, bakeryCase("de"))).toContain(`${DRAFT_REASONS.targeting}: “richtet sich an”.`);
   });
 });

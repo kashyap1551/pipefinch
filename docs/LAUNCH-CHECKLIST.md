@@ -18,6 +18,24 @@ Do not upload your local settings file to the host, and do not paste its lines i
 
 The daily-cap settings and `GROQ_MODEL` have no effect while the switches are off.
 
+## Settings for code holders (NOT switched on: waiting for the owner's answer in docs/LIVE-FOR-CODE-PLAN.md, section 3.3)
+
+On 2026-12-07 the owner decided that people with his access code may try real leads on the public site (docs/DECISIONS.md). **Until the shared counter is built and merged, everything above stays true: set nothing.** When it is built, the owner sets these names on Vercel (never the values in a file, a chat or a commit), with the reviewer:
+
+| Name | Value |
+| - | - |
+| `PIPEFINCH_ACCESS_CODE` | A new code from `openssl rand -base64 32`, at least 24 characters, given only to people the owner chooses |
+| `DATA_ENABLED`, `AI_ENABLED` | exactly `true` |
+| `OWN_KEYS_ENABLED` | **stays unset (off)** |
+| `PDL_API_KEY`, `HUNTER_API_KEY`, `GROQ_API_KEY` | Free-plan keys only. Money rule: free plans and prepaid credits only; nothing may be able to charge the owner's card |
+| `PDL_DAILY_RECORD_CAP`, `HUNTER_DAILY_LOOKUP_CAP`, `AI_DAILY_CALL_CAP` | Optional; defaults 20, 5, 20 |
+| `DRAFT_PROVIDER`, `DRAFT_MODEL`, `OPENROUTER_API_KEY` | Only if live check 4 passes: a prepaid key with its own spending limit |
+| The shared store's own settings | Named by the store the owner creates (docs/LIVE-FOR-CODE-PLAN.md, section 3.2); not chosen yet |
+
+First check after setting them: one real search of 10 records on the owner's own business, then "Real leads left this month" on the page.
+
+**To undo it:** (1) remove every name in the table from Vercel's settings and redeploy: with none set, every switch is off and the site is the demo again (tests/demoDefault.test.ts checks this); (2) **replace every key that was ever set there** (a key that was on the host may have been in a log or a screenshot): make a new key at each provider, delete the old one, and put the new one only in `.env.local`; (3) make a new access code and tell nobody; (4) if a store was created, delete it.
+
 ## Your to-dos before you share the link
 
 - [ ] Rotate the access code: make a new one and replace the old one in your local settings file. `openssl rand -base64 32` makes a suitable one. *(Still open: on 2026-12-05 the owner decided, in chat, to leave it for now.)*

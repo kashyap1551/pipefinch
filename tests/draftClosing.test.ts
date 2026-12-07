@@ -6,12 +6,12 @@ import type { Draft } from "@/lib/email/draftTypes";
 import { signDraft } from "@/lib/email/signature";
 import { templateDraft } from "@/lib/email/template";
 import { bakeryCase, COLDCHAIN_LEAD, coldChainCase, warehouseCase } from "@/lib/eval/emailCases";
-import { fixture } from "./helpers";
+import { savedDraft } from "./helpers";
 
 // PF-37: a draft ends with a closing phrase. Live check 1 of PF-36's rules had one answer (coldchain-en) that ended without one; our
 // checks let it through. Everything here is invented; no call is made.
 
-const saved = (name: string): Draft => JSON.parse((fixture(`groq/${name}.json`) as { content: { text: string }[] }).content[0].text);
+const saved = savedDraft;
 const noClosing = DRAFT_REASONS.noClosing;
 
 describe("a closing phrase at the end of a draft", () => {
