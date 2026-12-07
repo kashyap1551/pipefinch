@@ -1,44 +1,65 @@
-# Launch checklist: the public demo
+# Launch checklist: the public site
 
-The public copy of Pipefinch is a **demo**: invented people and companies, no live search, no email lookup, no call to an AI. It gets that way by having no settings at all.
+The public copy of Pipefinch has two states. **Demo** (today): invented people and companies, no live search, no email lookup, no call to an AI; it gets that way by having no settings at all. **With an access code** (after the owner's steps below): people who have the owner's access code can use live features, on free plans only. Everyone else still gets the demo. Nothing below is done by Claude Code: the owner sets the settings on Vercel, with the reviewer. Setting values are never written in a file, a chat or a commit; only the names are.
 
-## Settings on the public host
+## The settings on the public host
 
-**Set: nothing.** Add no environment variable. With none, every switch is off and owner mode cannot be unlocked (tests/demoDefault.test.ts checks this).
+**Demo: set nothing.** With none, every switch is off and the access code cannot be used (tests/demoDefault.test.ts checks this).
+
+**With an access code**, the names to set on Vercel (Production):
+
+| Name | What it is | Value |
+| - | - | - |
+| `PIPEFINCH_ACCESS_CODE` | The new access code, at least 24 characters. Given only to people the owner chooses | made with `openssl rand -base64 32` |
+| `DATA_ENABLED` | Live search and email lookup on | exactly `true` |
+| `AI_ENABLED` | AI (profile suggestion, email drafts) on | exactly `true` |
+| `PDL_API_KEY` | People Data Labs, Free plan | the key; **a free plan with no payment method only** |
+| `HUNTER_API_KEY` | Hunter, Free plan | the key; **a free plan with "No payment card" only** |
+| `GROQ_API_KEY` | Groq, Free plan | the key; **the Free plan only** |
+| `DRAFT_PROVIDER`, `DRAFT_MODEL`, `OPENROUTER_API_KEY` | Optional: Claude Haiku writes the drafts. If not set, the AI that writes them is Groq's, and the template is the fallback in both cases | `openrouter`, `anthropic/claude-haiku-5.5`, and a prepaid key with its own $2 limit and automatic top-up off |
+| `PDL_DAILY_RECORD_CAP`, `HUNTER_DAILY_LOOKUP_CAP`, `AI_DAILY_CALL_CAP` | Optional daily caps, counted in each server's memory | whole numbers; the defaults are 20, 5 and 20 |
+
+**The switches.** `DATA_ENABLED` and `AI_ENABLED` are on only when set to exactly `true`; anything else, or unset, is off. With `DATA_ENABLED` off, a code holder gets the demo's invented leads and no lookup; with `AI_ENABLED` off, a template draft and no profile suggestion.
 
 **Never set on the public host:**
 
 | Name | Why not |
 | - | - |
-| `PDL_API_KEY`, `HUNTER_API_KEY`, `APOLLO_API_KEY`, `GROQ_API_KEY` | Keys. The demo calls none of these services. |
-| `PIPEFINCH_ACCESS_CODE` | Without it nobody can unlock owner mode. |
-| `DATA_ENABLED`, `AI_ENABLED`, `OWN_KEYS_ENABLED` | They switch live features on. |
+| `OWN_KEYS_ENABLED` | It would let people use their own provider keys through our server. It stays off (unset) |
+| `APOLLO_API_KEY` | Apollo is not used |
+| Anything from your local settings file, pasted whole | Only the names above, one by one |
 
-Do not upload your local settings file to the host, and do not paste its lines into the host's settings. Live features are for your own computer only (README.md, docs/DECISIONS.md, 2026-12-03).
+Do not upload your local settings file to the host. Live features still work on your own computer with your own settings file, as before.
 
-The daily-cap settings and `GROQ_MODEL` have no effect while the switches are off.
+**What stops the money.** Every account above is a free plan with no payment card, and each stops at its own limit: Hunter and Groq answer 429, People Data Labs 402 (docs/DECISIONS.md, 2026-12-07). The daily caps are fairness limits only: they are counted in each server's memory and start again at zero on a restart. The page itself refuses a search when People Data Labs is known to have fewer than 10 credits left and a lookup when Hunter has fewer than 2, and a search returns at most 10 records.
 
-## Settings for code holders (NOT switched on: waiting for the owner's answer in docs/LIVE-FOR-CODE-PLAN.md, section 3.3)
+## The owner's steps, one at a time
 
-On 2026-12-07 the owner decided that people with his access code may try real leads on the public site (docs/DECISIONS.md). **Until the shared counter is built and merged, everything above stays true: set nothing.** When it is built, the owner sets these names on Vercel (never the values in a file, a chat or a commit), with the reviewer:
+1. **Before anything: check that every account is on a free plan with no card.** People Data Labs (Plans & Billing: Free plan, "Add Payment Method" only), Hunter (Billing and subscription: Free, "No payment card"), Groq (Billing: Free plan). If OpenRouter is used: prepaid credits only, automatic top-up off, and the key `pipefinch` with its $2 limit.
+2. **Make a new access code:** run `openssl rand -base64 32` in the terminal and keep the result in your password manager. Do not paste it into a chat, a file in the project or a commit.
+3. **On Vercel, with the reviewer:** open the project's Settings, then Environment Variables, and add the names of the table above, one at a time, typing the values there only. Then redeploy.
+4. **The first real check** (one search of 10 records, on your own business), on the live address:
+   1. Open "Find leads", open "Owner mode" and type the new code.
+   2. Describe your own business and press "Suggest my customer profile". Check that a profile appears.
+   3. Press "Confirm profile and find leads" with "Leads to ask for" set to 10.
+   4. Expect up to 10 real leads, with no "invented" label, and the line "Real leads left this month: about {n}". **If that line is missing, the credits-left header is not on a search answer** (docs/DECISIONS.md, PF-40, "Unclear in the docs"): the search itself still works, and the reviewer decides what to do. Look at the People Data Labs dashboard: it should show about 10 records used.
+   5. Open one lead, press "Find email" and check Hunter's dashboard: at most one credit used.
+   6. Press "Draft first email" and read the draft. Nothing is sent anywhere.
+   7. Try a wrong code once: the page says so and nothing is searched.
+5. **Prepare better demo drafts (optional, on your own computer):** `DRAFT_PROVIDER=openrouter DRAFT_MODEL=anthropic/claude-haiku-5.5 npm run demo:drafts` with the two real-run switches set by you (never by Claude Code). It prints a cost estimate first and keeps a cap of 50 cents. The reviewer then reads every new draft and lists it in tests/demoDraftsReview.test.ts before the demo shows it.
+6. **Tell the reviewer what you saw,** and tick the box in the list below.
 
-| Name | Value |
-| - | - |
-| `PIPEFINCH_ACCESS_CODE` | A new code from `openssl rand -base64 32`, at least 24 characters, given only to people the owner chooses |
-| `DATA_ENABLED`, `AI_ENABLED` | exactly `true` |
-| `OWN_KEYS_ENABLED` | **stays unset (off)** |
-| `PDL_API_KEY`, `HUNTER_API_KEY`, `GROQ_API_KEY` | Free-plan keys only. Money rule: free plans and prepaid credits only; nothing may be able to charge the owner's card |
-| `PDL_DAILY_RECORD_CAP`, `HUNTER_DAILY_LOOKUP_CAP`, `AI_DAILY_CALL_CAP` | Optional; defaults 20, 5, 20 |
-| `DRAFT_PROVIDER`, `DRAFT_MODEL`, `OPENROUTER_API_KEY` | Only if live check 4 passes: a prepaid key with its own spending limit |
-| The shared store's own settings | Named by the store the owner creates (docs/LIVE-FOR-CODE-PLAN.md, section 3.2); not chosen yet |
+## To undo it
 
-First check after setting them: one real search of 10 records on the owner's own business, then "Real leads left this month" on the page.
-
-**To undo it:** (1) remove every name in the table from Vercel's settings and redeploy: with none set, every switch is off and the site is the demo again (tests/demoDefault.test.ts checks this); (2) **replace every key that was ever set there** (a key that was on the host may have been in a log or a screenshot): make a new key at each provider, delete the old one, and put the new one only in `.env.local`; (3) make a new access code and tell nobody; (4) if a store was created, delete it.
+1. **Remove every name in the table from Vercel's settings and redeploy.** With none set, every switch is off and the site is the demo again (tests/demoDefault.test.ts checks this).
+2. **Replace every key that was ever set there.** A key that was on the host may have been in a log or a screenshot: make a new key at each provider, delete the old one, and put the new one only in your local settings file.
+3. **Make a new access code** and tell nobody.
+4. If OpenRouter was used, delete or lower the key's limit on openrouter.ai.
 
 ## Your to-dos before you share the link
 
-- [ ] Rotate the access code: make a new one and replace the old one in your local settings file. `openssl rand -base64 32` makes a suitable one. *(Still open: on 2026-12-05 the owner decided, in chat, to leave it for now.)*
+- [ ] Rotate the access code: make a new one with `openssl rand -base64 32` (step 2 above), for Vercel and for your local settings file. *(Still open: on 2026-12-05 the owner decided to leave it for now; it is needed before the code is given to anyone.)*
+- [ ] The settings on Vercel for code holders, and the first real check (steps 3 and 4 above). *(Open: nothing is set on the public host yet.)*
 - [x] Renew the GitHub token before **15 December 2026**: done on 2026-12-05, about 01:38 to 01:43 Berlin time. The owner regenerated the classic token on GitHub with 90 days, the old saved one was removed from the Mac's keychain, and `git push --dry-run` then connected without a question. It now expires in early March 2027, about 90 days from 2026-12-05.
 - [x] Approve the sentences in docs/WORDING.md: done on 2026-12-04, the PF-9 sentence too.
 - [x] Approve two sentences of PF-10, one reason for rejecting a draft and one line under the webhook address: done on 2026-12-05.
