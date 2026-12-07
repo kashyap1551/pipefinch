@@ -23,7 +23,7 @@ Pipefinch is a workspace for B2B sales. You describe your business in two senten
 **With an access code** (the owner gives it to people he chooses; see the privacy page for the contact):
 
 - "Suggest my customer profile" from your own description (AI: Groq).
-- A real search of at most 10 people (People Data Labs).
+- A real search of at most 5 people (People Data Labs).
 - "Find email" for one picked person (Hunter).
 - A first email drafted by an AI model (Groq, or Claude Haiku through OpenRouter if the owner has set it), with the template as a fallback.
 
@@ -47,12 +47,13 @@ Next.js 16 (App Router), TypeScript in strict mode, Tailwind 4, zod, the AI SDK 
 - **Tests.** More than 2,100 unit tests and more than 120 browser tests, including an accessibility scan of the pages. No test may reach the network: a guard fails any test that calls out without a mock. Logic is tested first.
 - **The email checks.** Code refuses a draft that has no greeting, no closing phrase, more than 120 words, a link, a name, job title, place or number that neither the lead's record nor your description holds, a product claim you did not make, a filler opening ("I am reaching out"), a sentence that tells the person whom you sell to, or English words in a German draft. The checks cannot judge whether an email is good, so every draft says to read it before you use it.
 - **Privacy.** No cookies, no analytics. Your descriptions, profiles, leads and drafts are not stored on the server; saved lists live in your browser. Keys stay in the server's settings and never reach the browser. The privacy page says what is sent where, and a test holds the page to its approved wording. There is no real personal data in this repository: every person and company in the tests and the demo is invented.
-- **Cost caps.** Every service runs on a free plan with no payment card, and each stops at its own limit. On top of that: a search returns at most 10 records, a search is refused when People Data Labs is known to have fewer than 10 credits left, an email lookup when Hunter has fewer than 2, daily caps count the calls, and a run that asks an AI model for many drafts keeps a cap of 50 cents.
+- **Cost caps.** Every service runs on a free plan with no payment card, and each stops at its own limit. On top of that: a search returns at most 5 records and one that asks for more is refused, a search is refused when People Data Labs is known to have fewer than 10 credits left, an email lookup when Hunter has fewer than 2, daily caps count the calls, and a run that asks an AI model for many drafts keeps a cap of 50 cents.
 - **Every decision, with its source,** is written down in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## The honest limits
 
-- **The free allowances are small, and shared.** People Data Labs gives 100 records a month, so with searches of 10 records that is about 10 searches a month for everyone together. Hunter gives 50 credits a month. When an allowance is used up, the button says so and nothing is sent.
+- **The free allowances are small, and shared.** People Data Labs gives 100 records a month, so with searches of 5 records that is about 20 searches a month for everyone together. Hunter gives 50 credits a month. When an allowance is used up, the button says so and nothing is sent.
+- **The countries of a search are one filter, and the database decides the mix.** A profile with three countries asks People Data Labs once, for companies headquartered in any of them, and with only 5 records the answer can come from one country: the first real check asked for three and all 10 leads were from the United States. Pipefinch does not spread them.
 - **The daily caps are counted in each server's memory,** so a restart or a second server starts again from zero. They are a fairness limit; the money limit is the free plans themselves.
 - **AI drafts are good, not perfect.** In the last live check our checks accepted 4 of 5 drafts, and the reviewer would have sent 4 of 5 as written. One draft was refused over a wrong fact in its list, and some carry a padding sentence. The template is the fallback, and it is what you get when nothing is set.
 - **The profile builder** matches the answer key on 3 of 5 test businesses (the target was 4 of 5) and on 3 of 3 held-out ones.

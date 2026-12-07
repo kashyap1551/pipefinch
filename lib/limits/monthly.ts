@@ -2,8 +2,8 @@
 // starts with "unknown", and then the provider's own limit is the stop (People Data Labs answers 402, Hunter 429). Nothing here is
 // a money guard: every account is a free plan with no payment card (docs/DECISIONS.md, 2026-12-07).
 
-/** One search returns at most this many real records. */
-export const LIVE_SEARCH_MAX = 10;
+/** One search returns at most this many real records, and the server refuses to ask for more (PF-41: the owner's decision of 2026-12-07). */
+export const LIVE_SEARCH_MAX = 5;
 /** A search is refused when People Data Labs is known to have fewer than this many credits left. */
 export const PDL_RESERVE = 10;
 /** An email lookup is refused when Hunter is known to have fewer than this many left. */

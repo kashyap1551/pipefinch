@@ -28,3 +28,21 @@ export const HELD_OUT: readonly EvalCase[] = [
 ];
 
 export const EVAL_CASES: readonly EvalCase[] = [...TEST_BUSINESSES, ...HELD_OUT];
+
+/**
+ * PF-41: the case of the first real check, kept apart from the eight above (their request hash and counts stay as they were). The owner's
+ * description named founders, CEOs and heads of marketing or product, and the proposal came back with no buyers. THIS TEXT IS AN
+ * INVENTED STAND-IN of the same shape: the exact text of the owner is not in the repository. Its key is in lib/eval/keys.ts, OWN_KEYS.
+ * Asked with `--only O1`; never part of a whole run, and its saved answer (fixtures/groq/O1.json) is hand-made, not a recorded run.
+ */
+export const OWN_CASES: readonly EvalCase[] = [
+  {
+    id: "O1",
+    name: "Brightlane (6 people), stand-in for the owner's own description",
+    description:
+      "Brightlane is a 6-person team that builds a no-code onboarding tool for SaaS startups. We sell to founders, CEOs and heads of marketing or product at SaaS startups with 10 to 200 people in the United States, the United Kingdom and Germany.",
+  },
+];
+
+/** Everything `--only` may name. */
+export const ASKABLE_CASES: readonly EvalCase[] = [...EVAL_CASES, ...OWN_CASES];

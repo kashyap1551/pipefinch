@@ -8,9 +8,9 @@ import { readInstructions } from "../icp/instructions";
 import { proposeIcp, serverProposeDeps, type ProposeDeps } from "../icp/propose";
 import { icpRequestHash } from "../icp/requestHash";
 import { TEST_BUSINESSES } from "./businesses";
-import { EVAL_CASES, HELD_OUT, type EvalCase } from "./cases";
+import { ASKABLE_CASES, EVAL_CASES, HELD_OUT, type EvalCase } from "./cases";
 import { explainFailures } from "./explain";
-import { ANSWER_KEYS } from "./keys";
+import { keyOf } from "./keys";
 import { onlyOf } from "./only";
 import { RULES, scoreProposal } from "./score";
 
@@ -76,10 +76,10 @@ async function table(deps: (example: EvalCase) => ProposeDeps, { log, examples, 
       details.push(`${example.id}: no answer (${result.error.kind})`, ...failures);
       continue;
     }
-    const score = scoreProposal(result.proposal, result.unsupported, ANSWER_KEYS[example.id]);
+    const score = scoreProposal(result.proposal, result.unsupported, keyOf(example.id));
     if (score.matches) matched.add(example.id);
     passed.set(example.id, RULES.filter((rule) => score.rules[rule]).length);
-    reasons.push(...explainFailures(example.id, result, ANSWER_KEYS[example.id]));
+    reasons.push(...explainFailures(example.id, result, keyOf(example.id)));
     log(`| ${example.id} | ${RULES.map((rule) => yes(score.rules[rule])).join(" | ")} | ${yes(score.matches)} |`);
     if (showProfiles) details.push(`${example.id}: ${JSON.stringify(result.proposal)}`);
   }
@@ -89,7 +89,7 @@ async function table(deps: (example: EvalCase) => ProposeDeps, { log, examples, 
 }
 
 export async function runEval(argv: readonly string[], env: Record<string, string | undefined>, { log, model, pause = wait }: EvalOptions): Promise<number> {
-  const only = onlyOf(argv, EVAL_CASES, (example) => example.id);
+  const only = onlyOf(argv, ASKABLE_CASES, (example) => example.id);
   if (!only.ok) {
     log(`No call was made. ${only.message}`);
     return 1;
@@ -120,7 +120,8 @@ export async function runEval(argv: readonly string[], env: Record<string, strin
     return 1;
   }
   log(only.one ? "One business: one request, not sent again if it fails." : "A real run takes about eight minutes: it waits a minute between two calls.");
-  const asked = { ...real, ...(model ? { model } : {}), ...(only.one ? { maxRetries: 0 } : {}) };
+  // The evals count what the model and the checks do alone: our own reading of buyers (PF-41) is not part of the count.
+  const asked = { ...real, ownBuyers: false, ...(model ? { model } : {}), ...(only.one ? { maxRetries: 0 } : {}) };
   await table(() => asked, { log, examples, showProfiles: true, key: env.GROQ_API_KEY, between: () => pause(PAUSE_MS) });
   return 0;
 }

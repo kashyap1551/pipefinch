@@ -11,6 +11,7 @@ import { AddToOutreach } from "../results/AddToOutreach";
 import { DraftPanel } from "../results/DraftPanel";
 import { useSession } from "../session";
 import { UI } from "../wording";
+import { savedOpenList } from "./openSaved";
 import { changeWorkspace, useWorkspace } from "./useWorkspace";
 
 // "Saved lists": what is saved in this browser. Each profile with its latest list (open, rename, delete), the saved drafts, and the
@@ -125,19 +126,7 @@ export function WorkspaceScreen() {
   function open(profile: SavedProfile) {
     const list = workspace.lists[profile.id];
     setConfirmed({ icp: profile.icp, description: profile.description });
-    setList({
-      key: `saved-${profile.id}-${list?.savedAt ?? ""}`,
-      from: "saved",
-      ranked: list?.ranked ?? [],
-      excluded: list?.excluded ?? [],
-      icp: profile.icp,
-      description: profile.description,
-      listName: UI.savedListName,
-      excludedName: UI.excludedByYours,
-      profileHeading: `${UI.openedHeading}: ${profile.name}`,
-      notes: [UI.openedNote, ...(list?.source === "demo" ? [UI.savedDemo] : []), ...(list && list.total > list.ranked.length ? [UI.savedListCut] : [])],
-      slot: { id: profile.id, name: profile.name },
-    });
+    setList(savedOpenList(profile, list));
     router.push("/results");
   }
 

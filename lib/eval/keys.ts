@@ -20,6 +20,24 @@ export type AnswerKey = {
 
 const NO_BEGINNERS: JobLevel[] = ["entry", "training", "unpaid"];
 
+/**
+ * The key of the case of the first real check (PF-41, the reviewer's round file): any role at owner level, and marketing and product at
+ * director and vp. A CEO is "cxo" under rule 6 of the instruction text, so cxo is acceptable, not core. Fixed before it is measured.
+ */
+export const OWN_KEYS: Record<string, AnswerKey> = {
+  O1: {
+    industries: column<Industry>(["computer software"], ["information technology and services", "internet"], ["restaurants", "retail"]),
+    sizeBands: column<SizeBand>(["11-50", "51-200"], ["1-10", "201-500"], ["5001-10000", "10001+"]),
+    hqCountries: column<Country>(["united states", "united kingdom", "germany"]),
+    roles: column<JobRole>(["marketing", "product"], [], ["finance", "legal"]),
+    levels: column<JobLevel>(["owner", "director", "vp"], ["cxo"], NO_BEGINNERS),
+    noRoleCountsAt: ["owner"],
+  },
+};
+
+/** The key of any case the eval can ask about. */
+export const keyOf = (id: string): AnswerKey => ANSWER_KEYS[id] ?? OWN_KEYS[id];
+
 export const ANSWER_KEYS: Record<string, AnswerKey> = {
   T1: {
     industries: column<Industry>(["restaurants", "food & beverages"], ["hospitality", "retail"], ["computer software"]),

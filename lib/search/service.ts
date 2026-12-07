@@ -63,9 +63,8 @@ const stopFor = (error: ProviderError) => stop(error.kind, error.message);
 
 export async function findLeads({ icp, size, ownKey, demoSet }: SearchInput, deps: SearchDeps): Promise<SearchResult> {
   const own = ownKey?.trim() || undefined;
-  // A live search with the shared key returns at most LIVE_SEARCH_MAX records, whatever was asked; demo answers keep the size asked for.
-  const wantedDemo = Math.min(size, PDL_MAX_SIZE);
-  const wantedLive = own ? wantedDemo : Math.min(wantedDemo, LIVE_SEARCH_MAX);
+  // A live search with the shared key asks for at most LIVE_SEARCH_MAX records and is refused above that; demo answers keep the size asked for.
+  const wanted = Math.min(size, PDL_MAX_SIZE);
   let total: number | null = null;
   // Refused out loud rather than ignored: ignoring it could spend the shared key when the user meant their own. With data off nothing is sent at all.
   if (own && deps.switches.dataEnabled && !deps.switches.ownKeysEnabled) return { ok: false, error: { kind: "own_keys_off", message: APP_MESSAGES.own_keys_off } };
@@ -74,12 +73,13 @@ export async function findLeads({ icp, size, ownKey, demoSet }: SearchInput, dep
     const key = own ?? deps.ourKey?.trim();
     if (!key) throw stop("not_set_up", APP_MESSAGES.search_not_set_up);
     if (!looksLikeKey(key)) throw stopFor(failure("pdl", "auth", 0).error);
-    const request = buildPdlSearchRequest(icp, key, { size: wantedLive }); // before the cap: a bad profile spends nothing
+    if (!own && wanted > LIVE_SEARCH_MAX) throw stop("bad_request", APP_MESSAGES.search_too_many);
+    const request = buildPdlSearchRequest(icp, key, { size: wanted }); // before the cap: a bad profile spends nothing
 
     // The monthly reserve: with the shared key, a search is not made when the last answer said fewer than PDL_RESERVE credits are left.
     if (!own && deps.monthly && pdlUsedUp(deps.monthly)) throw stop("out_of_credits", APP_MESSAGES.search_used_up);
 
-    const taken = own ? null : await takeFromCap(deps.usage, "pdl", wantedLive, deps.caps, deps.now());
+    const taken = own ? null : await takeFromCap(deps.usage, "pdl", wanted, deps.caps, deps.now());
     if (taken && !taken.ok) throw stop("daily_cap", APP_MESSAGES.search_cap);
 
     let answer;
@@ -118,7 +118,7 @@ export async function findLeads({ icp, size, ownKey, demoSet }: SearchInput, dep
       mode: list.mode,
       total,
       realLeadsLeft: live && !own ? (deps.monthly?.pdl?.left ?? null) : null,
-      ranked: ranked.slice(0, live ? wantedLive : wantedDemo),
+      ranked: ranked.slice(0, wanted),
       excluded,
     };
   } catch (error) {

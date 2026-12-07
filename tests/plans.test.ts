@@ -49,6 +49,15 @@ describe("the plans page", () => {
     ]);
   });
 
+  it("lists bring-your-own-key after Pro, as planned only, in the owner's words", () => {
+    expect(PLANS.own).toBe("Bring your own key (planned): use your own People Data Labs or Hunter key, within your own credits.");
+    const html = plain(renderToStaticMarkup(createElement(PlansPage)));
+    expect(html.indexOf(PLANS.own)).toBeGreaterThan(html.indexOf(pro.heading));
+    expect(html).toContain(PLANS.intro); // the page still says nothing is for sale
+    const rows = readFileSync("docs/WORDING.md", "utf8").split("\n");
+    expect(rows.some((row) => row.startsWith("| APPROVED (2026-12-07, PF-41 round file") && row.includes(PLANS.own))).toBe(true);
+  });
+
   it("does not promise an AI email where a rejected draft becomes a template", () => {
     expect(pro.items.find((item) => item.includes("AI first email"))).toContain("template");
   });

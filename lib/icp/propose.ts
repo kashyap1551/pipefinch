@@ -22,10 +22,12 @@ export type ProposeDeps = AiAllowance & {
   report?: AiReport;
   /** How often the AI library may send a failed request again. Unset: its own default (2). */
   maxRetries?: number;
+  /** Fill buyers the model left empty from the description's own words (PF-41). The server's own deps turn it on; the evals leave it off. */
+  ownBuyers?: boolean;
 };
 
 export function serverProposeDeps(env: Record<string, string | undefined> = process.env, allowance: AiAllowance = NO_ALLOWANCE): ProposeDeps {
-  return { ...allowance, switches: readSwitches(env), model: () => getModel(env), instructions: readInstructions, report: aiReport(console.error, env.GROQ_API_KEY) };
+  return { ...allowance, switches: readSwitches(env), model: () => getModel(env), instructions: readInstructions, report: aiReport(console.error, env.GROQ_API_KEY), ownBuyers: true };
 }
 
 export type ProposeResult = ({ ok: true } & Checked) | { ok: false; error: ProfileError };
@@ -64,7 +66,7 @@ export async function proposeIcp(description: string, deps: ProposeDeps = server
       ...GENERATION_SETTINGS,
     });
     finishReason = result.finishReason;
-    return { ok: true, ...checkProposal(result.output, read.data) };
+    return { ok: true, ...checkProposal(result.output, read.data, { ownBuyers: deps.ownBuyers }) };
   } catch (error) {
     deps.report?.(error, { finishReason, sent });
     return { ok: false, error: toProfileError(error) };

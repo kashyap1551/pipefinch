@@ -133,3 +133,33 @@ describe("POST /api/profile: our AI key", () => {
     expect(fetch).not.toHaveBeenCalled();
   });
 });
+
+describe("POST /api/profile: buyers the description names (PF-41)", () => {
+  it("fills buyers the model left without a usable quote, from the description's own words", async () => {
+    aiOn();
+    const named = "We sell invented lighting to warehouses in Germany and Austria. We sell to founders, CEOs and heads of operations.";
+    const content = JSON.stringify({
+      industries: { values: ["warehousing"], evidence: "warehouses" },
+      industries_note: "none",
+      sizeBands: nothing,
+      hqCountries: { values: ["germany", "austria"], evidence: "in Germany and Austria" },
+      buyers: { values: [{ role: "operations", levels: ["director"] }], evidence: "founders, CEOs, heads of operations" },
+      exclusions: nothing,
+      notes: "",
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        Response.json({ id: "invented", object: "chat.completion", created: 0, model: "openai/gpt-oss-20b", choices: [{ index: 0, message: { role: "assistant", content }, finish_reason: "stop" }], usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 } }),
+      ),
+    );
+    const body = await (await POST(request({ description: named }, withCode))).json();
+    expect(body.proposal.buyers).toEqual({
+      values: [
+        { role: null, levels: ["owner", "cxo"] },
+        { role: "operations", levels: ["director"] },
+      ],
+      evidence: "founders, CEOs and heads of operations",
+    });
+  });
+});

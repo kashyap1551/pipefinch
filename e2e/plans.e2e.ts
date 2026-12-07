@@ -23,6 +23,8 @@ test("the plans page shows its two columns and sends nothing", async ({ page, ba
   for (const { heading, items } of PLANS.plans) {
     await expect(page.getByRole("region", { name: heading }).getByRole("listitem")).toHaveText([...items]);
   }
+  // The planned bring-your-own-key option comes after Pro, as one sentence, and is only planned (PF-41).
+  await expect(main.getByText(PLANS.own)).toBeVisible();
   // No price button, no form, nothing to fill in.
   await expect(main.locator("form, button, input, select, textarea, a")).toHaveCount(0);
 

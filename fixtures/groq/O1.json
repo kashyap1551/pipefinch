@@ -1,0 +1,23 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"industries\": {\"values\": [\"computer software\"], \"evidence\": \"SaaS startups\"}, \"industries_note\": \"none\", \"sizeBands\": {\"values\": [\"11-50\", \"51-200\"], \"evidence\": \"startups with 10 to 200 people\"}, \"hqCountries\": {\"values\": [\"united states\", \"united kingdom\", \"germany\"], \"evidence\": \"in the United States, the United Kingdom and Germany\"}, \"buyers\": {\"values\": [{\"role\": \"none\", \"levels\": [\"owner\", \"cxo\"]}, {\"role\": \"marketing\", \"levels\": [\"director\", \"vp\"]}, {\"role\": \"product\", \"levels\": [\"director\", \"vp\"]}], \"evidence\": \"founders, CEOs, heads of marketing or product\"}, \"exclusions\": {\"values\": [], \"evidence\": \"not enough information\"}, \"notes\": \"none\"}"
+    }
+  ],
+  "finishReason": {
+    "unified": "stop",
+    "raw": "stop"
+  },
+  "usage": {
+    "inputTokens": {
+      "total": 100,
+      "noCache": 100
+    },
+    "outputTokens": {
+      "total": 50,
+      "text": 50
+    }
+  },
+  "warnings": []
+}

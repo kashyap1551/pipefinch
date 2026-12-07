@@ -31,18 +31,18 @@ The public copy of Pipefinch has two states. **Demo** (today): invented people a
 
 Do not upload your local settings file to the host. Live features still work on your own computer with your own settings file, as before.
 
-**What stops the money.** Every account above is a free plan with no payment card, and each stops at its own limit: Hunter and Groq answer 429, People Data Labs 402 (docs/DECISIONS.md, 2026-12-07). The daily caps are fairness limits only: they are counted in each server's memory and start again at zero on a restart. The page itself refuses a search when People Data Labs is known to have fewer than 10 credits left and a lookup when Hunter has fewer than 2, and a search returns at most 10 records.
+**What stops the money.** Every account above is a free plan with no payment card, and each stops at its own limit: Hunter and Groq answer 429, People Data Labs 402 (docs/DECISIONS.md, 2026-12-07). The daily caps are fairness limits only: they are counted in each server's memory and start again at zero on a restart. The page itself refuses a search when People Data Labs is known to have fewer than 10 credits left and a lookup when Hunter has fewer than 2, and a search asks for at most 5 records (more is refused).
 
 ## The owner's steps, one at a time
 
 1. **Before anything: check that every account is on a free plan with no card.** People Data Labs (Plans & Billing: Free plan, "Add Payment Method" only), Hunter (Billing and subscription: Free, "No payment card"), Groq (Billing: Free plan). If OpenRouter is used: prepaid credits only, automatic top-up off, and the key `pipefinch` with its $2 limit.
 2. **Make a new access code:** run `openssl rand -base64 32` in the terminal and keep the result in your password manager. Do not paste it into a chat, a file in the project or a commit.
 3. **On Vercel, with the reviewer:** open the project's Settings, then Environment Variables, and add the names of the table above, one at a time, typing the values there only. Then redeploy.
-4. **The first real check** (one search of 10 records, on your own business), on the live address:
-   1. Open "Find leads", open "Owner mode" and type the new code.
+4. **The first real check** (one search of 5 records, on your own business), on the live address. *(Done on 2026-12-07 by the reviewer in the owner's browser, with the search then at 10 records: see the box below.)*
+   1. Open "Find leads", open "Access code" and type the new code.
    2. Describe your own business and press "Suggest my customer profile". Check that a profile appears.
-   3. Press "Confirm profile and find leads" with "Leads to ask for" set to 10.
-   4. Expect up to 10 real leads, with no "invented" label, and the line "Real leads left this month: about {n}". **If that line is missing, the credits-left header is not on a search answer** (docs/DECISIONS.md, PF-40, "Unclear in the docs"): the search itself still works, and the reviewer decides what to do. Look at the People Data Labs dashboard: it should show about 10 records used.
+   3. Press "Confirm profile and find leads" with "Leads to ask for" set to 5.
+   4. Expect up to 5 real leads, with no "invented" label, and the line "Real leads left this month: about {n}". **If that line is missing, the credits-left header is not on a search answer** (docs/DECISIONS.md, PF-40, "Unclear in the docs"): the search itself still works, and the reviewer decides what to do. Look at the People Data Labs dashboard: it should show about 5 records used.
    5. Open one lead, press "Find email" and check Hunter's dashboard: at most one credit used.
    6. Press "Draft first email" and read the draft. Nothing is sent anywhere.
    7. Try a wrong code once: the page says so and nothing is searched.
@@ -59,7 +59,7 @@ Do not upload your local settings file to the host. Live features still work on 
 ## Your to-dos before you share the link
 
 - [ ] Rotate the access code: make a new one with `openssl rand -base64 32` (step 2 above), for Vercel and for your local settings file. *(Still open: on 2026-12-05 the owner decided to leave it for now; it is needed before the code is given to anyone.)*
-- [ ] The settings on Vercel for code holders, and the first real check (steps 3 and 4 above). *(Open: nothing is set on the public host yet.)*
+- [x] The settings on Vercel for code holders, and the first real check (steps 3 and 4 above). *(Done on 2026-12-07 (PF-41, part A). The reviewer, in the owner's browser with the owner's code: nine names set on Vercel, Production, four by the reviewer with the owner's OK (the two switches, `DRAFT_PROVIDER`, `DRAFT_MODEL`) and five secrets typed by the owner; the first search failed with a 401 (a wrong People Data Labs key, pasted again by the owner, then redeployed); the second returned 200 but its results were lost on a page reload, which PF-41 part B fixes; the third worked: 10 real leads, all High fit, "Real leads left this month: about 70", one email "guessed, not verified", a Claude Haiku draft in five parts, and a wrong code refused. Details: docs/DECISIONS.md, PF-41.)*
 - [x] Renew the GitHub token before **15 December 2026**: done on 2026-12-05, about 01:38 to 01:43 Berlin time. The owner regenerated the classic token on GitHub with 90 days, the old saved one was removed from the Mac's keychain, and `git push --dry-run` then connected without a question. It now expires in early March 2027, about 90 days from 2026-12-05.
 - [x] Approve the sentences in docs/WORDING.md: done on 2026-12-04, the PF-9 sentence too.
 - [x] Approve two sentences of PF-10, one reason for rejecting a draft and one line under the webhook address: done on 2026-12-05.

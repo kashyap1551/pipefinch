@@ -192,7 +192,7 @@ describe("the draft panel", () => {
 
   it("says, by the button, that a prepared draft is shown without sending anything", () => {
     expect(UI.draftNotice).toBe(
-      "A draft prepared in advance for an invented lead is shown without sending anything. Otherwise this sends the lead's details and your description and buyers to Pipefinch's server, and to Groq if AI is on and your code is right.",
+      "A draft prepared in advance for an invented lead is shown without sending anything. Otherwise this sends the lead's details and your description and buyers to Pipefinch's server, and to the AI service named on the privacy page if AI is on and your code is right.",
     );
   });
 

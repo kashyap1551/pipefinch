@@ -8,7 +8,7 @@ import { formToIcp, proposalToForm } from "../lib/icp/form";
 import { rankLeads } from "../lib/ranking/rank";
 import { PREFIX, WORKSPACE_KEY } from "../lib/workspace/store";
 import { E2E_ACCESS_CODE } from "../playwright.config";
-import { accessible, closeLead, confirmExample, goTo, names, openLead, rowsOf, watch } from "./helpers";
+import { accessible, closeLead, confirmExample, goTo, names, openLead, rowsOf, watch, ownerSummary } from "./helpers";
 
 // What is saved in the browser, with data and AI switched off in the server. Every person here is invented.
 
@@ -34,7 +34,7 @@ test("save → reload → still there → delete everything", async ({ page, bas
 
   // Owner mode on, so that the test can show that the code is never written.
   await page.goto("/start", { waitUntil: "networkidle" });
-  await page.getByText(UI.ownerHeading, { exact: true }).click();
+  await ownerSummary(page).click();
   await page.getByLabel(UI.ownerLabel, { exact: true }).fill(E2E_ACCESS_CODE);
   await confirmExample(page, "DE");
   const { ranked } = ranking("DE");

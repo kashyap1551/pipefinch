@@ -70,6 +70,28 @@ describe("the server log of a failed AI call", () => {
     expect(lines[0]).not.toContain("secret words");
   });
 
+  it("says where an answer that does not fit the format went wrong, by the format's own names and the validator's codes, never by the words written (PF-41)", async () => {
+    const answer = {
+      industries: { values: ["secret industry words"], evidence: "secret quote words" },
+      industries_note: "none",
+      sizeBands: { values: [], evidence: "not enough information" },
+      hqCountries: { values: [], evidence: "not enough information" },
+      buyers: { values: [{ role: "secret role words", levels: ["owner"] }], evidence: "secret quote words" },
+      exclusions: { values: [], evidence: "not enough information" },
+      notes: "none",
+    };
+    const { result, lines } = await logged(completion(JSON.stringify(answer), "stop"));
+    expect(result.error?.kind).toBe("bad_response");
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatch(/\| cause [\w > ]+ \(buyers\.values\.0\.role invalid_value\)$/);
+    expect(lines[0]).not.toContain("secret");
+  });
+
+  it("adds no cause for a failure that is not a badly formed answer", async () => {
+    const { lines } = await logged(refusal(401, { message: "Invented: bad key.", type: "invalid_request_error" }));
+    expect(lines[0]).not.toContain("| cause ");
+  });
+
   it("never prints the key or what was sent, even when Groq repeats them", async () => {
     const { lines } = await logged(refusal(400, { message: `Invented echo ${KEY} and gsk_invented123 of "${DESCRIPTION}" end`, type: "invalid_request_error" }));
     expect(lines[0]).not.toContain(KEY);

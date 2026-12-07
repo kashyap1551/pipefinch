@@ -52,7 +52,7 @@ describe("the own-keys switch", () => {
 describe("search", () => {
   it.each(combos.map((c) => [name(c), c] as const))("%s", async (_, c) => {
     const d = deps(c, "pdl/search-200.json");
-    const result = await findLeads({ icp: exampleIcp(), size: 10, ...(c.sendsOwn ? { ownKey: OWN_KEY } : {}) }, d);
+    const result = await findLeads({ icp: exampleIcp(), size: 5, ...(c.sendsOwn ? { ownKey: OWN_KEY } : {}) }, d);
     const used = (await d.usage.load(TODAY)).used.pdl;
     const sentKey = d.fetcher.mock.calls[0]?.[0].headers["X-Api-Key"];
 

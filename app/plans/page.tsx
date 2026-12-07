@@ -27,6 +27,7 @@ export default function PlansPage() {
             </section>
           ))}
         </div>
+        <p className="card mt-3 break-words">{PLANS.own}</p>
       </main>
     </>
   );
