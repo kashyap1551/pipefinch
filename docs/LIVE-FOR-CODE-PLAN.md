@@ -10,7 +10,7 @@ On 2026-12-07 the owner decided, in chat: people who have his access code should
 
 ## 2. The limits (fixed by the reviewer, part D)
 
-- One search returns at most **10 real records**.
+- One search returns at most **5 real records** (PF-41, the owner's decision of 2026-12-07; it was 10 in PF-40). A search that asks for more is refused. A month of 100 credits is then about 20 searches for everyone together.
 - **Monthly reserve:** a search is refused when People Data Labs has fewer than **10 records** left, and an email lookup when Hunter has fewer than **2** left. The words (APPROVED 2026-12-07): "This month's free real leads are used up. Try an example, or rank your own list."
 - The existing daily caps stay: `pdl` 20 records, `hunter` 5 lookups, `ai` 20 calls (settings `PDL_DAILY_RECORD_CAP`, `HUNTER_DAILY_LOOKUP_CAP`, `AI_DAILY_CALL_CAP`). They are counted in one server's memory today (lib/limits/memoryStore.ts) and must count across servers and restarts before any of this is switched on.
 - The access code needs at least 24 characters (enforced in instrumentation.ts). The owner gives a new one only to people he chooses.
@@ -91,7 +91,7 @@ Only after PF-40 is merged. Not set today.
 The privacy page (app/privacy/text.ts) says today, truthfully, that live features "are meant for the owner's own computer". Changing it now would make a public page say something that is not true, so **it was not changed in PF-39.** The sentences below were approved by the owner on 2026-12-07 and replace the line "They are meant for the owner's own computer." in the section "Owner mode, with live features" when the build is merged and switched on:
 
 1. APPROVED: "Live features work only where they are switched on and only with an access code that the owner has given you. Without it, this site is the demo."
-2. APPROVED: "When you press 'Search', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 10. It does not receive your description."
+2. APPROVED: "When you press 'Search', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 5 (PF-41; it was 'at most 10' when the owner approved it). It does not receive your description."
 3. APPROVED: "When you press 'Find email', Hunter receives that person's first name, last name and company web address."
 4. APPROVED: "When you press 'Suggest a profile', Groq receives your business description. When you press 'Draft email', the AI service receives the lead's name, job title, role, level, company name, size, industry and headquarters, with your description, your buyers and the language."
 5. APPROVED: "Real leads left this month: about {n}" (on the page, only when a number is known).

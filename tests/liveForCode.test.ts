@@ -37,18 +37,37 @@ function searchDeps(change: Partial<SearchDeps> = {}): SearchDeps {
 }
 
 describe("a live search with the shared key", () => {
-  it("sends at most 10 records, whatever was asked for", async () => {
-    const d = searchDeps();
-    await findLeads({ icp: exampleIcp(), size: 100 }, d);
-    expect(d.fetcher).toHaveBeenCalledTimes(1);
-    const sent = vi.mocked(d.fetcher).mock.calls[0][0];
-    expect(JSON.parse(sent.body ?? "{}").size).toBe(LIVE_SEARCH_MAX);
-    expect(LIVE_SEARCH_MAX).toBe(10);
+  it("asks for the 5 records it was asked for, and for fewer when fewer are asked", async () => {
+    expect(LIVE_SEARCH_MAX).toBe(5);
+    for (const size of [1, 5]) {
+      const d = searchDeps();
+      await findLeads({ icp: exampleIcp(), size }, d);
+      expect(d.fetcher).toHaveBeenCalledTimes(1);
+      expect(JSON.parse(vi.mocked(d.fetcher).mock.calls[0][0].body ?? "{}").size).toBe(size);
+    }
+  });
+
+  it("refuses more than 5 in words, before any request and without taking from the daily cap", async () => {
+    for (const size of [6, 10, 100]) {
+      const d = searchDeps();
+      const result = await findLeads({ icp: exampleIcp(), size }, d);
+      expect(result).toEqual({ ok: false, error: { kind: "bad_request", message: APP_MESSAGES.search_too_many } });
+      expect(d.fetcher).not.toHaveBeenCalled();
+      expect((await d.usage.load("2026-12-07")).used.pdl).toBe(0);
+    }
+  });
+
+  it("keeps no such limit for the demo leads, nor for the user's own key", async () => {
+    const demo = await findLeads({ icp: exampleIcp(), size: 20 }, searchDeps({ switches: { dataEnabled: false, aiEnabled: false, ownKeysEnabled: false } }));
+    expect(demo).toMatchObject({ ok: true, mode: "demo" });
+    const own = searchDeps({ switches: { dataEnabled: true, aiEnabled: false, ownKeysEnabled: true } });
+    await findLeads({ icp: exampleIcp(), size: 20, ownKey: "invented-own-key" }, own);
+    expect(JSON.parse(vi.mocked(own.fetcher).mock.calls[0][0].body ?? "{}").size).toBe(20);
   });
 
   it("reads the credits left from the headers of the search's own answer, and makes no other request", async () => {
     const d = searchDeps({ fetcher: searchAnswer("73") });
-    const result = await findLeads({ icp: exampleIcp(), size: 10 }, d);
+    const result = await findLeads({ icp: exampleIcp(), size: 5 }, d);
     expect(d.fetcher).toHaveBeenCalledTimes(1);
     expect(d.monthly?.pdl).toEqual({ left: 73, at: NOW });
     expect(result).toMatchObject({ ok: true, mode: "live", realLeadsLeft: 73 });
@@ -56,7 +75,7 @@ describe("a live search with the shared key", () => {
 
   it("knows no number when the answer has no header, and says none", async () => {
     const d = searchDeps({ fetcher: searchAnswer(null) });
-    const result = await findLeads({ icp: exampleIcp(), size: 10 }, d);
+    const result = await findLeads({ icp: exampleIcp(), size: 5 }, d);
     expect(d.monthly?.pdl).toBeNull();
     expect(result).toMatchObject({ ok: true, realLeadsLeft: null });
   });
@@ -74,7 +93,7 @@ describe("a live search with the shared key", () => {
     const monthly = newMonthlyState();
     monthly.pdl = { left: 9, at: NOW };
     const d = searchDeps({ monthly });
-    const result = await findLeads({ icp: exampleIcp(), size: 10 }, d);
+    const result = await findLeads({ icp: exampleIcp(), size: 5 }, d);
     expect(result).toEqual({ ok: false, error: { kind: "out_of_credits", message: "This month's free real leads are used up. Try an example, or rank your own list." } });
     expect(d.fetcher).not.toHaveBeenCalled();
     expect((await d.usage.load("2026-12-07")).used.pdl).toBe(0);
@@ -83,23 +102,23 @@ describe("a live search with the shared key", () => {
   it("searches when exactly 10 are left, and when the number is not known (a fresh instance)", async () => {
     const monthly = newMonthlyState();
     monthly.pdl = { left: 10, at: NOW };
-    expect((await findLeads({ icp: exampleIcp(), size: 10 }, searchDeps({ monthly }))).ok).toBe(true);
-    expect((await findLeads({ icp: exampleIcp(), size: 10 }, searchDeps())).ok).toBe(true);
+    expect((await findLeads({ icp: exampleIcp(), size: 5 }, searchDeps({ monthly }))).ok).toBe(true);
+    expect((await findLeads({ icp: exampleIcp(), size: 5 }, searchDeps())).ok).toBe(true);
   });
 
   it("says the same words for a 402, and then keeps refusing without a request", async () => {
     const d = searchDeps({ fetcher: searchAnswer(null, 402, "pdl/error-402.json") });
-    const first = await findLeads({ icp: exampleIcp(), size: 10 }, d);
+    const first = await findLeads({ icp: exampleIcp(), size: 5 }, d);
     expect(first).toEqual({ ok: false, error: { kind: "out_of_credits", message: APP_MESSAGES.search_used_up } });
     expect(d.monthly?.pdl?.left).toBe(0);
-    const second = await findLeads({ icp: exampleIcp(), size: 10 }, d);
+    const second = await findLeads({ icp: exampleIcp(), size: 5 }, d);
     expect(second).toMatchObject({ ok: false, error: { message: APP_MESSAGES.search_used_up } });
     expect(d.fetcher).toHaveBeenCalledTimes(1);
   });
 
   it("shows no number for demo leads, and makes no request", async () => {
     const d = searchDeps({ switches: { dataEnabled: false, aiEnabled: false, ownKeysEnabled: false }, monthly: { pdl: { left: 50, at: NOW }, hunter: null } });
-    const result = await findLeads({ icp: exampleIcp(), size: 10 }, d);
+    const result = await findLeads({ icp: exampleIcp(), size: 5 }, d);
     expect(result).toMatchObject({ ok: true, mode: "demo", realLeadsLeft: null });
     expect(d.fetcher).not.toHaveBeenCalled();
   });

@@ -28,4 +28,6 @@ export const PLANS = {
       ],
     },
   ],
+  /** After Pro (PF-41, part E3): planned only, nothing is switched on. Approved by the owner, 2026-12-07. */
+  own: "Bring your own key (planned): use your own People Data Labs or Hunter key, within your own credits.",
 } as const;

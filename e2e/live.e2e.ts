@@ -9,11 +9,11 @@ import { checkProposal } from "../lib/icp/proposal";
 import { rankLeads } from "../lib/ranking/rank";
 import { APP_MESSAGES } from "../lib/search/messages";
 import { E2E_ACCESS_CODE } from "../playwright.config";
-import { accessible, apiRequests, openLead, rowsOf, serverAiOn, watch } from "./helpers";
+import { accessible, apiRequests, openLead, rowsOf, serverAiOn, watch, ownerSummary } from "./helpers";
 
-// PF-40, part B8: the path of a person who has the access code, with the providers STUBBED: the browser's own calls to /api/* are
+// PF-40, part B8 (PF-41: 5 leads a search): the path of a person who has the access code, with the providers STUBBED: the browser's own calls to /api/* are
 // answered by this test (the test server has data and AI switched off), in the shapes the real routes answer with. No provider is
-// reached. The server's own work (the code check, the 10 records, the reserve) is tested in tests/liveRoutes.test.ts and tests/liveForCode.test.ts.
+// reached. The server's own work (the code check, the 5 records, the reserve) is tested in tests/liveRoutes.test.ts and tests/liveForCode.test.ts.
 // Every person here is invented.
 
 const LEFT = 61;
@@ -37,7 +37,7 @@ test("a code holder: enter the code, suggest a profile, search, see 10 leads and
     searches++;
     const body = route.request().postDataJSON() as { icp: Parameters<typeof rankLeads>[1]; size: number };
     if (searches > 1) return route.fulfill({ status: 402, json: { ok: false, error: { kind: "out_of_credits", message: APP_MESSAGES.search_used_up } } });
-    const leads = ALL_EXAMPLE_LEADS.slice(0, 10).map((lead) => ({ ...lead, source: "pdl" as const }));
+    const leads = ALL_EXAMPLE_LEADS.slice(0, 5).map((lead) => ({ ...lead, source: "pdl" as const }));
     live = rankLeads(leads, body.icp);
     return route.fulfill({ json: { ok: true, mode: "live", total: 120, realLeadsLeft: LEFT, ...live } });
   });
@@ -49,7 +49,7 @@ test("a code holder: enter the code, suggest a profile, search, see 10 leads and
   await page.goto("/start", { waitUntil: "networkidle" });
 
   // Enter the code, in page memory only.
-  await page.getByText(UI.ownerHeading, { exact: true }).click();
+  await ownerSummary(page).click();
   await page.getByLabel(UI.ownerLabel).fill(E2E_ACCESS_CODE);
 
   // Suggest a profile.
@@ -57,15 +57,18 @@ test("a code holder: enter the code, suggest a profile, search, see 10 leads and
   await page.getByRole("button", { name: UI.suggest }).click();
   await expect(page.getByText(UI.sourceAi)).toBeVisible();
 
-  // Search: ask for 10.
-  await page.getByLabel(UI.ownerSize).selectOption("10");
+  // Search: ask for 5, the most a real search may ask for (PF-41).
+  await expect(page.getByLabel(UI.ownerSize).locator("option")).toHaveText(["1", "5"]);
+  await page.getByLabel(UI.ownerSize).selectOption("5");
   await page.getByRole("button", { name: UI.confirm }).click();
   await page.waitForURL("**/results");
 
-  // Ten leads, the leads-left line, and no label that says the leads are invented.
-  expect(live!.ranked.length).toBe(10);
-  await expect(rowsOf(page, UI.liveListName)).toHaveCount(10);
+  // The leads asked for, the leads-left line, the free-version line with its link to the plans, and no label that says the leads are invented.
+  expect(live!.ranked.length).toBe(5);
+  await expect(rowsOf(page, UI.liveListName)).toHaveCount(5);
   await expect(page.getByText(UI.leadsLeft.replace("{n}", String(LEFT)))).toBeVisible();
+  await expect(page.getByText(`${UI.freeVersionBefore}${UI.freeVersionLink}${UI.freeVersionAfter}`)).toBeVisible();
+  await expect(page.getByRole("main").getByRole("link", { name: UI.freeVersionLink, exact: true })).toHaveAttribute("href", "/plans");
   await expect(page.getByText(UI.notice)).toHaveCount(0);
   await accessible(page);
 
@@ -81,23 +84,23 @@ test("a code holder: enter the code, suggest a profile, search, see 10 leads and
 
   // The used-up message: the next search is refused in words, and nothing else changes.
   await page.goto("/start", { waitUntil: "networkidle" });
-  await page.getByText(UI.ownerHeading, { exact: true }).click();
+  await ownerSummary(page).click();
   await page.getByLabel(UI.ownerLabel).fill(E2E_ACCESS_CODE);
   await page.getByLabel(UI.descriptionLabel).fill(business.description);
   await page.getByRole("button", { name: UI.suggest }).click();
   await expect(page.getByText(UI.sourceAi)).toBeVisible();
-  await page.getByLabel(UI.ownerSize).selectOption("10");
+  await page.getByLabel(UI.ownerSize).selectOption("5");
   await page.getByRole("button", { name: UI.confirm }).click();
   await expect(page.getByText(APP_MESSAGES.search_used_up)).toBeVisible();
   await expect(page).toHaveURL(/\/start$/);
 
-  // Every live request carried the code; the search asked for 10.
+  // Every live request carried the code; the search asked for 5.
   for (const path of ["/api/profile", "/api/search", "/api/email", "/api/draft"]) {
     const calls = asked.filter((a) => a.path === path);
     expect(calls.length, path).toBeGreaterThan(0);
     for (const call of calls) expect(call.headers[ACCESS_HEADER], path).toBe(E2E_ACCESS_CODE);
   }
-  for (const call of asked.filter((a) => a.path === "/api/search")) expect(JSON.parse(call.body).size).toBe(10);
+  for (const call of asked.filter((a) => a.path === "/api/search")) expect(JSON.parse(call.body).size).toBe(5);
   expect(seen.outside, "requests to other hosts").toEqual([]);
   // Two lines are expected: the one that faking the flag "AI on" causes (React's hydration notice, #418; as in e2e/industries.e2e.ts), and the
   // browser's own note about the refused search (it answers 402 on purpose).

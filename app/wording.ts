@@ -192,7 +192,7 @@ export const UI = {
   linkedin: "Open on LinkedIn",
   linkedinInvented: "LinkedIn: invented, no link",
   lookupNotice: "Sends first name, last name and company web address to Pipefinch's server. Nothing is sent for demo leads.",
-  draftNotice: "A draft prepared in advance for an invented lead is shown without sending anything. Otherwise this sends the lead's details and your description and buyers to Pipefinch's server, and to Groq if AI is on and your code is right.",
+  draftNotice: "A draft prepared in advance for an invented lead is shown without sending anything. Otherwise this sends the lead's details and your description and buyers to Pipefinch's server, and to the AI service named on the privacy page if AI is on and your code is right.",
   language: "Language",
   langEn: "English",
   langDe: "German",
@@ -214,12 +214,19 @@ export const UI = {
   copied: "Copied.",
   copyFailed: "Copying did not work. Select the text and copy it yourself.",
 
-  // Owner mode.
-  ownerHeading: "Owner mode",
+  // The box for the access code (PF-41: no longer "Owner mode"; anyone with a code may use it).
+  ownerHeading: "Access code",
   ownerLabel: "Access code",
   ownerNote: "Unlocks live search, email lookup and AI drafts where the server allows them. The code is kept only in this page's memory and is forgotten when you reload.",
   ownerSize: "Leads to ask for (a live search costs one credit per lead)",
   leadsLeft: "Real leads left this month: about {n}",
+  // The free-version line under it (PF-41, part E2). "Plans" is a link to /plans.
+  freeVersionBefore: "Free version: up to 5 real leads per search, from a small monthly allowance shared by everyone. Want more? See ",
+  freeVersionLink: "Plans",
+  freeVersionAfter: ": a Pro plan and bring-your-own-key are planned.",
+  // A reload forgets the page's memory but not the saved list (PF-41, part B).
+  lastSearchKept: "Your last search was kept in this browser.",
+  lastSearchOpen: "Open the saved leads",
 
   // Downloading.
   exportTop: "Export",

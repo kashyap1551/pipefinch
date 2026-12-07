@@ -275,6 +275,19 @@ export function saveRanking(workspace: Workspace, { icp, description, source, ra
   };
 }
 
+/**
+ * The newest saved list that came from a live search (a real search costs credits, so it must not be lost), with its profile.
+ * Imported files and demo lists are not counted. Null when there is none.
+ */
+export function lastLiveSearch(workspace: Workspace): { profile: SavedProfile; list: SavedList } | null {
+  let found: { profile: SavedProfile; list: SavedList } | null = null;
+  for (const profile of workspace.profiles) {
+    const list = workspace.lists[profile.id];
+    if (list?.source === "live" && (!found || list.savedAt > found.list.savedAt)) found = { profile, list };
+  }
+  return found;
+}
+
 export function renameProfile(workspace: Workspace, id: string, name: string): Workspace {
   const clean = name.trim().slice(0, MAX_NAME).trim();
   if (!clean) return workspace;

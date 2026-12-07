@@ -346,7 +346,7 @@ describe("the eval command", () => {
       const model = vi.fn();
       await expect(runEval(argv, { ICP_EVAL_GO: "yes", AI_ENABLED: "true" }, { log: out.log, model })).resolves.toBe(1);
       expect(model).not.toHaveBeenCalled();
-      expect(out.text()).toContain("--only needs one of: T1, T2, T3, T4, T5, H1, H2, H3.");
+      expect(out.text()).toContain("--only needs one of: T1, T2, T3, T4, T5, H1, H2, H3, O1.");
     });
   });
 

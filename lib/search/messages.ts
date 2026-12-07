@@ -3,6 +3,7 @@
 
 export const APP_MESSAGES = {
   search_bad_request: "The search request was not understood. Check the profile and try again.",
+  search_too_many: "A real search asks for 1 to 5 leads. Ask for fewer and try again.",
   search_cap: "The daily search limit of the shared key does not cover this search. Ask for fewer leads or try again tomorrow.",
   search_not_set_up: "The shared lead database key is not set up.",
   wrong_access_code: "That access code is not right.",

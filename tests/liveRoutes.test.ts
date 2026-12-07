@@ -12,7 +12,7 @@ const wrongCode = { "x-pipefinch-access-code": "invented-wrong-code" };
 type Route = (request: Request) => Promise<Response>;
 const ROUTES: Record<string, { path: string; body: unknown }> = {
   profile: { path: "@/app/api/profile/route", body: { description: "We sell route-planning software to mid-sized logistics companies in Germany." } },
-  search: { path: "@/app/api/search/route", body: { icp: exampleIcp(), size: 10 } },
+  search: { path: "@/app/api/search/route", body: { icp: exampleIcp(), size: 5 } },
   email: { path: "@/app/api/email/route", body: { picked: true, lead: { firstName: "Jane", lastName: "Sample", domain: "kestrel.example.com" } } },
   draft: { path: "@/app/api/draft/route", body: { lead: exampleLead(), icp: exampleIcp(), sellerDescription: "We sell route-planning software to mid-sized logistics companies in Germany.", language: "en" } },
 };
@@ -77,14 +77,22 @@ describe.each(Object.keys(ROUTES))("POST /api/%s with everything switched on", (
 });
 
 describe("a search with the code, on the real route", () => {
-  it("is a live search of at most 10, and answers with the number of real leads left from its own answer", async () => {
+  it("is a live search of at most 5, and answers with the number of real leads left from its own answer", async () => {
     liveEnv();
-    const response = await ask("search", withCode, { icp: exampleIcp(), size: 100 });
+    const response = await ask("search", withCode, { icp: exampleIcp(), size: 5 });
     expect(response.status).toBe(200);
     const body = await response.json();
     expect(body).toMatchObject({ ok: true, mode: "live", realLeadsLeft: 61 });
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(JSON.parse(fetchMock.mock.calls[0][1].body).size).toBe(10);
+    expect(JSON.parse(fetchMock.mock.calls[0][1].body).size).toBe(5);
+  });
+
+  it("refuses to ask for more than 5, with no request to the provider", async () => {
+    liveEnv();
+    const response = await ask("search", withCode, { icp: exampleIcp(), size: 6 });
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ ok: false, error: { kind: "bad_request", message: APP_MESSAGES.search_too_many } });
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it("refuses the next search when that answer said fewer than 10 are left, with no further request", async () => {

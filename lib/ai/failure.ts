@@ -113,6 +113,36 @@ function safe(value: unknown, { key, sent = [], names = [] }: AiFailureContext, 
   return clean.slice(0, max);
 }
 
+const MAX_ISSUES = 6;
+/** A path of our own answer format ("buyers.values.0.role"): only plain key names and numbers, never a value the model wrote. */
+const plainPath = (path: unknown): string => (Array.isArray(path) && path.every((p) => typeof p === "number" || (typeof p === "string" && /^\w{1,30}$/.test(p))) ? path.join(".") : "?");
+
+/**
+ * For an answer that did not fit the answer format (PF-41): which kinds of error stand behind it and where in the format each problem
+ * was, as the format's own names and the validator's codes ("buyers.values.0.role invalid_value"). Never what the model wrote. Null when
+ * there is no such cause.
+ */
+export function describeAnswerCause(raw: unknown): string | null {
+  const error = lastOf(raw);
+  if (!NoObjectGeneratedError.isInstance(error)) return null;
+  const names: string[] = [];
+  const problems: string[] = [];
+  let at: unknown = error.cause;
+  for (let depth = 0; depth < 4 && at && typeof at === "object"; depth++) {
+    const here = at as { name?: unknown; issues?: unknown; cause?: unknown };
+    if (typeof here.name === "string" && /^\w{1,40}$/.test(here.name)) names.push(here.name);
+    if (Array.isArray(here.issues)) {
+      for (const issue of here.issues.slice(0, MAX_ISSUES)) {
+        const { path, code } = (issue ?? {}) as { path?: unknown; code?: unknown };
+        problems.push(`${plainPath(path)} ${typeof code === "string" && /^\w{1,30}$/.test(code) ? code : "?"}`);
+      }
+    }
+    at = here.cause;
+  }
+  if (names.length === 0 && problems.length === 0) return null;
+  return `cause ${names.join(" > ") || "unknown"}${problems.length ? ` (${problems.join("; ")})` : ""}`;
+}
+
 export function describeAiFailure(raw: unknown, context: AiFailureContext = {}): string {
   const error = lastOf(raw);
   const call = APICallError.isInstance(error) ? error : null;
@@ -121,6 +151,7 @@ export function describeAiFailure(raw: unknown, context: AiFailureContext = {}):
   // Only the library's own messages and Groq's: another error's text could repeat anything.
   const ours = call || unusable || NoOutputGeneratedError.isInstance(error) || error instanceof MissingSettingError || error instanceof InvalidSettingError;
   const name = error instanceof Error || error instanceof DOMException ? error.name : "unknown";
+  const cause = describeAnswerCause(raw);
   return [
     `AI call failed: error ${name}`,
     `HTTP ${call?.statusCode ?? "none"}`,
@@ -128,6 +159,7 @@ export function describeAiFailure(raw: unknown, context: AiFailureContext = {}):
     `code ${safe(groq.code, context, MAX_WORD)}`,
     `finish reason ${context.finishReason ?? unusable?.finishReason ?? "none"}`,
     `message: ${safe(groq.message ?? (ours ? (error as Error).message : undefined), context, MAX_MESSAGE)}`,
+    ...(cause ? [cause] : []),
   ].join(" | ");
 }
 

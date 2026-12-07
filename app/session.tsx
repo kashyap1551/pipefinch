@@ -34,6 +34,8 @@ export type OpenList = Ranking & {
   slot?: ListSlot;
   /** A profile of the user's own was ranked against the invented demo leads and none came out High or Medium: the Low rows wait behind a button. */
   nothingFits?: boolean;
+  /** The leads are real ones from a live search (just now, or saved from one). */
+  live?: boolean;
 };
 
 /** What has been done with the leads of one list: picked, looked up, drafted. */

@@ -12,12 +12,14 @@ import { plainName } from "@/lib/leads/display";
 import type { LeadList } from "@/lib/leads/source";
 import type { Industry } from "@/lib/leads/vocab";
 import type { Ranking } from "@/lib/ranking/rank";
+import { saveRanking } from "@/lib/workspace/store";
 import { Consent } from "../Consent";
 import { useFlags } from "../flags";
 import { fill } from "../fill";
 import { OwnerAccess } from "../OwnerAccess";
 import { post, type Problem } from "../post";
 import { nextSerial, useSession } from "../session";
+import { changeWorkspace } from "../workspace/useWorkspace";
 import { UI } from "../wording";
 import { IndustryPicker } from "./IndustryPicker";
 import { ProfileForm } from "./ProfileForm";
@@ -29,7 +31,7 @@ import { ProfileForm } from "./ProfileForm";
 /** How many leads a search asks for without an access code: only demo leads can come back then. */
 const DEMO_SIZE = 20;
 /** With a code a search may be live, and each lead it returns costs a credit: the owner chooses, and starts low. */
-const OWNER_SIZES = [1, 5, 10] as const; // PF-40: a live search returns at most 10 records
+const OWNER_SIZES = [1, 5] as const; // PF-41: a live search asks for at most 5 records
 
 /**
  * `proposal` is null for a form the user fills in themselves; `picked` says the industries are the ones picked beforehand.
@@ -144,6 +146,8 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
     setBusy(null);
     if (!result.ok) return setSearchProblem(result.error);
     const demo = result.mode === "demo";
+    // A real search costs credits, so its list is saved in the browser NOW, before the move to the Leads page: a reload there must not lose it (PF-41).
+    changeWorkspace((workspace) => saveRanking(workspace, { icp: read.icp, description, source: result.mode, ranked: result.ranked, excluded: result.excluded }, new Date()));
     setList({
       key: `search-${nextSerial()}`,
       from: "search",
@@ -157,6 +161,7 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
       // Real leads left this month: only for a live search, and only when the server knows the number.
       notes: demo ? [`${UI.notice} ${shown.set ? UI.demoForExample : UI.demoFit}`] : typeof result.realLeadsLeft === "number" ? [fill(UI.leadsLeft, { n: result.realLeadsLeft })] : [],
       keepAs: result.mode,
+      live: !demo,
       // The invented leads were not made for this profile, and not one comes close: say so instead of listing a wall of Low rows.
       nothingFits: demo && !shown.set && !result.ranked.some((r) => r.fit !== "low"),
     });

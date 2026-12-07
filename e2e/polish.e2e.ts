@@ -7,7 +7,7 @@ import { EXAMPLE_IDS, EXAMPLES, type ExampleId } from "../lib/demo/examples";
 import { formToIcp, proposalToForm } from "../lib/icp/form";
 import { countryName, sizeName } from "../lib/leads/display";
 import { rankLeads } from "../lib/ranking/rank";
-import { accessible, closeLead, confirmExample, goTo, names, openLead, panel, rowsOf, tick, watch } from "./helpers";
+import { accessible, closeLead, confirmExample, goTo, names, openLead, panel, rowsOf, tick, watch, ownerSummary } from "./helpers";
 
 // Launch polish (PF-9): where the leads table starts, its rows on a phone, a saved list's name, a demo lead's LinkedIn line and the
 // contact on the privacy page, in light and dark. Every person here is invented.
@@ -74,7 +74,7 @@ for (const theme of ["light", "dark"] as const) {
       await expect(arrow).toHaveCSS("rotate", onPhone(info) ? "none" : "90deg");
       await expect(arrow).toHaveCSS("font-size", "12px");
 
-      const [first, rule, owner] = [(await toggle.boundingBox())!, await boxOf(page, UI.ruleHeading), await boxOf(page, UI.ownerHeading)];
+      const [first, rule, owner] = [(await toggle.boundingBox())!, await boxOf(page, UI.ruleHeading), (await ownerSummary(page).boundingBox())!];
       if (onPhone(info)) {
         expect(rule.y, "stacked").toBeGreaterThanOrEqual(first.y + first.height);
         expect(owner.y).toBeGreaterThanOrEqual(rule.y + rule.height);
@@ -104,7 +104,7 @@ for (const theme of ["light", "dark"] as const) {
       await expect(page.getByText(UI.ruleHigh)).toBeHidden();
       await page.getByText(UI.ruleHeading, { exact: true }).click();
       await expect(page.getByText(UI.ruleHigh)).toBeVisible();
-      await page.getByText(UI.ownerHeading, { exact: true }).click();
+      await ownerSummary(page).click();
       await expect(page.getByLabel(UI.ownerLabel, { exact: true })).toBeVisible();
       await accessible(page);
 

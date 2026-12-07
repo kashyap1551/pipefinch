@@ -33,7 +33,7 @@ function mockFetch(status: number, file: string) {
   return mock;
 }
 
-function ask(body: unknown = { icp: exampleIcp(), size: 10 }, headers: Record<string, string> = {}) {
+function ask(body: unknown = { icp: exampleIcp(), size: 5 }, headers: Record<string, string> = {}) {
   return POST(
     new Request("http://localhost/api/search", {
       method: "POST",
@@ -52,18 +52,18 @@ describe("POST /api/search", () => {
     expect(response.status).toBe(200);
     const body = await response.json();
     expect(body.mode).toBe("demo");
-    expect(body.ranked).toHaveLength(10);
+    expect(body.ranked).toHaveLength(5);
     expect(ALL_EXAMPLE_LEADS.map((l) => l.person.fullName)).toContain(body.ranked[0].lead.person.fullName);
     expect(response.headers.get("cache-control")).toBe("no-store");
   });
 
   it.each([
     ["not JSON", "{oops"],
-    ["no profile", { size: 10 }],
-    ["an unconfirmed profile", { icp: { industries: [] }, size: 10 }],
+    ["no profile", { size: 5 }],
+    ["an unconfirmed profile", { icp: { industries: [] }, size: 5 }],
     ["too many records", { icp: exampleIcp(), size: 101 }],
     ["no records", { icp: exampleIcp(), size: 0 }],
-    ["a key in the body", { icp: exampleIcp(), size: 10, ownKey: OWN_KEY }],
+    ["a key in the body", { icp: exampleIcp(), size: 5, ownKey: OWN_KEY }],
   ])("refuses %s with a plain message that repeats nothing", async (_, body) => {
     const response = await ask(body);
     expect(response.status).toBe(400);
@@ -107,8 +107,8 @@ describe("POST /api/search", () => {
 
   it("stops at the configured daily cap", async () => {
     liveEnv();
-    vi.stubEnv("PDL_DAILY_RECORD_CAP", "10");
-    const fetch = mockFetch(200, "pdl/search-200.json"); // four records, so six are left
+    vi.stubEnv("PDL_DAILY_RECORD_CAP", "8");
+    const fetch = mockFetch(200, "pdl/search-200.json"); // four records, so four are left and five are asked for
     await ask(undefined, withCode);
     const second = await ask(undefined, withCode);
     expect(second.status).toBe(429);

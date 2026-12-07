@@ -7,6 +7,9 @@ import type { ExampleId } from "../lib/demo/examples";
 
 export const sidebar = (page: Page) => page.getByRole("navigation", { name: UI.navName });
 
+/** The title of the box for the access code. The box's own label says the same words, so only the title is meant. */
+export const ownerSummary = (page: Page) => page.locator("summary").getByText(UI.ownerHeading, { exact: true });
+
 /** Goes to a screen by the sidebar, so that the page's memory stays. */
 export async function goTo(page: Page, place: string) {
   const menu = page.getByRole("button", { name: UI.openMenu });

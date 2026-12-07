@@ -289,7 +289,7 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-07, the owner; PF-40 round file, B6) | section heading | With an access code: live features |
 | REPLACED (PF-40, B6) | Owner mode, before | Live features work only where they are switched on and only with the owner's access code. They are meant for the owner's own computer. |
 | APPROVED (2026-12-07, the owner; docs/LIVE-FOR-CODE-PLAN.md, section 6, sentence 1) | With an access code | Live features work only where they are switched on and only with an access code that the owner has given you. Without it, this site is the demo. |
-| APPROVED (2026-12-07, the owner; plan sentence 2, "at most 10" new) | With an access code | When you press 'Search', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 10. It does not receive your description. |
+| SUPERSEDED (PF-41: now "at most 5", see the PF-41 section) | With an access code | When you press 'Search', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 10. It does not receive your description. |
 | APPROVED (2026-12-07, the owner; plan sentence 3) | With an access code | When you press 'Find email', Hunter receives that person's first name, last name and company web address. |
 | APPROVED (2026-12-07, the owner; plan sentence 4) | With an access code | When you press 'Suggest a profile', Groq receives your business description. When you press 'Draft email', the AI service receives the lead's name, job title, role, level, company name, size, industry and headquarters, with your description, your buyers and the language. |
 | REPLACED (PF-40, B6; its content is in the first half of the sentence about 'Suggest a profile') | Owner mode, before | Groq, an AI service, receives your business description when a profile is suggested. |
@@ -790,3 +790,18 @@ The sentences of the round file are approved as written (2026-12-07, the owner, 
 | APPROVED (2026-12-07, PF-40 round file; plan sentence 5) | on the leads page, above the list of a live search, only when a number is known; {n} is filled in by code | Real leads left this month: about {n} |
 | DRAFT (PF-40) | APP_MESSAGES.too_many_tries: ten wrong access codes from one network address within 15 minutes; a code from it is not looked at until the 15 minutes are over | Too many wrong codes. Try again in 15 minutes. |
 | DRAFT (PF-40) | Privacy page, "What is kept", after the line about today's count | It also keeps in its memory the last number of free monthly credits the lead database and the email service reported, and the number of wrong access codes sent from each network address in the last 15 minutes. |
+
+## PF-41: after the first real check (lib/search/messages.ts, app/wording.ts, app/plans/text.ts, app/privacy/text.ts)
+
+The sentences of the round file are approved as written (2026-12-07, the owner, through the reviewer's round file). Rows marked DRAFT are new or changed sentences that the owner has not read yet.
+
+| Status | Where | Sentence |
+| - | - | - |
+| APPROVED (2026-12-07, PF-41 round file, B) | on the leads page, when nothing is chosen after a reload and a real search is kept in this browser | Your last search was kept in this browser. |
+| DRAFT (PF-41) | the button beside that sentence (app/wording.ts, lastSearchOpen); it opens the kept list | Open the saved leads |
+| APPROVED (2026-12-07, PF-41 round file, D2) | the title of the box for the access code on "Find leads" and "Leads" (it was "Owner mode") | Access code |
+| APPROVED (2026-12-07, PF-41 round file, D1) | the note by "Draft first email" (the words after "to Pipefinch's server, and to" were "Groq") | A draft prepared in advance for an invented lead is shown without sending anything. Otherwise this sends the lead's details and your description and buyers to Pipefinch's server, and to the AI service named on the privacy page if AI is on and your code is right. |
+| APPROVED (2026-12-07, PF-41 round file, E2) | on the leads page, in the notice of a real search, under "Real leads left this month"; "Plans" is a link to /plans | Free version: up to 5 real leads per search, from a small monthly allowance shared by everyone. Want more? See Plans: a Pro plan and bring-your-own-key are planned. |
+| APPROVED (2026-12-07, PF-41 round file, E3) | on the Plans page, after Pro | Bring your own key (planned): use your own People Data Labs or Hunter key, within your own credits. |
+| DRAFT (PF-41) | APP_MESSAGES.search_too_many: a real search with the shared key asks for more than 5 leads (the page offers 1 and 5, so only a changed request can meet it) | A real search asks for 1 to 5 leads. Ask for fewer and try again. |
+| DRAFT (PF-41; "at most 10" became "at most 5") | Privacy page, "With an access code", what People Data Labs receives | When you press 'Search', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 5. It does not receive your description. |

@@ -8,7 +8,7 @@ import { templateDraft } from "../lib/email/template";
 import { formToIcp, proposalToForm } from "../lib/icp/form";
 import { rankLeads } from "../lib/ranking/rank";
 import { E2E_ACCESS_CODE } from "../playwright.config";
-import { accessible, bulkBar, closeLead, goTo, openLead, panel, rowsOf, tick, watch } from "./helpers";
+import { accessible, bulkBar, closeLead, goTo, openLead, panel, rowsOf, tick, watch, ownerSummary } from "./helpers";
 
 // "Send to my CRM". The webhook is a MOCKED ROUTE: the address is invented and nothing leaves the machine.
 
@@ -38,7 +38,7 @@ async function hook(page: Page, status: () => number) {
 
 async function pickTwo(page: Page) {
   await page.goto("/start?example=DE", { waitUntil: "networkidle" });
-  await page.getByText(UI.ownerHeading, { exact: true }).click();
+  await ownerSummary(page).click();
   await page.getByLabel(UI.ownerLabel, { exact: true }).fill(E2E_ACCESS_CODE);
   await page.getByRole("button", { name: UI.confirm }).click();
   await page.waitForURL("**/results");

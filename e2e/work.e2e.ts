@@ -14,7 +14,7 @@ import { PROVIDER_MESSAGES } from "../lib/providers/messages";
 import { rankLeads } from "../lib/ranking/rank";
 import { APP_MESSAGES } from "../lib/search/messages";
 import { E2E_ACCESS_CODE } from "../playwright.config";
-import { accessible, apiRequests, bulkBar, closeLead, confirmExample, goTo, names, openLead, panel, rowsOf, tick, watch } from "./helpers";
+import { accessible, apiRequests, bulkBar, closeLead, confirmExample, goTo, names, openLead, panel, rowsOf, tick, watch, ownerSummary } from "./helpers";
 
 // The working screens, with data and AI switched off in the server. Every person here is invented.
 
@@ -180,7 +180,7 @@ test("owner mode: the code stays in the page, goes with the requests, and a wron
   const asked = apiRequests(page);
 
   await page.goto("/start", { waitUntil: "networkidle" });
-  await page.getByText(UI.ownerHeading, { exact: true }).click();
+  await ownerSummary(page).click();
   const field = page.getByLabel(UI.ownerLabel, { exact: true });
   await expect(field).toHaveAttribute("type", "password");
   await field.fill("not-the-invented-code-000000");
@@ -208,7 +208,7 @@ test("owner mode: the code stays in the page, goes with the requests, and a wron
   expect(await context.cookies()).toEqual([]);
 
   await page.reload({ waitUntil: "networkidle" });
-  await page.getByText(UI.ownerHeading, { exact: true }).click();
+  await ownerSummary(page).click();
   await expect(page.getByLabel(UI.ownerLabel, { exact: true })).toHaveValue("");
 
   expect(seen.outside, "requests to other hosts").toEqual([]);

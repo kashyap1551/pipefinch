@@ -8,12 +8,14 @@ import {
   deleteEverything,
   deleteProfile,
   emptyWorkspace,
+  lastLiveSearch,
   leadKey,
   logExport,
   MAX_AUTO_NAME,
   MAX_DRAFTS,
   MAX_EXPORTS,
   MAX_PROFILES,
+  importSlot,
   MAX_SAVED_LEADS,
   parseWorkspace,
   profileIdOf,
@@ -255,5 +257,36 @@ describe("delete everything", () => {
     writeWorkspace(store, withList());
     expect(deleteEverything(store)).toBe(true);
     expect([...kept.keys()].sort()).toEqual(["other", "pipefinchx"]);
+  });
+});
+
+describe("the last real search kept in the browser (PF-41)", () => {
+  const live = (description: string, at: Date, ranked = ranking.ranked) => (workspace: Workspace) => saveRanking(workspace, { ...input, description, source: "live", ranked }, at);
+
+  it("is nothing for an empty workspace, and nothing for a demo list", () => {
+    expect(lastLiveSearch(emptyWorkspace())).toBeNull();
+    expect(lastLiveSearch(withList())).toBeNull();
+  });
+
+  it("is the newest list that came from a live search, with its profile; demo lists never take its place", () => {
+    const two = live("Second invented business.", later)(live("First invented business.", now)(emptyWorkspace()));
+    const withDemoAfter = saveRanking(two, { ...input, description: "A demo list, newest of all.", source: "demo" }, new Date("2026-12-04T07:00:00Z"));
+    const found = lastLiveSearch(withDemoAfter)!;
+    expect(found.profile.description).toBe("Second invented business.");
+    expect(found.list.source).toBe("live");
+    expect(found.list.savedAt).toBe(later.toISOString());
+  });
+
+  it("is not an imported file's list", () => {
+    const imported = saveRanking(emptyWorkspace(), { ...input, source: "import", slot: importSlot(input.icp, input.description, "customers.csv") }, now);
+    expect(lastLiveSearch(imported)).toBeNull();
+  });
+
+  it("is still there after the workspace was written to the storage and read back, as after a reload", () => {
+    const { store } = memory();
+    writeWorkspace(store, live("A real search, kept.", now, ranking.ranked.slice(0, 5))(emptyWorkspace()));
+    const found = lastLiveSearch(readWorkspace(store))!;
+    expect(found.list.total).toBe(5);
+    expect(found.list.ranked).toHaveLength(5);
   });
 });

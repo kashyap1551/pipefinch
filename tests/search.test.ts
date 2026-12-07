@@ -55,7 +55,7 @@ describe("where leads come from", () => {
 
   it("gives demo leads without owner access and without an own key", async () => {
     const d = deps({ ownerAccess: false });
-    expect(await findLeads({ icp, size: 10 }, d)).toMatchObject({ ok: true, mode: "demo" });
+    expect(await findLeads({ icp, size: 5 }, d)).toMatchObject({ ok: true, mode: "demo" });
     expect(d.fetcher).not.toHaveBeenCalled();
   });
 });
@@ -63,11 +63,11 @@ describe("where leads come from", () => {
 describe("a live search with the shared key", () => {
   it("sends the built request, reads the answer and ranks it", async () => {
     const fetcher = found();
-    const result = await findLeads({ icp, size: 10 }, deps({ fetcher }));
+    const result = await findLeads({ icp, size: 5 }, deps({ fetcher }));
     expect(fetcher).toHaveBeenCalledTimes(1);
     expect(sent(fetcher).url).toBe(PDL_SEARCH_URL);
     expect(sent(fetcher).headers["X-Api-Key"]).toBe(OUR_KEY);
-    expect(JSON.parse(sent(fetcher).body!).size).toBe(10);
+    expect(JSON.parse(sent(fetcher).body!).size).toBe(5);
     expect(result).toMatchObject({ ok: true, mode: "live", total: 57 });
     expect(result.ok && result.ranked.map((r) => [r.lead.person.fullName, r.fit])).toEqual([
       ["jane sample", "high"],
@@ -78,14 +78,14 @@ describe("a live search with the shared key", () => {
   });
 
   it("filters title keywords here, after the search", async () => {
-    const result = await findLeads({ icp: exampleIcp({ exclusions: { companyDomains: [], industries: [], titleKeywords: ["consultant"] } }), size: 10 }, deps());
+    const result = await findLeads({ icp: exampleIcp({ exclusions: { companyDomains: [], industries: [], titleKeywords: ["consultant"] } }), size: 5 }, deps());
     expect(result.ok && result.ranked).toHaveLength(3);
     expect(result.ok && result.excluded.map((e) => e.lead.person.fullName)).toEqual(["tomas probe"]);
   });
 
   it("counts only the records that came back", async () => {
     const d = deps();
-    await findLeads({ icp, size: 10 }, d);
+    await findLeads({ icp, size: 5 }, d);
     expect(await used(d)).toBe(4);
   });
 
@@ -98,8 +98,8 @@ describe("a live search with the shared key", () => {
   });
 
   it("does not let two searches at the same moment both take the last records", async () => {
-    const d = deps({ caps: { pdl: 10, hunter: 5, ai: 20 } });
-    const results = await Promise.all([findLeads({ icp, size: 10 }, d), findLeads({ icp, size: 10 }, d)]);
+    const d = deps({ caps: { pdl: 5, hunter: 5, ai: 20 } });
+    const results = await Promise.all([findLeads({ icp, size: 5 }, d), findLeads({ icp, size: 5 }, d)]);
     expect(results.map((r) => r.ok).sort()).toEqual([false, true]);
     expect(d.fetcher).toHaveBeenCalledTimes(1);
   });
@@ -126,20 +126,20 @@ describe("a live search with the shared key", () => {
     [500, "pdl/error-500.json", "server"],
   ] as const)("turns a %i answer into its plain message and gives the cap back", async (status, file, kind) => {
     const d = deps({ fetcher: answer(status, file) });
-    expect(await findLeads({ icp, size: 10 }, d)).toEqual({ ok: false, error: { kind, message: PROVIDER_MESSAGES.pdl[kind] } });
+    expect(await findLeads({ icp, size: 5 }, d)).toEqual({ ok: false, error: { kind, message: PROVIDER_MESSAGES.pdl[kind] } });
     expect(await used(d)).toBe(0);
   });
 
   it("keeps the units taken when no answer came back, because the search may have been billed", async () => {
     const d = deps({ fetcher: vi.fn(async () => Promise.reject(new Error(`socket closed for ${OUR_KEY}`))) });
-    expect(await findLeads({ icp, size: 10 }, d)).toEqual({ ok: false, error: { kind: "unreachable", message: PROVIDER_MESSAGES.pdl.unreachable } });
-    expect(await used(d)).toBe(10);
+    expect(await findLeads({ icp, size: 5 }, d)).toEqual({ ok: false, error: { kind: "unreachable", message: PROVIDER_MESSAGES.pdl.unreachable } });
+    expect(await used(d)).toBe(5);
   });
 
   it("keeps the units taken when the answer cannot be read", async () => {
     const d = deps({ fetcher: vi.fn(async () => ({ status: 200, body: null })) });
-    expect(await findLeads({ icp, size: 10 }, d)).toMatchObject({ ok: false, error: { kind: "bad_response" } });
-    expect(await used(d)).toBe(10);
+    expect(await findLeads({ icp, size: 5 }, d)).toMatchObject({ ok: false, error: { kind: "bad_response" } });
+    expect(await used(d)).toBe(5);
   });
 });
 
@@ -154,13 +154,13 @@ describe("a search with the user's own key", () => {
 
   it("never puts a key in the result", async () => {
     for (const fetcher of [found(), answer(401, "pdl/error-401.json"), vi.fn(async () => Promise.reject(new Error(OWN_KEY)))]) {
-      expect(JSON.stringify(await findLeads({ icp, size: 10, ownKey: OWN_KEY }, deps({ switches: OWN_KEYS_ON, fetcher })))).not.toContain(OWN_KEY);
+      expect(JSON.stringify(await findLeads({ icp, size: 5, ownKey: OWN_KEY }, deps({ switches: OWN_KEYS_ON, fetcher })))).not.toContain(OWN_KEY);
     }
   });
 
   it("refuses a key with characters no key has, without sending it", async () => {
     const d = deps({ switches: OWN_KEYS_ON });
-    expect(await findLeads({ icp, size: 10, ownKey: "two words\nand a line" }, d)).toEqual({ ok: false, error: { kind: "auth", message: PROVIDER_MESSAGES.pdl.auth } });
+    expect(await findLeads({ icp, size: 5, ownKey: "two words\nand a line" }, d)).toEqual({ ok: false, error: { kind: "auth", message: PROVIDER_MESSAGES.pdl.auth } });
     expect(d.fetcher).not.toHaveBeenCalled();
   });
 });

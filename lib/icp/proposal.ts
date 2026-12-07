@@ -2,6 +2,7 @@ import { z } from "zod";
 import { COUNTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS, type Country, type Industry, type SizeBand } from "../leads/vocab";
 import { mapCountry, mapIndustry } from "../leads/vocabMap";
 import { PROFILE_NOTES } from "./messages";
+import { namedBuyers } from "./ownBuyers";
 import { namedIndustries } from "./ownWords";
 import { allowsNoRole, ANY_INDUSTRY, MAX_BUYERS, MAX_EXCLUSIONS, MAX_INDUSTRIES, type Buyer } from "./types";
 
@@ -149,7 +150,15 @@ function readBuyers(values: unknown, drop: (levels: string) => void): Buyer[] {
   return [...byRole].map(([role, levels]) => ({ role, levels }));
 }
 
-export function checkProposal(answer: unknown, description: string): Checked {
+export type CheckOptions = {
+  /**
+   * Read the buyers from the description's own words when the model's come out empty (lib/icp/ownBuyers.ts, PF-41). On for the profile
+   * the page shows; off for the evals, which count what the model and the checks do alone.
+   */
+  ownBuyers?: boolean;
+};
+
+export function checkProposal(answer: unknown, description: string, { ownBuyers = false }: CheckOptions = {}): Checked {
   const raw = record(answer);
   const unsupported: ProposalField[] = [];
   const refused: NonNullable<Checked["refused"]> = [];
@@ -182,7 +191,11 @@ export function checkProposal(answer: unknown, description: string): Checked {
   const industries = check("industries", industry(PROFILE_NOTES.industry), MAX_PROPOSED_INDUSTRIES, saysAny);
   const sizeBands = check("sizeBands", (v) => allowed(v, SIZE_BANDS), SIZE_BANDS.length);
   const hqCountries = check("hqCountries", countries, COUNTRIES.length);
-  const wantedBuyers = check("buyers", buyers, MAX_BUYERS);
+  const modelsBuyers = check("buyers", buyers, MAX_BUYERS);
+  // Buyers the model left empty (its quote was not in the description, or no value was on our lists) are read from the description's own
+  // words by our code (lib/icp/ownBuyers.ts), with the words they rest on. The model's buyers, when it has any, are never changed.
+  const own = ownBuyers && modelsBuyers.values.length === 0 ? namedBuyers(description) : null;
+  const wantedBuyers: Quoted<Buyer> = own ? { values: own.buyers.slice(0, MAX_BUYERS), evidence: own.evidence } : modelsBuyers;
   const exclusions = check("exclusions", industry(PROFILE_NOTES.exclusion), MAX_EXCLUSIONS);
 
   /** Industries named in the words of the industries quote join the model's own. Never one it says the seller never sells to. */
