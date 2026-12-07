@@ -174,7 +174,7 @@ describe("every request to OpenRouter", () => {
     const stub = stand(ok);
     const result = await draftEmail(warehouse, { ...serverDraftDeps(ENV, OWNER_RUN), model: () => getDraftModel(ENV, stub.fetchImpl), report: undefined });
     expect(result).toMatchObject({ ok: true, source: "ai" });
-    const bad = stand(() => Response.json(completion(JSON.stringify({ subject: "Hello", body: "Hello Jane Sample,\n\nI am reaching out about lighting.\n\nKind regards", factsUsed: [] }))));
+    const bad = stand(() => Response.json(completion(JSON.stringify({ subject: "Hello", greeting: "Hello Jane Sample,", reason: "I am reaching out about lighting.", offer: "We make lighting.", ask: "Would a call help?", closing: "Kind regards", factsUsed: [] }))));
     const refused = await draftEmail(warehouse, { ...serverDraftDeps(ENV, OWNER_RUN), model: () => getDraftModel(ENV, bad.fetchImpl), report: undefined });
     expect(refused).toMatchObject({ ok: false, error: { kind: "rejected" } });
     expect(refused.ok ? "" : refused.error.message).toContain(DRAFT_REASONS.banned);
@@ -236,13 +236,14 @@ describe("the eval with OpenRouter", () => {
     expect(dry.lines[0]).toMatch(/^Request hash: [0-9a-f]{10} \(provider openrouter, model anthropic\/claude-haiku-5\.5, 5 drafts\)$/);
     const groq = out();
     await runEmailEval(["--dry"], {}, { log: groq.log });
-    expect(groq.lines[0]).toMatch(/^Request hash: 44e02048dc \(provider groq, model openai\/gpt-oss-120b, 5 drafts\)$/);
-    expect(dry.lines[0].split(" ")[2]).not.toBe("44e02048dc");
+    // PF-39: the answer in parts and rules 1 and 20 changed the request: it was 44e02048dc.
+    expect(groq.lines[0]).toMatch(/^Request hash: ee24daacb1 \(provider groq, model openai\/gpt-oss-120b, 5 drafts\)$/);
+    expect(dry.lines[0].split(" ")[2]).not.toBe("ee24daacb1");
     // the hash follows the provider, the model, and the routing options
     const hash = (model: string, provider: "groq" | "openrouter") => emailRequestHash(model, REAL_CASES, provider);
     expect(hash("anthropic/claude-haiku-5.5", "openrouter")).not.toBe(hash("anthropic/claude-haiku-5.5", "groq"));
     expect(hash("anthropic/claude-haiku-5.5", "openrouter")).not.toBe(hash("other/model", "openrouter"));
-    expect(emailRequestHash(DEFAULT_GROQ_MODEL)).toBe("44e02048dc");
+    expect(emailRequestHash(DEFAULT_GROQ_MODEL)).toBe("ee24daacb1");
   });
 
   it("prints the cost estimate before any call, and in --dry, where there is no call", async () => {

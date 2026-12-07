@@ -1,5 +1,4 @@
 import { generateText, Output, type LanguageModel } from "ai";
-import { z } from "zod";
 import { NO_ALLOWANCE, type AiAllowance } from "../ai/allowance";
 import { answerFormat } from "../ai/answerFormat";
 import { aiFailureKind, aiReport, type AiReport } from "../ai/failure";
@@ -10,6 +9,7 @@ import type { Icp } from "../icp/types";
 import { DESCRIPTION_MAX, DESCRIPTION_MIN } from "../icp/proposal";
 import { checkDraft } from "./draftCheck";
 import { draftError, type DraftError, type DraftErrorKind } from "./draftMessages";
+import { buildDraft, draftReader, draftSchema, missingParts } from "./draftParts";
 import { DRAFT_FIELDS, factValue, type Draft, type DraftInput } from "./draftTypes";
 import { readEmailInstructions } from "./instructions";
 import { templateDraft } from "./template";
@@ -50,12 +50,9 @@ export type DraftResult =
   | { ok: true; source: "template"; why: "ai_off" | "no_access"; draft: Draft }
   | { ok: false; error: DraftError };
 
-// The model's answer format. The fields it may cite are a short, fixed list; checkDraft compares every value with the record.
-export const draftSchema = z.strictObject({
-  subject: z.string(),
-  body: z.string(),
-  factsUsed: z.array(z.strictObject({ fieldPath: z.enum(DRAFT_FIELDS), value: z.string() })),
-});
+// The model's answer format (PF-39: the email in parts, lib/email/draftParts.ts). The fields it may cite are a short, fixed list;
+// checkDraft compares every value with the record.
+export { draftSchema };
 
 const LANGUAGE_NAMES = { en: "English", de: "German" } as const;
 
@@ -108,16 +105,18 @@ export async function draftEmail(input: DraftInput, deps: DraftDeps = serverDraf
       model,
       instructions,
       prompt,
-      output: Output.object({ schema: answerFormat(draftSchema) }),
+      output: Output.object({ schema: answerFormat(draftSchema, draftReader) }),
       timeout: AI_TIMEOUT_MS,
       maxRetries: deps.maxRetries,
       ...settings,
     });
     finishReason = result.finishReason;
     const { output } = result;
-    deps.seen?.(output, result.usage.totalTokens);
-    const reasons = checkDraft(output, input);
-    return reasons.length ? rejected(reasons) : { ok: true, source: "ai", draft: output };
+    const draft = buildDraft(output); // the five parts, each on its own line; layout only, never words
+    deps.seen?.(draft, result.usage.totalTokens);
+    const absent = missingParts(output);
+    const reasons = absent.length ? absent : checkDraft(draft, input);
+    return reasons.length ? rejected(reasons) : { ok: true, source: "ai", draft };
   } catch (error) {
     deps.report?.(error, { finishReason, sent, names });
     return failed(aiFailureKind(error));

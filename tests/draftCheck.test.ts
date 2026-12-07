@@ -6,7 +6,7 @@ import { DRAFT_REASONS } from "@/lib/email/draftMessages";
 import { factValue, type Draft, type Language } from "@/lib/email/draftTypes";
 import { templateDraft } from "@/lib/email/template";
 import { bakeryCase, SAVED_EMAILS, warehouseCase } from "@/lib/eval/emailCases";
-import { fixture } from "./helpers";
+import { savedDraft } from "./helpers";
 
 // The checks our code runs on a draft after the model. A draft with any reason against it is rejected.
 
@@ -18,7 +18,7 @@ const english = (line: string) => draft(`Hello Jane Sample,\n\n${line}\n\nWould 
 const german = (line: string) => draft(`Guten Tag Max Muster,\n\n${line}\n\nHaben Sie nächste Woche 15 Minuten für ein Gespräch?\n\nMit freundlichen Grüßen`, "Eine kurze Frage");
 
 const against = (d: Draft, input = en) => checkDraft(d, input);
-const saved = (name: string): Draft => JSON.parse((fixture(`groq/${name}.json`) as { content: { text: string }[] }).content[0].text);
+const saved = savedDraft;
 
 describe("the saved drafts", () => {
   it.each(SAVED_EMAILS)("$file", ({ file, input, accepted }) => {

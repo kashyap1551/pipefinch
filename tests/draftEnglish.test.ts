@@ -5,7 +5,7 @@ import type { Draft, DraftInput } from "@/lib/email/draftTypes";
 import { ENGLISH_IN_GERMAN } from "@/lib/email/draftWords";
 import { bakeryCase, SAVED_EMAILS, warehouseCase } from "@/lib/eval/emailCases";
 import { templateDraft } from "@/lib/email/template";
-import { fixture } from "./helpers";
+import { savedDraft } from "./helpers";
 
 // A German draft may not use an English word where German has a common one (PF-13). Our list, and not complete.
 // "‑" below is U+2011, the non-breaking hyphen a model likes to write.
@@ -118,7 +118,7 @@ describe("the lead's own company name and job title in a German draft", () => {
 });
 
 describe("the saved answers of fixtures/groq", () => {
-  const saved = (name: string): Draft => JSON.parse((fixture(`groq/${name}.json`) as { content: { text: string }[] }).content[0].text);
+  const saved = savedDraft;
 
   it.each(SAVED_EMAILS)("$file gets no claim and no English-word reason", ({ file, input }) => {
     expect(checkDraft(saved(file), input).filter((reason) => reason.startsWith(DRAFT_REASONS.claim) || reason.startsWith(DRAFT_REASONS.english))).toEqual([]);

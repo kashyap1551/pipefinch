@@ -2,7 +2,7 @@
   "content": [
     {
       "type": "text",
-      "text": "{\"subject\": \"Lighting costs in your cold stores\", \"body\": \"Hello Priya Sample,\\n\\nYou started as Head of Operations at Frostline Sample Cold Chain Ltd in October 2026. Lagerlicht retrofits warehouses with motion-sensing LED lighting that cuts energy bills.\\n\\nWould a 15-minute call next week be useful to see whether this fits your halls?\\n\\nKind regards\", \"factsUsed\": [{\"fieldPath\": \"person.fullName\", \"value\": \"Priya Sample\"}, {\"fieldPath\": \"person.jobTitle\", \"value\": \"Head of Operations\"}, {\"fieldPath\": \"person.startedInRole\", \"value\": \"October 2026\"}, {\"fieldPath\": \"company.name\", \"value\": \"Frostline Sample Cold Chain Ltd\"}]}"
+      "text": "{\"subject\": \"Lighting costs in your cold stores\", \"greeting\": \"Hello Priya Sample,\", \"reason\": \"You started as Head of Operations at Frostline Sample Cold Chain Ltd in October 2026.\", \"offer\": \"Lagerlicht retrofits warehouses with motion-sensing LED lighting that cuts energy bills.\", \"ask\": \"Would a 15-minute call next week be useful to see whether this fits your halls?\", \"closing\": \"Kind regards\", \"factsUsed\": [{\"fieldPath\": \"person.fullName\", \"value\": \"Priya Sample\"}, {\"fieldPath\": \"person.jobTitle\", \"value\": \"Head of Operations\"}, {\"fieldPath\": \"person.startedInRole\", \"value\": \"October 2026\"}, {\"fieldPath\": \"company.name\", \"value\": \"Frostline Sample Cold Chain Ltd\"}]}"
     }
   ],
   "finishReason": {

@@ -97,3 +97,22 @@ Why our checks refused two:
 Also read by the reviewer: warehouse-de has wrong German ("Lagerlicht nachrüstet Lagerhäuser").
 
 **What this says.** The rules work; the free model does not follow them well enough, above all in German. The bars are not changed. By the owner's choice (2026-12-07), one more try follows with a stronger writer (`anthropic/claude-haiku-5.5` through OpenRouter, for the email drafts only); it is live check 3. If it also misses, the template stays the default and the emails are closed as a known limit in the case study.
+
+## Live check 3 (scored)
+
+Added 2026-12-07 by Claude Code for the reviewer's round PF-39, from the round file. The owner ran `AI_ENABLED=true EMAIL_EVAL_GO=yes DRAFT_PROVIDER=openrouter DRAFT_MODEL=anthropic/claude-haiku-5.5 npm run eval:email` (request hash `58d82a2ba8`, `anthropic/claude-haiku-5.5` through OpenRouter, the five cases of section 2, $0.004 by OpenRouter's own count). **Our checks accepted 3 of 5. Bars 1 and 4 were missed; bars 2 and 3 were met.**
+
+| Bar | Result |
+| - | - |
+| 1. Our checks accept at least 4 of 5 | **Missed**: 3 of 5. |
+| 2. None opens with filler, none tells the person whom the seller targets | **Met**: no draft opens with filler or tells the person whom the seller targets. |
+| 3. The new case opens with the start in role as a plain fact | **Met**: coldchain-en opens with the start in role as a plain fact. |
+| 4. The reviewer would send at least 4 of 5 as written | **Missed**: the reviewer would send 2 as written (warehouse-de, bakery-en). warehouse-en's subject ends with a full stop, and one of its sentences is padding. |
+
+Why our checks refused two:
+- bakery-de and coldchain-en came back as one block with no line breaks, so the closing phrase was not on its own line.
+- In coldchain-en the name check then also flagged "You", "Would" and "Kind", because the check reads a capital after a line break as a sentence start, and with no line breaks those words stood inside one line.
+
+Also read by the reviewer: the German is correct now, and no English draft begins with a sentence about the writer.
+
+**What this says.** The cause of the two refusals is ours: the instructions gave the order of the parts but never asked for a line per part, while our check needs the closing on its own line. The plan allows another run for a fault in our code. **The owner's decision (2026-12-07):** fix the layout in code (PF-39: the model answers in five parts, our code puts each on its own line; rules 1 and 20 reworded, approved by the owner in chat), then one last run, live check 4. The bars are not changed. If live check 4 misses any bar, the template stays the default, the emails are closed as a known limit in the case study, and there are no further tries.
