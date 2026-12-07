@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { LeadCard } from "@/app/LeadCard";
+import { LeadCard, recordFields } from "@/app/LeadCard";
 import { UI } from "@/app/wording";
 import { exportCsv } from "@/lib/csv/export";
 import { importCsv } from "@/lib/csv/import";
@@ -168,6 +168,18 @@ describe("showing that a reason was read from the title", () => {
     // PF-35: four times (was twice): role and level in the reasons, and now also in the Person facts, where "Not stated" used to be.
     expect(html.split(UI.fromJobTitle)).toHaveLength(5);
     expect(html).toContain("person.jobTitle");
+  });
+
+  it("names person.jobTitle once in the record, even when the role and the level were both read from it (PF-36)", () => {
+    const html = card(person({ jobTitle: "Vertriebsleiter", role: null, levels: [] }));
+    expect(html.split("person.jobTitle")).toHaveLength(2);
+    const ranked = rankLeads([person({ jobTitle: "Vertriebsleiter", role: null, levels: [] })], exampleIcp()).ranked[0];
+    expect(ranked.reasons.filter((r) => r.fieldPath === "person.jobTitle")).toHaveLength(2);
+    // The other fields stay, each once; two different values of one field would both stay.
+    const fields = recordFields(ranked.reasons, undefined).map((f) => f.fieldPath);
+    expect(fields.filter((f) => f === "person.jobTitle")).toHaveLength(1);
+    expect(fields).toEqual([...new Set(fields)]);
+    expect(recordFields([{ ...ranked.reasons[0], fieldPath: "company.name", value: "A" }, { ...ranked.reasons[0], fieldPath: "company.name", value: "B" }])).toHaveLength(2);
   });
 
   it("says nothing of the sort for what the record states itself", () => {

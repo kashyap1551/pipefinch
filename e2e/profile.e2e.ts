@@ -35,7 +35,8 @@ test("example → profile → confirm → ranked leads with reasons, with AI and
   await expect(page.getByRole("button", { name: UI.suggest })).toHaveCount(0);
   await expect(page.getByText(UI.sendNotice)).toHaveCount(0);
   await expect(page.getByRole("link", { name: UI.rankOwnList })).toHaveAttribute("href", "/import");
-  await expect(page.getByText(UI.profileEmpty)).toBeVisible();
+  await expect(page.getByText(UI.profileEmptyNoAi)).toBeVisible();
+  await expect(page.getByText(UI.profileEmpty)).toHaveCount(0);
   await expect(page.getByRole("button", { name: UI.confirm })).toHaveCount(0);
   await readable(page, UI.fillMyself);
   await accessible(page);

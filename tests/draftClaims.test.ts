@@ -19,6 +19,7 @@ const german = (line: string) => draft(`Guten Tag Max Muster,\n\n${line}\n\nHabe
 
 const claim = (found: string) => `${DRAFT_REASONS.claim}: “${found}”.`;
 const englishWord = (found: string) => `${DRAFT_REASONS.english}: “${found}”.`;
+const targeting = (found: string) => `${DRAFT_REASONS.targeting}: “${found}”.`;
 const claimsIn = (made: Draft, input: DraftInput) => checkDraft(made, input).filter((reason) => reason.startsWith(DRAFT_REASONS.claim));
 const selling = (input: DraftInput, sellerDescription: string): DraftInput => ({ ...input, sellerDescription });
 
@@ -321,12 +322,14 @@ const PRINTED_RULES_14_AND_16 = {
   ),
 };
 
-// On the run day the eval accepted three and rejected warehouse-de for “motion-sensing”. Today's checks are the run's checks.
+// On the run day the eval accepted three and rejected warehouse-de for “motion-sensing”. Today's checks are the run's checks, except for
+// one: PF-36 added the check for a sentence that says whom the seller sells to, and bakery-de's "Es richtet sich an unabhängige
+// Bäckereien wie Ihre" is such a sentence. That draft was accepted on the run day; today it is refused, for that reason alone.
 describe("the owner's run with rules 14 and 16, as printed", () => {
   const run: [Draft, EmailCase, string[]][] = [
     [PRINTED_RULES_14_AND_16.warehouseEn, warehouseEn, []],
     [PRINTED_RULES_14_AND_16.warehouseDe, warehouseDe, [englishWord("motion-sensing")]],
-    [PRINTED_RULES_14_AND_16.bakeryDe, bakeryDe, []],
+    [PRINTED_RULES_14_AND_16.bakeryDe, bakeryDe, [targeting("richtet sich an")]], // PF-36 (was: no reason)
     [PRINTED_RULES_14_AND_16.bakeryEn, bakeryEn, []],
   ];
 

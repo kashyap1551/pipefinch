@@ -199,6 +199,9 @@ describe("industries", () => {
     expect(familyOf("financial services")).toBe(familyOf("banking"));
     expect(familyOf("utilities")).toBe(familyOf("renewables & environment"));
     expect(familyOf("machinery")).toBe(familyOf("industrial automation"));
+    // PF-36 (the reviewer): mechanical or industrial engineering belongs with machinery and automation.
+    expect(familyOf("mechanical or industrial engineering")).toBe(familyOf("machinery"));
+    expect(familyOf("mechanical or industrial engineering")?.name).toBe("machinery and automation");
   });
 });
 

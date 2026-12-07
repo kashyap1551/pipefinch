@@ -11,7 +11,7 @@ export const INDUSTRY_FAMILIES: readonly IndustryFamily[] = [
   { name: "farming and fishing", members: ["farming", "ranching", "fishery"] },
   { name: "logistics and transport", members: ["logistics and supply chain", "transportation/trucking/railroad", "package/freight delivery", "warehousing", "maritime"] },
   { name: "air travel", members: ["airlines/aviation", "aviation & aerospace"] },
-  { name: "machinery and automation", members: ["machinery", "industrial automation"] },
+  { name: "machinery and automation", members: ["machinery", "industrial automation", "mechanical or industrial engineering"] },
   { name: "vehicles and transport equipment", members: ["automotive", "railroad manufacture", "shipbuilding"] },
   { name: "money and investment", members: ["financial services", "banking", "capital markets", "investment banking", "investment management", "venture capital & private equity"] },
   { name: "energy", members: ["utilities", "renewables & environment", "oil & energy"] },

@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { ExportRow } from "../csv/export";
 import type { Lead } from "../leads/types";
 import type { RankedLead } from "../ranking/rank";
-import { BOARD_STATUSES, leadKey, MAX_NOTE, type BoardMark, type BoardStatus, type Workspace } from "./store";
+import { BOARD_STATUSES, leadKey, MAX_NOTE, type BoardMark, type BoardStatus, type DraftKind, type Workspace } from "./store";
 
 // The outreach board: the leads the user put on it ("Add to outreach"), each with a status, a next step date and a note. Since PF-35 a
 // lead is on the board only when it has a mark here: saving a list no longer puts its leads on the board. Pure; safe to load in the
@@ -38,6 +38,12 @@ export function addToBoard(workspace: Workspace, leads: readonly Lead[]): Worksp
   return Object.keys(added).length === 0 ? workspace : { ...workspace, board: { ...workspace.board, ...added } };
 }
 
+/** The leads of the saved lists named, once each, in the order of the lists. (PF-36: the Saved lists page puts a selection on the board.) */
+export function leadsOfLists(workspace: Workspace, ids: readonly string[]): Lead[] {
+  const seen = new Set<string>();
+  return ids.flatMap((id) => workspace.lists[id]?.ranked ?? []).flatMap(({ lead }) => (seen.has(leadKey(lead)) ? [] : (seen.add(leadKey(lead)), [lead])));
+}
+
 /** How many of these leads are on the board. */
 export const onBoardCount = (workspace: Workspace, leads: readonly Lead[]): number => leads.filter((lead) => workspace.board[leadKey(lead)]).length;
 
@@ -51,10 +57,43 @@ export function setMark(workspace: Workspace, key: string, { status, nextStep, n
   const row = boardRows(workspace).find((r) => r.key === key);
   if (!row) return workspace;
   const text = note.trim().slice(0, MAX_NOTE).trim();
-  const mark: BoardMark = { status, ...(isDate(nextStep) ? { nextStep } : {}), ...(text ? { note: text } : {}) };
+  const mark: BoardMark = { status, ...(isDate(nextStep) ? { nextStep } : {}), ...(text ? { note: text } : {}), ...(row.mark.draftKind ? { draftKind: row.mark.draftKind } : {}) };
   if (mark.status === row.mark.status && mark.nextStep === row.mark.nextStep && mark.note === row.mark.note) return workspace;
   // A lead back at the start keeps its entry: having one is what puts a lead on the board.
   return { ...workspace, board: { ...workspace.board, [key]: mark } };
+}
+
+/**
+ * PF-36: the board remembers the kind of the draft the user last copied for a lead on it. Only a lead that is on the board has one to
+ * remember; for any other the same workspace comes back. The last one copied wins.
+ */
+export function rememberDraftKind(workspace: Workspace, key: string, kind: DraftKind): Workspace {
+  const mark = workspace.board[key];
+  if (!mark || !boardRows(workspace).some((row) => row.key === key) || mark.draftKind === kind) return workspace;
+  return { ...workspace, board: { ...workspace.board, [key]: { ...mark, draftKind: kind } } };
+}
+
+/** How many leads were emailed, and how many of those replied: all of them, and by the kind of the draft last copied. */
+export type Replies = { emailed: number; replied: number; ai: { emailed: number; replied: number }; template: { emailed: number; replied: number } };
+
+/**
+ * PF-36. Emailed: a lead at "emailed", "replied" or "not now". Replied: a lead at "replied". A prepared draft counts as an AI draft.
+ * A lead whose draft kind the board does not know counts in the first two numbers only.
+ */
+export function repliesByDraft(rows: readonly BoardRow[]): Replies {
+  const out: Replies = { emailed: 0, replied: 0, ai: { emailed: 0, replied: 0 }, template: { emailed: 0, replied: 0 } };
+  for (const { mark } of rows) {
+    if (mark.status === "to_contact") continue;
+    const group = mark.draftKind === "template" ? out.template : mark.draftKind ? out.ai : null;
+    const replied = mark.status === "replied" ? 1 : 0;
+    out.emailed++;
+    out.replied += replied;
+    if (group) {
+      group.emailed++;
+      group.replied += replied;
+    }
+  }
+  return out;
 }
 
 /** Soonest next step first, so what is overdue is on top; no date last. Equals keep their order. */

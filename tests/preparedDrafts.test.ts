@@ -15,6 +15,7 @@ import { templateDraft } from "@/lib/email/template";
 import { formToIcp, proposalToForm } from "@/lib/icp/form";
 import type { Lead } from "@/lib/leads/types";
 import { emptyWorkspace, leadKey, parseWorkspace, saveDraft, saveRanking } from "@/lib/workspace/store";
+import { beforePf36 } from "./helpers";
 
 // Drafts the AI wrote in advance for the invented demo leads (PF-17). Everything here is offline: the network guard fails any call.
 
@@ -62,11 +63,14 @@ describe.each([WRITTEN, INVENTED])("%s", (path) => {
     expect(new Set(keys).size).toBe(keys.length);
   });
 
-  it("holds only drafts that were to be prepared, and every one passes today's checks with its lead's own inputs", () => {
+  // PF-36: "today's checks" are now two checks more (a filler opening, a sentence on whom the seller sells to). The 33 kept drafts were
+  // written and read before them: every one passes the checks as they stood (the file holds nothing else), and the 16 that the new ones
+  // refuse are named in tests/demoDraftsReview.test.ts, part E. The demo shows those with the template.
+  it("holds only drafts that were to be prepared, and every one passed the earlier checks with its lead's own inputs", () => {
     for (const entry of entries()) {
       const job = DEMO_DRAFT_JOBS.find((j) => j.leadId === entry.leadId && j.language === entry.language);
       expect(job, `${entry.leadId} (${entry.language})`).toBeDefined();
-      expect(checkDraft({ subject: entry.subject, body: entry.body, factsUsed: entry.factsUsed }, job!.input), `${entry.leadId} (${entry.language})`).toEqual([]);
+      expect(beforePf36(checkDraft({ subject: entry.subject, body: entry.body, factsUsed: entry.factsUsed }, job!.input)), `${entry.leadId} (${entry.language})`).toEqual([]);
     }
   });
 });

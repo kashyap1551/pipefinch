@@ -13,8 +13,15 @@ const collect = () => {
 
 describe("the email eval command", () => {
   // Pinned: the owner compares this value with the first line of a real run, to know that the run asked what was reviewed.
-  it("has the pinned request hash for the four drafts with the default model", () => {
-    expect(emailRequestHash(DEFAULT_GROQ_MODEL)).toBe("7b874ff92b"); // rules 1 to 16; with rules 1 to 15 it was d653919fb8
+  // PF-36: five cases now (the fifth is the cold-chain lead who is new in role), rules 1 to 19, and a field more in the answer format.
+  // It was 7b874ff92b for the four drafts with rules 1 to 16 (and d653919fb8 with rules 1 to 15).
+  it("has the pinned request hash for the five drafts with the default model", () => {
+    expect(REAL_CASES).toHaveLength(5);
+    expect(emailRequestHash(DEFAULT_GROQ_MODEL)).toBe("e5e5a2e609");
+  });
+
+  it("changes when the new case is left out, so the owner can tell which request a run asked", () => {
+    expect(emailRequestHash(DEFAULT_GROQ_MODEL, REAL_CASES.slice(0, 4))).not.toBe(emailRequestHash(DEFAULT_GROQ_MODEL));
   });
 
   it("--dry scores the saved answers without any call", async () => {
@@ -27,7 +34,10 @@ describe("the email eval command", () => {
     expect(out.text()).toMatch(/\| email-good-de \| de \| accept \| accepted \| yes \|/);
     expect(out.text()).toMatch(/\| email-made-up-fact \| en \| reject \| rejected \| yes \|/);
     expect(out.text()).toMatch(/\| email-banned-phrase \| de \| reject \| rejected \| yes \|/);
-    expect(out.text()).toContain("4 of 4 as expected");
+    expect(out.text()).toMatch(/\| email-good-coldchain-en \| en \| accept \| accepted \| yes \|/);
+    expect(out.text()).toMatch(/\| email-filler-opening \| en \| reject \| rejected \| yes \| .*“reaching out”/);
+    expect(out.text()).toMatch(/\| email-targeting-sentence \| de \| reject \| rejected \| yes \| .*“richtet sich an”/);
+    expect(out.text()).toContain("7 of 7 as expected"); // PF-36: was "4 of 4" before the three new saved answers
   });
 
   it("--dry fails when a saved answer is judged otherwise", async () => {
@@ -167,7 +177,7 @@ describe("the email eval command", () => {
       const refused = out.lines.find((line) => line.startsWith("\n--- email-banned-phrase: rejected ---\nReason: "))!;
       expect(refused).toContain("“gratuliere”");
       expect(refused.endsWith(`\nSubject: ${subject}\n\n${body}`)).toBe(true);
-      expect(out.lines.filter((line) => line.startsWith("\n--- "))).toHaveLength(4);
+      expect(out.lines.filter((line) => line.startsWith("\n--- "))).toHaveLength(7); // PF-36: was 4
       expect(out.lines).toContain("| Saved answer | Language | Expected | Result | As expected | Reason |");
     });
 
@@ -191,7 +201,7 @@ describe("the email eval command", () => {
     const pause = async (ms: number) => void events.push(`wait ${ms}`);
     await expect(runEmailEval([], { EMAIL_EVAL_GO: "yes", AI_ENABLED: "true" }, { log: (line) => void events.push(line), model, pause })).resolves.toBe(0);
     expect(events[0]).toMatch(/^Request hash: [0-9a-f]{10}/);
-    expect(events.filter((e) => e === "call" || e.startsWith("wait "))).toEqual(["call", "wait 60000", "call", "wait 60000", "call", "wait 60000", "call"]);
+    expect(events.filter((e) => e === "call" || e.startsWith("wait "))).toEqual(["call", "wait 60000", "call", "wait 60000", "call", "wait 60000", "call", "wait 60000", "call"]); // PF-36: five cases, was four
     expect(events.join("\n")).toContain(`of ${REAL_CASES.length} accepted by our checks`);
     // The English answer for the other cases names another person and company.
     expect(events.join("\n")).toMatch(/\| bakery-de \| de \| rejected \|/);

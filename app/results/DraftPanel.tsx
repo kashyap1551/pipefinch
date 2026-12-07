@@ -4,7 +4,9 @@ import { useState } from "react";
 import type { Language } from "@/lib/email/draftTypes";
 import type { DraftView } from "@/lib/email/draftView";
 import { factShown } from "@/lib/leads/display";
+import { rememberDraftKind } from "@/lib/workspace/board";
 import { UI } from "../wording";
+import { changeWorkspace } from "../workspace/useWorkspace";
 
 // One email draft: where it came from, the text, the facts of the record it rests on, the consent note, and Copy. Nothing is sent.
 
@@ -17,9 +19,11 @@ type Props = {
   saved?: boolean;
   /** Words before the name; a saved draft is not headed like a fresh one. */
   heading?: string;
+  /** The lead's key (lib/workspace/store.ts, `leadKey`): when the draft is copied, the outreach board remembers its kind for this lead. */
+  leadKey?: string;
 };
 
-export function DraftPanel({ name, shown, saved, heading = UI.draftHeading }: Props) {
+export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, leadKey }: Props) {
   const [copy, setCopy] = useState<{ of: string; message: string } | null>(null);
   const { draft, language } = shown;
   const text = `${draft.subject}\n\n${draft.body}`;
@@ -28,6 +32,8 @@ export function DraftPanel({ name, shown, saved, heading = UI.draftHeading }: Pr
     try {
       await navigator.clipboard.writeText(text);
       setCopy({ of: text, message: UI.copied });
+      // PF-36: the board remembers which kind of draft was copied last for this lead (only if the lead is on the board).
+      if (leadKey) changeWorkspace((workspace) => rememberDraftKind(workspace, leadKey, shown.source));
     } catch {
       setCopy({ of: text, message: UI.copyFailed });
     }

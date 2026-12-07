@@ -1,4 +1,6 @@
 import { readFileSync } from "node:fs";
+import { DRAFT_REASONS } from "@/lib/email/draftMessages";
+import { FILLER_PHRASES } from "@/lib/email/draftWords";
 import type { Icp } from "@/lib/icp/types";
 import type { Lead } from "@/lib/leads/types";
 
@@ -25,3 +27,11 @@ export function exampleLead(change: Partial<Lead> = {}): Lead {
     ...change,
   };
 }
+
+/**
+ * The reasons of a draft check as they stood before PF-36: without the two checks that round added (a filler opening, a sentence that
+ * says whom the seller sells to). For the tests about the drafts of the run of 2026-12-05, whose reading by the reviewer was done
+ * under the earlier checks; what the new checks say about those drafts is pinned on its own (tests/demoDraftsReview.test.ts, part E).
+ */
+export const beforePf36 = (reasons: readonly string[]): string[] =>
+  reasons.filter((reason) => !reason.startsWith(DRAFT_REASONS.targeting) && !(reason.startsWith(DRAFT_REASONS.banned) && FILLER_PHRASES.some((phrase) => reason.includes(`“${phrase}”`))));

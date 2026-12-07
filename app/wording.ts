@@ -86,7 +86,7 @@ export const UI = {
   exampleChoose: "Choose an example",
   sendNotice: "Sends your text to Pipefinch's server, and to Groq if AI is on. Leave out names and contact details.",
   // DRAFT (PF-35): the first page when the server has AI switched off (the public demo).
-  noAiLine: "On this public demo AI is switched off, so nothing can suggest a profile. Try an example, fill the profile in yourself, or rank your own list.",
+  noAiLine: "AI is switched off on this public demo. Try an example, fill in the profile yourself, or rank your own list.",
   rankOwnList: "Rank your own list (CSV)",
   suggest: "Suggest my customer profile",
   suggesting: "Suggesting a profile…",
@@ -95,6 +95,8 @@ export const UI = {
   proposalHeading: "Check and change the profile",
   proposalReady: "A profile is ready to check.",
   profileEmpty: "Your customer profile appears here. Suggest it from your description, choose an example, or fill it in yourself.",
+  /** Approved by the reviewer, 2026-12-06 (PF-36): the empty profile card when the server has AI off. */
+  profileEmptyNoAi: "Choose an example, or fill it in yourself.",
   sourceAi: "Suggested by AI from your text. Check every field before you confirm.",
   sourceExample: "A fixed example profile, written by hand. No AI was used.",
   aiNotes: "Notes",
@@ -306,6 +308,8 @@ export const UI = {
   onOutreach: "On the outreach board",
   addedToOutreach: "Added to the outreach board: {count}.",
   boardFilter: "Show by status",
+  // DRAFT (PF-36): above the board. Emailed is every lead at Emailed, Replied or Not now; a prepared draft counts as an AI draft.
+  repliesLine: "Replied: {replied} of {emailed} emailed. AI drafts: {aiReplied} of {aiEmailed}. Templates: {templateReplied} of {templateEmailed}.",
   statusToContact: "To contact",
   statusEmailed: "Emailed",
   statusReplied: "Replied",
@@ -365,6 +369,14 @@ export const UI = {
   settingsForget: "Remove address",
   settingsSaved: "Address saved in this browser.",
   settingsForgotten: "Address removed from this browser.",
+  // DRAFT (PF-36): the sign-off name of email drafts.
+  signHeading: "Email sign-off",
+  signLabel: "Your name for the sign-off",
+  signNote: "Put on its own line under the closing phrase of every draft, and in place of “[Your name]” in a template.",
+  signSave: "Save name",
+  signForget: "Remove name",
+  signSaved: "Name saved in this browser.",
+  signForgotten: "Name removed from this browser.",
   appearance: "Appearance",
   yourData: "Your data",
   eraseEverything: "Delete everything",

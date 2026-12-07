@@ -4,6 +4,18 @@ import type { Language } from "./draftTypes";
 // The word lists of the draft checks (lib/email/draftCheck.ts). Ours, and NOT complete: a name that is on no list can only
 // be caught where the language gives it away (in English: a capital letter). All words lowercase.
 
+/**
+ * PF-36 (DRAFT until the owner approves the instructions again, docs/WORDING.md): openings that talk about the writer, not about the
+ * reason to write. Refused like the banned phrases above, wherever they stand in the draft. Lowercase; matched as whole words, so an
+ * apostrophe counts as a space ("i'm" is "i m").
+ */
+export const FILLER_PHRASES: readonly string[] = [
+  // English
+  "reaching out", "i am writing to you because", "i'm writing to you because", "i wanted to", "my name is", "allow me to introduce", "aligns with the responsibilities",
+  // German
+  "ich wende mich an sie", "ich schreibe ihnen, weil", "mein name ist", "ich möchte mich kurz vorstellen", "erlauben sie mir",
+];
+
 /** Phrases no draft may use, whatever the language it was asked for in: flattery, invented familiarity, promises, attachments. */
 export const BANNED_PHRASES: readonly string[] = [
   // English
@@ -20,7 +32,20 @@ export const BANNED_PHRASES: readonly string[] = [
   "ich hoffe, diese e-mail erreicht sie", "ich hoffe, es geht ihnen gut",
   "garantiert", "garantieren", "garantie", "risikofrei", "marktführer", "marktführend", "weltklasse",
   "anhang", "im anhang", "anbei", "beigefügt", "angehängt", "klicken sie hier",
+  // PF-36: openings that talk about the writer (FILLER_PHRASES, above)
+  ...FILLER_PHRASES,
 ];
+
+/**
+ * PF-36 (DRAFT): words that tell the person whom the seller is looking for. A draft that uses one is refused. A company size next to
+ * a word for people is the other half of that check (draftCheck.ts, `targetingReasons`).
+ */
+export const TARGETING_PHRASES: readonly string[] = [
+  "richtet sich an", "is aimed at", "aimed at companies", "target group", "zielgruppe", "zielgruppen", "ideal customer", "idealkunde", "idealkunden",
+];
+
+/** The words that mean the people who work at a company, in one sentence with a size bound. German forms: "Mitarbeitenden", "Beschäftigten". */
+export const EMPLOYEE_WORDS = /(?<!\p{L})(?:employees?|people|staff|mitarbeit\p{L}*|beschäftigt\p{L}*)(?!\p{L})/iu;
 
 /** A German adjective with its endings: "automatisch" → "automatische", "automatisches", … */
 const withEndings = (stem: string) => ["", "e", "em", "en", "er", "es"].map((ending) => stem + ending);

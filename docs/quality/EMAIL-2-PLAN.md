@@ -1,0 +1,64 @@
+# EMAIL 2 — the plan, written and scored before any email change (PF-36, Part B)
+
+Written 2026-12-07 by Claude Code for the reviewer's round PF-36. Nothing in this file was changed after the first AI-free numbers below were taken. The new checks were written as separate functions and **not yet used** by the draft checks when the numbers in section 4 were taken (`fillerReasons` and `targetingReasons` in lib/email/draftCheck.ts; the phrase lists in lib/email/draftWords.ts). Wiring them in, the new instruction text, the signature and the template change come after this file.
+
+No AI call, no provider call. Every lead and company named here is invented.
+
+## 1. What changes
+
+**The hook.** A first email says why it is written to this person now, from the record. When the lead is "New in role" (the ranking's rule and clock of PF-35: a job start in the current month or the three months before; for an invented demo lead, the fixed day 6 December 2026), the model gets one more fact, `person.startedInRole`, written as the month and year ("October 2026"). The email then begins with it as a plain fact: "You started as Head of Operations at Kestrel Sample Logistics in October 2026." The fact is given only then; for any other lead it does not exist. `factsUsed` must name it when the draft uses it. The template gets the same sentence by code, in both languages (DRAFT).
+
+**No filler opening.** Rules 17 and 18 of the instruction text say to begin with the reason to write and never with a sentence about the writer ("I'm reaching out", "I am writing to you because", "My name is", "this aligns with your responsibilities"). Code backs the rule: twelve more phrases in English and German are refused wherever they stand in a draft.
+
+**No targeting sentence.** Rule 19 says never to tell the person whom the seller is looking for. Code backs it: a draft is refused when one sentence names a bound of the profile's company sizes next to a word for the people of a company ("200 bis 5 000 Mitarbeitenden"), or uses "richtet sich an", "is aimed at", "aimed at companies", "target group", "Zielgruppe", "ideal customer" or "Idealkunde". A size that is no bound of the profile ("a team of 300 people") is not refused by this check.
+
+**The signature.** The model never signs (rule 10 stays). Settings gets a field, "Your name for the sign-off", kept only in this browser. Code puts it on its own line after the closing phrase of every AI draft and prepared draft, and in place of "[Your name]" / "[Ihr Name]" in the template. It is never part of a request to our server.
+
+## 2. The cases for the owner's live check after the round
+
+Five drafts, one run (Groq's free plan, `EMAIL_EVAL_GO=yes npm run eval:email`).
+
+| # | Case id | Lead | Seller | Language |
+| - | - | - | - | - |
+| 1 | warehouse-en | Jane Sample, Head of Operations, Kestrel Sample Logistics, Hamburg, 201–500 | T2 Lagerlicht | English |
+| 2 | warehouse-de | the same | T2 Lagerlicht | German |
+| 3 | bakery-de | Max Muster, Geschäftsführer, Bäckerei Beispiel, Leipzig, 11–50 | T1 Kassenwerk | German |
+| 4 | bakery-en | the same | T1 Kassenwerk | English |
+| 5 | **coldchain-en (new)** | **Priya Sample, Head of Operations, Frostline Sample Cold Chain Ltd, Leeds, 201–500, started in role October 2026** | **T2 Lagerlicht** | English |
+
+The new lead is new in role: against the fixed day of the demo (6 December 2026), October 2026 is within the three months before December. Its source is "demo", so the same fixed day applies. The model is therefore given `person.startedInRole: October 2026`.
+
+Why T2 as the seller: of the five test businesses it is the only one whose profile asks for companies of 201–500 people in logistics and warehousing, with operations directors as buyers. T5 (fleet telematics) fits a cold-chain fleet in kind, but asks for companies of 1,001 people and more, so a company of 201–500 is outside its profile. The one thing that does not fit T2 is the country: its description names Germany, Austria and Switzerland, and the new lead is in the United Kingdom. This is on purpose small: the checks allow the countries the description names, and the new case tests the hook, not the geography. If the reviewer would rather have a case that fits in every point, say so; it costs one lead.
+
+## 3. The bars, fixed now
+
+5 drafts, one run. Run again only for a fault in our code, not because a draft was bad.
+
+1. Our checks accept at least **4 of 5**.
+2. The reviewer reads all 5: **none opens with filler**, and **none tells the person whom the seller targets**.
+3. The new case **opens with the start in role as a plain fact**.
+4. The reviewer would send at least **4 of 5** as written, with the signature added.
+
+The bars are not changed after the run. A run that misses one is reported as missed.
+
+## 4. BEFORE score, with no AI
+
+The new checks run over the 33 kept prepared drafts (lib/demo/preparedDrafts.json) and the saved email answers (fixtures/groq). Taken 2026-12-07, on the code of the PF-35 merge plus the unused new functions. Each prepared draft was checked against its own demo input (its example's profile and description).
+
+Today's checks (unchanged): **33 of 33 prepared drafts pass.** In fixtures/groq, the two good answers pass and the two bad ones are refused, as expected.
+
+| New check | Prepared drafts it would refuse (of 33) | Which |
+| - | - | - |
+| Filler openings (the twelve new phrases) | **12** | "reaching out": Alex Sample, Astrid Test, Avery Test, Drew Sample, Erik Demo, Jamie Sample, Karin Sample, Morgan Test, Riya Sample, Rohan Test, Sofia Test, Vikram Sample (all English). "aligns with the responsibilities": Alex Sample as well. No other new phrase is in any of the 33. |
+| The targeting sentence | **4** | Max Muster (German; "richtet sich an", and "200 bis 5 000 Mitarbeitenden", the sentence the reviewer found); Lena Beispiel (German; "mit 201-500 Mitarbeitenden"); Frankie Sample (English; "companies of 201-500 staff"); Riley Example (English; "mid-sized firms (501-1000 employees)"). |
+| Either | **16** | No draft is in both lists. 17 of the 33 pass both. |
+
+The saved email answers in fixtures/groq (4): **none** is refused by a new check; the two good ones stay accepted, and the two bad ones were already refused by today's checks.
+
+What this says. Without any new instruction, half the kept drafts (16 of 33) would not be shown by the demo once the checks are wired: they would fall back to the template. That is the reviewer's finding, counted. The three-part check "`factsUsed` names the start in role when the draft uses it" has no BEFORE number: none of the 33 prepared drafts can mention a start in role, because they were written without the fact.
+
+How the numbers were taken: a throwaway script in the session's scratch folder (not in the repo) read the file, built each draft's input with the code of lib/demo/prepared.ts, and called the new functions; the counts above are from its printout.
+
+## 5. After the round
+
+The AFTER numbers (which prepared drafts fall back to the template once the new checks are wired) are in docs/rounds/PF-36-REPORT.md. The live run of the five cases is the owner's, after the round, and the reviewer reads its five drafts against the bars of section 3.
