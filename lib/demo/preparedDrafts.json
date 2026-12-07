@@ -2,13 +2,9 @@
   {
     "leadId": "Alex Sample|Sample Freight Inc.",
     "language": "en",
-    "subject": "Route planning for Sample Freight Inc",
-    "body": "Dear Alex Sample,\n\nRoute planning is a daily concern for operations at Sample Freight Inc., a transportation/trucking/railroad company.\n\nSample Dispatch sells route-planning software to mid-sized trucking and logistics companies in the United States. Our team of 40 is based in Chicago.\n\nWould you be open to a short call to see whether it fits your operations?\n\nKind regards",
+    "subject": "Route planning for Sample Freight Inc. operations",
+    "body": "Hello Alex,\n\nSample Freight Inc. works in transportation/trucking/railroad, where route planning shapes daily operations.\n\nSample Dispatch sells route-planning software. We would like to show how it fits the way your operations team plans routes.\n\nWould you be open to a short call next week?\n\nBest regards",
     "factsUsed": [
-      {
-        "fieldPath": "person.fullName",
-        "value": "Alex Sample"
-      },
       {
         "fieldPath": "company.name",
         "value": "Sample Freight Inc."
@@ -22,14 +18,14 @@
     "model": "anthropic/claude-haiku-5.5",
     "date": "2026-12-07",
     "provider": "openrouter",
-    "reviewed": false,
+    "reviewed": true,
     "redone": "7808ad6c85"
   },
   {
     "leadId": "Anika Sample|Demo Fintech Pvt Ltd",
     "language": "en",
     "subject": "Payment reconciliation software for your finance team",
-    "body": "Dear Anika Sample,\n\nReconciling payments takes steady effort for finance teams in financial services, including at Demo Fintech Pvt Ltd.\n\nDemo Ledger sells payment reconciliation software. It is built for fintech firms and lenders.\n\nWould you be open to a short call to see whether it fits your team's work?\n\nBest regards",
+    "body": "Dear Anika,\n\nPayment reconciliation is a regular task for finance teams in financial services, including at Demo Fintech Pvt Ltd.\n\nDemo Ledger makes payment reconciliation software. It matches incoming payments against ledger records so that teams can check their books more easily.\n\nWould you be open to a short call next week to see whether it fits your work?\n\nKind regards",
     "factsUsed": [
       {
         "fieldPath": "company.name",
@@ -44,7 +40,7 @@
     "model": "anthropic/claude-haiku-5.5",
     "date": "2026-12-07",
     "provider": "openrouter",
-    "reviewed": false,
+    "reviewed": true,
     "redone": "62c08abfe7"
   },
   {
@@ -94,9 +90,13 @@
   {
     "leadId": "Charlie Test|Test Bakehouse plc",
     "language": "en",
-    "subject": "Cold-room monitoring for Test Bakehouse plc",
-    "body": "Dear Charlie Test,\n\nCold-room temperatures matter to a food producer like Test Bakehouse plc.\n\nExample Chill provides cold-room temperature monitoring for food producers and drink makers in the United Kingdom and Ireland.\n\nWould you be open to a short call next week?\n\nKind regards",
+    "subject": "Cold-room temperature monitoring for Test Bakehouse plc",
+    "body": "Dear Charlie Test,\n\nAs Operations Director at Test Bakehouse plc, your work sits within food production.\n\nExample Chill is a Leeds company that provides cold-room temperature monitoring. We have 60 staff.\n\nWould you be open to a short call to see whether it fits your operations?\n\nKind regards",
     "factsUsed": [
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Operations Director"
+      },
       {
         "fieldPath": "company.name",
         "value": "Test Bakehouse plc"
@@ -110,7 +110,7 @@
     "model": "anthropic/claude-haiku-5.5",
     "date": "2026-12-07",
     "provider": "openrouter",
-    "reviewed": false,
+    "reviewed": true,
     "redone": "d33f2232ed"
   },
   {
@@ -155,7 +155,8 @@
     "date": "2026-12-07",
     "provider": "openrouter",
     "reviewed": false,
-    "redone": "780bc8e4d3"
+    "redone": "780bc8e4d3",
+    "redoneRefused": "780bc8e4d3"
   },
   {
     "leadId": "Emma Beispiel|Beispiel Handel GmbH",
@@ -181,7 +182,8 @@
     "date": "2026-12-07",
     "provider": "openrouter",
     "reviewed": false,
-    "redone": "c3dbc55e5f"
+    "redone": "c3dbc55e5f",
+    "redoneRefused": "c3dbc55e5f"
   },
   {
     "leadId": "Erik Demo|Exempel Energi AB",
@@ -212,13 +214,9 @@
   {
     "leadId": "Frankie Sample|Example Foods Ltd",
     "language": "en",
-    "subject": "Cold‑room monitoring for Example Foods Ltd",
-    "body": "Hi Frankie,\n\nWe provide cold‑room temperature monitoring designed for food producers like Example Foods Ltd. It fits operations teams managing cold rooms in companies of 201‑500 staff across the United Kingdom. Could we schedule a brief call next week to explore if it matches your needs?\n\nBest regards",
+    "subject": "Cold-room temperature monitoring for your team",
+    "body": "Dear Frankie Sample,\n\nAs Operations, Cold Rooms at Example Foods Ltd, you work in food production, where cold-room temperatures matter.\n\nExample Chill offers cold-room temperature monitoring. We are a 60-person company based in Leeds.\n\nWould you be open to a short call next week to see if it fits your cold rooms?\n\nKind regards",
     "factsUsed": [
-      {
-        "fieldPath": "person.fullName",
-        "value": "Frankie Sample"
-      },
       {
         "fieldPath": "person.jobTitle",
         "value": "Operations, Cold Rooms"
@@ -230,23 +228,13 @@
       {
         "fieldPath": "company.industry",
         "value": "food production"
-      },
-      {
-        "fieldPath": "company.hqCountry",
-        "value": "united kingdom"
-      },
-      {
-        "fieldPath": "company.hqCity",
-        "value": "manchester"
-      },
-      {
-        "fieldPath": "company.sizeRange",
-        "value": "201-500"
       }
     ],
-    "requestHash": "8bf2b2adff",
-    "model": "openai/gpt-oss-120b",
-    "date": "2026-12-05",
+    "requestHash": "30bcd0cbc3",
+    "model": "anthropic/claude-haiku-5.5",
+    "date": "2026-12-07",
+    "provider": "openrouter",
+    "reviewed": true,
     "redone": "30bcd0cbc3"
   },
   {
@@ -273,7 +261,8 @@
     "date": "2026-12-07",
     "provider": "openrouter",
     "reviewed": false,
-    "redone": "880b728890"
+    "redone": "880b728890",
+    "redoneRefused": "880b728890"
   },
   {
     "leadId": "Jonas Muster|Muster Maschinenbau GmbH",
@@ -426,13 +415,9 @@
   {
     "leadId": "Leon Muster|Muster Maschinenbau GmbH",
     "language": "en",
-    "subject": "Early breakdown warnings for your engineering work",
-    "body": "Dear Leon Muster,\n\nYou started as Werkstudent Engineering at Muster Maschinenbau GmbH in October 2026.\n\nWe sell vibration sensors that warn of breakdowns early. They are built for machinery and industrial automation.\n\nWould you be open to a short call to see whether this fits your engineering work?\n\nKind regards",
+    "subject": "Early warning of machine breakdowns with vibration sensors",
+    "body": "Dear Leon Muster,\n\nYou started as Werkstudent Engineering in October 2026.\n\nMuster Sensorik sells vibration sensors that warn of machine breakdowns early.\n\nWould you have 15 minutes for a short call to see whether this fits your engineering work?\n\nKind regards",
     "factsUsed": [
-      {
-        "fieldPath": "person.fullName",
-        "value": "Leon Muster"
-      },
       {
         "fieldPath": "person.jobTitle",
         "value": "Werkstudent Engineering"
@@ -440,17 +425,13 @@
       {
         "fieldPath": "person.startedInRole",
         "value": "October 2026"
-      },
-      {
-        "fieldPath": "company.name",
-        "value": "Muster Maschinenbau GmbH"
       }
     ],
     "requestHash": "2a281e2792",
     "model": "anthropic/claude-haiku-5.5",
     "date": "2026-12-07",
     "provider": "openrouter",
-    "reviewed": false,
+    "reviewed": true,
     "redone": "2a281e2792"
   },
   {
@@ -495,7 +476,8 @@
     "date": "2026-12-07",
     "provider": "openrouter",
     "reviewed": false,
-    "redone": "e5cd3d63d8"
+    "redone": "e5cd3d63d8",
+    "redoneRefused": "e5cd3d63d8"
   },
   {
     "leadId": "Morgan Test|Demo Haulage Corp.",
@@ -762,13 +744,9 @@
   {
     "leadId": "Tom Muster|Muster Antriebe GmbH",
     "language": "en",
-    "subject": "Early warning of machinery breakdowns",
-    "body": "Dear Tom Muster,\n\nAs Director of Engineering at Muster Antriebe GmbH, you work in machinery, where equipment reliability matters.\n\nMuster Sensorik sells vibration sensors that warn of breakdowns early, for machinery and industrial automation companies.\n\nWould you be open to a short call to see whether this fits your engineering work?\n\nKind regards",
+    "subject": "Early warning on machinery breakdowns",
+    "body": "Dear Tom Muster,\n\nUnplanned breakdowns are a constant concern for a machinery company like Muster Antriebe GmbH.\n\nMuster Sensorik makes vibration sensors that warn of breakdowns early, so faults can be caught before a machine stops.\n\nWould you be open to a short call to see whether this could help your team?\n\nKind regards",
     "factsUsed": [
-      {
-        "fieldPath": "person.jobTitle",
-        "value": "Director of Engineering"
-      },
       {
         "fieldPath": "company.name",
         "value": "Muster Antriebe GmbH"
@@ -782,7 +760,7 @@
     "model": "anthropic/claude-haiku-5.5",
     "date": "2026-12-07",
     "provider": "openrouter",
-    "reviewed": false,
+    "reviewed": true,
     "redone": "5f580c2d66"
   },
   {

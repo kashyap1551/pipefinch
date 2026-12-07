@@ -1,0 +1,106 @@
+[
+  {
+    "leadId": "Alex Sample|Sample Freight Inc.",
+    "language": "en",
+    "subject": "Route planning for Sample Freight Inc. operations",
+    "body": "Hello Alex,\n\nSample Freight Inc. works in transportation/trucking/railroad, where route planning shapes daily operations.\n\nSample Dispatch sells route-planning software. We would like to show how it fits the way your operations team plans routes.\n\nWould you be open to a short call next week?\n\nBest regards",
+    "factsUsed": [
+      {
+        "fieldPath": "company.name",
+        "value": "Sample Freight Inc."
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "transportation/trucking/railroad"
+      }
+    ]
+  },
+  {
+    "leadId": "Anika Sample|Demo Fintech Pvt Ltd",
+    "language": "en",
+    "subject": "Payment reconciliation software for your finance team",
+    "body": "Dear Anika,\n\nPayment reconciliation is a regular task for finance teams in financial services, including at Demo Fintech Pvt Ltd.\n\nDemo Ledger makes payment reconciliation software. It matches incoming payments against ledger records so that teams can check their books more easily.\n\nWould you be open to a short call next week to see whether it fits your work?\n\nKind regards",
+    "factsUsed": [
+      {
+        "fieldPath": "company.name",
+        "value": "Demo Fintech Pvt Ltd"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "financial services"
+      }
+    ]
+  },
+  {
+    "leadId": "Charlie Test|Test Bakehouse plc",
+    "language": "en",
+    "subject": "Cold-room temperature monitoring for Test Bakehouse plc",
+    "body": "Dear Charlie Test,\n\nAs Operations Director at Test Bakehouse plc, your work sits within food production.\n\nExample Chill is a Leeds company that provides cold-room temperature monitoring. We have 60 staff.\n\nWould you be open to a short call to see whether it fits your operations?\n\nKind regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Operations Director"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Test Bakehouse plc"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "food production"
+      }
+    ]
+  },
+  {
+    "leadId": "Frankie Sample|Example Foods Ltd",
+    "language": "en",
+    "subject": "Cold-room temperature monitoring for your team",
+    "body": "Dear Frankie Sample,\n\nAs Operations, Cold Rooms at Example Foods Ltd, you work in food production, where cold-room temperatures matter.\n\nExample Chill offers cold-room temperature monitoring. We are a 60-person company based in Leeds.\n\nWould you be open to a short call next week to see if it fits your cold rooms?\n\nKind regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Operations, Cold Rooms"
+      },
+      {
+        "fieldPath": "company.name",
+        "value": "Example Foods Ltd"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "food production"
+      }
+    ]
+  },
+  {
+    "leadId": "Leon Muster|Muster Maschinenbau GmbH",
+    "language": "en",
+    "subject": "Early warning of machine breakdowns with vibration sensors",
+    "body": "Dear Leon Muster,\n\nYou started as Werkstudent Engineering in October 2026.\n\nMuster Sensorik sells vibration sensors that warn of machine breakdowns early.\n\nWould you have 15 minutes for a short call to see whether this fits your engineering work?\n\nKind regards",
+    "factsUsed": [
+      {
+        "fieldPath": "person.jobTitle",
+        "value": "Werkstudent Engineering"
+      },
+      {
+        "fieldPath": "person.startedInRole",
+        "value": "October 2026"
+      }
+    ]
+  },
+  {
+    "leadId": "Tom Muster|Muster Antriebe GmbH",
+    "language": "en",
+    "subject": "Early warning on machinery breakdowns",
+    "body": "Dear Tom Muster,\n\nUnplanned breakdowns are a constant concern for a machinery company like Muster Antriebe GmbH.\n\nMuster Sensorik makes vibration sensors that warn of breakdowns early, so faults can be caught before a machine stops.\n\nWould you be open to a short call to see whether this could help your team?\n\nKind regards",
+    "factsUsed": [
+      {
+        "fieldPath": "company.name",
+        "value": "Muster Antriebe GmbH"
+      },
+      {
+        "fieldPath": "company.industry",
+        "value": "machinery"
+      }
+    ]
+  }
+]
