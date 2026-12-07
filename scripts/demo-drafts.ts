@@ -1,12 +1,41 @@
-import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { parseDemoDraftsArgs } from "../lib/eval/demoDraftsArgs";
+import { readRedo } from "../lib/eval/demoDraftsRedo";
+import { readPrepared } from "../lib/demo/prepared";
 import { runDemoDrafts } from "../lib/eval/demoDraftsRun";
+import { reviewFileText } from "../lib/eval/demoDraftsReviewFile";
 
 // npm run demo:drafts                                             says what it would do; no call.
 // AI_ENABLED=true DEMO_DRAFTS_GO=yes npm run demo:drafts          a REAL run against the AI service. Only the owner sets these.
+// npm run demo:drafts -- --redo-all --dry                         PF-42: the plan, the cost estimate and the hash for asking again for every draft in the file; no call.
+// AI_ENABLED=true DEMO_DRAFTS_GO=yes npm run demo:drafts -- --redo-all   a REAL run that asks again for each of them. Only the owner sets these.
+// npm run demo:drafts -- --review-file                            PF-42: writes local-data/demo-drafts-review.md for the reviewer; no call.
 
 const FILE = "lib/demo/preparedDrafts.json";
+const REDO = "local-data/demo-drafts-redo.json"; // git-ignored: the old and the refused drafts
+const REVIEW = "local-data/demo-drafts-review.md"; // git-ignored: the reviewer's reading file
+
+/** Written beside the file and then moved over it: a stopped run never leaves half a file. */
+function writeWhole(path: string, text: string) {
+  mkdirSync("local-data", { recursive: true });
+  writeFileSync(`${path}.part`, text, "utf8");
+  renameSync(`${path}.part`, path);
+}
 
 async function main() {
+  const args = parseDemoDraftsArgs(process.argv.slice(2));
+  if (!args.ok) {
+    console.log(args.message);
+    process.exitCode = 1;
+    return;
+  }
+  if (args.mode === "review") {
+    const prepared = readPrepared(existsSync(FILE) ? JSON.parse(readFileSync(FILE, "utf8")) : []);
+    const text = reviewFileText(prepared, readRedo(existsSync(REDO) ? readFileSync(REDO, "utf8") : null));
+    writeWhole(REVIEW, text);
+    console.log(`Wrote ${REVIEW} (${prepared.length} jobs). It is a local working file and is not committed. No call was made.`);
+    return;
+  }
   // Both read before any settings file is loaded, so a file can never switch this run on.
   const go = process.env.DEMO_DRAFTS_GO;
   const ai = process.env.AI_ENABLED;
@@ -18,11 +47,10 @@ async function main() {
     {
       log: (line) => console.log(line),
       read: () => (existsSync(FILE) ? readFileSync(FILE, "utf8") : null),
-      // Written beside the file and then moved over it: a stopped run never leaves half a file.
-      write: (text) => {
-        writeFileSync(`${FILE}.part`, text, "utf8");
-        renameSync(`${FILE}.part`, FILE);
-      },
+      write: (text) => writeWhole(FILE, text),
+      redoAll: args.redoAll,
+      dry: args.dry,
+      store: { read: () => (existsSync(REDO) ? readFileSync(REDO, "utf8") : null), write: (text) => writeWhole(REDO, text) },
     },
   );
 }

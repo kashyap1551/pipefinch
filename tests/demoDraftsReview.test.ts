@@ -268,7 +268,8 @@ describe("D: the reviewer's read", () => {
   });
 
   it("holds each draft letter for letter as the run printed it, with its request, model and day", () => {
-    for (const entry of file()) {
+    // PF-42: a draft that `--redo-all` wrote is marked `reviewed: false`, is never shown (tests/preparedDrafts.test.ts) and is not the run's draft; every other entry is.
+    for (const entry of file().filter((e) => e.reviewed !== false)) {
       const run = runDrafts().find((r) => key(r) === key(entry))!;
       expect({ subject: entry.subject, body: entry.body, factsUsed: entry.factsUsed }, key(entry)).toEqual(run.draft);
       // PF-36: the file's hash is that of the request the run answered, on 2026-12-05. The request has changed since (rules 17 to 19 in

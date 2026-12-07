@@ -25,6 +25,12 @@ export const preparedSchema = z.array(
     requestHash: z.string().regex(/^[0-9a-f]{10}$/),
     model: z.string().min(1),
     date: z.iso.date(),
+    /** PF-42: set by `--redo-all` on a replaced draft: the provider that wrote it. */
+    provider: z.enum(["groq", "openrouter"]).optional(),
+    /** PF-42: `false` until the reviewer has read the draft; the demo shows no draft marked `false`. No mark: read, as the 33 of 2026-12-05. */
+    reviewed: z.boolean().optional(),
+    /** PF-42: the request hash a `--redo-all` run has already asked for this job; the same run started again does not ask (or pay) twice. */
+    redone: z.string().regex(/^[0-9a-f]{10}$/).optional(),
   }),
 );
 
@@ -57,7 +63,8 @@ export const DEMO_DRAFT_JOBS: readonly DemoDraftJob[] = EXAMPLE_IDS.flatMap((id)
 
 /**
  * The prepared draft to show for this lead, or null. Only for a demo lead, only while the list's description is the one the draft
- * was written for (under another business's description it would sell the wrong thing), and only if today's checks accept it.
+ * was written for (under another business's description it would sell the wrong thing), only if today's checks accept it, and (PF-42)
+ * only if the reviewer has read it: an entry marked `reviewed: false` is not shown.
  */
 export function preparedDraft(lead: Lead, language: Language, sellerDescription: string, prepared: readonly PreparedDraft[]): Draft | null {
   if (lead.source !== "demo") return null;
@@ -67,7 +74,7 @@ export function preparedDraft(lead: Lead, language: Language, sellerDescription:
   const example = exampleOf(id);
   if (sellerDescription.trim() !== example.description) return null;
   const entry = prepared.find((p) => p.leadId === key && p.language === language);
-  if (!entry) return null;
+  if (!entry || entry.reviewed === false) return null; // PF-42: a new draft nobody has read is not shown
   const draft: Draft = { subject: entry.subject, body: entry.body, factsUsed: entry.factsUsed };
   return checkDraft(draft, demoDraftInput(example, lead, language)).length ? null : draft;
 }
