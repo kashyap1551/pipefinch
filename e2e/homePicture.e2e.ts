@@ -6,11 +6,11 @@ import { UI } from "../app/wording";
 import { rowsOf } from "./helpers";
 
 // PF-50: the home page's picture of the Leads page. It is this app with data and AI off, showing the US demo example, whose people
-// and companies are all invented (lib/demo/exampleLeads.ts). Light, at twice the size. A picture is taken only when its file is
-// missing; "npm run picture:home" takes both again. The app must be built again before it serves a new file.
+// and companies are all invented (lib/demo/exampleLeads.ts). Light, as in the laptop of the approved mockup (PF-55), at twice the size. A picture
+// is taken only when its file is missing; "npm run picture:home" takes both again. The app must be built again before it serves a new file.
 
 const SIZES = [
-  { file: "public/home/leads.png", width: 1280, height: 900 },
+  { file: "public/home/leads.png", width: 1280, height: 800 },
   { file: "public/home/leads-phone.png", width: 390, height: 720 },
 ];
 

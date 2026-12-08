@@ -27,9 +27,9 @@ const PLACES: [path: string, label: string][] = [
   ["/settings", UI.navSettings],
   ["/privacy", UI.navPrivacy],
 ];
-// The canvas of the Product Family look (PF-50).
-const LIGHT = "rgb(243, 244, 246)";
-const DARK = "rgb(10, 11, 13)";
+// The canvas of Pipefinch's own look (PF-55).
+const LIGHT = "rgb(243, 246, 253)";
+const DARK = "rgb(6, 11, 28)";
 
 const background = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 const drawer = (page: Page) => page.getByRole("dialog", { name: UI.menuName });
@@ -141,17 +141,19 @@ test("on a phone the sidebar is a drawer behind the menu button, and everything 
 });
 
 test("the theme follows the system until one is chosen; the choice is kept and set before the page is drawn", async ({ page }) => {
+  // On a page of the app, which has the theme button. A change of theme fades over, so the colour is waited for.
+  const shows = (colour: string) => expect.poll(() => background(page)).toBe(colour);
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto("/", { waitUntil: "networkidle" });
-  expect(await background(page)).toBe(DARK);
+  await page.goto("/results", { waitUntil: "networkidle" });
+  await shows(DARK);
   await page.emulateMedia({ colorScheme: "light" });
-  expect(await background(page)).toBe(LIGHT);
+  await shows(LIGHT);
 
   // The button goes round: system, light, dark.
   await themeButton(page, UI.themeSystem).click();
   await themeButton(page, UI.themeLight).click();
   await expect(themeButton(page, UI.themeDark)).toBeVisible();
-  expect(await background(page)).toBe(DARK);
+  await shows(DARK);
 
   // The attribute is there as soon as the head has run, before any of the app's own code: no flash of the other theme.
   await page.addInitScript(() => {
@@ -170,10 +172,10 @@ test("the theme follows the system until one is chosen; the choice is kept and s
   const choice = page.getByRole("combobox", { name: UI.themeLabel });
   await expect(choice).toHaveValue("dark");
   await goTo(page, UI.navPrivacy);
-  expect(await background(page)).toBe(DARK);
+  await shows(DARK);
   await goTo(page, UI.navSettings);
   await choice.selectOption("system");
-  expect(await background(page)).toBe(LIGHT);
+  await shows(LIGHT);
   expect(await page.evaluate((key) => localStorage.getItem(key), THEME_KEY)).toBeNull();
 });
 

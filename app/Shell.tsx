@@ -43,7 +43,8 @@ function Sidebar({ path, demo, onGo, onClose }: SidebarProps) {
   const counts = useCounts();
   const id = useId();
   return (
-    <nav aria-label={UI.navName} className="flex min-h-full flex-col gap-1 px-3.5 py-4">
+    <nav aria-label={UI.navName} className="side flex min-h-full flex-col">
+      <div className="navy side-panel flex flex-1 flex-col gap-1">
       <div className="mb-3 flex items-center justify-between gap-2">
         <Link href="/" onClick={onGo} className="inline-flex min-h-10 items-center gap-2.5 rounded-control px-2.5 text-base font-semibold tracking-tight">
           <span className="logo">
@@ -84,6 +85,7 @@ function Sidebar({ path, demo, onGo, onClose }: SidebarProps) {
         </Link>
         {demo && <p className="badge badge-warning ml-3 self-start">{UI.demoBadge}</p>}
       </div>
+      </div>
     </nav>
   );
 }
@@ -102,7 +104,7 @@ export function Shell({ footer, demo, children }: Props) {
 
   if (path === "/") {
     return (
-      <div className="sky flex min-h-dvh flex-col">
+      <div className="site flex min-h-dvh flex-col">
         {children}
         {footer}
       </div>
@@ -112,7 +114,7 @@ export function Shell({ footer, demo, children }: Props) {
   return (
     <MenuContext value={{ menuOpen, openMenu: () => setMenuOpen(true) }}>
       <div className="flex min-h-dvh">
-        <div className="sticky top-0 hidden h-dvh w-sidebar shrink-0 overflow-y-auto md:block">
+        <div className="app-side sticky top-0 hidden h-dvh w-sidebar shrink-0 overflow-y-auto md:block">
           <Sidebar path={path} demo={demo} />
         </div>
         <div className="app-column flex min-w-0 flex-1 flex-col">

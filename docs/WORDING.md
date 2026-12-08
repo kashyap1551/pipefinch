@@ -266,6 +266,8 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-04) | button | Try the demo |
 | APPROVED (2026-12-04) | **the honest note** | The demo uses invented people and companies. No lead database is searched and no email is sent. |
 
+Since PF-55 ("Signal") the home page also shows sentences listed elsewhere, word for word, and no new ones: the people, their job titles, companies, fit words and reasons are the example list's (app/home/people.ts); "How fit is decided" with its three rules; in the navy band "A fit for every lead with the reasons you can check" (Plans), "“No evidence” means the record does not say. It never counts as met." and "Pipefinch never sends emails. You send them yourself, from your own email."; and "Find leads" on the last button.
+
 ## Privacy page (/privacy, app/privacy/text.ts)
 
 | Status | Where | Sentence |

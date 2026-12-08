@@ -8,7 +8,7 @@ import { confirmExample, goTo, rowsOf, tick } from "./helpers";
 // one is taken only where none is there yet (`--update-snapshots=all` takes them again). Every person here is invented.
 
 const SCREENS = ["/results", "/start", "/workspace", "/outreach", "/import", "/settings", "/privacy", "/plans"];
-const GROUND = { light: { canvas: "rgb(243, 244, 246)", raised: "rgb(255, 255, 255)" }, dark: { canvas: "rgb(10, 11, 13)", raised: "rgb(23, 24, 29)" } };
+const GROUND = { light: { canvas: "rgb(243, 246, 253)", raised: "rgb(255, 255, 255)" }, dark: { canvas: "rgb(6, 11, 28)", raised: "rgb(12, 20, 48)" } };
 
 /** WCAG 2: https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio, from the browser's "rgb(r, g, b)". */
 function contrast(a: string, b: string) {

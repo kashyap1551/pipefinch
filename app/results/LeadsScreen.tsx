@@ -53,21 +53,6 @@ export function LeadsScreen({ example, prepared }: { example: OpenList; prepared
       prepared={prepared}
       intro={
         <>
-          {kept && (
-            <div className="notice mb-2 flex flex-wrap items-center gap-2 py-1.5 max-sm:mb-1 max-sm:px-2.5 max-sm:py-1 max-sm:text-xs">
-              <p className="font-medium">{UI.lastSearchKept}</p>
-              <button
-                type="button"
-                className="btn"
-                onClick={() => {
-                  setConfirmed({ icp: kept.profile.icp, description: kept.profile.description });
-                  setList(savedOpenList(kept.profile, kept.list));
-                }}
-              >
-                {UI.lastSearchOpen}
-              </button>
-            </div>
-          )}
           {/* The answer first, then the profile it is for, and how it was reached. */}
           <h2 className="headline mb-2 max-sm:mb-1 md:mb-1">{leadHeadline(shown.ranked)}</h2>
           <div className="grid gap-1 md:gap-3 lg:grid-cols-[minmax(0,1fr)_12rem_11rem] lg:items-start">
@@ -87,23 +72,42 @@ export function LeadsScreen({ example, prepared }: { example: OpenList; prepared
         </>
       }
       note={
-        (shown.notes.length > 0 || shown.live) && (
-          // The sentences run on after each other, so that a real search, which has two, takes no more lines than it must.
-          <div data-note className="list-note">            {shown.notes.map((note) => (
-              <p key={note} className="mr-3 inline">
-                {note}
-              </p>
-            ))}
-            {shown.live && (
-              <p className="inline">
-                {UI.freeVersionBefore}
-                <Link href="/plans" className="link">
-                  {UI.freeVersionLink}
-                </Link>
-                {UI.freeVersionAfter}
+        (kept || shown.notes.length > 0 || shown.live) && (
+          <>
+            {/* A line of its own in the list's card, with a link rather than a button: above the page it cost the fifth lead (PF-54). */}
+            {kept && (
+              <p data-kept className="list-note">
+                <span className="mr-2 font-medium text-ink">{UI.lastSearchKept}</span>
+                <button
+                  type="button"
+                  className="link cursor-pointer font-medium"
+                  onClick={() => {
+                    setConfirmed({ icp: kept.profile.icp, description: kept.profile.description });
+                    setList(savedOpenList(kept.profile, kept.list));
+                  }}
+                >
+                  {UI.lastSearchOpen}
+                </button>
               </p>
             )}
-          </div>
+            {(shown.notes.length > 0 || shown.live) && (
+              // The sentences run on, with an upright line between them: a line each would push the fifth lead off the screen.
+              <div data-note className="list-note note-run">
+                {shown.notes.map((note) => (
+                  <p key={note}>{note}</p>
+                ))}
+                {shown.live && (
+                  <p>
+                    {UI.freeVersionBefore}
+                    <Link href="/plans" className="link">
+                      {UI.freeVersionLink}
+                    </Link>
+                    {UI.freeVersionAfter}
+                  </p>
+                )}
+              </div>
+            )}
+          </>
         )
       }
     />
