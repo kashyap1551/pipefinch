@@ -1,7 +1,7 @@
 import type { ProviderRequest } from "../providers/types";
 
 // The only code that sends a request to a provider. Who may call it, and when, is decided before: the data switch, access and the caps.
-// It logs nothing: a request carries a key.
+// It logs nothing: a request carries a key. Its callers write the line about each call (lib/log/call.ts).
 
 /** Of the answer's headers only the ones named in KEPT_HEADERS are passed on (lowercase names): nothing else is read, so nothing else can leak. */
 export type ProviderAnswer = { status: number; body: unknown; headers?: Record<string, string> };

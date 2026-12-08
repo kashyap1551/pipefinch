@@ -37,6 +37,12 @@ function statusOf(call: APICallError): number | undefined {
   return typeof code === "number" ? code : call.statusCode;
 }
 
+/** The status of a failed request, as above; null when no answer came. For the log line of PF-47 (lib/log/aiCall.ts). */
+export function failureStatus(raw: unknown): number | null {
+  const error = lastOf(raw);
+  return APICallError.isInstance(error) ? (statusOf(error) ?? null) : null;
+}
+
 /**
  * True when the provider refuses for money: 402 ("insufficient credits") or 403 (a spent key limit is "rejected with a `403` before it
  * reaches a provider"), as a status or inside a 200 answer. A run of drafts stops on it and does not ask again (PF-38).

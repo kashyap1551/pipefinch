@@ -6,12 +6,15 @@ import { aiFailureKind, aiReport, type AiReport } from "../ai/failure";
 import { getModel } from "../ai/model";
 import { AI_TIMEOUT_MS, GENERATION_SETTINGS } from "../ai/settings";
 import { readSwitches, type Switches } from "../config/switches";
+import { loggedModel } from "../log/aiCall";
+import type { CallRoute } from "../log/call";
 import { readInstructions } from "./instructions";
 import { profileError, type ProfileError, type ProfileErrorKind } from "./messages";
 import { checkProposal, DESCRIPTION_MAX, DESCRIPTION_MIN, modelAnswerSchema, type Checked } from "./proposal";
 
 // Description in, proposed customer profile out. The one AI call of this step; everything it returns is checked by our code.
-// The description is the user's: it is neither stored nor logged. A failed call writes one line of technical detail (lib/ai/failure.ts).
+// The description is the user's: it is neither stored nor logged. Each request writes one line without it (lib/log/call.ts), and a
+// failed call one more line of technical detail (lib/ai/failure.ts).
 
 export type ProposeDeps = AiAllowance & {
   switches: Switches;
@@ -20,14 +23,16 @@ export type ProposeDeps = AiAllowance & {
   instructions: () => string;
   /** Told about a call that failed. */
   report?: AiReport;
+  /** Where the call is made from: with it, each request writes one log line (lib/log/call.ts). Unset for saved answers, which send nothing. */
+  callRoute?: CallRoute;
   /** How often the AI library may send a failed request again. Unset: its own default (2). */
   maxRetries?: number;
   /** Fill buyers the model left empty from the description's own words (PF-41). The server's own deps turn it on; the evals leave it off. */
   ownBuyers?: boolean;
 };
 
-export function serverProposeDeps(env: Record<string, string | undefined> = process.env, allowance: AiAllowance = NO_ALLOWANCE): ProposeDeps {
-  return { ...allowance, switches: readSwitches(env), model: () => getModel(env), instructions: readInstructions, report: aiReport(console.error, env.GROQ_API_KEY), ownBuyers: true };
+export function serverProposeDeps(env: Record<string, string | undefined> = process.env, allowance: AiAllowance = NO_ALLOWANCE, callRoute: CallRoute = "/api/profile"): ProposeDeps {
+  return { ...allowance, switches: readSwitches(env), model: () => getModel(env), instructions: readInstructions, report: aiReport(console.error, env.GROQ_API_KEY), ownBuyers: true, callRoute };
 }
 
 export type ProposeResult = ({ ok: true } & Checked) | { ok: false; error: ProfileError };
@@ -57,7 +62,7 @@ export async function proposeIcp(description: string, deps: ProposeDeps = server
     const instructions = deps.instructions();
     sent.push(instructions);
     const result = await generateText({
-      model,
+      model: deps.callRoute ? loggedModel(model, deps.callRoute, instructions) : model,
       instructions,
       prompt,
       output: Output.object({ schema: answerFormat(modelAnswerSchema) }),

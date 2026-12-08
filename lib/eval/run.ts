@@ -114,7 +114,7 @@ export async function runEval(argv: readonly string[], env: Record<string, strin
     log("No call was made. A real run needs ICP_EVAL_GO=yes, set by the owner for that run. For saved answers, add --dry.");
     return 1;
   }
-  const real = serverProposeDeps(env, OWNER_RUN);
+  const real = serverProposeDeps(env, OWNER_RUN, "eval:icp");
   if (!real.switches.aiEnabled) {
     log("No call was made. AI is switched off: a real run also needs AI_ENABLED=true.");
     return 1;

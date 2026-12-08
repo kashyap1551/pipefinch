@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-// The Overpass query for one city, and the reading of its answer. Pure: no env, no network (scripts/osmDay0.ts sends it).
+// The Overpass query for one city, and the reading of its answer. Pure: no env, no network (lib/osm/ask.ts sends it).
 // What is kept of a feature: type, id, name, its office/industrial/craft tags, its website tag, and a yes or no for "has a
 // contact:website". Phone numbers, email addresses and the values of contact:* tags are dropped here and never written anywhere.
 // Sources for the query language and the answer's shape: docs/DECISIONS.md, PF-32.

@@ -176,7 +176,7 @@ export async function runDemoDrafts(env: Record<string, string | undefined>, opt
     return 0;
   }
 
-  const real = serverDraftDeps(env, OWNER_RUN);
+  const real = serverDraftDeps(env, OWNER_RUN, "demo:drafts");
   if (env.DEMO_DRAFTS_GO !== "yes" || !real.switches.aiEnabled) {
     log(`No call was made. A real run needs both switches, set by the owner for that run: ${COMMAND}`);
     return 0;

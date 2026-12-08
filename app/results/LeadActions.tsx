@@ -9,6 +9,7 @@ import { leadKey } from "@/lib/workspace/store";
 import { Consent } from "../Consent";
 import { UI } from "../wording";
 import { DraftPanel, type OpenDraft } from "./DraftPanel";
+import type { Where } from "./wrongMail";
 
 // In the panel of one lead: what can be done with that one person.
 
@@ -27,6 +28,8 @@ type Props = {
   onDraft: () => void;
   /** The draft saved in this browser for this lead in the chosen language. */
   kept?: OpenDraft;
+  /** The lead's place in the list and its reason codes, for "This is wrong" under a draft. */
+  where: Where;
 };
 
 function Email({ label, email }: { label: string; email: LeadEmail }) {
@@ -38,7 +41,7 @@ function Email({ label, email }: { label: string; email: LeadEmail }) {
   );
 }
 
-export function LeadActions({ lead, lookup, onFindEmail, draft, onLanguage, onDraft, kept }: Props) {
+export function LeadActions({ lead, lookup, onFindEmail, draft, onLanguage, onDraft, kept, where }: Props) {
   const group = useId();
   const linkedIn = linkedInOf(lead);
   const canFind = !lead.email && !lookup.email && emailLookupFor(lead).offered;
@@ -85,7 +88,7 @@ export function LeadActions({ lead, lookup, onFindEmail, draft, onLanguage, onDr
         <Consent id={`${group}-draft`}>{UI.draftNotice}</Consent>
       </div>
 
-      {draft.open ? <DraftPanel name={lead.person.fullName} shown={draft.open} saved={draft.saved} leadKey={leadKey(lead)} /> : kept && <DraftPanel name={lead.person.fullName} shown={kept} heading={UI.savedDraftFor} leadKey={leadKey(lead)} />}
+      {draft.open ? <DraftPanel name={lead.person.fullName} shown={draft.open} saved={draft.saved} leadKey={leadKey(lead)} where={where} /> : kept && <DraftPanel name={lead.person.fullName} shown={kept} heading={UI.savedDraftFor} leadKey={leadKey(lead)} where={where} />}
     </div>
   );
 }

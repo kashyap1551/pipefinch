@@ -114,7 +114,7 @@ export async function runEmailEval(argv: readonly string[], env: Record<string, 
     log("No call was made. A real run needs EMAIL_EVAL_GO=yes, set by the owner for that run. For saved answers, add --dry.");
     return 1;
   }
-  const real = serverDraftDeps(env, OWNER_RUN);
+  const real = serverDraftDeps(env, OWNER_RUN, "eval:email");
   if (!real.switches.aiEnabled) {
     log("No call was made. AI is switched off: a real run also needs AI_ENABLED=true.");
     return 1;

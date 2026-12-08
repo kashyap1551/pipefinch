@@ -831,3 +831,29 @@ Nothing here is shown on a page: these are lines the owner reads in the Terminal
 | DRAFT (PF-43) | Terminal, `--redo-refused`, after that | Already asked with this request: {n}. They are not asked for again. |
 | DRAFT (PF-43) | Terminal, `--redo-all` with `--redo-refused` | --redo-all and --redo-refused cannot be used together: the first asks for every draft, the second only for those today's checks refuse. Nothing was asked. |
 | DRAFT (PF-43) | Terminal, an option that does not exist | Unknown option "{option}". Nothing was asked. Options: --redo-all, --redo-refused, --dry, --review-file. |
+
+## PF-47: "This is wrong", by email (app/wording.ts, app/results/ThisIsWrong.tsx, app/results/wrongMail.ts)
+
+Pipefinch sends nothing: these words stand on the page, and in a message that the visitor's own email app opens. The subject is approved by the round file; every other row is DRAFT until the owner has read it.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-47) | the small link in a lead's panel and under an email draft | This is wrong |
+| DRAFT (PF-47) | the form, above the choices | What is wrong? |
+| DRAFT (PF-47) | choice | The company is not a fit |
+| DRAFT (PF-47) | choice | The person is not the right contact |
+| DRAFT (PF-47) | choice | The reason given is wrong |
+| DRAFT (PF-47) | choice (chosen already under a draft) | The email draft is wrong |
+| DRAFT (PF-47) | choice | Something else |
+| DRAFT (PF-47) | the form, above the note | Note (optional) |
+| DRAFT (PF-47) | the button, a mailto: link | Open in my email app |
+| APPROVED (2026-12-08, PF-47 round file, C2) | the message's subject | Pipefinch: this is wrong |
+| DRAFT (PF-47) | the message's first line: "What is wrong: {choice}" | What is wrong |
+| DRAFT (PF-47) | the message's second line: "Note: {note}" | Note |
+| DRAFT (PF-47) | the message's third line: "Position in the list: {n} of {n}" | Position in the list |
+| DRAFT (PF-47) | between the two numbers | of |
+| DRAFT (PF-47) | the message's fourth line: "Reason codes: {codes}" | Reason codes |
+| DRAFT (PF-47) | after "Note:" when nothing was typed | none |
+| DRAFT (PF-47) | when the saved list no longer holds the draft's lead | not known |
+| DRAFT (PF-47, not on the page: proposed for /privacy, "Email") | about this link | If you press "This is wrong", your email app opens a message to us with what you chose and wrote. Nothing is sent unless you send it. |
+| DRAFT (PF-47, not on the page: proposed for /privacy, "What is kept") | about the log lines of this round | For each call to an outside service, the server writes one line to its log: which service, whether it worked, how long it took, and how many tokens or records. The line holds no name, company, email address, description, draft, access code or network address. |

@@ -7,6 +7,8 @@ import { factShown } from "@/lib/leads/display";
 import { rememberDraftKind } from "@/lib/workspace/board";
 import { UI } from "../wording";
 import { changeWorkspace } from "../workspace/useWorkspace";
+import { ThisIsWrong } from "./ThisIsWrong";
+import type { Where } from "./wrongMail";
 
 // One email draft: where it came from, the text, the facts of the record it rests on, the consent note, and Copy. Nothing is sent.
 
@@ -21,9 +23,11 @@ type Props = {
   heading?: string;
   /** The lead's key (lib/workspace/store.ts, `leadKey`): when the draft is copied, the outreach board remembers its kind for this lead. */
   leadKey?: string;
+  /** The lead's place in its list and its reason codes, for "This is wrong" (PF-47). Without it the message says "not known". */
+  where?: Where;
 };
 
-export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, leadKey }: Props) {
+export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, leadKey, where }: Props) {
   const [copy, setCopy] = useState<{ of: string; message: string } | null>(null);
   const { draft, language } = shown;
   const text = `${draft.subject}\n\n${draft.body}`;
@@ -79,6 +83,7 @@ export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, lead
         <p role="status">{copy?.of === text ? copy.message : ""}</p>
         {saved && <p className="text-muted">{UI.savedHere}</p>}
       </div>
+      <ThisIsWrong preset={UI.wrongDraft} {...where} />
     </section>
   );
 }

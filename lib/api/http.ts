@@ -3,6 +3,7 @@ import { ACCESS_HEADER } from "../access/header";
 import { clientOf, sharedTries } from "../access/tries";
 import { readSwitches } from "../config/switches";
 import { readCaps } from "../limits/caps";
+import { logCall } from "../log/call";
 import { sharedUsageStore } from "../limits/memoryStore";
 import { sharedMonthly } from "../limits/monthly";
 import { sendProviderRequest } from "../net/send";
@@ -10,7 +11,8 @@ import { APP_MESSAGES } from "../search/messages";
 import type { SearchDeps } from "../search/service";
 
 // What the API routes share. This is where the server's environment is read; the services get it handed in.
-// Nothing here or in the routes writes a log: requests carry keys, an access code and people's names.
+// Requests carry keys, an access code and people's names, so nothing of a request is ever written to a log. The one line about a call
+// to a provider is built from a fixed list of fields (lib/log/call.ts).
 
 export { ACCESS_HEADER };
 export const PDL_KEY_HEADER = "x-pipefinch-pdl-key";
@@ -35,7 +37,7 @@ export function serverContext(request: Request): { access: RouteAccess; deps: Om
   }
   return {
     access,
-    deps: { switches: readSwitches(process.env), caps: readCaps(process.env), usage: sharedUsageStore, monthly: sharedMonthly, fetcher: sendProviderRequest, now: () => new Date() },
+    deps: { switches: readSwitches(process.env), caps: readCaps(process.env), usage: sharedUsageStore, monthly: sharedMonthly, fetcher: sendProviderRequest, now: () => new Date(), log: logCall },
   };
 }
 
