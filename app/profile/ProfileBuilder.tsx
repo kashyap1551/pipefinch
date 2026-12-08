@@ -223,7 +223,7 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
             </div>
 
             <div className="order-3 mt-2">
-              <IndustryPicker label={UI.knownIndustries} name={UI.knownIndustries} hint={UI.knownIndustriesNote} chosen={picks} onChange={choosePicks} show={plainName} max={MAX_INDUSTRIES} />
+              <IndustryPicker label={UI.knownIndustries} name={UI.knownIndustries} hint={UI.knownIndustriesNote} chosen={picks} onChange={choosePicks} show={plainName} max={MAX_INDUSTRIES} labelIsHeading />
             </div>
 
             <div className="order-4 mt-3 flex flex-wrap items-center gap-2">

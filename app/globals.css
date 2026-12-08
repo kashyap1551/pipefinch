@@ -48,6 +48,8 @@
   --medium-soft: #fef3c7;
   --low: #4b5563;
   --low-soft: #f1f2f4;
+  /* The arrow of a dropdown, in the ink colour: a picture cannot read a variable, so each theme has its own. */
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23111827' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 
 /* Dark, because the system asks for it and no choice says light. The two dark blocks hold the same values. */
@@ -69,6 +71,7 @@
     --medium-soft: #35280c;
     --low: #c2c8d2;
     --low-soft: #272c36;
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e8eaf0' stroke-width='1.5'/%3E%3C/svg%3E");
   }
 }
 
@@ -90,6 +93,7 @@
   --medium-soft: #35280c;
   --low: #c2c8d2;
   --low-soft: #272c36;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e8eaf0' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 
 @layer base {
@@ -156,6 +160,46 @@
   .btn-primary:disabled {
     cursor: default;
     opacity: 0.6;
+  }
+
+  /* Every dropdown: our own arrow (--arrow, below the colours), 12px inside the right border and in the middle of the height.
+     The browser's own arrow sat against the border. No page styles a dropdown's arrow or right padding itself. */
+  select.input {
+    appearance: none;
+    padding-right: 2rem;
+    background-image: var(--arrow);
+    background-position: right 0.75rem center;
+    background-size: 10px 6px;
+    background-repeat: no-repeat;
+    text-overflow: ellipsis;
+  }
+
+  /* With the system's own colours forced, the system's own arrow. */
+  @media (forced-colors: active) {
+    select.input {
+      appearance: auto;
+      background-image: none;
+    }
+  }
+
+  /* A choice that is on or off (a buyer's level). */
+  .toggle {
+    min-height: 2rem;
+    border-radius: 9999px;
+    border: 1px solid var(--edge);
+    background: var(--surface);
+    padding-inline: 0.625rem;
+    cursor: pointer;
+  }
+
+  .toggle:hover {
+    background: var(--accent-soft);
+  }
+
+  .toggle[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
   }
 
   /* A button that is only a picture. */

@@ -40,7 +40,6 @@ async function choose(box: Locator, industry: Industry) {
 
 async function addFrom(page: Page, field: string, list: string, value: string) {
   await group(page, field).getByRole("combobox", { name: list }).selectOption(value);
-  await group(page, field).getByRole("button", { name: `${UI.add}: ${list}` }).click();
 }
 
 /** Sizes, countries and one buyer: what a search needs besides industries. */

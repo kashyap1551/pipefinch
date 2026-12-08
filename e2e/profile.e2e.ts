@@ -93,7 +93,6 @@ test("example → profile → confirm → ranked leads with reasons, with AI and
 
   // Adding a value puts it back in play.
   await sizes.getByRole("combobox", { name: UI.addSize }).selectOption("11-50");
-  await sizes.getByRole("button", { name: `${UI.add}: ${UI.addSize}` }).click();
   await page.getByRole("button", { name: UI.confirm }).click();
   await page.waitForURL("**/results");
   await expect(rows).toHaveCount(ranked.length);
@@ -117,7 +116,6 @@ test("a profile that takes any industry says so in each reason", async ({ page }
   ]) {
     const group = page.getByRole("group", { name: field, exact: true });
     await group.getByRole("combobox", { name: list }).selectOption(value);
-    await group.getByRole("button", { name: `${UI.add}: ${list}` }).click();
   }
   await page.getByRole("button", { name: UI.confirm }).click();
   await page.waitForURL("**/results");
