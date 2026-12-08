@@ -62,7 +62,12 @@ for (const theme of ["light", "dark"] as const) {
     };
 
     await page.goto("/results", { waitUntil: "networkidle" });
-    expect(await check("the Leads page"), "the three filters stand on the canvas").toEqual(expect.arrayContaining([UI.filterFit, UI.filterCountry, UI.filterIndustry]));
+    await check("the Leads page");
+    // Since PF-53 the three filters stand in the list's card: their border reaches 3 to 1 against it too.
+    for (const label of [UI.filterFit, UI.filterCountry, UI.filterIndustry]) {
+      const border = await page.getByRole("combobox", { name: label }).evaluate((el) => getComputedStyle(el).borderTopColor);
+      for (const ground of [GROUND[theme].canvas, GROUND[theme].raised]) expect(contrast(border, ground), `the Leads page: ${label}`).toBeGreaterThanOrEqual(3);
+    }
     // A lead on the board, so that its page has its own fields to look at.
     const name = (await rowsOf(page, UI.listName).first().locator("button[data-name]").innerText()).trim();
     await tick(page, name).check();
@@ -85,10 +90,10 @@ test("on a computer, 20px between the headline's block, the number cards and the
   test.skip(info.project.name !== "desktop", "the phone keeps its list high");
   await page.goto("/results", { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
-  // The headline's block is the headline and the folded facts under it; the list's block starts with the note about the demo.
+  // The headline's block is the headline and the folded facts under it; the list's block is its card.
   const head = (await page.locator("main h2.headline + div").boundingBox())!;
   const cards = (await page.locator("main ul:has(.number)").filter({ visible: true }).boundingBox())!;
-  const list = (await page.locator("main .notice").boundingBox())!;
+  const list = (await page.getByRole("region", { name: UI.listName, exact: true }).boundingBox())!;
   expect(cards.y - (head.y + head.height), "above the number cards").toBe(20);
   expect(list.y - (cards.y + cards.height), "under the number cards").toBe(20);
 });
@@ -102,9 +107,9 @@ test("on a computer, five leads still need no scrolling when the note above the 
   const rows = rowsOf(page, UI.listName);
   await expect(rows.first()).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
-  const note = page.locator("main .notice p").first();
-  await note.evaluate((p) => (p.style.maxWidth = "40rem"));
-  expect((await note.boundingBox())!.height, "two lines").toBe(32);
+  const note = page.locator("main [data-note]");
+  await note.evaluate((el) => (el.style.maxWidth = "40rem"));
+  expect((await note.boundingBox())!.height, "two lines of 18px").toBe(36);
   const fifth = (await rows.nth(4).boundingBox())!;
   expect(fifth.y + fifth.height).toBeLessThanOrEqual(800);
 });

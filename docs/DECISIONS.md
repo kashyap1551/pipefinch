@@ -805,3 +805,14 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-08 — Builder: **the 20px on the Leads page** (768px and wider) stand above and under the number cards. The headline and the three folded boxes under it stay one block.
 - 2026-12-08 — Builder: **the room for those 20px comes from inside the blocks** (768px and wider): number cards 72px high (was 80), 4px under the headline (was 8), 2px above and under the demo note's words (was 4). GitHub's first run failed PF-9's rule "five leads without scrolling" (812.5px of 800): on Linux the note of a searched demo list takes two lines. The rule is unchanged, and e2e/pf52.e2e.ts now checks it with a two-line note on any machine.
 - 2026-12-08 — Builder: **tests changed with the round:** e2e/pf51.e2e.ts (the phone's ground is the canvas, was white); tests/theme.test.ts (the new token and its pairs). The README's, home page's and PF-9's pictures are taken again.
+
+## The Leads page after a search, the list's card (PF-53)
+
+- 2026-12-08 — **The reviewer merged PF-52** (PR #40, `c937aa8`). Answer 1: the darker border (`field-edge`, `#848b98`, 3.11 to 1) is accepted. It becomes the family's value, `--border-control`, for the other three products.
+- 2026-12-08 — **PF-52, answer 2:** the tighter Leads page is accepted for now; PF-53 measures the state PF-52 did not.
+- 2026-12-08 — **PF-52, answer 3:** the phone keeps its thin line under the top bar.
+- 2026-12-08 — Builder: **the list is one card** (app/RankedList.tsx): its heading (16px, as in docs/design/kit.css `k-h`), its filters, its note and the table, as in the approved picture. The filters are 36px high (were 42). It is the same card on "Import CSV".
+- 2026-12-08 — Builder: **the note's sentences run on after each other,** with a 12px gap and no new punctuation or words, in the card, 13px grey on a computer (as the picture's note) and 12px on a phone (as before). It no longer has a box of its own. "Plans" in it is an ordinary link inside the sentence, no longer 36px high.
+- 2026-12-08 — Builder: **PF-9's rule is now held for the searched state too** (e2e/pf53.e2e.ts): a stubbed live search with invented leads for all five examples, and a reopened saved search, light and dark. Before this round that state broke the rule: the fifth lead ended at 836px of 800.
+- 2026-12-08 — Builder: **tests changed with the round:** e2e/pf52.e2e.ts (the filters stand in the card, so their border is checked against the card and the canvas; "the list's block" is the card; the two-line note is 36px at 13px, was 32px).
+- 2026-12-08 — Builder: **GitHub's browser test job may take 25 minutes** (was 15), .github/workflows/ci.yml, as round file PF-53 allows.

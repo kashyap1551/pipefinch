@@ -47,18 +47,19 @@ const NO_DRAFT: DraftState = { language: "en", busy: false };
 
 type Props = {
   list: OpenList;
-  /** With a title this is a whole screen: a top bar with "Export", the answer above the list, then `children` above the table. */
+  /** With a title this is a whole screen: a top bar with "Export" and the answer above the list. */
   title?: string;
   /** Stands first on a whole screen, above the number cards. */
   intro?: ReactNode;
-  children?: ReactNode;
+  /** What is to be read about the list; it stands in the list's card. */
+  note?: ReactNode;
   /** Drafts written in advance for the invented demo leads. A real lead never gets one. */
   prepared?: readonly PreparedDraft[];
 };
 
 const NONE_PREPARED: readonly PreparedDraft[] = [];
 
-export function Results({ list, title, intro, children, prepared = NONE_PREPARED }: Props) {
+export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: Props) {
   const { accessCode, workOf, changeWork } = useSession();
   const saved = useWorkspace();
   const { key, ranked, excluded, icp, description, keepAs, slot } = list;
@@ -192,6 +193,7 @@ export function Results({ list, title, intro, children, prepared = NONE_PREPARED
           <h2 id="no-fit-heading" className="sr-only">
             {list.listName}
           </h2>
+          {note}
           <p className="font-medium">{UI.noDemoFit}</p>
           <p className="mt-2 flex flex-wrap items-center gap-2">
             <Link href="/import" className="btn-primary">
@@ -208,6 +210,7 @@ export function Results({ list, title, intro, children, prepared = NONE_PREPARED
       ) : (
         <LeadTable
           listName={list.listName}
+          note={note}
           rows={rows}
           total={all.length}
           sort={sort}
@@ -292,7 +295,6 @@ export function Results({ list, title, intro, children, prepared = NONE_PREPARED
             for it comes from inside the blocks, so that five leads still need no scrolling (e2e/polish.e2e.ts). */}
         {intro}
         {numbers && <LeadNumbers numbers={numbers} className="mt-2.5 mb-2 hidden sm:grid md:my-5" />}
-        {children}
         {body}
       </main>
     </>
