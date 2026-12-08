@@ -464,6 +464,47 @@
     font-weight: 600;
   }
 
+  /* The list of leads is one card: its heading, filters and note, then the table, as in the approved picture (docs/design/kit.css,
+     k-h: 16px on 24px). The table stands 8px inside the card, so that its words line up with the heading's (8px and the cell's 12px). */
+  .list-heading {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  /* What is to be read about the list: the picture's small grey note (k-meta, 13px on 18px), 12px on a phone. */
+  .list-note {
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  @media (width >= 40rem) {
+    .list-note {
+      font-size: 0.8125rem;
+      line-height: 1.125rem;
+    }
+  }
+
+  /* Its bottom corners follow the card's, or a marked last row (and the ground itself) would stick out of them. */
+  .table-inset {
+    margin: 0.25rem 0.5rem;
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    background: var(--surface-raised);
+    overflow-x: auto;
+  }
+
+  .table-inset .data-table th {
+    padding-block: 0.125rem;
+  }
+
+  @media (width < 40rem) {
+    .table-inset {
+      margin: 0 0.25rem 0.25rem;
+    }
+  }
+
   /* The one short muted line by a button that sends data. */
   .consent {
     color: var(--muted);

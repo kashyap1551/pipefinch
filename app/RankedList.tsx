@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type KeyboardEvent, type MouseEvent } from "react";
+import { useRef, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { countryName, NOT_STATED, sizeName } from "@/lib/leads/display";
 import type { ExcludedLead } from "@/lib/ranking/rank";
 import { EVERY, FIT_CHOICES, NOT_STATED_FILTER, SORT_KEYS, toggleSort, type Filters, type Sort, type SortKey, type TableRow } from "@/lib/results/table";
@@ -9,7 +9,7 @@ import { Field, FitBadge, Slashed } from "./LeadCard";
 import { useMedia } from "./useMedia";
 import { UI } from "./wording";
 
-// The ranked leads as a table, with filters above it, and below it the leads the profile leaves out. What is sorted, filtered,
+// The ranked leads as a table, in one raised card with the list's heading, its filters and its note, and below it the leads the profile leaves out. What is sorted, filtered,
 // picked or open is held by the screen around it (app/results/Results.tsx).
 
 const COLUMN: Record<SortKey, string> = { name: UI.colName, company: UI.colCompany, industry: UI.colIndustry, size: UI.colSize, country: UI.colCountry, fit: UI.colFit };
@@ -28,9 +28,9 @@ const tickBox = "flex size-9 items-center justify-center";
 
 function Filter({ label, value, choices, show, onChange }: { label: string; value: string; choices: readonly string[]; show: (choice: string) => string; onChange: (value: string) => void }) {
   return (
-    <label className="flex min-w-0 flex-col gap-1 text-xs font-semibold text-muted sm:flex-row sm:items-center sm:gap-2">
+    <label className="flex min-w-0 flex-col gap-0.5 text-xs font-semibold text-muted sm:flex-row sm:items-center sm:gap-2">
       {label}
-      <select aria-label={label} className="input w-full text-sm font-normal text-ink max-sm:min-h-9 max-sm:pl-1 sm:w-auto sm:max-w-48" value={value} onChange={(e) => onChange(e.target.value)}>
+      <select aria-label={label} className="input min-h-9 w-full text-sm font-normal text-ink max-sm:pl-1 sm:w-auto sm:max-w-48" value={value} onChange={(e) => onChange(e.target.value)}>
         <option value={EVERY}>{UI.filterAll}</option>
         {choices.map((choice) => (
           <option key={choice} value={choice}>
@@ -44,6 +44,8 @@ function Filter({ label, value, choices, show, onChange }: { label: string; valu
 
 type Props = {
   listName: string;
+  /** What is to be read about this list, under its heading and filters. */
+  note?: ReactNode;
   /** The rows to show: filtered and sorted. */
   rows: readonly TableRow[];
   total: number;
@@ -58,7 +60,7 @@ type Props = {
   onOpen: (id: string) => void;
 };
 
-export function LeadTable({ listName, rows, total, sort, onSort, filters, onFilters, choices, picked, onPick, openId, onOpen }: Props) {
+export function LeadTable({ listName, note, rows, total, sort, onSort, filters, onFilters, choices, picked, onPick, openId, onOpen }: Props) {
   const body = useRef<HTMLTableSectionElement>(null);
   const phone = useMedia(PHONE);
   const shown = rows.map((r) => r.id);
@@ -79,13 +81,13 @@ export function LeadTable({ listName, rows, total, sort, onSort, filters, onFilt
   }
 
   return (
-    <section aria-labelledby="leads-heading" className="relative mt-2">
-      <div className="sm:flex sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2">
-      <h2 id="leads-heading" className="section-heading max-sm:pr-28">
+    <section aria-labelledby="leads-heading" className="card mt-2 p-0 max-sm:mt-1">
+      <div className="relative mx-3 mt-1 sm:mx-5 sm:mt-2 sm:flex sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2">
+      <h2 id="leads-heading" className="list-heading max-sm:pr-28">
         {listName}
       </h2>
 
-      <div role="group" aria-label={UI.filtersName} className="grid grid-cols-3 items-end gap-x-2 gap-y-1 max-sm:mt-1 sm:flex sm:flex-1 sm:flex-wrap sm:gap-2">
+      <div role="group" aria-label={UI.filtersName} className="grid grid-cols-3 items-end gap-x-2 gap-y-1 sm:flex sm:flex-1 sm:flex-wrap sm:gap-2">
         <Filter label={UI.filterFit} value={filters.fit} choices={FIT_CHOICES} show={(fit) => BAND[fit as keyof typeof BAND]} onChange={(fit) => onFilters({ ...filters, fit: fit as Filters["fit"] })} />
         <Filter label={UI.filterCountry} value={filters.country} choices={choices.countries} show={countryName} onChange={(country) => onFilters({ ...filters, country })} />
         <Filter label={UI.filterIndustry} value={filters.industry} choices={choices.industries} show={(industry) => industry} onChange={(industry) => onFilters({ ...filters, industry })} />
@@ -96,7 +98,9 @@ export function LeadTable({ listName, rows, total, sort, onSort, filters, onFilt
       </div>
       </div>
 
-      <div className="table-box mt-2 max-sm:mt-1.5">
+      {note && <div className="mx-3 mt-1 max-sm:mt-0.5 sm:mx-5">{note}</div>}
+
+      <div className="table-inset">
         <table aria-labelledby="leads-heading" className="data-table max-sm:table-fixed">
           <thead>
             <tr>

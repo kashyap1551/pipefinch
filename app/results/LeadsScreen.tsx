@@ -86,23 +86,26 @@ export function LeadsScreen({ example, prepared }: { example: OpenList; prepared
           </div>
         </>
       }
-    >
-      {(shown.notes.length > 0 || shown.live) && (
-        <div className="notice mt-2 py-1 text-xs max-sm:mt-1 max-sm:px-2.5 md:py-0.5">
-          {shown.notes.map((note) => (
-            <p key={note}>{note}</p>
-          ))}
-          {shown.live && (
-            <p>
-              {UI.freeVersionBefore}
-              <Link href="/plans" className="text-link">
-                {UI.freeVersionLink}
-              </Link>
-              {UI.freeVersionAfter}
-            </p>
-          )}
-        </div>
-      )}
-    </Results>
+      note={
+        (shown.notes.length > 0 || shown.live) && (
+          // The sentences run on after each other, so that a real search, which has two, takes no more lines than it must.
+          <div data-note className="list-note">            {shown.notes.map((note) => (
+              <p key={note} className="mr-3 inline">
+                {note}
+              </p>
+            ))}
+            {shown.live && (
+              <p className="inline">
+                {UI.freeVersionBefore}
+                <Link href="/plans" className="link">
+                  {UI.freeVersionLink}
+                </Link>
+                {UI.freeVersionAfter}
+              </p>
+            )}
+          </div>
+        )
+      }
+    />
   );
 }
