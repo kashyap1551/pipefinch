@@ -4,7 +4,7 @@ import { ALL_EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
 import { rankLeads } from "../lib/ranking/rank";
 import { WORKSPACE_KEY } from "../lib/workspace/store";
 import { E2E_ACCESS_CODE } from "../playwright.config";
-import { accessible, confirmExample, goTo, ownerSummary, rowsOf, watch } from "./helpers";
+import { accessible, closeLead, confirmExample, goTo, names, openLead, ownerSummary, rowsOf, watch } from "./helpers";
 
 // PF-41, part B: a real search costs credits, so its list must survive a reload. The providers are STUBBED: the browser's call to
 // /api/search is answered by this test, in the shape of a live answer. Every person here is invented.
@@ -52,6 +52,12 @@ test("a real search is saved in the browser the moment its answer arrives, befor
 
   await page.waitForURL("**/results");
   await expect(rowsOf(page, UI.liveListName)).toHaveCount(5);
+  // "This is wrong" calls this list by its kind (PF-48).
+  const lead = await openLead(page, (await names(rowsOf(page, UI.liveListName)).first().innerText()).trim());
+  await lead.getByRole("button", { name: UI.thisIsWrong }).click();
+  await lead.getByRole("radio", { name: UI.wrongCompany }).check();
+  expect(decodeURIComponent((await lead.getByRole("link", { name: UI.wrongOpen }).getAttribute("href"))!)).toContain(`${UI.wrongBodyList}: ${UI.wrongBodySearch}`);
+  await closeLead(page);
   // The list was written first, then the page moved (the Leads page saves it again, unchanged, after that).
   const order = await page.evaluate(() => (window as unknown as { __order: string[] }).__order);
   expect(order.indexOf("saved"), `order: ${order.join(", ")}`).toBeGreaterThanOrEqual(0);

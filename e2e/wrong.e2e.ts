@@ -6,7 +6,7 @@ import { EXAMPLES } from "../lib/demo/examples";
 import { formToIcp, proposalToForm } from "../lib/icp/form";
 import { rankLeads } from "../lib/ranking/rank";
 import { reasonCodes } from "../app/results/wrongMail";
-import { accessible, closeLead, goTo, openLead, watch } from "./helpers";
+import { accessible, closeLead, goTo, names, openLead, rowsOf, watch } from "./helpers";
 
 // PF-47 part C: "This is wrong" opens the visitor's email app by a mailto: link, in the demo too. Nothing goes to any server.
 // Every person here is invented.
@@ -21,16 +21,17 @@ const name = third.lead.person.fullName;
 
 const link = (box: Locator) => box.getByRole("link", { name: UI.wrongOpen });
 const open = (box: Locator) => box.getByRole("button", { name: UI.thisIsWrong });
-const expected = (choice: string, note: string) =>
+const expected = (choice: string, note: string, list: string = example.name) =>
   [
     `${UI.wrongBodyChoice}: ${choice}`,
     `${UI.wrongBodyNote}: ${note}`,
     `${UI.wrongBodyPosition}: 3 ${UI.wrongBodyOf} ${ranked.length}`,
+    `${UI.wrongBodyList}: ${list}`,
     `${UI.wrongBodyCodes}: ${reasonCodes(third).join(", ")}`,
   ].join("\r\n");
 
 /** The whole address, as it must be written: percent-encoded, a space as %20 and a line break as %0D%0A (RFC 6068). */
-const address = (choice: string, note: string) => `mailto:${CONTACT}?subject=${encodeURIComponent("Pipefinch: this is wrong")}&body=${encodeURIComponent(expected(choice, note))}`;
+const address = (choice: string, note: string, list?: string) => `mailto:${CONTACT}?subject=${encodeURIComponent("Pipefinch: this is wrong")}&body=${encodeURIComponent(expected(choice, note, list))}`;
 
 /** Every request the page makes from now on, to our server or any other. */
 async function requestsFromNow(page: Page) {
@@ -97,6 +98,23 @@ test("under an email draft, with that choice made already; on the saved lists to
   await goTo(page, UI.navSaved);
   const saved = page.getByRole("region", { name: new RegExp(`^${UI.savedDraftFor} ${name}`) });
   await open(saved).click();
-  await expect(link(saved)).toHaveAttribute("href", address(UI.wrongDraft, UI.wrongBodyNone));
+  await expect(link(saved)).toHaveAttribute("href", address(UI.wrongDraft, UI.wrongBodyNone, UI.wrongBodySaved));
   await accessible(page);
+});
+
+// PF-48: a demo search made from an example names it, and nothing typed into the description reaches the link.
+test("after a search from an example: the example's name, and no word typed into the description", async ({ page }) => {
+  const word = "Quollbrisket";
+  const other = EXAMPLES.find((e) => e.id === "DE")!;
+  await page.goto("/start?example=DE", { waitUntil: "networkidle" });
+  await page.getByLabel(UI.descriptionLabel).fill(`${other.description} We call it ${word}.`);
+  await page.getByRole("button", { name: UI.confirm }).click();
+  await page.waitForURL("**/results");
+
+  const panel = await openLead(page, (await names(rowsOf(page, UI.listName)).first().innerText()).trim());
+  await open(panel).click();
+  await panel.getByRole("radio", { name: UI.wrongCompany }).check();
+  const href = decodeURIComponent((await link(panel).getAttribute("href"))!);
+  expect(href).toContain(`${UI.wrongBodyList}: ${other.name}`);
+  expect(href).not.toContain(word);
 });

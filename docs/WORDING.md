@@ -301,6 +301,8 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-04) | section heading | What is kept |
 | APPROVED (2026-12-05) | What is kept (reworded, PF-18) | Pipefinch's server stores none of your descriptions, profiles, leads or email drafts. It keeps today's count of live calls in its memory, to hold daily limits. |
 | APPROVED (2026-12-04) | What is kept | If an AI call fails, the server writes one line of technical detail to its log. The code is made to leave keys, names and the text that was sent out of that line. |
+| APPROVED (2026-12-08, the owner; PF-48 round file, B) | What is kept (new, PF-48) | For each call to an outside service, the server writes one line to its log: which service, whether it worked, how long it took, and how many tokens or records. The line holds no name, company, email address, description, draft, access code or network address. |
+| APPROVED (2026-12-08, the owner; PF-48 round file, B) | What is kept (new, PF-48) | Our host, Vercel, keeps these lines for 1 hour. |
 | APPROVED (2026-12-04) | What is kept | The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those. |
 | APPROVED (2026-12-04) | What is kept | Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts, a log of downloads and sends, and the webhook address you gave. Anyone who can use this browser can see them. |
 | APPROVED (2026-12-04) | What is kept | A list ranked from your own CSV file, or from a live search, is saved there too, with the people in it. |
@@ -311,6 +313,7 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-04) | What is kept | Pipefinch sets no cookies and uses no analytics. |
 | APPROVED (2026-12-04) | section heading | Email |
 | APPROVED (2026-12-04) | Email | Pipefinch never sends emails. You copy a draft and send it yourself. |
+| APPROVED (2026-12-08, the owner; PF-48 round file, B) | Email (new, PF-48) | If you press 'This is wrong', your email app opens a message to us with what you chose and wrote. Nothing is sent unless you send it. |
 | APPROVED (2026-12-04) | Email | 'Open on LinkedIn' opens LinkedIn in a new tab, only when you press it. |
 | APPROVED (2026-12-04) | Email (new, PF-8) | 'View on GitHub' on the first page opens GitHub, only when you press it. |
 
@@ -855,5 +858,15 @@ Pipefinch sends nothing: these words stand on the page, and in a message that th
 | DRAFT (PF-47) | the message's fourth line: "Reason codes: {codes}" | Reason codes |
 | DRAFT (PF-47) | after "Note:" when nothing was typed | none |
 | DRAFT (PF-47) | when the saved list no longer holds the draft's lead | not known |
-| DRAFT (PF-47, not on the page: proposed for /privacy, "Email") | about this link | If you press "This is wrong", your email app opens a message to us with what you chose and wrote. Nothing is sent unless you send it. |
-| DRAFT (PF-47, not on the page: proposed for /privacy, "What is kept") | about the log lines of this round | For each call to an outside service, the server writes one line to its log: which service, whether it worked, how long it took, and how many tokens or records. The line holds no name, company, email address, description, draft, access code or network address. |
+| REPLACED (PF-48: the approved sentence is under "Privacy page") | about this link | If you press "This is wrong", your email app opens a message to us with what you chose and wrote. Nothing is sent unless you send it. |
+| REPLACED (PF-48: the approved sentence is under "Privacy page") | about the log lines of this round | For each call to an outside service, the server writes one line to its log: which service, whether it worked, how long it took, and how many tokens or records. The line holds no name, company, email address, description, draft, access code or network address. |
+
+## PF-48: the "This is wrong" message names the kind of list (app/wording.ts, app/results/wrongMail.ts)
+
+The line stands after the position: "List: {one of: an example's name, the two below, or not known}". An example's name is the name of an invented business (lib/demo/examples.ts), already shown on "Find leads".
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-48) | the message, after the position: "List: {kind}" | List |
+| DRAFT (PF-48) | after "List:" for a real search | a search you ran |
+| DRAFT (PF-48) | after "List:" for a saved list, on "Saved lists" or opened from there | a saved list |

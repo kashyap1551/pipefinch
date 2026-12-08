@@ -49,6 +49,8 @@ export const PRIVACY: { title: string; heading: string; intro: string; sections:
         "Pipefinch's server stores none of your descriptions, profiles, leads or email drafts. It keeps today's count of live calls in its memory, to hold daily limits.",
         "It also keeps in its memory the last number of free monthly credits the lead database and the email service reported, and the number of wrong access codes sent from each network address in the last 15 minutes.",
         "If an AI call fails, the server writes one line of technical detail to its log. The code is made to leave keys, names and the text that was sent out of that line.",
+        "For each call to an outside service, the server writes one line to its log: which service, whether it worked, how long it took, and how many tokens or records. The line holds no name, company, email address, description, draft, access code or network address.",
+        "Our host, Vercel, keeps these lines for 1 hour.",
         "The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those.",
         "Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts, a log of downloads and sends, and the webhook address you gave. Anyone who can use this browser can see them.",
         "A list ranked from your own CSV file, or from a live search, is saved there too, with the people in it.",
@@ -65,6 +67,7 @@ export const PRIVACY: { title: string; heading: string; intro: string; sections:
       heading: "Email",
       lines: [
         "Pipefinch never sends emails. You copy a draft and send it yourself.",
+        "If you press 'This is wrong', your email app opens a message to us with what you chose and wrote. Nothing is sent unless you send it.",
         "'Open on LinkedIn' opens LinkedIn in a new tab, only when you press it.",
         "'View on GitHub' on the first page opens GitHub, only when you press it.",
       ],

@@ -409,6 +409,9 @@ export const UI = {
   wrongBodyPosition: "Position in the list",
   wrongBodyOf: "of",
   wrongBodyCodes: "Reason codes",
+  wrongBodyList: "List",
+  wrongBodySearch: "a search you ran",
+  wrongBodySaved: "a saved list",
   wrongBodyNone: "none",
   wrongBodyUnknown: "not known",
 } as const;

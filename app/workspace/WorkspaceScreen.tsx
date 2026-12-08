@@ -9,7 +9,7 @@ import { deleteProfile, leadKey, profileIdOf, renameProfile, type SavedList, typ
 import { fill } from "../fill";
 import { AddToOutreach } from "../results/AddToOutreach";
 import { DraftPanel } from "../results/DraftPanel";
-import { whereInList } from "../results/wrongMail";
+import { listWords, whereInList } from "../results/wrongMail";
 import { useSession } from "../session";
 import { UI } from "../wording";
 import { savedOpenList } from "./openSaved";
@@ -214,7 +214,7 @@ export function WorkspaceScreen() {
           {workspace.drafts.map((d) => (
             <div key={`${d.profileId}|${d.leadKey}|${d.language}`} className="min-w-0">
               <p className="text-xs text-muted">{nameOf(d.profileId)}</p>
-              <DraftPanel heading={UI.savedDraftFor} name={`${d.leadName} (${LANGUAGE[d.language]}), ${nameOf(d.profileId)}`} shown={{ source: d.source, draft: d.draft, language: d.language }} leadKey={d.leadKey} where={whereInList(workspace.lists[d.profileId]?.ranked, d.leadKey)} />
+              <DraftPanel heading={UI.savedDraftFor} name={`${d.leadName} (${LANGUAGE[d.language]}), ${nameOf(d.profileId)}`} shown={{ source: d.source, draft: d.draft, language: d.language }} leadKey={d.leadKey} where={{ ...whereInList(workspace.lists[d.profileId]?.ranked, d.leadKey), list: listWords({ from: "saved" }) }} />
             </div>
           ))}
         </div>

@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import type { SkippedRow } from "@/lib/csv/import";
+import type { ExampleId } from "@/lib/demo/examples";
 import type { Icp } from "@/lib/icp/types";
 import type { Lead } from "@/lib/leads/types";
 import type { Ranking } from "@/lib/ranking/rank";
@@ -36,6 +37,8 @@ export type OpenList = Ranking & {
   nothingFits?: boolean;
   /** The leads are real ones from a live search (just now, or saved from one). */
   live?: boolean;
+  /** The example whose own invented leads this list ranks. Not set for any other list. */
+  example?: ExampleId;
 };
 
 /** What has been done with the leads of one list: picked, looked up, drafted. */

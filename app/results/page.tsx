@@ -19,6 +19,7 @@ function exampleList(): OpenList {
     ...rankLeads(EXAMPLE_LEADS[example.id], read.icp),
     key: `example-${example.id}`,
     from: "example",
+    example: example.id,
     icp: read.icp,
     description: example.description,
     listName: UI.listName,
