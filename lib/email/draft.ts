@@ -7,6 +7,8 @@ import { AI_TIMEOUT_MS, generationSettings, type GenerationSettings } from "../a
 import { readSwitches, type Switches } from "../config/switches";
 import type { Icp } from "../icp/types";
 import { DESCRIPTION_MAX, DESCRIPTION_MIN } from "../icp/proposal";
+import { loggedModel } from "../log/aiCall";
+import type { CallRoute } from "../log/call";
 import { checkDraft } from "./draftCheck";
 import { draftError, type DraftError, type DraftErrorKind } from "./draftMessages";
 import { buildDraft, draftReader, draftSchema, missingParts } from "./draftParts";
@@ -15,8 +17,8 @@ import { readEmailInstructions } from "./instructions";
 import { templateDraft } from "./template";
 
 // A first email for one lead: the second (and last) job the AI does. Without AI, a template made by code. Whatever the model
-// writes is checked by our code, and a rejected draft is thrown away. Nothing is sent to anyone or stored; a failed call writes one
-// line of technical detail, without names (lib/ai/failure.ts).
+// writes is checked by our code, and a rejected draft is thrown away. Nothing is sent to anyone or stored; each request writes one
+// log line without names (lib/log/call.ts), and a failed call one more line of technical detail (lib/ai/failure.ts).
 
 export type DraftDeps = AiAllowance & {
   switches: Switches;
@@ -27,13 +29,15 @@ export type DraftDeps = AiAllowance & {
   instructions: () => string;
   /** Told about a call that failed. */
   report?: AiReport;
+  /** Where the call is made from: with it, each request writes one log line (lib/log/call.ts). Unset for saved answers, which send nothing. */
+  callRoute?: CallRoute;
   /** How often the AI library may send a failed request again. Unset: its own default (2). */
   maxRetries?: number;
   /** Told about every draft the model wrote, before our checks, and the tokens the call used. For the owner's runs on invented leads only: the app does not set it. */
   seen?: (draft: Draft, tokens?: number) => void;
 };
 
-export function serverDraftDeps(env: Record<string, string | undefined> = process.env, allowance: AiAllowance = NO_ALLOWANCE): DraftDeps {
+export function serverDraftDeps(env: Record<string, string | undefined> = process.env, allowance: AiAllowance = NO_ALLOWANCE, callRoute: CallRoute = "/api/draft"): DraftDeps {
   // PF-38: DRAFT_PROVIDER picks Groq (the default) or OpenRouter for the drafts; the profile step stays on Groq.
   return {
     ...allowance,
@@ -42,6 +46,7 @@ export function serverDraftDeps(env: Record<string, string | undefined> = proces
     settings: () => generationSettings(draftProvider(env)),
     instructions: readEmailInstructions,
     report: aiReport(console.error, draftApiKey(env)),
+    callRoute,
   };
 }
 
@@ -102,7 +107,7 @@ export async function draftEmail(input: DraftInput, deps: DraftDeps = serverDraf
     const instructions = deps.instructions();
     sent.push(instructions);
     const result = await generateText({
-      model,
+      model: deps.callRoute ? loggedModel(model, deps.callRoute, instructions) : model,
       instructions,
       prompt,
       output: Output.object({ schema: answerFormat(draftSchema, draftReader) }),

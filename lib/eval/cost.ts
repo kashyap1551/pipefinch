@@ -1,4 +1,5 @@
 import { sentSchema } from "../ai/answerFormat";
+import { HAIKU_PRICE } from "../ai/prices";
 import { OPENROUTER_GENERATION_SETTINGS } from "../ai/settings";
 import { buildDraftPrompt, draftSchema } from "../email/draft";
 import type { DraftInput } from "../email/draftTypes";
@@ -11,7 +12,7 @@ import { readEmailInstructions } from "../email/instructions";
 // tokens. Prices may change; some variants of the same model list $0.11 and $0.55. The cap sits far below the owner's key limit of $2:
 // the run itself refuses to pass it.
 
-export const PRICE_PER_MILLION = { input: 0.1, output: 0.5 } as const;
+export const PRICE_PER_MILLION = HAIKU_PRICE;
 export const PRICES_READ = "2026-12-07";
 /** A run does not make a call that could take its cost past this many US dollars. */
 export const RUN_CAP_USD = 0.5;

@@ -4,6 +4,7 @@ import type { Icp } from "../icp/types";
 import { loadLeads } from "../leads/source";
 import type { Lead } from "../leads/types";
 import type { Caps, UsageStore } from "../limits/caps";
+import { dataCall, type Call } from "../log/call";
 import { LIVE_SEARCH_MAX, pdlUsedUp, type MonthlyState } from "../limits/monthly";
 import { takeFromCap } from "../limits/spend";
 import { looksLikeKey } from "../net/keys";
@@ -14,7 +15,8 @@ import { rankLeads, type Ranking } from "../ranking/rank";
 import { APP_MESSAGES } from "./messages";
 
 // The one way to get a ranked list of leads. No environment and no network of its own: everything is handed in.
-// A key passes through into the request and nowhere else: it is not stored, returned or logged.
+// A key passes through into the request and nowhere else: it is not stored, returned or logged. Each request writes one log line
+// without it and without anything of the leads (lib/log/call.ts).
 
 export type SearchInput = {
   icp: Icp;
@@ -37,6 +39,8 @@ export type SearchDeps = {
   monthly?: MonthlyState;
   fetcher: Fetcher;
   now: () => Date;
+  /** Writes the line about a request to a provider (lib/log/call.ts). The server hands it in. */
+  log?: (call: Call) => void;
 };
 
 export type SearchError = { kind: ProviderError["kind"] | "daily_cap" | "not_set_up" | "own_keys_off"; message: string };
@@ -83,9 +87,12 @@ export async function findLeads({ icp, size, ownKey, demoSet }: SearchInput, dep
     if (taken && !taken.ok) throw stop("daily_cap", APP_MESSAGES.search_cap);
 
     let answer;
+    const started = Date.now();
+    const line = (ok: boolean, status: number | null, results: number | null) => deps.log?.(dataCall("/api/search", "peopledatalabs", { ok, status, results, ms: Date.now() - started }));
     try {
       answer = await deps.fetcher(request);
     } catch {
+      line(false, null, null);
       // The units stay taken: the search may have reached the provider and been billed. The error itself is dropped (it could name the key).
       throw stopFor(failure("pdl", "unreachable", 0).error);
     }
@@ -97,6 +104,9 @@ export async function findLeads({ icp, size, ownKey, demoSet }: SearchInput, dep
     }
 
     const result = parsePdlSearchResponse(answer.status, answer.body);
+    // "Nobody matches" is an answer with no records, not a failed call.
+    const noMatch = !result.ok && result.error.kind === "no_match";
+    line(result.ok || noMatch, answer.status, result.ok ? result.recordsReturned : noMatch ? 0 : null);
     if (result.ok) await taken?.settleWith(result.recordsReturned);
     // PDL bills per record returned, so an error answer cost nothing. A 200 we cannot read may have cost something: keep it counted.
     else if (answer.status !== 200) await taken?.settleWith(0);

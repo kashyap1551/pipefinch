@@ -33,6 +33,8 @@ import { AddToOutreach } from "./AddToOutreach";
 import { CrmSend } from "./CrmSend";
 import { ExportMenu, TARGET_NAME } from "./ExportMenu";
 import { LeadActions, type DraftState, type LookupState } from "./LeadActions";
+import { ThisIsWrong } from "./ThisIsWrong";
+import { listWords, whereInList } from "./wrongMail";
 
 // A ranked list to work with: sort and filter it, open one lead to read why it fits, find that person's work email and draft a first
 // email, pick leads to download or send. A new list gets a new Results (by `key`); what was picked, looked up or drafted is held
@@ -151,6 +153,7 @@ export function Results({ list, title, children, prepared = NONE_PREPARED }: Pro
     const { id, item } = row;
     const state = drafts[id] ?? NO_DRAFT;
     const kept = draftOf(item, state.language);
+    const where = { ...whereInList(ranked, leadKey(item.lead)), list: listWords(list) };
     return (
       <div className="px-4 pt-2 pb-6">
         <div className="flex justify-end">
@@ -167,8 +170,10 @@ export function Results({ list, title, children, prepared = NONE_PREPARED }: Pro
             onLanguage={(language) => setDraft(id, { language })}
             onDraft={() => void draft(row, state.language)}
             kept={kept && { source: kept.source, draft: kept.draft, language: kept.language }}
+            where={where}
           />
           <AddToOutreach onBoard={onBoardKeys.has(leadKey(item.lead))} onAdd={() => addToOutreach([item])} />
+          <ThisIsWrong {...where} />
         </LeadCard>
       </div>
     );

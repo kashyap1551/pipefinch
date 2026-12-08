@@ -301,6 +301,9 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-04) | section heading | What is kept |
 | APPROVED (2026-12-05) | What is kept (reworded, PF-18) | Pipefinch's server stores none of your descriptions, profiles, leads or email drafts. It keeps today's count of live calls in its memory, to hold daily limits. |
 | APPROVED (2026-12-04) | What is kept | If an AI call fails, the server writes one line of technical detail to its log. The code is made to leave keys, names and the text that was sent out of that line. |
+| APPROVED (2026-12-08, the owner; PF-48 round file, B) | What is kept (new, PF-48) | For each call to an outside service, the server writes one line to its log: which service, whether it worked, how long it took, and how many tokens or records. The line holds no name, company, email address, description, draft, access code or network address. |
+| APPROVED (2026-12-08, the owner; PF-48b round file, B2) | What is kept (new, PF-48b) | It also holds which part of the site asked, the AI model, a status number, a cost estimate and a short fingerprint of Pipefinch's own instructions. |
+| APPROVED (2026-12-08, the owner; PF-48 round file, B) | What is kept (new, PF-48) | Our host, Vercel, keeps these lines for 1 hour. |
 | APPROVED (2026-12-04) | What is kept | The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those. |
 | APPROVED (2026-12-04) | What is kept | Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts, a log of downloads and sends, and the webhook address you gave. Anyone who can use this browser can see them. |
 | APPROVED (2026-12-04) | What is kept | A list ranked from your own CSV file, or from a live search, is saved there too, with the people in it. |
@@ -311,6 +314,8 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-04) | What is kept | Pipefinch sets no cookies and uses no analytics. |
 | APPROVED (2026-12-04) | section heading | Email |
 | APPROVED (2026-12-04) | Email | Pipefinch never sends emails. You copy a draft and send it yourself. |
+| REPLACED (PF-48b, B1) | Email, before | If you press 'This is wrong', your email app opens a message to us with what you chose and wrote. Nothing is sent unless you send it. |
+| APPROVED (2026-12-08, the owner; PF-48b round file, B1) | Email (reworded, PF-48b) | Under 'This is wrong', the button 'Open in my email app' opens a message to us with what you chose and wrote, the lead's place in the list, the kind of list and short codes for its reasons. Nothing is sent unless you send it. |
 | APPROVED (2026-12-04) | Email | 'Open on LinkedIn' opens LinkedIn in a new tab, only when you press it. |
 | APPROVED (2026-12-04) | Email (new, PF-8) | 'View on GitHub' on the first page opens GitHub, only when you press it. |
 
@@ -831,3 +836,39 @@ Nothing here is shown on a page: these are lines the owner reads in the Terminal
 | DRAFT (PF-43) | Terminal, `--redo-refused`, after that | Already asked with this request: {n}. They are not asked for again. |
 | DRAFT (PF-43) | Terminal, `--redo-all` with `--redo-refused` | --redo-all and --redo-refused cannot be used together: the first asks for every draft, the second only for those today's checks refuse. Nothing was asked. |
 | DRAFT (PF-43) | Terminal, an option that does not exist | Unknown option "{option}". Nothing was asked. Options: --redo-all, --redo-refused, --dry, --review-file. |
+
+## PF-47: "This is wrong", by email (app/wording.ts, app/results/ThisIsWrong.tsx, app/results/wrongMail.ts)
+
+Pipefinch sends nothing: these words stand on the page, and in a message that the visitor's own email app opens. The subject is approved by the round file; every other row is DRAFT until the owner has read it.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-47) | the small link in a lead's panel and under an email draft | This is wrong |
+| DRAFT (PF-47) | the form, above the choices | What is wrong? |
+| DRAFT (PF-47) | choice | The company is not a fit |
+| DRAFT (PF-47) | choice | The person is not the right contact |
+| DRAFT (PF-47) | choice | The reason given is wrong |
+| DRAFT (PF-47) | choice (chosen already under a draft) | The email draft is wrong |
+| DRAFT (PF-47) | choice | Something else |
+| DRAFT (PF-47) | the form, above the note | Note (optional) |
+| DRAFT (PF-47) | the button, a mailto: link | Open in my email app |
+| APPROVED (2026-12-08, PF-47 round file, C2) | the message's subject | Pipefinch: this is wrong |
+| DRAFT (PF-47) | the message's first line: "What is wrong: {choice}" | What is wrong |
+| DRAFT (PF-47) | the message's second line: "Note: {note}" | Note |
+| DRAFT (PF-47) | the message's third line: "Position in the list: {n} of {n}" | Position in the list |
+| DRAFT (PF-47) | between the two numbers | of |
+| DRAFT (PF-47) | the message's fourth line: "Reason codes: {codes}" | Reason codes |
+| DRAFT (PF-47) | after "Note:" when nothing was typed | none |
+| DRAFT (PF-47) | when the saved list no longer holds the draft's lead | not known |
+| REPLACED (PF-48: the approved sentence is under "Privacy page") | about this link | If you press "This is wrong", your email app opens a message to us with what you chose and wrote. Nothing is sent unless you send it. |
+| REPLACED (PF-48: the approved sentence is under "Privacy page") | about the log lines of this round | For each call to an outside service, the server writes one line to its log: which service, whether it worked, how long it took, and how many tokens or records. The line holds no name, company, email address, description, draft, access code or network address. |
+
+## PF-48: the "This is wrong" message names the kind of list (app/wording.ts, app/results/wrongMail.ts)
+
+The line stands after the position: "List: {one of: an example's name, the two below, or not known}". An example's name is the name of an invented business (lib/demo/examples.ts), already shown on "Find leads".
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-48) | the message, after the position: "List: {kind}" | List |
+| DRAFT (PF-48) | after "List:" for a real search | a search you ran |
+| DRAFT (PF-48) | after "List:" for a saved list, on "Saved lists" or opened from there | a saved list |

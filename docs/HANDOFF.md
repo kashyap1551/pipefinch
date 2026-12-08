@@ -4,10 +4,11 @@
 
 - **Live:** `main` deploys https://pipefinch.vercel.app. The demo shows 29 of the 33 prepared drafts (Claude Haiku, each read by the reviewer) and the template for the rest. Real leads work for access-code holders, at most 5 a search.
 - **Emails: closed.** No more draft runs are planned (PF-44, the reviewer's decision).
-- **Case study: public and approved** by the owner (2026-12-08), docs/CASE-STUDY.md. One test count for the reviewer to confirm (docs/rounds/PF-46-REPORT.md).
+- **Case study: public and approved** by the owner (2026-12-08), docs/CASE-STUDY.md.
+- **PF-47 and PF-48, on `pf-47-after-launch` (PR #36), not merged:** one log line per provider call (lib/log/); "This is wrong" sends feedback by email and names the kind of list; docs/MONITORING.md.
+- **/privacy matches PF-47 and PF-48** (PF-48b corrected two sentences; docs/rounds/PF-48-REPORT.md).
 - **Waiting on the owner:** read the README changes of PF-40 and PF-41; the DRAFT sentences still open in docs/WORDING.md (PF-43's four Terminal lines among them); change the access code before it is given to anyone; check the People Data Labs credits on its dashboard.
-- **Next with the reviewer:** PF-47.
-- **Nothing for the owner to install.**
+- **Next:** PR #36 waits for the reviewer's merge. After the merge, the owner makes one real call, then the reviewer reads Vercel's logs within the hour. **Nothing for the owner to install.**
 - Older state: docs/HANDOFF-HISTORY.md.
 
 ## Done

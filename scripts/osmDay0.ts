@@ -2,8 +2,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { CONTACT } from "../app/privacy/text";
 import { INDUSTRIES, type Industry } from "../lib/leads/vocab";
 import { BAR, barResult, cityStats, groupPasses, mergeByName, pickSamples, type CityStats, type Count } from "../lib/osm/day0";
+import { askCity } from "../lib/osm/ask";
 import { BAR_GROUPS, INDUSTRY_TAGS, industriesWithoutTag } from "../lib/osm/industryTags";
-import { DAY0_CITIES, OVERPASS_URL, cityQuery, parseCityAnswer, type City, type OsmEntry } from "../lib/osm/overpass";
+import { DAY0_CITIES, cityQuery, type City, type OsmEntry } from "../lib/osm/overpass";
 
 // The first-day test for "real companies for visitors" (round PF-32). Run by hand, never by the site or by a test.
 //   npx tsx scripts/osmDay0.ts            prints the queries, sends nothing
@@ -25,17 +26,8 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function fetchCity(city: City): Promise<Saved> {
   const askedAt = new Date().toISOString();
-  const response = await fetch(OVERPASS_URL, {
-    method: "POST",
-    headers: { "User-Agent": USER_AGENT },
-    body: new URLSearchParams({ data: cityQuery(city) }),
-    redirect: "error",
-    signal: AbortSignal.timeout(240_000),
-  });
-  const text = await response.text();
-  if (!response.ok) throw new Error(`HTTP ${response.status}: ${text.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 300)}`);
-  const { dataAsOf, entries } = parseCityAnswer(JSON.parse(text), city.name);
-  return { city: city.name, askedAt, dataAsOf, answerBytes: Buffer.byteLength(text), entries };
+  const { dataAsOf, entries, answerBytes } = await askCity(city, USER_AGENT);
+  return { city: city.name, askedAt, dataAsOf, answerBytes, entries };
 }
 
 async function run() {

@@ -4,7 +4,7 @@ import { accessRefusal, answer, readBody, refusal, serverContext } from "@/lib/a
 import { profileError } from "@/lib/icp/messages";
 import { proposeIcp, serverProposeDeps } from "@/lib/icp/propose";
 
-// POST /api/profile: { description } → a proposed customer profile, checked by our code. Nothing is stored or logged.
+// POST /api/profile: { description } → a proposed customer profile, checked by our code. Nothing of the request is stored or logged.
 // With AI_ENABLED off (the default) nothing is sent to any AI service. Our AI key needs the owner's access code and has a daily cap.
 
 const bodySchema = z.strictObject({ description: z.string() });

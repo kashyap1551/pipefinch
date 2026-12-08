@@ -162,6 +162,7 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
       notes: demo ? [`${UI.notice} ${shown.set ? UI.demoForExample : UI.demoFit}`] : typeof result.realLeadsLeft === "number" ? [fill(UI.leadsLeft, { n: result.realLeadsLeft })] : [],
       keepAs: result.mode,
       live: !demo,
+      example: demo ? shown.set : undefined,
       // The invented leads were not made for this profile, and not one comes close: say so instead of listing a wall of Low rows.
       nothingFits: demo && !shown.set && !result.ranked.some((r) => r.fit !== "low"),
     });

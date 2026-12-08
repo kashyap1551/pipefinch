@@ -3,6 +3,7 @@ import { normalizeDomain } from "../leads/normalize";
 import type { Caps, UsageStore } from "../limits/caps";
 import { freshHunter, hunterUsedUp, type MonthlyState } from "../limits/monthly";
 import { takeFromCap } from "../limits/spend";
+import { dataCall, type Call } from "../log/call";
 import { looksLikeKey } from "../net/keys";
 import type { Fetcher } from "../net/send";
 import { failure, type ProviderError } from "../providers/errors";
@@ -10,7 +11,8 @@ import { buildEmailFinderRequest, buildHunterAccountRequest, parseEmailFinderRes
 import { APP_MESSAGES } from "../search/messages";
 
 // The work email of ONE person the user picked, from Hunter's Email Finder. There is no list version: a search never looks up emails.
-// No environment and no network of its own. A key passes into the request and nowhere else; nothing is logged.
+// No environment and no network of its own. A key passes into the request and nowhere else. Each request writes one log line without
+// the key and without the person (lib/log/call.ts).
 
 export type UnlockInput = {
   /** The picked person: what the Finder needs, and nothing more. */
@@ -30,6 +32,8 @@ export type UnlockDeps = {
   monthly?: MonthlyState;
   fetcher: Fetcher;
   now: () => Date;
+  /** Writes the line about a request to a provider (lib/log/call.ts). The server hands it in. */
+  log?: (call: Call) => void;
 };
 
 export type UnlockError = { kind: ProviderError["kind"] | "daily_cap" | "not_set_up" | "data_off" | "own_keys_off" | "access"; message: string };
@@ -42,6 +46,12 @@ const providerRefusal = (kind: "auth" | "bad_request" | "unreachable") => {
   return refused(error.kind, error.message);
 };
 
+/** One request to Hunter is about to be sent: what is returned writes its line, once, when the outcome is known. */
+function hunterLine(deps: UnlockDeps) {
+  const started = Date.now();
+  return (ok: boolean, status: number | null, results: number | null) => deps.log?.(dataCall("/api/email", "hunter", { ok, status, results, ms: Date.now() - started }));
+}
+
 /**
  * What Hunter says is left this month, for the shared key only. Hunter's account call is free ("This call is free", https://hunter.io/api-documentation)
  * and is made at most once every ten minutes per instance. If it does not answer, the value stays unknown and Hunter's own limit (429) is the stop.
@@ -51,11 +61,15 @@ async function hunterLeft(deps: UnlockDeps, state: MonthlyState, key: string): P
   const cached = freshHunter(state, now);
   if (cached) return cached.left;
   let left: number | null = null;
+  const request = buildHunterAccountRequest(key);
+  const line = hunterLine(deps);
   try {
-    const answer = await deps.fetcher(buildHunterAccountRequest(key));
+    const answer = await deps.fetcher(request);
     const result = parseHunterAccountResponse(answer.status, answer.body);
     if (result.ok) left = result.remaining;
+    line(result.ok, answer.status, null); // the account check returns no records
   } catch {
+    line(false, null, null);
     // Dropped: the error could name the key. The value stays unknown.
   }
   state.hunter = { left, at: now };
@@ -83,9 +97,11 @@ export async function unlockEmail({ pick, ownKey }: UnlockInput, deps: UnlockDep
   if (taken && !taken.ok) return refused("daily_cap", APP_MESSAGES.email_cap);
 
   let answer;
+  const line = hunterLine(deps);
   try {
     answer = await deps.fetcher(request);
   } catch {
+    line(false, null, null);
     // The lookup stays counted: it may have reached Hunter. The error itself is dropped (it could name the key or the person).
     return providerRefusal("unreachable");
   }
@@ -93,6 +109,9 @@ export async function unlockEmail({ pick, ownKey }: UnlockInput, deps: UnlockDep
   // Our cap counts lookups. An error answer was not one; an answer with nothing found was.
   if (answer.status !== 200) await taken?.settleWith(0);
   const result = parseEmailFinderResponse(answer.status, answer.body);
+  // "No address found" is an answer with no records, not a failed call.
+  const noMatch = !result.ok && result.error.kind === "no_match";
+  line(result.ok || noMatch, answer.status, result.ok ? 1 : noMatch ? 0 : null);
   if (!own && deps.monthly) {
     // A 429 is Hunter's usage limit: none is left. A found address used a credit: count it, until the next account call.
     if (answer.status === 429) deps.monthly.hunter = { left: 0, at: deps.now() };
