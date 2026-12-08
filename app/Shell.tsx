@@ -115,7 +115,7 @@ export function Shell({ footer, demo, children }: Props) {
         <div className="sticky top-0 hidden h-dvh w-sidebar shrink-0 overflow-y-auto md:block">
           <Sidebar path={path} demo={demo} />
         </div>
-        <div className="panel flex min-w-0 flex-1 flex-col">
+        <div className="app-column flex min-w-0 flex-1 flex-col">
           {children}
           {footer}
         </div>

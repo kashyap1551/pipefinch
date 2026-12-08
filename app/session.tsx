@@ -33,7 +33,7 @@ export type OpenList = Ranking & {
   keepAs?: ListSource;
   /** Where this list is kept when it is not the profile's own search list: an imported file has its own entry among the saved lists. */
   slot?: ListSlot;
-  /** A profile of the user's own was ranked against the invented demo leads and none came out High or Medium: the Low rows wait behind a button. */
+  /** A profile of the user's own was ranked against the invented demo leads and none came out Strong or Medium: the Low rows wait behind a button. */
   nothingFits?: boolean;
   /** The leads are real ones from a live search (just now, or saved from one). */
   live?: boolean;

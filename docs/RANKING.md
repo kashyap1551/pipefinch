@@ -68,7 +68,9 @@ The table lives in `lib/ranking/titleRules.ts`; the copy here is checked by a te
 
 ## Fit
 
-- **High:** every point checked is met.
+The screens and the downloaded file call the three levels **Strong**, **Medium** and **Low** (the owner, 2026-12-08). In the code and in what a browser keeps, a Strong fit is still `high`.
+
+- **Strong:** every point checked is met.
 - **Medium:** the buyer role is met, exactly one other point is not met or has no evidence, and the level is not a known one outside the profile. (A level much more senior than those asked is not counted as outside the profile.)
 - **Low:** everything else.
 
@@ -76,7 +78,7 @@ A level that is **known** and not asked for (stated by the record, or read from 
 
 ## Order of the list
 
-1. Fit: high, then medium, then low.
+1. Fit: Strong, then Medium, then Low.
 2. Within the same fit: **new in role** first (below).
 3. Then more points met comes first.
 4. Then the record checked most recently (`lastVerified`); records without a date come last.

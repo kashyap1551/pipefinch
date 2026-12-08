@@ -2,9 +2,9 @@
 
 /* The Product Family look (PF-50), shared with the owner's other products; Pipefinch's accent is blue. The values are those of
    docs/design/product-family-tokens.css, exactly (tests/tokens.test.ts). The look in one line: layers, not boxes. The grey canvas
-   ("paper") holds the sidebar, one "surface" panel holds the page, raised cards stand on it. The font is Inter, downloaded when
-   the site is built and served by the site itself (app/layout.tsx). The colours are variables so that light and dark swap in one
-   place; tests/theme.test.ts checks their contrast. */
+   ("paper") holds the sidebar and the page, and raised cards stand on it (PF-51: no panel; a phone's page keeps the "surface"
+   ground). The font is Inter, downloaded when the site is built and served by the site itself (app/layout.tsx). The colours are
+   variables so that light and dark swap in one place; tests/theme.test.ts checks their contrast. */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --color-ink: var(--ink);
@@ -188,18 +188,22 @@
 }
 
 @layer components {
-  /* The page of the app: one surface panel on the canvas. On a phone it fills the width. `clip` rounds what stands in its corners
-     and, unlike `hidden`, leaves the top bar free to stick to the window. */
-  .panel {
+  /* The app's column beside the sidebar: the top bar, the page, the footer. On a computer it stands straight on the canvas, with
+     the approved picture's room around it (docs/design/kit.css, k-main: 28px right, 32px bottom, 12px left; the 18px at the top
+     is the top bar's, which sticks to the window). On a phone it has its own ground, edge to edge. */
+  .app-column {
     background: var(--surface);
   }
 
   @media (width >= 48rem) {
-    .panel {
-      margin: 0.5rem 0.5rem 0.5rem 0;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-xl);
-      overflow: clip;
+    .app-column {
+      background: none;
+      padding: 0 1.75rem 2rem 0.75rem;
+    }
+
+    /* The footer's links start where the page does. */
+    .app-column .column {
+      padding-inline: 0;
     }
   }
 
@@ -334,15 +338,23 @@
     padding: 1rem var(--spacing-page) 2rem;
   }
 
+  /* The sides are the app column's. */
   @media (width >= 48rem) {
     .page {
-      padding: 0.75rem 1.25rem 2rem;
+      padding: 0.75rem 0 2rem;
     }
   }
 
   /* A page of running text. */
   .page.page-narrow {
     max-width: 52rem;
+  }
+
+  /* On a computer it starts under the title, as every page does: at the left of the 76rem column, not in the middle of it. */
+  @media (width >= 48rem) {
+    .page.page-narrow {
+      margin-inline: max(0px, (100% - 76rem) / 2) auto;
+    }
   }
 
   /* The column of the landing page and of the footer. */
