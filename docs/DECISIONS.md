@@ -848,3 +848,19 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-08 — Builder: **the field border is #828996** (was the family's #848b98): the new canvas's foot is bluer, and the family value is just under 3 to 1 there.
 - 2026-12-08 — Builder: **tests that held the old look were changed to hold Signal:** tests/depth.test.ts (rewritten), tests/tokens.test.ts (the canvas, layers and navies are now read from Signal's mockups, the rest from the family file), tests/theme.test.ts (token names), e2e/look, pf51, pf52, pf53 (colours; the top bar is solid), e2e/pf54 (replaced by e2e/pf55, which keeps its motion, blur and hover checks).
 - 2026-12-08 — Builder: **docs/design/README.md says at its top that Pipefinch now follows `own-look/`.**
+
+## Safari and Firefox engines, keyboard, screen readers (PF-56)
+
+- 2026-12-09 — **The reviewer's answers to PF-54's report:** PF-54 is merged together with PF-55, so visitors never see the in-between look; no theme button on the dark home page is accepted; the 17px of spare room for five leads is noted, and later rounds must not use it up.
+- 2026-12-09 — **The reviewer answers PF-55's report in the next round.**
+- 2026-12-09 — Builder: **Safari's engine (webkit) and Firefox run a smoke set, e2e/engines.e2e.ts,** at a computer's size and one phone size; every other browser test stays on Chromium. An engine is tried only where it is installed, so `npm run e2e` still works on a Mac without Firefox; GitHub names both (`npm run e2e:engines`), so a missing one fails there.
+- 2026-12-09 — Builder: **the engines have a CI job of their own,** beside the browser tests, so that neither runs out of time.
+- 2026-12-09 — Builder: **how a focus ring is judged:** the focused thing is pictured with its outline and without; the pixels that differ and reach 3 to 1 must make at least one full line round it. So a ring that is faint, cut off or covered fails, not only a missing one.
+- 2026-12-09 — Builder: **the bars that stick to the window may not cover what the keyboard is on:** the page is told to scroll that much further (CSS `scroll-padding`). The look is unchanged.
+- 2026-12-09 — Builder: **a button that goes away or switches off when pressed hands the keyboard on** (app/useFocusNext.ts): to what takes its place, or back to the button that started the step.
+- 2026-12-09 — Builder: **the export menu closes when the keyboard leaves it,** because left open it covers boxes under it.
+- 2026-12-09 — Builder: **the end of a search is said by a live region in the app's frame** (always there, so the words are read), with the number of leads. It repeats no sentence of the page (the first try said the "none of the demo leads fit" sentence there too, so a screen reader met it twice). Two new DRAFT sentences, never on screen.
+- 2026-12-09 — Builder: **the home page's top menu is named "Pipefinch" for screen readers.** "Main" is the app sidebar's name, and the home page stands outside the app (e2e/look.e2e.ts holds that).
+- 2026-12-09 — Builder: **the three main pages' shapes are pinned with Playwright's aria snapshots** at a computer's size, with the approved words filled in, so that a reword does not break them and a lost landmark, heading level or control name does.
+- 2026-12-09 — Builder: **the case study's item 5 under "What I would do next" is not edited.** Its words ("the browser tests run in Chromium only") stop being true with this round, and it is the owner's approved public text; the report proposes a new sentence.
+
