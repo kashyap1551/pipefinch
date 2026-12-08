@@ -11,7 +11,7 @@ import { UI } from "./wording";
 export function TopBar({ title, children }: { title: string; children?: ReactNode }) {
   const { menuOpen, openMenu } = useMenu();
   return (
-    // Glass (PF-54; app/globals.css). On a computer a rounded panel as wide as a page's column.
+    // On a computer a white pill as wide as a page's column (PF-55; app/globals.css).
     <header className="topbar">
       <div className="topbar-panel">
         <button type="button" className="icon-btn md:hidden" aria-label={UI.openMenu} aria-haspopup="dialog" aria-expanded={menuOpen} onClick={openMenu}>

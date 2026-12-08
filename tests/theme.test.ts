@@ -154,17 +154,18 @@ describe("the colour tokens", () => {
         ...["paper", "surface", "surface-raised", "surface-sunken", "surface-hover", "surface-selected", "border-subtle", "line", "edge", "field-edge"],
         ...["ink", "muted", "ink-tertiary", "ink-disabled", "accent", "accent-soft", "on-accent"],
         ...["success", "success-soft", "warning", "warning-soft", "danger", "danger-soft"],
-        // PF-54: the canvas's glows and the gradient number card. Their see-through partners are measured in tests/depth.test.ts.
-        ...["ground-glow", "ground-low", "hero-from", "hero-mid", "hero-to", "hero-ink"],
+        // PF-55: the canvas's foot, the blue number card and the website's body. Their see-through partners, and the navy surfaces,
+        // are measured in tests/depth.test.ts.
+        ...["ground-low", "hero-from", "hero-mid", "hero-to", "hero-ink", "site-ground", "site-ink"],
       ].sort(),
     );
     expect(Object.keys(chosenDark).sort()).toEqual(Object.keys(light).sort());
     expect(systemDark).toEqual(chosenDark);
   });
 
-  // PF-50: the grey canvas, white layers and the blue accent. PF-54 brought gradients for depth (the canvas's light, the number card,
-  // the website); an ordinary card is still a flat layer, and no screen paints a gradient of its own.
-  it("are white layers on a light grey canvas, with one blue accent", () => {
+  // PF-50: a pale canvas, white layers and the blue accent. PF-55 ("Signal") made the canvas a pale blue-grey and brought navy
+  // surfaces and a blue number card; an ordinary card is still a flat layer, and no screen paints a gradient of its own.
+  it("are white layers on a pale canvas, with one blue accent", () => {
     expect(light.surface).toBe("#ffffff");
     expect(light.accent).toBe("#2563eb");
     expect(luminance(light.paper)).toBeGreaterThan(0.89);

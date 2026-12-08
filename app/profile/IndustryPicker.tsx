@@ -126,7 +126,7 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
           spellCheck={false}
           readOnly={full}
           placeholder={full ? "" : UI.pickerPlaceholder}
-          className={`${control} w-full`}
+          className={`${control} search w-full`}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);

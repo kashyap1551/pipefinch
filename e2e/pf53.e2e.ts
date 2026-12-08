@@ -16,7 +16,7 @@ import { accessible, goTo, ownerSummary, rowsOf, watch } from "./helpers";
 const LEFT = 61;
 const LEFT_LINE = fill(UI.leadsLeft, { n: LEFT });
 const FREE_LINE = `${UI.freeVersionBefore}${UI.freeVersionLink}${UI.freeVersionAfter}`;
-const RAISED = { light: "rgb(255, 255, 255)", dark: "rgb(23, 24, 29)" };
+const RAISED = { light: "rgb(255, 255, 255)", dark: "rgb(12, 20, 48)" };
 
 const onPhone = (info: TestInfo) => info.project.name === "phone";
 

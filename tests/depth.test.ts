@@ -1,9 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-// PF-54: depth, glow and glass (docs/design/new-direction/DEPTH.md). A see-through surface has no one colour, so each is measured
-// against the darkest and the lightest ground that can stand behind it. The colours are read from app/globals.css, and each surface
-// is also checked to be painted with the token measured here.
+// PF-55: Pipefinch's own look, "Signal" (docs/design/own-look/DESIGN.md). Text meets WCAG AA on every ground it can sit on. A
+// see-through fill has no one colour, so it is measured over each ground that can stand behind it; a gradient at each of its stops.
+// The colours are read from app/globals.css, and each surface is also checked to be painted with the token measured here.
+// (PF-54's checks of contrast, blur and reduced motion, kept for the new look.)
 
 const css = readFileSync("app/globals.css", "utf8");
 
@@ -48,103 +49,92 @@ function block(selector: RegExp): (name: string) => Rgba {
 
 const light = block(/\n:root \{([^}]*)\}/);
 const dark = block(/:root\[data-theme="dark"\] \{([^}]*)\}/);
-const site = block(/\n\.site \{([^}]*)\}/);
-
-const BLACK = colour("#000000");
-const WHITE = colour("#ffffff");
+const navy = block(/\n\.navy \{([^}]*)\}/);
 
 function reads(fore: Rgba, back: Rgba, what: string, wanted = 4.5) {
-  expect(contrast(fore, back), what).toBeGreaterThanOrEqual(wanted);
+  expect(contrast(over(fore, back), back), what).toBeGreaterThanOrEqual(wanted);
 }
 
 /** The rule that starts with exactly this selector, wherever it stands. */
 const rules = (selector: string) =>
   [...css.matchAll(new RegExp(`(?<=[\\n,]\\s*)${selector.replace(/[.[\]()*:"=]/g, "\\$&")}(?=\\s*[,{])[^{]*\\{([^}]*)\\}`, "g"))].map((m) => m[1]).join("\n");
 
+// Every navy surface (the sidebar, the website's hero and its band) is the glow over darker navies.
+describe("white words on the navy", () => {
+  const grounds = ["navy-glow", "navy-high", "navy-side", "navy-mid", "navy-low"];
+
+  it("takes the glow as the lightest of its grounds", () => {
+    const lightness = (name: string) => contrast(navy(name), colour("#000000"));
+    for (const name of grounds.slice(1)) expect(lightness(name), name).toBeLessThan(lightness("navy-glow"));
+  });
+
+  it.each(grounds)("reads on %s: the full white and the softer one, a link's focus ring too", (name) => {
+    reads(navy("on-navy"), navy(name), "white");
+    reads(navy("on-navy-soft"), navy(name), "the softer white");
+  });
+
+  it.each(grounds)("reads on the present place, its count, a chip and the see-through button over %s", (name) => {
+    const present = over(navy("navy-on"), navy(name));
+    reads(navy("on-navy"), present, "the present place");
+    reads(navy("on-navy"), over(navy("navy-count"), present), "the count on the present place");
+    reads(navy("on-navy"), over(navy("navy-count"), navy(name)), "a count");
+    reads(navy("on-navy"), over(navy("navy-glass"), navy(name)), "a chip");
+    reads(navy("on-navy"), over(navy("navy-ghost"), navy(name)), "the see-through button");
+  });
+
+  it("reads on the white pill and in the chips' tags", () => {
+    reads(navy("navy-mid"), navy("on-navy"), "navy words on the white pill");
+    reads(navy("tag-strong-ink"), navy("tag-strong"), "Strong");
+    reads(navy("tag-medium-ink"), navy("tag-medium"), "Medium");
+  });
+});
+
 describe.each([
   ["light", light],
   ["dark", dark],
-])("the app's depth in %s", (_, token) => {
-  const grounds = ["paper", "ground-glow", "ground-low"];
-
-  it("keeps text readable on the canvas where it glows", () => {
-    for (const ground of ["ground-glow", "ground-low"]) {
-      for (const fore of ["ink", "muted", "ink-tertiary", "accent"]) reads(token(fore), token(ground), `${fore} on ${ground}`);
-      for (const edge of ["field-edge", "accent"]) reads(token(edge), token(ground), `${edge} as an edge on ${ground}`, 3);
-    }
-  });
-
-  it("keeps the sidebar's words readable on its glass, over every ground behind it", () => {
+])("Signal in %s", (_, token) => {
+  it("keeps text readable on the canvas, at its foot and where it glows", () => {
+    const grounds = [token("paper"), token("ground-low"), over(token("ground-glow"), token("paper"))];
     for (const ground of grounds) {
-      for (const fore of ["ink", "muted", "accent"]) reads(token(fore), over(token("glass"), token(ground)), `${fore} on the sidebar over ${ground}`);
+      for (const fore of ["ink", "muted", "ink-tertiary", "accent"]) reads(token(fore), ground, `${fore} on the canvas`);
+      for (const edge of ["field-edge", "accent"]) reads(token(edge), ground, `${edge} as an edge`, 3);
     }
   });
 
-  // Anything on a page can pass under the top bar, so it is measured over black and over white.
-  it("keeps the top bar's words readable on its glass, over anything that passes under it", () => {
-    for (const [name, ground] of [["black", BLACK], ["white", WHITE]] as const) {
-      for (const fore of ["ink", "muted"]) reads(token(fore), over(token("glass-bar"), ground), `${fore} on the top bar over ${name}`);
-    }
-  });
-
-  it("keeps white words readable on the gradient number card at its lightest point", () => {
+  it("keeps white words readable on the blue number card at its lightest point: the last stop, under a ring's line", () => {
     for (const stop of ["hero-from", "hero-mid", "hero-to"]) {
-      // The worst case: the corner's glow and one of the pattern's dots, both over that stop.
-      const lightest = over(token("hero-dot"), over(token("hero-glow"), token(stop)));
+      const lightest = over(token("hero-rings"), token(stop));
       reads(token("hero-ink"), lightest, `the card's words at ${stop}`);
       reads(token("hero-ink"), over(token("hero-tile"), lightest), `the card's icon at ${stop}`, 3);
     }
   });
-});
 
-describe("the website's glass", () => {
-  const darkest = site("paper");
-  // Under the headline: both glows at their middles, one over the other. Further down the page there is one faint glow at a side.
-  const lightest = over(site("glow-second"), over(site("glow"), darkest));
-  const side = over(site("glow-side"), darkest);
-  const behind = [["the ground", darkest], ["the glow", lightest]] as const;
-
-  it("keeps words readable on the ground and in the glows", () => {
-    for (const [name, ground] of behind) for (const fore of ["ink", "muted", "pill-from"]) reads(site(fore), ground, `${fore} on ${name}`);
-    // The accent itself is written only further down: the footer's links.
-    for (const ground of [darkest, side]) for (const fore of ["ink", "muted", "accent"]) reads(site(fore), ground, `${fore} lower on the page`);
-  });
-
-  it("keeps words readable on the navigation, the step cards and the see-through button", () => {
-    for (const [name, ground] of behind) {
-      for (const fore of ["ink", "muted", "pill-from"]) reads(site(fore), over(site("site-glass"), ground), `${fore} on glass over ${name}`);
-      reads(site("ink"), over(site("site-ghost"), ground), `the see-through button over ${name}`);
-    }
-  });
-
-  it("keeps words readable on the floating cards, over anything in the picture under them", () => {
-    for (const [name, ground] of [["black", BLACK], ["white", WHITE]] as const) {
-      for (const fore of ["ink", "muted", "accent"]) reads(site(fore), over(site("site-card"), ground), `${fore} on a floating card over ${name}`);
-    }
-  });
-
-  it("keeps the headline's gradient and the filled button's words readable", () => {
-    for (const stop of ["title-from", "title-to"]) reads(site(stop), lightest, `the headline at ${stop}`);
-    for (const stop of ["pill-from", "accent"]) reads(site("on-accent"), site(stop), `the filled button at ${stop}`);
+  it("keeps the website's words readable on its light body (dark in a dark setting) and on the cards there", () => {
+    for (const ground of ["site-ground", "surface-raised"]) for (const fore of ["site-ink", "muted", "ink-tertiary", "accent"]) reads(token(fore), token(ground), `${fore} on ${ground}`);
   });
 });
 
 describe("what was measured is what is painted", () => {
   it.each([
-    [".app-side .side-panel", "glass"],
-    [".topbar", "glass-bar"],
-    [".topbar-panel", "glass-bar"],
-    [".site-nav", "site-glass"],
-    [".site .card", "site-glass"],
-    [".site-float", "site-card"],
-    [".site .btn", "site-ghost"],
-  ])("%s is filled with --%s", (selector, name) => {
-    expect(rules(selector)).toContain(`background: var(--${name});`);
+    [".app-side .side-panel, .drawer.drawer-left", ["navy-glow", "navy-side", "navy-mid"]],
+    [".home-hero", ["navy-glow", "navy-high", "navy-mid", "navy-low"]],
+    [".home-band", ["navy-glow", "navy-mid", "navy-low"]],
+    ['.navy .nav-item[aria-current="page"]', ["navy-on"]],
+    [".navy .nav-count", ["navy-count"]],
+    [".home-chip", ["navy-glass"]],
+    [".home-ghost", ["navy-ghost"]],
+  ])("%s is painted with %j", (selector, names) => {
+    const first = selector.split(",")[0];
+    for (const name of names) expect(rules(first), selector).toContain(`var(--${name})`);
   });
 
-  it("blurs what is behind four surfaces and no other: the sidebar, the top bar (two shapes of it) and the website's navigation", () => {
+  it("fills the number card with the three blue stops and the ring's line", () => {
+    for (const name of ["hero-rings", "hero-from", "hero-mid", "hero-to"]) expect(rules(".card.card-accent")).toContain(`var(--${name})`);
+  });
+
+  it("blurs what is behind one kind of surface only: the website's two chips", () => {
     const blurred = [...css.matchAll(/\n\s*([^\n{}]+?)\s*\{[^{}]*\n\s*backdrop-filter: blur[^{}]*\}/g)].map((m) => m[1]);
-    expect([...new Set(blurred)].sort()).toEqual([".app-side .side-panel", ".site-nav", ".topbar", ".topbar-panel"]);
+    expect([...new Set(blurred)]).toEqual([".home-chip"]);
   });
 
   it("stops every animation and transition for a visitor who asks for less motion", () => {

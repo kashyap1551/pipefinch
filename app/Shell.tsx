@@ -44,7 +44,7 @@ function Sidebar({ path, demo, onGo, onClose }: SidebarProps) {
   const id = useId();
   return (
     <nav aria-label={UI.navName} className="side flex min-h-full flex-col">
-      <div className="side-panel flex flex-1 flex-col gap-1">
+      <div className="navy side-panel flex flex-1 flex-col gap-1">
       <div className="mb-3 flex items-center justify-between gap-2">
         <Link href="/" onClick={onGo} className="inline-flex min-h-10 items-center gap-2.5 rounded-control px-2.5 text-base font-semibold tracking-tight">
           <span className="logo">

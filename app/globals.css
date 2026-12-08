@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
-/* The Product Family look (PF-50), shared with the owner's other products; Pipefinch's accent is blue. The values are those of
-   docs/design/product-family-tokens.css, exactly (tests/tokens.test.ts). The look in one line: layers, not boxes. The grey canvas
-   ("paper") holds the sidebar and the page, and raised cards stand on it (PF-51: no panel; PF-52: on a phone too).
-   PF-54 adds depth on top (docs/design/new-direction/): the app's canvas glows, its sidebar and top bar are glass and its cards are
-   layered; the home page is a dark website of its own (".site"). tests/depth.test.ts measures the text on every see-through surface. The font is Inter, downloaded when the site is built and served by the site itself (app/layout.tsx). The colours are
-   variables so that light and dark swap in one place; tests/theme.test.ts checks their contrast. */
+/* Pipefinch's own look, "Signal" (PF-55; docs/design/own-look/DESIGN.md), on the Product Family's text, accent, status and shadow
+   values (docs/design/product-family-tokens.css; tests/tokens.test.ts). The sidebar and the website's hero and band are navy, with
+   white words; the canvas is a pale blue-grey (dark: navy), and white cards with blue-tinted shadows stand on it; buttons are pills.
+   The structure is PF-50 to PF-53's: no panel around the pages (PF-51), a phone on the canvas too (PF-52), the list in one card
+   (PF-53). The font is Inter, downloaded when the site is built and served by the site itself (app/layout.tsx). The colours are
+   variables so that light and dark swap in one place; tests/theme.test.ts and tests/depth.test.ts check their contrast. */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --color-ink: var(--ink);
@@ -13,6 +13,7 @@
   --color-tertiary: var(--ink-tertiary);
   --color-paper: var(--paper);
   --color-surface: var(--surface);
+  --color-site-ink: var(--site-ink);
   --color-raised: var(--surface-raised);
   --color-sunken: var(--surface-sunken);
   --color-hover: var(--surface-hover);
@@ -40,7 +41,7 @@
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-xl: 16px;
-  --radius-card: 20px;
+  --radius-card: 18px;
   --radius-control: 12px;
   --spacing-page: 1rem;
   --spacing-card: 1.25rem;
@@ -51,16 +52,16 @@
 /* Light. */
 :root {
   color-scheme: light;
-  --paper: #f3f4f6;
+  --paper: #f3f6fd;
   --surface: #ffffff;
   --surface-raised: #ffffff;
-  --surface-sunken: #f8f9fa;
-  --surface-hover: #f1f2f4;
-  --surface-selected: #eaecf0;
-  --border-subtle: #ebedf0;
-  --line: #dfe2e7;
+  --surface-sunken: #f7f9fe;
+  --surface-hover: #eef3fd;
+  --surface-selected: #e4ebfb;
+  --border-subtle: #e3e9f8;
+  --line: #d5def2;
   --edge: #8a919e;
-  --field-edge: #848b98;
+  --field-edge: #828996;
   --ink: #111318;
   --muted: #4b5160;
   --ink-tertiary: #646b78;
@@ -78,25 +79,21 @@
   --elevation-sm: 0 1px 2px rgba(16,24,40,0.06), 0 1px 3px rgba(16,24,40,0.08);
   --elevation-md: 0 4px 12px rgba(16,24,40,0.08), 0 2px 4px rgba(16,24,40,0.05);
   --elevation-lg: 0 16px 40px rgba(16,24,40,0.14), 0 4px 10px rgba(16,24,40,0.06);
-  /* Depth (PF-54). The canvas glows at two corners; the sidebar and the top bar are glass; cards throw two shadows and catch a
-     light on top. The "hero" colours fill the one number card, with white words, in both themes. */
-  --ground-glow: #ebf1ff;
-  --ground-low: #edf1fc;
-  --glass: rgba(255,255,255,0.62);
-  --glass-bar: rgba(255,255,255,0.84);
-  --glass-line: rgba(255,255,255,0.9);
-  --lift: 0 1px 2px rgba(16,24,40,0.05), 0 10px 28px -12px rgba(16,24,40,0.16);
-  --lift-hi: 0 2px 4px rgba(16,24,40,0.06), 0 22px 44px -16px rgba(16,24,40,0.24);
-  --highlight: inset 0 1px 0 rgba(255,255,255,0.85);
-  --hero-from: #12307c;
-  --hero-mid: #1a43b8;
-  --hero-to: #1d4ed8;
+  /* Signal (PF-55). The canvas deepens a little towards its foot (in dark, a blue glow stands in its top corner). Cards throw a
+     shadow tinted blue. The "hero" colours fill the one number card, with white words, in both themes. "site" is the website's body. */
+  --ground-low: #eaf0fc;
+  --ground-glow: rgba(42,84,214,0);
+  --lift: 0 1px 2px rgba(16,24,40,0.04), 0 16px 36px -20px rgba(37,99,235,0.4);
+  --lift-hi: 0 2px 4px rgba(16,24,40,0.05), 0 24px 46px -20px rgba(37,99,235,0.48);
+  --hero-from: #1a44c2;
+  --hero-mid: #1d4ed8;
+  --hero-to: #2563eb;
   --hero-ink: #ffffff;
-  --hero-glow: rgba(96,165,250,0.2);
-  --hero-dot: rgba(255,255,255,0.09);
-  --hero-tile: rgba(255,255,255,0.16);
-  --hero-ring: rgba(37,99,235,0);
-  --hero-shadow: rgba(37,99,235,0.55);
+  --hero-rings: rgba(255,255,255,0.07);
+  --hero-tile: rgba(255,255,255,0.18);
+  --hero-shadow: rgba(37,99,235,0.65);
+  --site-ground: #f4f7ff;
+  --site-ink: #0b1533;
   /* The arrow of a dropdown, in the ink colour: a picture cannot read a variable, so each theme has its own. */
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23111318' stroke-width='1.5'/%3E%3C/svg%3E");
 }
@@ -106,16 +103,16 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #0a0b0d;
-    --surface: #111216;
-    --surface-raised: #17181d;
-    --surface-sunken: #0d0e11;
-    --surface-hover: #1d1f24;
-    --surface-selected: #25272e;
-    --border-subtle: #202228;
-    --line: #2b2e35;
-    --edge: #6b7280;
-    --field-edge: #6b7280;
+    --paper: #060b1c;
+    --surface: #0a1128;
+    --surface-raised: #0c1430;
+    --surface-sunken: #080e23;
+    --surface-hover: #121c40;
+    --surface-selected: #1a2652;
+    --border-subtle: #1b284d;
+    --line: #26345f;
+    --edge: #6b7699;
+    --field-edge: #6b7699;
     --ink: #eceef2;
     --muted: #adb2bf;
     --ink-tertiary: #8d93a1;
@@ -133,23 +130,19 @@
     --elevation-sm: 0 1px 2px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
     --elevation-md: 0 8px 24px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05);
     --elevation-lg: 0 24px 56px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
-    --ground-glow: #1a2237;
-    --ground-low: #0f131f;
-    --glass: rgba(255,255,255,0.035);
-    --glass-bar: rgba(17,18,22,0.85);
-    --glass-line: rgba(255,255,255,0.08);
-    --lift: 0 1px 2px rgba(0,0,0,0.5), 0 16px 36px -16px rgba(0,0,0,0.8);
-    --lift-hi: 0 2px 4px rgba(0,0,0,0.5), 0 26px 50px -18px rgba(0,0,0,0.9);
-    --highlight: inset 0 1px 0 rgba(255,255,255,0.06);
-    --hero-from: #0f2660;
-    --hero-mid: #1a3f9e;
-    --hero-to: #1d4ed8;
+    --ground-low: #060b1c;
+    --ground-glow: rgba(42,84,214,0.25);
+    --lift: 0 20px 40px -24px rgba(0,0,0,0.9);
+    --lift-hi: 0 26px 50px -24px rgba(0,0,0,0.95);
+    --hero-from: #1a44c2;
+    --hero-mid: #1d4ed8;
+    --hero-to: #2563eb;
     --hero-ink: #ffffff;
-    --hero-glow: rgba(122,162,255,0.2);
-    --hero-dot: rgba(255,255,255,0.09);
-    --hero-tile: rgba(255,255,255,0.16);
-    --hero-ring: rgba(122,162,255,0.25);
-    --hero-shadow: rgba(122,162,255,0.45);
+    --hero-rings: rgba(255,255,255,0.07);
+    --hero-tile: rgba(255,255,255,0.18);
+    --hero-shadow: rgba(37,99,235,0.6);
+    --site-ground: #060b1c;
+    --site-ink: #eceef2;
     --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23eceef2' stroke-width='1.5'/%3E%3C/svg%3E");
   }
 }
@@ -157,16 +150,16 @@
 /* Dark, because it was chosen. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0a0b0d;
-  --surface: #111216;
-  --surface-raised: #17181d;
-  --surface-sunken: #0d0e11;
-  --surface-hover: #1d1f24;
-  --surface-selected: #25272e;
-  --border-subtle: #202228;
-  --line: #2b2e35;
-  --edge: #6b7280;
-  --field-edge: #6b7280;
+  --paper: #060b1c;
+  --surface: #0a1128;
+  --surface-raised: #0c1430;
+  --surface-sunken: #080e23;
+  --surface-hover: #121c40;
+  --surface-selected: #1a2652;
+  --border-subtle: #1b284d;
+  --line: #26345f;
+  --edge: #6b7699;
+  --field-edge: #6b7699;
   --ink: #eceef2;
   --muted: #adb2bf;
   --ink-tertiary: #8d93a1;
@@ -184,72 +177,49 @@
   --elevation-sm: 0 1px 2px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
   --elevation-md: 0 8px 24px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05);
   --elevation-lg: 0 24px 56px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
-  --ground-glow: #1a2237;
-  --ground-low: #0f131f;
-  --glass: rgba(255,255,255,0.035);
-  --glass-bar: rgba(17,18,22,0.85);
-  --glass-line: rgba(255,255,255,0.08);
-  --lift: 0 1px 2px rgba(0,0,0,0.5), 0 16px 36px -16px rgba(0,0,0,0.8);
-  --lift-hi: 0 2px 4px rgba(0,0,0,0.5), 0 26px 50px -18px rgba(0,0,0,0.9);
-  --highlight: inset 0 1px 0 rgba(255,255,255,0.06);
-  --hero-from: #0f2660;
-  --hero-mid: #1a3f9e;
-  --hero-to: #1d4ed8;
+  --ground-low: #060b1c;
+  --ground-glow: rgba(42,84,214,0.25);
+  --lift: 0 20px 40px -24px rgba(0,0,0,0.9);
+  --lift-hi: 0 26px 50px -24px rgba(0,0,0,0.95);
+  --hero-from: #1a44c2;
+  --hero-mid: #1d4ed8;
+  --hero-to: #2563eb;
   --hero-ink: #ffffff;
-  --hero-glow: rgba(122,162,255,0.2);
-  --hero-dot: rgba(255,255,255,0.09);
-  --hero-tile: rgba(255,255,255,0.16);
-  --hero-ring: rgba(122,162,255,0.25);
-  --hero-shadow: rgba(122,162,255,0.45);
+  --hero-rings: rgba(255,255,255,0.07);
+  --hero-tile: rgba(255,255,255,0.18);
+  --hero-shadow: rgba(37,99,235,0.6);
+  --site-ground: #060b1c;
+  --site-ink: #eceef2;
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23eceef2' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 
-/* The website (the home page) is dark whatever the visitor's setting (docs/design/new-direction/DEPTH.md). These are its own
-   colours, under the app's names, so that its buttons, cards and links are the same classes. */
-.site {
-  color-scheme: dark;
-  --paper: #04060c;
-  --surface: #0a0e18;
-  --surface-raised: #101524;
-  --surface-sunken: #070a12;
-  --surface-hover: #171d30;
-  --surface-selected: #1f2740;
-  --border-subtle: #1b2133;
-  --line: #262d43;
-  --edge: #6b7490;
-  --field-edge: #6b7490;
-  --ink: #eef2fb;
-  --muted: #b4bccd;
-  --ink-tertiary: #98a1b6;
-  --accent: #7aa2ff;
-  --accent-soft: #172242;
-  --on-accent: #0a1430;
-  --glow: rgba(122,162,255,0.3);
-  --glow-second: rgba(167,139,250,0.14);
-  --glow-side: rgba(122,162,255,0.13);
-  --site-glass: rgba(255,255,255,0.045);
-  --site-glass-line: rgba(255,255,255,0.09);
-  --site-ghost: rgba(255,255,255,0.05);
-  --site-card: rgba(10,14,26,0.9);
-  --title-from: #ffffff;
-  --title-to: #b4c8ff;
-  --pill-from: #b4c8ff;
-  --ribbon-core: #e6eeff;
-  --ribbon-light: #b4c8ff;
-  --ribbon-second: #a78bfa;
-  --elevation-xs: 0 1px 2px rgba(0,0,0,0.45);
-  --elevation-sm: 0 1px 2px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
-  --elevation-md: 0 8px 24px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05);
-  --elevation-lg: 0 24px 56px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
-  position: relative;
-  isolation: isolate;
-  overflow-x: clip;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-html:has(.site) {
-  color-scheme: dark;
+/* The navy surfaces: the sidebar, the website's hero and its band. White words whatever the visitor's setting, so these are their
+   own colours, under the app's names: the same links, tiles and focus ring work on them, in white. "navy-glow" is the lightest of
+   the grounds; every word is measured on it (tests/depth.test.ts), which is why the softer white is 84% and not the mockup's 72%. */
+.navy {
+  --navy-glow: #2a54d6;
+  --navy-high: #12286b;
+  --navy-side: #0f2566;
+  --navy-mid: #0a1a48;
+  --navy-low: #071131;
+  --on-navy: #ffffff;
+  --on-navy-soft: rgba(255,255,255,0.84);
+  --navy-on: rgba(255,255,255,0.14);
+  --navy-count: rgba(7,17,49,0.4);
+  --navy-glass: rgba(255,255,255,0.1);
+  --navy-ghost: rgba(255,255,255,0.06);
+  --tag-strong: #dcfce7;
+  --tag-strong-ink: #166534;
+  --tag-medium: #fef3c7;
+  --tag-medium-ink: #92400e;
+  --ink: var(--on-navy);
+  --muted: var(--on-navy-soft);
+  --accent: var(--on-navy);
+  --on-accent: #2563eb;
+  --surface-hover: var(--navy-on);
+  --surface-raised: var(--navy-glass);
+  --border-subtle: rgba(255,255,255,0.18);
+  color: var(--on-navy);
 }
 
 @layer base {
@@ -267,7 +237,7 @@ html:has(.site) {
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  /* The canvas's light: one glow at the top right, a fainter one at the bottom left. It stays with the window. */
+  /* The canvas: it deepens towards its foot; in dark a blue glow stands in its top corner. It stays with the window. */
   body::before {
     content: "";
     position: fixed;
@@ -275,12 +245,13 @@ html:has(.site) {
     z-index: -1;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 50% 60% at 100% 0%, var(--ground-glow), transparent 70%),
-      radial-gradient(ellipse 40% 50% at 0% 100%, var(--ground-low), transparent 70%);
+      radial-gradient(ellipse 60% 60% at 100% 0%, var(--ground-glow), transparent 70%),
+      linear-gradient(180deg, var(--paper), var(--ground-low));
   }
 
+  /* The website's body has its own ground, plain. */
   body:has(.site) {
-    background: #04060c;
+    background: var(--site-ground);
   }
 
   body:has(.site)::before {
@@ -317,7 +288,8 @@ html:has(.site) {
     }
   }
 
-  /* Buttons and inputs: 42px high, 12px corners. A button's words show what it is; an input's border does. */
+  /* Buttons and inputs: 42px high. A button is a pill (PF-55) and its words show what it is; an input has 12px corners and its
+     border shows it, but the search field is a pill too (".search"). */
   .btn,
   .btn-primary,
   .input {
@@ -337,6 +309,7 @@ html:has(.site) {
 
   .btn,
   .btn-primary {
+    border-radius: 9999px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -359,7 +332,7 @@ html:has(.site) {
     background: var(--accent);
     color: var(--on-accent);
     font-weight: 600;
-    box-shadow: var(--elevation-sm);
+    box-shadow: 0 10px 22px -10px var(--hero-shadow);
   }
 
   .btn-primary:hover:not(:disabled) {
@@ -380,6 +353,11 @@ html:has(.site) {
     min-height: 3rem;
     padding-inline: 1.375rem;
     font-size: 0.9375rem;
+  }
+
+  .input.search {
+    border-radius: 9999px;
+    padding-inline: 1rem;
   }
 
   /* Every dropdown: our own arrow (--arrow, with the colours), 12px inside the right border and in the middle of the height.
@@ -431,7 +409,7 @@ html:has(.site) {
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border-radius: var(--radius-control);
+    border-radius: 9999px;
     border: 1px solid var(--border-subtle);
     background: var(--surface-raised);
     color: var(--muted);
@@ -483,7 +461,7 @@ html:has(.site) {
     background: var(--surface-raised);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-card);
-    box-shadow: var(--lift), var(--highlight);
+    box-shadow: var(--lift);
     padding: var(--spacing-card);
     transition: translate 0.25s ease, box-shadow 0.25s ease;
   }
@@ -492,7 +470,7 @@ html:has(.site) {
   @media (hover: hover) {
     .card:hover:not(:has(input, select, textarea, table)) {
       translate: 0 -2px;
-      box-shadow: var(--lift-hi), var(--highlight);
+      box-shadow: var(--lift-hi);
     }
   }
 
@@ -511,33 +489,18 @@ html:has(.site) {
     padding: 0.625rem 0.875rem;
   }
 
-  /* The one card of a page that is filled with the accent: its most important number. A gradient from deep to light, a glow in the
-     top corner, a faint dotted pattern towards the right and a shadow in the accent's colour. */
+  /* The one card of a page that is filled with blue: its most important number. Faint rings reach out from its top corner. */
   .card.card-accent {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
     border-color: transparent;
     background:
-      radial-gradient(ellipse 70% 90% at 90% 0%, var(--hero-glow), transparent 60%),
+      repeating-radial-gradient(circle at 100% 0%, var(--hero-rings) 0 1px, transparent 1px 26px),
       linear-gradient(135deg, var(--hero-from), var(--hero-mid) 50%, var(--hero-to));
     color: var(--hero-ink);
-    box-shadow: 0 0 0 1px var(--hero-ring), 0 18px 36px -18px var(--hero-shadow), inset 0 1px 0 rgba(255,255,255,0.22);
+    box-shadow: 0 18px 36px -18px var(--hero-shadow);
   }
 
   .card.card-accent:hover {
-    box-shadow: 0 0 0 1px var(--hero-ring), 0 24px 44px -18px var(--hero-shadow), inset 0 1px 0 rgba(255,255,255,0.22);
-  }
-
-  .card.card-accent::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: radial-gradient(var(--hero-dot) 1px, transparent 1.4px);
-    background-size: 14px 14px;
-    mask-image: linear-gradient(90deg, transparent 35%, #000);
+    box-shadow: 0 24px 44px -18px var(--hero-shadow);
   }
 
   /* A small tile with an icon, that opens a card. */
@@ -644,8 +607,6 @@ html:has(.site) {
   /* Its bottom corners follow the card's, or a marked last row (and the ground itself) would stick out of them. */
   .table-inset {
     margin: 0.25rem 0.5rem;
-    /* Room for a row to move into. */
-    padding-right: 2px;
     border-radius: 0 0 var(--radius-xl) var(--radius-xl);
     background: var(--surface-raised);
     overflow-x: auto;
@@ -725,7 +686,7 @@ html:has(.site) {
     background: var(--surface-raised);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-card);
-    box-shadow: var(--lift), var(--highlight);
+    box-shadow: var(--lift);
     overflow-x: auto;
   }
 
@@ -747,7 +708,7 @@ html:has(.site) {
 
   .data-table td {
     height: 2.5rem;
-    padding: 0.625rem 0.75rem;
+    padding: 0.5625rem 0.75rem;
     border-top: 1px solid var(--border-subtle);
     vertical-align: middle;
     overflow-wrap: anywhere;
@@ -779,77 +740,6 @@ html:has(.site) {
     background: var(--surface-hover);
   }
 
-  /* A lead's row is its own rounded surface, with a rail on the left in the colour of its fit (the fit's word stands in the row
-     too), and moves a little under the pointer. Depth adds no height: the 4px between the rows come out of the cells' own room. */
-  .lead-rows {
-    border-collapse: separate;
-    border-spacing: 0 4px;
-    margin-block: -4px;
-  }
-
-  .lead-rows tbody tr {
-    transition: translate 0.2s ease;
-  }
-
-  .lead-rows tbody tr[data-fit="high"] {
-    --rail: var(--accent);
-  }
-
-  .lead-rows tbody tr[data-fit="medium"] {
-    --rail: var(--edge);
-  }
-
-  .lead-rows tbody tr[data-fit="low"] {
-    --rail: var(--line);
-  }
-
-  .lead-rows tbody td {
-    border-top: 1px solid var(--border-subtle);
-    border-bottom: 1px solid var(--border-subtle);
-    background: var(--surface);
-    padding-block: 7px;
-  }
-
-  .lead-rows tbody td:first-child {
-    position: relative;
-    border-left: 1px solid var(--border-subtle);
-    border-radius: 14px 0 0 14px;
-  }
-
-  /* A phone's name cell spans to the row's end (app/RankedList.tsx); the cells after it are not shown. */
-  .lead-rows tbody td:last-child,
-  .lead-rows tbody td[colspan] {
-    border-right: 1px solid var(--border-subtle);
-    border-radius: 0 14px 14px 0;
-  }
-
-  .lead-rows tbody td:first-child::before {
-    content: "";
-    position: absolute;
-    top: 10px;
-    bottom: 10px;
-    left: 0;
-    width: 3px;
-    border-radius: 3px;
-    background: var(--rail);
-  }
-
-  @media (hover: hover) {
-    .lead-rows tbody tr:hover {
-      translate: 2px 0;
-    }
-
-    .lead-rows tbody tr:hover td {
-      border-color: var(--line);
-      background: var(--surface-hover);
-    }
-  }
-
-  .lead-rows tbody tr[data-open="true"] td,
-  .lead-rows tbody tr[data-picked="true"] td {
-    background: var(--surface-selected);
-  }
-
   /* The app's own mark, in its tile. */
   .logo {
     display: inline-flex;
@@ -864,7 +754,8 @@ html:has(.site) {
     box-shadow: 0 6px 16px -4px var(--hero-shadow);
   }
 
-  /* The sidebar: on a computer a glass panel that floats on the canvas, 12px inside its column. In the phone's menu, plain. */
+  /* The sidebar: navy, with a blue light in its top corner. On a computer it floats on the canvas, 12px inside its column; in the
+     phone's menu it fills the drawer. */
   .side {
     padding: 1rem 0.875rem;
   }
@@ -873,27 +764,29 @@ html:has(.site) {
     padding: 0.75rem 0 0.75rem 0.75rem;
   }
 
-  .app-side .side-panel {
-    border-radius: 22px;
-    border: 1px solid var(--glass-line);
-    background: var(--glass);
-    box-shadow: var(--lift), var(--highlight);
-    padding: 0.875rem 0.5rem;
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
+  /* ".drawer.drawer-left": the rule for every drawer comes later and would paint the menu white. */
+  .app-side .side-panel,
+  .drawer.drawer-left {
+    background:
+      radial-gradient(ellipse 120% 50% at 0% 0%, var(--navy-glow), transparent 70%),
+      linear-gradient(180deg, var(--navy-side), var(--navy-mid));
   }
 
-  /* The top bar: glass. A phone's runs edge to edge with a line under it; a computer's is a rounded panel, 11px from the window's
-     top, that meets the top when the page is scrolled. Both are 70px or 56px high, as before. */
+  .app-side .side-panel {
+    border-radius: 22px;
+    box-shadow: 0 20px 40px -20px rgba(10,26,72,0.7);
+    padding: 0.875rem 0.5rem;
+  }
+
+  /* A phone's top bar runs edge to edge with a line under it; a computer's is a white pill, 11px from the window's top, that meets
+     the top when the page is scrolled. Both are 70px or 56px high, as before. */
   .topbar {
     position: sticky;
     top: 0;
     z-index: 20;
     height: var(--spacing-topbar);
     border-bottom: 1px solid var(--border-subtle);
-    background: var(--glass-bar);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
+    background: var(--surface-raised);
   }
 
   .topbar-panel {
@@ -920,19 +813,15 @@ html:has(.site) {
       border-bottom: 0;
       background: none;
       padding: 11px 0 3px;
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
     }
 
     .topbar-panel {
       height: 3.5rem;
-      border-radius: 18px;
-      border: 1px solid var(--glass-line);
-      background: var(--glass-bar);
-      box-shadow: var(--lift), var(--highlight);
+      border-radius: 9999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-raised);
+      box-shadow: var(--lift);
       padding: 0 0.5rem 0 1.25rem;
-      -webkit-backdrop-filter: blur(18px);
-      backdrop-filter: blur(18px);
     }
   }
 
@@ -965,6 +854,21 @@ html:has(.site) {
     color: var(--accent);
   }
 
+  .navy .nav-item {
+    color: var(--on-navy-soft);
+  }
+
+  .navy .nav-item:hover {
+    color: var(--on-navy);
+  }
+
+  .navy .nav-item[aria-current="page"] {
+    border-color: var(--border-subtle);
+    background: var(--navy-on);
+    color: var(--on-navy);
+    box-shadow: none;
+  }
+
   /* How many there are in a place, at the right of its link. */
   .nav-count {
     position: absolute;
@@ -986,6 +890,11 @@ html:has(.site) {
     pointer-events: none;
   }
 
+  .navy .nav-count {
+    background: var(--navy-count);
+    color: var(--on-navy);
+  }
+
   /* A panel that slides in from a side: a modal <dialog> (app/Drawer.tsx). */
   .drawer {
     position: fixed;
@@ -1005,130 +914,148 @@ html:has(.site) {
     overscroll-behavior: contain;
   }
 
-  /* The menu on a phone is the sidebar, on the canvas as on a computer. */
+  /* The menu on a phone is the sidebar, navy as on a computer. */
   .drawer-left {
     inset: 0 auto 0 0;
     width: min(var(--spacing-sidebar), 85vw);
     border-left: 0;
-    border-right: 1px solid var(--line);
-    background: var(--paper);
   }
 
   .drawer::backdrop {
     background: rgb(0 0 0 / 0.45);
   }
 
-  /* The website's light: a glow, a faint grid around the headline and two ribbons, fading out before the steps. */
-  .site-light {
+  /* The website (the home page). Its hero and band are navy in every setting; its body is light, and navy in a dark setting. */
+  .site {
+    overflow-x: clip;
+    background: var(--site-ground);
+  }
+
+  /* The navigation lies over the top of the hero. */
+  .home-header {
     position: absolute;
     inset: 0 0 auto;
-    z-index: -1;
-    height: 62rem;
-    overflow: hidden;
-    pointer-events: none;
-    mask-image: linear-gradient(#000 65%, transparent);
+    z-index: 10;
   }
 
-  .site-glow {
-    position: absolute;
-    top: -16rem;
-    left: 50%;
-    width: 94rem;
-    height: 68rem;
-    margin-left: -47rem;
-    background:
-      radial-gradient(ellipse 45% 40% at 50% 45%, var(--glow), transparent 70%),
-      radial-gradient(ellipse 30% 25% at 30% 60%, var(--glow-second), transparent 70%),
-      radial-gradient(ellipse 30% 25% at 72% 58%, var(--glow-second), transparent 70%);
-    animation: site-drift 14s ease-in-out infinite;
-  }
-
-  .site-grid {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-    background-size: 72px 72px;
-    mask-image: radial-gradient(ellipse 60% 40% at 50% 25%, #000, transparent 75%);
-  }
-
-  .ribbons {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: 90rem;
-    height: 56.25rem;
-    margin-left: -45rem;
-  }
-
-  /* A phone has little room beside the headline: the ribbons are smaller there, so that they run down its edges, and fainter. They
-     still end under the navigation. */
-  @media (width < 48rem) {
-    .ribbons {
-      top: 3.25rem;
-      width: 32rem;
-      height: 20rem;
-      margin-left: -16rem;
-      opacity: 0.6;
-    }
-  }
-
-  .ribbons .flow {
-    stroke-dasharray: 180 620;
-    animation: site-flow 7s linear infinite;
-  }
-
-  .site-nav {
+  .home-nav {
     display: flex;
-    max-width: 67.5rem;
-    height: 3.75rem;
+    max-width: 72rem;
+    height: 4.5rem;
     align-items: center;
     gap: 0.75rem;
-    margin: 1.25rem auto 0;
-    border-radius: 9999px;
-    border: 1px solid var(--site-glass-line);
-    background: var(--site-glass);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 24px 60px -24px rgba(0,0,0,0.9);
-    padding: 0 0.5rem 0 1.125rem;
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
-    backdrop-filter: blur(20px) saturate(140%);
+    margin-inline: auto;
+    padding-inline: var(--spacing-page);
   }
 
   @media (width >= 48rem) {
-    .site-nav {
+    .home-nav {
+      height: 5.25rem;
       gap: 2rem;
     }
   }
 
-  .site-title {
-    background: linear-gradient(180deg, var(--title-from) 30%, var(--title-to));
-    background-clip: text;
-    color: transparent;
-    font-size: 2.5rem;
-    line-height: 2.75rem;
-    font-weight: 300;
-    letter-spacing: -0.045em;
-    text-wrap: balance;
-    /* So that the clipped gradient reaches the letters' tails. */
-    padding-bottom: 0.1em;
+  .home-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 60% 55% at 50% 58%, var(--navy-glow) 0%, transparent 60%),
+      radial-gradient(ellipse 120% 90% at 50% 0%, var(--navy-high) 0%, var(--navy-mid) 45%, var(--navy-low) 100%);
+    /* Room at the foot for the laptop to rise into. */
+    padding: 6.5rem 0 7rem;
   }
 
   @media (width >= 48rem) {
-    .site-title {
-      font-size: 4.875rem;
-      line-height: 5.125rem;
+    .home-hero {
+      padding: 8.75rem 0 16.5rem;
     }
   }
 
-  @media (forced-colors: active) {
-    .site-title {
-      background: none;
-      color: CanvasText;
+  .home-rings {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: -1;
+    max-width: none;
+    margin-left: -720px;
+    color: #aac3ff;
+    pointer-events: none;
+    animation: signal-pulse 6s ease-in-out infinite alternate;
+  }
+
+  .home-title {
+    max-width: 62rem;
+    font-size: 2.5rem;
+    line-height: 2.875rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  @media (width >= 48rem) {
+    .home-title {
+      font-size: 4.375rem;
+      line-height: 4.875rem;
     }
   }
 
-  .hero-line {
+  /* The three faces inside the headline: initials, never photos. */
+  .home-faces {
+    display: inline-flex;
+    margin-inline: 0.125rem;
+    vertical-align: middle;
+    translate: 0 -0.1em;
+    letter-spacing: 0;
+  }
+
+  .home-faces > span,
+  .home-face {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #2f6fe4, #1d4ed8);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .home-faces > span:nth-child(2),
+  li:nth-child(2) > .home-face,
+  p:nth-child(2) > .home-face {
+    background: linear-gradient(135deg, #6d5ce8, #4f46e5);
+  }
+
+  .home-faces > span:nth-child(3),
+  li:nth-child(3) > .home-face {
+    background: linear-gradient(135deg, #0e7ea8, #0369a1);
+  }
+
+  .home-faces > span {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin-left: -0.625rem;
+    border: 2px solid var(--navy-high);
+    font-size: 0.8125rem;
+    line-height: 1;
+  }
+
+  .home-faces > span:first-child {
+    margin-left: 0;
+  }
+
+  @media (width >= 48rem) {
+    .home-faces > span {
+      width: 3.625rem;
+      height: 3.625rem;
+      margin-left: -1rem;
+      border-width: 3px;
+      font-size: 1.125rem;
+    }
+  }
+
+  .home-line {
     font-size: 1.0625rem;
     line-height: 1.625rem;
     color: var(--muted);
@@ -1136,155 +1063,374 @@ html:has(.site) {
   }
 
   @media (width >= 48rem) {
-    .hero-line {
-      font-size: 1.125rem;
-      line-height: 1.75rem;
+    .home-line {
+      font-size: 1.1875rem;
+      line-height: 1.875rem;
     }
   }
 
-  /* The website's buttons are pills: the filled one in the light accent with a soft glow, the others see-through. */
-  .site .btn,
-  .site .btn-primary {
+  /* The hero's two pills: white with navy words, and see-through with a white edge. */
+  .home-white,
+  .home-ghost {
+    display: inline-flex;
+    min-height: 2.625rem;
+    align-items: center;
+    justify-content: center;
     border-radius: 9999px;
-    transition: translate 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    padding-inline: 1.25rem;
+    font-weight: 600;
+    transition: translate 0.2s ease, background-color 0.2s ease;
   }
 
-  .site .btn {
-    border-color: rgba(255,255,255,0.14);
-    background: var(--site-ghost);
+  .home-white {
+    background: var(--on-navy);
+    color: var(--navy-mid);
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
   }
 
-  .site .btn:hover {
-    background: rgba(255,255,255,0.09);
-  }
-
-  .site .btn-primary {
-    background: linear-gradient(180deg, var(--pill-from), var(--accent));
-    box-shadow: 0 0 0 1px rgba(180,200,255,0.5), 0 8px 30px -6px rgba(122,162,255,0.7), inset 0 1px 0 rgba(255,255,255,0.6);
-  }
-
-  .site .btn-primary:hover {
+  .home-white:hover {
     translate: 0 -1px;
   }
 
-  /* The picture of the Leads page, tilted in a glass frame, with a glow beneath it. */
-  .site-shot {
-    position: relative;
-    perspective: 2000px;
+  .home-ghost {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: var(--navy-ghost);
+    font-weight: 500;
   }
 
-  .site-shot-glow {
-    position: absolute;
-    right: 12%;
-    bottom: -3.75rem;
-    left: 12%;
-    height: 11rem;
-    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(122,162,255,0.5), transparent 70%);
-    filter: blur(30px);
+  .home-ghost:hover {
+    background: var(--navy-on);
   }
 
-  .site-frame {
-    position: relative;
-    border-radius: 24px;
-    border: 1px solid rgba(180,200,255,0.22);
-    background: var(--site-glass);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 60px 120px -40px #000;
-    padding: 0.5rem;
-    transform: rotateX(8deg);
-    transform-origin: 50% 100%;
+  .home-large {
+    min-height: 3rem;
+    padding-inline: 1.375rem;
+    font-size: 0.9375rem;
   }
 
-  .site-frame img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 17px;
-    border: 1px solid rgba(255,255,255,0.06);
+  /* The two glass chips. In a wide window they stand on the rings, at the two sides; in a narrow one, under the buttons. */
+  .home-chips {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: max-content;
+    max-width: calc(100% - 2rem);
+    margin: 2rem auto 0;
   }
 
-  /* Two cards that float over the picture's edges, where there is room beside it. */
-  .site-float {
-    position: absolute;
-    display: none;
-    border-radius: 20px;
-    border: 1px solid var(--site-glass-line);
-    background: var(--site-card);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 24px 60px -24px #000;
-    padding: 1.125rem;
+  .home-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: var(--navy-glass);
+    box-shadow: 0 12px 30px -12px rgba(0,0,0,0.6);
+    padding: 0.5rem 0.75rem 0.5rem 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
     text-align: left;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    animation: signal-float 7s ease-in-out infinite;
+  }
+
+  .home-chip:nth-child(2) {
+    animation-delay: 1.5s;
+  }
+
+  .home-chip .home-face {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.75rem;
+  }
+
+  .home-tag {
+    display: inline-flex;
+    height: 1.375rem;
+    align-items: center;
+    margin-left: auto;
+    border-radius: 9999px;
+    padding-inline: 0.5rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+  }
+
+  .home-tag-high {
+    background: var(--tag-strong);
+    color: var(--tag-strong-ink);
+  }
+
+  .home-tag-medium {
+    background: var(--tag-medium);
+    color: var(--tag-medium-ink);
   }
 
   @media (width >= 72rem) {
-    .site-float {
-      display: block;
+    .home-chips {
+      display: contents;
+    }
+
+    .home-chip {
+      position: absolute;
+      bottom: 17.5rem;
+      left: max(1rem, 50% - 38rem);
+    }
+
+    .home-chip:nth-child(2) {
+      right: max(1rem, 50% - 38rem);
+      bottom: 21rem;
+      left: auto;
     }
   }
 
-  /* A soft glow at one side of a section. */
-  .site-side-glow {
-    position: absolute;
-    z-index: -1;
-    width: 56rem;
-    max-width: 100%;
-    height: 40rem;
-    background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--glow-side), transparent 70%);
-    pointer-events: none;
+  /* The picture of the Leads page in a laptop, rising from the navy into the body. On a phone, a phone's screen without the base. */
+  .home-device {
+    position: relative;
+    z-index: 1;
+    width: min(24rem, 100% - 3rem);
+    margin: -4.5rem auto 0;
   }
 
-  .site-heading {
-    font-size: 2.25rem;
-    line-height: 2.75rem;
-    font-weight: 300;
+  .home-bezel {
+    border-radius: 28px;
+    background: linear-gradient(180deg, #1f2a44, #0e1426);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), 0 40px 90px -30px rgba(7,17,49,0.8);
+    padding: 0.625rem;
+  }
+
+  .home-bezel img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+  }
+
+  .home-base {
+    display: none;
+  }
+
+  @media (width >= 40rem) {
+    .home-device {
+      width: min(67.5rem, 100% - 8rem);
+      margin-top: -13rem;
+    }
+
+    .home-bezel {
+      border-radius: 22px 22px 0 0;
+      padding: 0.875rem 0.875rem 0;
+    }
+
+    .home-bezel img {
+      border-radius: 10px 10px 0 0;
+    }
+
+    .home-base {
+      display: block;
+      height: 1.375rem;
+      margin-inline: -3rem;
+      border-radius: 0 0 26px 26px;
+      background: linear-gradient(180deg, #d9dfeb, #aeb7c9);
+      box-shadow: 0 30px 50px -20px rgba(11,21,51,0.45);
+    }
+
+    .home-base::after {
+      content: "";
+      display: block;
+      width: 10rem;
+      height: 0.5rem;
+      margin-inline: auto;
+      border-radius: 0 0 10px 10px;
+      background: #c3cad8;
+    }
+  }
+
+  .home-section {
+    padding-top: 5rem;
+  }
+
+  @media (width >= 48rem) {
+    .home-section {
+      padding-top: 7.5rem;
+    }
+  }
+
+  .home-heading {
+    color: var(--site-ink);
+    font-size: 2rem;
+    line-height: 2.5rem;
+    font-weight: 600;
     letter-spacing: -0.035em;
   }
 
   @media (width >= 48rem) {
-    .site-heading {
-      font-size: 3rem;
-      line-height: 3.375rem;
+    .home-heading {
+      font-size: 2.875rem;
+      line-height: 3.25rem;
     }
   }
 
-  /* The website's cards: glass, with a thin gradient along the top corner. */
-  .site .card {
-    position: relative;
-    border-radius: 22px;
-    border-color: var(--site-glass-line);
-    background: var(--site-glass);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 24px 60px -24px rgba(0,0,0,0.9);
-    padding: 1.625rem;
-    transition: translate 0.3s ease, border-color 0.3s ease;
+  .home-text {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.625rem;
   }
 
-  .site .card::before {
+  /* The three steps are a real sequence: numbered circles joined by a thin blue line, downwards on a phone, across on a computer. */
+  .home-timeline {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .home-timeline li {
+    position: relative;
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .home-timeline li:not(:last-child)::before {
     content: "";
     position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(160deg, rgba(180,200,255,0.45), transparent 45%);
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
+    top: 3.5rem;
+    bottom: -2rem;
+    left: calc(1.75rem - 1px);
+    width: 2px;
+    background: var(--accent);
+    opacity: 0.3;
+  }
+
+  @media (width >= 48rem) {
+    .home-timeline {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.75rem;
+      margin-top: 3.5rem;
+    }
+
+    .home-timeline li {
+      display: block;
+    }
+
+    .home-timeline li > div {
+      margin-top: 1.375rem;
+    }
+
+    .home-timeline li:not(:last-child)::before {
+      top: calc(1.75rem - 1px);
+      right: -1.75rem;
+      bottom: auto;
+      left: 3.5rem;
+      width: auto;
+      height: 2px;
+    }
+  }
+
+  .home-node {
+    display: inline-flex;
+    width: 3.5rem;
+    height: 3.5rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+    box-shadow: 0 10px 24px -10px rgba(37,99,235,0.5);
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  /* The lead cards step in and out, with a soft blue light behind them. */
+  .home-leads {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    background: radial-gradient(ellipse 50% 50% at 60% 50%, rgba(37,99,235,0.16), transparent 70%);
+  }
+
+  .card.home-lead {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    padding: 1.125rem;
+  }
+
+  .home-name {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+
+  .home-who {
+    display: block;
+    color: var(--ink-tertiary);
+    font-size: 0.8125rem;
+  }
+
+  .home-lead .home-face {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: 0.9375rem;
+  }
+
+  @media (width >= 40rem) {
+    .home-lead:nth-child(1) {
+      margin-right: 2.5rem;
+    }
+
+    .home-lead:nth-child(2) {
+      margin-left: 2.5rem;
+    }
+
+    .home-lead:nth-child(3) {
+      margin-right: 5rem;
+    }
   }
 
   @media (hover: hover) {
-    .site .card:hover {
-      translate: 0 -4px;
-      border-color: rgba(180,200,255,0.3);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 30px 60px -24px #000;
+    .card.home-lead:hover {
+      translate: 0 -3px;
     }
   }
 
-  .site .tile {
-    border: 1px solid rgba(180,200,255,0.25);
-    background: rgba(122,162,255,0.12);
-    color: var(--pill-from);
+  /* The home page's tags: green, amber and grey. */
+  .site .badge-high {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .site .badge-medium {
+    border-color: transparent;
+    background: var(--warning-soft);
+    color: var(--warning);
+  }
+
+  /* The navy band of facts, with four faint rings in one corner. */
+  .home-band {
+    display: grid;
+    gap: 1.5rem;
+    border-radius: 32px;
+    background:
+      radial-gradient(circle at 100% 0%, transparent 79px, rgba(170,195,255,0.22) 80px, transparent 81px, transparent 139px, rgba(170,195,255,0.22) 140px, transparent 141px, transparent 199px, rgba(170,195,255,0.18) 200px, transparent 201px, transparent 259px, rgba(170,195,255,0.14) 260px, transparent 261px),
+      radial-gradient(ellipse 60% 120% at 100% 0%, var(--navy-glow), transparent 60%),
+      linear-gradient(135deg, var(--navy-mid), var(--navy-low));
+    padding: 2rem;
+    font-size: 1.0625rem;
+    line-height: 1.625rem;
+    font-weight: 500;
+  }
+
+  @media (width >= 48rem) {
+    .home-band {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
+      padding: 3.5rem;
+    }
   }
 
   /* The one load sequence: the headline, the line under it, the buttons, the picture. */
   .rise {
-    animation: site-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: signal-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
   .rise-2 {
@@ -1301,10 +1447,10 @@ html:has(.site) {
   }
 }
 
-@keyframes site-rise {
+@keyframes signal-in {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -1312,19 +1458,24 @@ html:has(.site) {
   }
 }
 
-@keyframes site-drift {
-  50% {
-    transform: translate3d(-2%, 1.5%, 0) scale(1.04);
+@keyframes signal-pulse {
+  from {
+    transform: scale(0.96);
+    opacity: 0.9;
   }
-}
-
-@keyframes site-flow {
   to {
-    stroke-dashoffset: -800;
+    transform: scale(1.04);
+    opacity: 0.5;
   }
 }
 
-/* A visitor who asks for less motion gets none: no load sequence, no flow, no drift, no lift that glides. */
+@keyframes signal-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* A visitor who asks for less motion gets none: no load sequence, no pulse, no floating, no lift that glides. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

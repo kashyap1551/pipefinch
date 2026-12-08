@@ -27,9 +27,9 @@ const PLACES: [path: string, label: string][] = [
   ["/settings", UI.navSettings],
   ["/privacy", UI.navPrivacy],
 ];
-// The canvas of the Product Family look (PF-50).
-const LIGHT = "rgb(243, 244, 246)";
-const DARK = "rgb(10, 11, 13)";
+// The canvas of Pipefinch's own look (PF-55).
+const LIGHT = "rgb(243, 246, 253)";
+const DARK = "rgb(6, 11, 28)";
 
 const background = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 const drawer = (page: Page) => page.getByRole("dialog", { name: UI.menuName });
@@ -141,7 +141,7 @@ test("on a phone the sidebar is a drawer behind the menu button, and everything 
 });
 
 test("the theme follows the system until one is chosen; the choice is kept and set before the page is drawn", async ({ page }) => {
-  // On a page of the app: the home page is dark whatever is chosen (PF-54). A change of theme fades over, so the colour is waited for.
+  // On a page of the app, which has the theme button. A change of theme fades over, so the colour is waited for.
   const shows = (colour: string) => expect.poll(() => background(page)).toBe(colour);
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/results", { waitUntil: "networkidle" });

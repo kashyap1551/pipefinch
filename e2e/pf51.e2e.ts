@@ -27,6 +27,7 @@ const around = (page: Page) =>
   });
 
 const CLEAR = "rgba(0, 0, 0, 0)";
+const BAR = { light: "rgb(255, 255, 255)", dark: "rgb(12, 20, 48)" };
 const NO_EDGES = "0px 0px 0px 0px";
 
 for (const theme of ["light", "dark"] as const) {
@@ -38,11 +39,11 @@ for (const theme of ["light", "dark"] as const) {
       const seen = await around(page);
       expect(seen.boxes.length, path).toBeGreaterThan(0);
       for (const box of [...seen.boxes, seen.main]) expect(box, path).toEqual({ background: CLEAR, edges: NO_EDGES, shadow: "none" });
-      // PF-54: the top bar is a glass panel inside a bare strip that stays on the window when the page is scrolled.
+      // PF-54: the top bar is a panel inside a bare strip that stays on the window when the page is scrolled. PF-55: a white pill
+      // (in dark, a card's navy), solid, so that nothing shows through it.
       expect(seen.bar, path).toEqual({ background: CLEAR, edges: NO_EDGES, shadow: "none" });
-      const glass = await page.locator(".topbar-panel").evaluate((el) => ({ background: getComputedStyle(el).backgroundColor, edge: getComputedStyle(el).borderTopWidth }));
-      expect(glass.background, `${path}: see-through`).toMatch(/^rgba\(/);
-      expect(glass.edge, path).toBe("1px");
+      const pill = await page.locator(".topbar-panel").evaluate((el) => ({ background: getComputedStyle(el).backgroundColor, edge: getComputedStyle(el).borderTopWidth }));
+      expect(pill, path).toEqual({ background: BAR[theme], edge: "1px" });
       // The content starts under the title, on the narrow pages too, also in a window wider than a page's column.
       for (const wide of [1280, 1800]) {
         await page.setViewportSize({ width: wide, height: 800 });
@@ -89,8 +90,8 @@ test("on a phone the page stands on the canvas too, edge to edge, with the line 
   await page.goto("/results", { waitUntil: "networkidle" });
   const seen = await around(page);
   for (const box of [...seen.boxes, seen.main]) expect(box).toEqual({ background: CLEAR, edges: NO_EDGES, shadow: "none" });
-  // PF-54: the phone's bar is glass too, edge to edge, with its line.
-  expect(seen.bar).toEqual({ background: expect.stringMatching(/^rgba\(/), edges: "0px 0px 1px 0px", shadow: "none" });
+  // PF-55: the phone's bar is solid white too, edge to edge, with its line.
+  expect(seen.bar).toEqual({ background: BAR.light, edges: "0px 0px 1px 0px", shadow: "none" });
   const main = (await page.locator("main").boundingBox())!;
   expect([main.x, main.width]).toEqual([0, 390]);
 });

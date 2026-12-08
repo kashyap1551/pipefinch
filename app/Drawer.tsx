@@ -29,7 +29,8 @@ export function Drawer({ open, onClose, label, side = "right", children }: Props
     <dialog
       ref={box}
       aria-label={label}
-      className={side === "left" ? "drawer drawer-left" : "drawer"}
+      // The menu (the one drawer from the left) is the navy sidebar (app/globals.css, ".navy").
+      className={side === "left" ? "navy drawer drawer-left" : "drawer"}
       // The browser sends this a moment after closing. A panel that has been opened again by then stays open.
       onClose={() => {
         if (open && !box.current?.open) onClose();

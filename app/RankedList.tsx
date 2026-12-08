@@ -101,7 +101,7 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
       {note && <div className="mx-3 mt-1 max-sm:mt-0.5 sm:mx-5">{note}</div>}
 
       <div className="table-inset">
-        <table aria-labelledby="leads-heading" className="data-table lead-rows max-sm:table-fixed">
+        <table aria-labelledby="leads-heading" className="data-table max-sm:table-fixed">
           <thead>
             <tr>
               <th scope="col" className="w-px max-sm:w-14 max-sm:h-9 max-sm:py-0">
@@ -128,7 +128,7 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
               const size = company.sizeRange ? sizeName(company.sizeRange) : NOT_STATED;
               const country = countryName(company.hqCountry);
               return (
-                <tr key={id} className="clickable" data-fit={fit} data-open={openId === id} data-picked={picked.has(id)} onClick={(e) => press(e, id)}>
+                <tr key={id} className="clickable" data-open={openId === id} data-picked={picked.has(id)} onClick={(e) => press(e, id)}>
                   <td className={phoneCell}>
                     <label className={`${tickBox} max-sm:-my-1.5`}>
                       <input type="checkbox" className={tick} aria-label={`${UI.pick} ${person.fullName}`} checked={picked.has(id)} onChange={(e) => onPick([id], e.target.checked)} />

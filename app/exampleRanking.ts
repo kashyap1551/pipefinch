@@ -3,8 +3,8 @@ import { EXAMPLES } from "@/lib/demo/examples";
 import { formToIcp, proposalToForm } from "@/lib/icp/form";
 import { rankLeads } from "@/lib/ranking/rank";
 
-// The first example's invented leads, ranked against its fixed profile. The Leads page shows them before anything is chosen, and the
-// home page's two floating cards take their words and numbers from them. Never a search.
+// The first example's invented leads, ranked against its fixed profile. The Leads page shows them before anything is chosen, and
+// every person on the home page is one of them (app/home/people.ts). Never a search.
 
 export function exampleRanking() {
   const example = EXAMPLES[0];
