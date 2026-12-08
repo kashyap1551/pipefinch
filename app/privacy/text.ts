@@ -50,6 +50,7 @@ export const PRIVACY: { title: string; heading: string; intro: string; sections:
         "It also keeps in its memory the last number of free monthly credits the lead database and the email service reported, and the number of wrong access codes sent from each network address in the last 15 minutes.",
         "If an AI call fails, the server writes one line of technical detail to its log. The code is made to leave keys, names and the text that was sent out of that line.",
         "For each call to an outside service, the server writes one line to its log: which service, whether it worked, how long it took, and how many tokens or records. The line holds no name, company, email address, description, draft, access code or network address.",
+        "It also holds which part of the site asked, the AI model, a status number, a cost estimate and a short fingerprint of Pipefinch's own instructions.",
         "Our host, Vercel, keeps these lines for 1 hour.",
         "The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those.",
         "Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts, a log of downloads and sends, and the webhook address you gave. Anyone who can use this browser can see them.",
@@ -67,7 +68,7 @@ export const PRIVACY: { title: string; heading: string; intro: string; sections:
       heading: "Email",
       lines: [
         "Pipefinch never sends emails. You copy a draft and send it yourself.",
-        "If you press 'This is wrong', your email app opens a message to us with what you chose and wrote. Nothing is sent unless you send it.",
+        "Under 'This is wrong', the button 'Open in my email app' opens a message to us with what you chose and wrote, the lead's place in the list, the kind of list and short codes for its reasons. Nothing is sent unless you send it.",
         "'Open on LinkedIn' opens LinkedIn in a new tab, only when you press it.",
         "'View on GitHub' on the first page opens GitHub, only when you press it.",
       ],

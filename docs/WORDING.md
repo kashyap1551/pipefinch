@@ -302,6 +302,7 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-05) | What is kept (reworded, PF-18) | Pipefinch's server stores none of your descriptions, profiles, leads or email drafts. It keeps today's count of live calls in its memory, to hold daily limits. |
 | APPROVED (2026-12-04) | What is kept | If an AI call fails, the server writes one line of technical detail to its log. The code is made to leave keys, names and the text that was sent out of that line. |
 | APPROVED (2026-12-08, the owner; PF-48 round file, B) | What is kept (new, PF-48) | For each call to an outside service, the server writes one line to its log: which service, whether it worked, how long it took, and how many tokens or records. The line holds no name, company, email address, description, draft, access code or network address. |
+| APPROVED (2026-12-08, the owner; PF-48b round file, B2) | What is kept (new, PF-48b) | It also holds which part of the site asked, the AI model, a status number, a cost estimate and a short fingerprint of Pipefinch's own instructions. |
 | APPROVED (2026-12-08, the owner; PF-48 round file, B) | What is kept (new, PF-48) | Our host, Vercel, keeps these lines for 1 hour. |
 | APPROVED (2026-12-04) | What is kept | The company that hosts a copy of this site may keep its own technical logs. Pipefinch's code does not control those. |
 | APPROVED (2026-12-04) | What is kept | Your browser keeps, in its own storage: confirmed profiles with your description, the last ranked list of each, email drafts, a log of downloads and sends, and the webhook address you gave. Anyone who can use this browser can see them. |
@@ -313,7 +314,8 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-04) | What is kept | Pipefinch sets no cookies and uses no analytics. |
 | APPROVED (2026-12-04) | section heading | Email |
 | APPROVED (2026-12-04) | Email | Pipefinch never sends emails. You copy a draft and send it yourself. |
-| APPROVED (2026-12-08, the owner; PF-48 round file, B) | Email (new, PF-48) | If you press 'This is wrong', your email app opens a message to us with what you chose and wrote. Nothing is sent unless you send it. |
+| REPLACED (PF-48b, B1) | Email, before | If you press 'This is wrong', your email app opens a message to us with what you chose and wrote. Nothing is sent unless you send it. |
+| APPROVED (2026-12-08, the owner; PF-48b round file, B1) | Email (reworded, PF-48b) | Under 'This is wrong', the button 'Open in my email app' opens a message to us with what you chose and wrote, the lead's place in the list, the kind of list and short codes for its reasons. Nothing is sent unless you send it. |
 | APPROVED (2026-12-04) | Email | 'Open on LinkedIn' opens LinkedIn in a new tab, only when you press it. |
 | APPROVED (2026-12-04) | Email (new, PF-8) | 'View on GitHub' on the first page opens GitHub, only when you press it. |
 

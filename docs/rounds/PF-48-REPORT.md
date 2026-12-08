@@ -55,3 +55,15 @@ The last row is my choice: the round names no words for these two.
 - **Out of scope:** the link on "Outreach", alerts, keeping logs longer than an hour.
 - **A failure that would surprise a junior engineer:** the tests check that every privacy sentence is shown and listed, not that it is true. All checks are green with point 1 on the page.
 - **Did we solve the right problem?** Mostly. A complaint about an untouched example can now be looked up: example, position, codes. It cannot if the visitor changed the profile first, and a real or saved list still depends on what the note says.
+
+## PF-48b
+The two points under "Decide before merging" are closed. The owner approved both corrected sentences; they are on `/privacy` word for word.
+
+| Sentence | Where it stands |
+| - | - |
+| "Under 'This is wrong', the button 'Open in my email app' … Nothing is sent unless you send it." | "Email", in place of "If you press 'This is wrong', …" |
+| "It also holds which part of the site asked, … Pipefinch's own instructions." | "What is kept", its own paragraph, between "… access code or network address." and "Our host, Vercel, …" |
+
+Checks:
+- `npm run verify`: exit 0. tsc OK; lint 0 errors, 2 warnings; 83 test files, 2284 passed; build OK.
+- `npm run e2e`: exit 0, 145 passed, 9 skipped.

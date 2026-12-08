@@ -756,3 +756,8 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-08 — **The reviewer's answers to PF-47's choices:** the lead's place in the ranking (not in a sorted or filtered table) is right; nothing chosen in the lead's panel is right; "usage page or dashboard" for Hunter is right; the board's panel on "Outreach" stays without the link.
 - 2026-12-08 — Builder: **what "List:" says** (app/results/wrongMail.ts, `listWords`). The example's name for the example list and for a demo search of that example's own leads (also if the profile was changed before the search). "a search you ran" for a real search. "a saved list" on "Saved lists" and for a saved list opened on the leads page. "not known" for the demo leads ranked by a profile of one's own and for a loaded CSV file: the round names no words for these two.
 - 2026-12-08 — Builder: **expectations changed with the round**: the message now has a fifth line, so the two expected bodies in tests/wrongMail.test.ts and the expected body in e2e/wrong.e2e.ts gained it.
+
+## Two privacy sentences corrected to match the site (PF-48b)
+
+- 2026-12-08 — **The reviewer accepts PF-48.** Both points the builder raised from reading the page against the code were real.
+- 2026-12-08 — **The owner approved the two corrected sentences** of part B of the round file PF-48b. The "not known" cases of the "List:" line are accepted as built.
