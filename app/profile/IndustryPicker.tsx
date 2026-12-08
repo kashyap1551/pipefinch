@@ -4,7 +4,7 @@ import { useEffect, useId, useState, type KeyboardEvent } from "react";
 import { industrySections, moveActive } from "@/lib/leads/industrySearch";
 import type { Industry } from "@/lib/leads/vocab";
 import { UI } from "../wording";
-import { Chips, control } from "./ChipField";
+import { Added, Chips, control } from "./ChipField";
 
 // Several industries, found by typing: the WAI-ARIA combobox with a list (https://www.w3.org/WAI/ARIA/apg/patterns/combobox/).
 // The focus stays in the text box; the arrow keys highlight a name, Enter chooses it, Escape closes the list.
@@ -22,11 +22,14 @@ type Props = {
   hint?: string;
   /** Said when nothing is chosen. */
   empty?: string;
+  /** The label is the heading of the whole field, so the chosen ones come under it; else they come above the label. */
+  labelIsHeading?: boolean;
 };
 
-export function IndustryPicker({ label, name, chosen, onChange, show, max, hint, empty }: Props) {
+export function IndustryPicker({ label, name, chosen, onChange, show, max, hint, empty, labelIsHeading }: Props) {
   const id = useId();
   const [query, setQuery] = useState("");
+  const [last, setLast] = useState<Industry | null>(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const full = chosen.length >= max;
@@ -50,6 +53,7 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
 
   function choose(industry: Industry) {
     onChange([...chosen, industry]);
+    setLast(industry);
     setQuery("");
     close();
   }
@@ -91,8 +95,12 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
     </div>
   );
 
+  // The chosen ones always stand above the box that adds them.
+  const picked = chosen.length > 0 ? <Chips name={name} chosen={chosen} onChange={onChange} show={show} /> : empty && <p className="mt-1 text-muted">{empty}</p>;
+
   return (
     <div className="mt-2 min-w-0">
+      {!labelIsHeading && picked && <div className="mb-2">{picked}</div>}
       <label id={`${id}-label`} htmlFor={`${id}-input`} className="block font-semibold">
         {label}
       </label>
@@ -101,6 +109,7 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
           {hint}
         </p>
       )}
+      {labelIsHeading && picked}
       <div className="relative mt-1">
         <input
           id={`${id}-input`}
@@ -158,7 +167,7 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
           {UI.pickerFull}
         </p>
       )}
-      {chosen.length > 0 ? <Chips name={name} chosen={chosen} onChange={onChange} show={show} /> : empty && <p className="mt-1 text-muted">{empty}</p>}
+      <Added value={last} chosen={chosen} show={show} />
     </div>
   );
 }

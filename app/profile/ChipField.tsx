@@ -1,42 +1,96 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useRef, useState } from "react";
+import { addPick, dropdownKey, NO_KEYS, offer } from "@/lib/icp/pickers";
+import { fill } from "../fill";
 import { UI } from "../wording";
 
-// Several values from a fixed list: the chosen ones as chips with a remove button, and a list to add one more.
-// Adding takes a button, so that moving through the list with the arrow keys adds nothing.
+// Several values from a fixed list: the chosen ones as chips with a remove button, and under them a dropdown that adds what
+// is picked at once. By keyboard the arrows only highlight, and Enter adds (lib/icp/pickers.ts).
 
 // The looks of inputs and buttons are named once, in app/globals.css.
 export const control = "input";
 export const button = "btn";
 export const mainButton = "btn-primary";
 
-export function AddOne<T extends string>({ label, options, show, onAdd }: { label: string; options: readonly T[]; show: (value: T) => string; onAdd: (value: T) => void }) {
-  const [next, setNext] = useState("");
-  const pick = options.find((o) => o === next);
+/** Tells screen readers what was added. It empties when that value is removed, so that adding it again is said again. */
+export function Added<T extends string>({ value, chosen, show }: { value: T | null; chosen: readonly T[]; show: (value: T) => string }) {
   return (
-    <div className="mt-2 flex gap-2">
-      <select aria-label={label} className={`${control} min-w-0 flex-1`} value={pick ?? ""} onChange={(e) => setNext(e.target.value)}>
+    <p role="status" className="sr-only">
+      {value !== null && chosen.includes(value) ? fill(UI.added, { name: show(value) }) : ""}
+    </p>
+  );
+}
+
+type AddProps<T extends string> = {
+  label: string;
+  options: readonly T[];
+  chosen: readonly T[];
+  show: (value: T) => string;
+  /** Gets the chosen values with the new one at the end, and the new one. */
+  onAdd: (chosen: T[], value: T) => void;
+  max?: number;
+};
+
+export function AddOne<T extends string>({ label, options, chosen, show, onAdd, max }: AddProps<T>) {
+  const id = useId();
+  const keys = useRef(NO_KEYS);
+  const [pending, setPending] = useState<string | null>(null);
+  const [last, setLast] = useState<T | null>(null);
+  const open = offer(options, chosen, max);
+
+  function forget() {
+    keys.current = NO_KEYS;
+    setPending(null);
+  }
+
+  function add(picked: string) {
+    const next = addPick(options, chosen, picked, max);
+    forget();
+    if (!next) return;
+    const value = next[next.length - 1];
+    setLast(value);
+    onAdd(next, value);
+  }
+
+  return (
+    <>
+      {/* At the limit the dropdown stays, with nothing to offer, so that the focus is not lost. */}
+      <select
+        aria-label={label}
+        aria-describedby={open.full ? `${id}-full` : undefined}
+        className="input mt-2 w-full"
+        value={pending ?? ""}
+        onChange={(e) => add(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.altKey || e.ctrlKey || e.metaKey) return;
+          const step = dropdownKey(keys.current, e.key, open.options.map((value) => ({ value, label: show(value) })), e.timeStamp);
+          if (step.handled) e.preventDefault();
+          keys.current = step.state;
+          setPending(step.state.pending);
+          if (step.add !== null) add(step.add);
+        }}
+        // Picking the highlighted entry with the pointer must still count as a change.
+        onPointerDown={(e) => {
+          forget();
+          e.currentTarget.value = "";
+        }}
+        onBlur={forget}
+      >
         <option value="">{label}</option>
-        {options.map((option) => (
+        {open.options.map((option) => (
           <option key={option} value={option}>
             {show(option)}
           </option>
         ))}
       </select>
-      <button
-        type="button"
-        className={button}
-        aria-label={`${UI.add}: ${label}`}
-        disabled={!pick}
-        onClick={() => {
-          if (pick) onAdd(pick);
-          setNext("");
-        }}
-      >
-        {UI.add}
-      </button>
-    </div>
+      {open.full && (
+        <p id={`${id}-full`} className="text-muted">
+          {UI.pickerFull}
+        </p>
+      )}
+      <Added value={last} chosen={chosen} show={show} />
+    </>
   );
 }
 
@@ -64,15 +118,13 @@ type Props<T extends string> = {
   onChange: (chosen: T[]) => void;
   addLabel: string;
   show: (value: T) => string;
-  /** Said when nothing is chosen. */
-  empty?: string;
 };
 
-export function ChipField<T extends string>({ name, options, chosen, onChange, addLabel, show, empty = UI.noneChosen }: Props<T>) {
+export function ChipField<T extends string>({ name, options, chosen, onChange, addLabel, show }: Props<T>) {
   return (
     <>
-      {chosen.length === 0 ? <p className="mt-1 text-muted">{empty}</p> : <Chips name={name} chosen={chosen} onChange={onChange} show={show} />}
-      <AddOne label={addLabel} options={options.filter((o) => !chosen.includes(o))} show={show} onAdd={(value) => onChange([...chosen, value])} />
+      {chosen.length === 0 ? <p className="mt-1 text-muted">{UI.noneChosen}</p> : <Chips name={name} chosen={chosen} onChange={onChange} show={show} />}
+      <AddOne label={addLabel} options={options} chosen={chosen} show={show} onAdd={onChange} />
     </>
   );
 }

@@ -30,7 +30,7 @@ function Filter({ label, value, choices, show, onChange }: { label: string; valu
   return (
     <label className="flex min-w-0 flex-col gap-1 text-xs font-semibold text-muted sm:flex-row sm:items-center sm:gap-2">
       {label}
-      <select aria-label={label} className="input w-full text-sm font-normal text-ink max-sm:px-1 sm:w-auto sm:max-w-56" value={value} onChange={(e) => onChange(e.target.value)}>
+      <select aria-label={label} className="input w-full text-sm font-normal text-ink max-sm:pl-1 sm:w-auto sm:max-w-56" value={value} onChange={(e) => onChange(e.target.value)}>
         <option value={EVERY}>{UI.filterAll}</option>
         {choices.map((choice) => (
           <option key={choice} value={choice}>

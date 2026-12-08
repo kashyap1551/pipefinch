@@ -1,4 +1,6 @@
 // Every sentence here is listed in docs/WORDING.md with its status: approved by the owner, or DRAFT until then.
+import type { JobLevel } from "@/lib/leads/vocab";
+
 export const UI = {
   title: "Pipefinch — demo mode",
   description: "A B2B sales workspace. This version shows invented demo data only.",
@@ -106,16 +108,17 @@ export const UI = {
   anyIndustry: "Any industry",
   noneChosen: "Nothing chosen",
   anyLevel: "No level chosen: any level",
-  levels: "Levels",
-  add: "Add",
   remove: "Remove",
+  /** Read out by screen readers after a choice (the PF-49 round file, B5). */
+  added: "{name} added",
   addIndustry: "Add an industry",
   addSize: "Add a company size",
   addCountry: "Add a country",
-  addBuyer: "Add a buyer role",
-  addLevel: "Add a level",
+  // DRAFT (PF-49): was "Add a buyer role".
+  addBuyer: "Add a department",
   addExcluded: "Add an industry to leave out",
-  buyerOf: "Buyer",
+  // DRAFT (PF-49): the line under "Buyers".
+  buyersHelp: "Who signs or uses what you sell: their department and how senior they are.",
   confirmNote: "Sends the profile, not your text, to Pipefinch's server. Saved in this browser.",
   confirm: "Confirm profile and find leads",
   confirming: "Searching…",
@@ -142,7 +145,8 @@ export const UI = {
 
   // A buyer without a role.
   openBuyer: "any role (owners and top managers)",
-  openBuyerNeeds: "a buyer without a role needs the level owner or cxo",
+  // DRAFT (PF-49): the level's names as the form shows them (was "owner or cxo").
+  openBuyerNeeds: "a buyer without a role needs the level Owner or C-level",
 
   // DRAFT (PF-35): the page for an address that matches nothing.
   notFoundTitle: "Pipefinch — page not found",
@@ -415,3 +419,17 @@ export const UI = {
   wrongBodyNone: "none",
   wrongBodyUnknown: "not known",
 } as const;
+
+/** DRAFT (PF-49): the seniority levels written for people. The values sent to the server are the keys, as before. */
+export const LEVEL_NAMES: Record<JobLevel, string> = {
+  owner: "Owner",
+  cxo: "C-level",
+  vp: "VP",
+  director: "Director",
+  manager: "Manager",
+  partner: "Partner",
+  senior: "Senior",
+  entry: "Entry level",
+  training: "Trainee",
+  unpaid: "Unpaid role",
+};

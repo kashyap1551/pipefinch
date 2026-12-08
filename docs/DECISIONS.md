@@ -761,3 +761,15 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 
 - 2026-12-08 — **The reviewer accepts PF-48.** Both points the builder raised from reading the page against the code were real.
 - 2026-12-08 — **The owner approved the two corrected sentences** of part B of the round file PF-48b. The "not known" cases of the "List:" line are accepted as built.
+
+## The profile form, easier (PF-49)
+
+- 2026-12-08 — **PR #36 (PF-47, PF-48, PF-48b) is merged** as `7570585`. The reviewer checked live: `/privacy` shows the four new sentences; the owner's real search wrote exactly one log line, `{"event":"call","route":"/api/search","provider":"peopledatalabs",…,"ok":true,"status":200,"ms":682,…,"results":5}`, with no name, company or email in it.
+- 2026-12-08 — **Why this round, from the owner's own use of the live site** (his first real search): the dropdown arrow sat against the right border; choosing took two actions, and the chosen industries sat below their box unlike everywhere else; the buyers section was boxes in boxes, with raw codes and "Add a level: operations".
+- 2026-12-08 — Builder: **keys on a closed dropdown** (lib/icp/pickers.ts). Some systems change a dropdown's value on an arrow key or a letter, and a changed value now adds. So the page takes these keys itself: they only highlight, and Enter or the space bar adds. On a Mac the arrows therefore no longer open the list; a click or the space bar (with nothing highlighted) does.
+- 2026-12-08 — Builder: **no "Head" level.** The round file names "Head" among the labels, but the data has no such level (https://docs.peopledatalabs.com/docs/job-title-levels, as copied into lib/leads/vocab.ts). A new button would have changed what is sent. The ranking already reads "Head of …" job titles as Director.
+- 2026-12-08 — Builder: **wording beyond the round file** (all DRAFT): "Partner", "Senior", "Entry level", "Trainee", "Unpaid role"; and "a buyer without a role needs the level Owner or C-level" (was "owner or cxo", a raw code).
+- 2026-12-08 — Builder: **the dropdown arrow** is a small drawn image per theme, in `select.input` (app/globals.css). CSS gradients were ruled out by the existing theme test. The phone filters' own side padding became left padding only.
+- 2026-12-08 — Builder: **"Industries you already know"** shows its chosen ones between its heading and its box; in the profile they stand above the label "Add an industry".
+- 2026-12-08 — Builder: **tests changed with the round:** the lines that pressed "Add" are gone from e2e/industries.e2e.ts and e2e/profile.e2e.ts. No expected value changed.
+- 2026-12-08 — Builder: **the pictures are committed** in screenshots/pf-49/ (invented data only), so the reviewer can see them on GitHub.

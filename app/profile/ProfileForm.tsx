@@ -2,20 +2,43 @@
 
 import type { ReactNode } from "react";
 import { clashingIndustries, type ProfileForm as Form } from "@/lib/icp/form";
+import { BUYER_CHOICES, capital, departmentName, LEVEL_CHOICES, newBuyer, NO_ROLE, toggle, type BuyerChoice } from "@/lib/icp/pickers";
 import { NOT_ENOUGH, type Proposal, type ProposalField } from "@/lib/icp/proposal";
-import { MAX_BUYERS, MAX_EXCLUSIONS, MAX_INDUSTRIES, type Buyer } from "@/lib/icp/types";
+import { allowsNoRole, MAX_BUYERS, MAX_EXCLUSIONS, MAX_INDUSTRIES, type Buyer } from "@/lib/icp/types";
 import { countryName, plainName as plain, sizeName } from "@/lib/leads/display";
-import { COUNTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS, type Industry, type JobRole } from "@/lib/leads/vocab";
-import { UI } from "../wording";
-import { AddOne, button, ChipField } from "./ChipField";
+import { COUNTRIES, SIZE_BANDS, type Industry } from "@/lib/leads/vocab";
+import { LEVEL_NAMES, UI } from "../wording";
+import { AddOne, ChipField } from "./ChipField";
 import { IndustryPicker } from "./IndustryPicker";
 
 // The profile as a form, proposed or empty. Under each field of a proposal: the words of the description it rests on, or
 // "not enough information"; under industries the user picked beforehand, that they chose them. A form the user fills in has neither.
 
-/** In the list of roles to add, the entry for a buyer without a role. */
-const NO_ROLE = "no role";
-const buyerName = (role: Buyer["role"]) => (role ? plain(role) : UI.openBuyer);
+const choiceName = (choice: BuyerChoice) => (choice === NO_ROLE ? capital(UI.openBuyer) : departmentName(choice));
+
+/** One buyer on a row: the department, and every level as a button that is on or off. */
+function BuyerRow({ buyer, onChange, onRemove }: { buyer: Buyer; onChange: (levels: Buyer["levels"]) => void; onRemove: () => void }) {
+  const name = choiceName(buyer.role ?? NO_ROLE);
+  const missing = buyer.role === null ? !allowsNoRole(buyer.levels) && UI.openBuyerNeeds : buyer.levels.length === 0 && UI.anyLevel;
+  return (
+    <div role="group" aria-label={name} className="mt-2 border-t border-line pt-2">
+      <div className="flex items-center justify-between gap-2">
+        <p className="min-w-0 font-medium">{name}:</p>
+        <button type="button" className="link min-h-8 cursor-pointer px-1 text-xs" aria-label={`${UI.remove} ${name}`} onClick={onRemove}>
+          {UI.remove}
+        </button>
+      </div>
+      <div className="flex flex-wrap gap-1.5">
+        {LEVEL_CHOICES.map((level) => (
+          <button key={level} type="button" className="toggle" aria-pressed={buyer.levels.includes(level)} onClick={() => onChange(toggle(buyer.levels, level))}>
+            {LEVEL_NAMES[level]}
+          </button>
+        ))}
+      </div>
+      {missing && <p className="mt-1 text-xs text-muted">{missing}</p>}
+    </div>
+  );
+}
 
 /** `evidence` null: nothing is said under the field. */
 function Field({ legend, evidence, chosen, children }: { legend: string; evidence: string | null; chosen?: boolean; children: ReactNode }) {
@@ -67,10 +90,7 @@ type FormProps = {
 export function ProfileForm({ proposal, industriesPicked, form, onChange }: FormProps) {
   const evidence = (field: ProposalField) => proposal?.[field].evidence ?? null;
   const clash = clashingIndustries(form);
-  const setBuyer = (role: Buyer["role"], change: Partial<Buyer>) => onChange({ buyers: form.buyers.map((b) => (b.role === role ? { ...b, ...change } : b)) });
-  const freeRoles = [...(form.buyers.some((b) => b.role === null) ? [] : [NO_ROLE]), ...JOB_ROLES.filter((role) => !form.buyers.some((b) => b.role === role))] as (JobRole | typeof NO_ROLE)[];
-  // A buyer without a role starts as an owner: it needs owner or cxo.
-  const addBuyer = (role: JobRole | typeof NO_ROLE) => onChange({ buyers: [...form.buyers, role === NO_ROLE ? { role: null, levels: ["owner"] } : { role, levels: [] }] });
+  const setLevels = (role: Buyer["role"], levels: Buyer["levels"]) => onChange({ buyers: form.buyers.map((b) => (b.role === role ? { ...b, levels } : b)) });
 
   return (
     <div className="mt-2 flex flex-col gap-2">
@@ -94,27 +114,24 @@ export function ProfileForm({ proposal, industriesPicked, form, onChange }: Form
       </Field>
 
       <Field legend={UI.profileBuyers} evidence={evidence("buyers")}>
+        <p className="mt-1 text-muted">{UI.buyersHelp}</p>
         {form.buyers.length === 0 && <p className="mt-1 text-muted">{UI.noneChosen}</p>}
-        {form.buyers.map((buyer, index) => (
-          <div key={buyer.role ?? NO_ROLE} role="group" aria-label={`${UI.buyerOf} ${index + 1}: ${buyerName(buyer.role)}`} className="mt-2 border-l-2 border-accent pl-3">
-            <div className="flex items-center justify-between gap-2">
-              <p className="min-w-0 font-medium">{buyerName(buyer.role)}</p>
-              <button type="button" className={button} aria-label={`${UI.remove} ${buyerName(buyer.role)}`} onClick={() => onChange({ buyers: form.buyers.filter((b) => b.role !== buyer.role) })}>
-                {UI.remove}
-              </button>
-            </div>
-            <ChipField
-              name={`${UI.levels}: ${buyerName(buyer.role)}`}
-              options={JOB_LEVELS}
-              chosen={buyer.levels}
-              onChange={(levels) => setBuyer(buyer.role, { levels })}
-              addLabel={`${UI.addLevel}: ${buyerName(buyer.role)}`}
-              show={plain}
-              empty={buyer.role ? UI.anyLevel : UI.openBuyerNeeds}
-            />
-          </div>
+        {form.buyers.map((buyer) => (
+          <BuyerRow
+            key={buyer.role ?? NO_ROLE}
+            buyer={buyer}
+            onChange={(levels) => setLevels(buyer.role, levels)}
+            onRemove={() => onChange({ buyers: form.buyers.filter((b) => b.role !== buyer.role) })}
+          />
         ))}
-        {form.buyers.length < MAX_BUYERS && <AddOne label={UI.addBuyer} options={freeRoles} show={(role) => (role === NO_ROLE ? UI.openBuyer : plain(role))} onAdd={addBuyer} />}
+        <AddOne
+          label={UI.addBuyer}
+          options={BUYER_CHOICES}
+          chosen={form.buyers.map((b) => b.role ?? NO_ROLE)}
+          show={choiceName}
+          onAdd={(_, choice) => onChange({ buyers: [...form.buyers, newBuyer(choice)] })}
+          max={MAX_BUYERS}
+        />
       </Field>
 
       <Field legend={UI.excludedIndustries} evidence={evidence("exclusions")}>

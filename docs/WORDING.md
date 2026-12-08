@@ -106,10 +106,10 @@ Role, level and industry values are shown as our lists write them (an underscore
 | APPROVED (2026-12-04) | tick box | Any industry |
 | APPROVED (2026-12-04) | empty field | Nothing chosen |
 | APPROVED (2026-12-04) | buyer without a level | No level chosen: any level |
-| APPROVED (2026-12-04) | field name | Levels |
-| APPROVED (2026-12-04) | buttons | "Add", "Remove" |
-| APPROVED (2026-12-04) | lists | "Add an industry", "Add a company size", "Add a country", "Add a buyer role", "Add a level", "Add an industry to leave out" |
-| APPROVED (2026-12-04) | screen readers only, before a number | "Buyer" |
+| REMOVED (PF-49) | field name | Levels |
+| APPROVED (2026-12-04) | button ("Add" removed in PF-49: choosing adds) | "Remove" |
+| APPROVED (2026-12-04) | lists ("Add a buyer role" and "Add a level" replaced in PF-49) | "Add an industry", "Add a company size", "Add a country", "Add an industry to leave out" |
+| REMOVED (PF-49) | screen readers only, before a number | "Buyer" |
 | APPROVED (2026-12-04) | **by the confirm button: what is sent** | Sends the profile, not your text, to Pipefinch's server. Saved in this browser. |
 | APPROVED (2026-12-04) | button, in the bar at the bottom | Confirm profile and find leads |
 | APPROVED (2026-12-04) | button while waiting | Searching… |
@@ -118,7 +118,7 @@ Role, level and industry values are shown as our lists write them (an underscore
 | APPROVED (2026-12-04) | demo leads of an example | These demo leads were invented to go with the example you chose. |
 | APPROVED (2026-12-04) | heading under a searched table | Left out by your profile |
 | APPROVED (2026-12-04) | a buyer without a role: its name in the profile | any role (owners and top managers) |
-| APPROVED (2026-12-04) | a buyer without a role that has neither owner nor cxo | a buyer without a role needs the level owner or cxo |
+| REPLACED (PF-49: now "Owner or C-level", see the PF-49 section) | a buyer without a role that has neither owner nor cxo | a buyer without a role needs the level owner or cxo |
 | APPROVED (2026-12-04) | button that opens an empty profile form | Fill it in myself |
 | APPROVED (2026-12-04) | where a profile came from | Filled in by you. No AI was used. |
 | APPROVED (2026-12-04) | screen readers only | A form is ready to fill in. |
@@ -872,3 +872,20 @@ The line stands after the position: "List: {one of: an example's name, the two b
 | DRAFT (PF-48) | the message, after the position: "List: {kind}" | List |
 | DRAFT (PF-48) | after "List:" for a real search | a search you ran |
 | DRAFT (PF-48) | after "List:" for a saved list, on "Saved lists" or opened from there | a saved list |
+
+## PF-49: the profile form (app/wording.ts, app/profile/, lib/icp/pickers.ts)
+
+The levels and departments are shown under these names; the values sent to the server are the same as before. A department's name is its value with a first capital ("Operations", "Human resources"). The round file also names "Head": the data has no such level, so there is no such button.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-49) | under "Buyers" | Who signs or uses what you sell: their department and how senior they are. |
+| DRAFT (PF-49) | the dropdown that adds a buyer (was "Add a buyer role") | Add a department |
+| DRAFT (PF-49) | level buttons | "Owner", "C-level", "VP", "Director", "Manager" |
+| DRAFT (PF-49) | level buttons (not named in the round file) | "Partner", "Senior", "Entry level", "Trainee", "Unpaid role" |
+| DRAFT (PF-49) | a buyer without a department: its name on its row and in the dropdown (the approved words with a first capital) | Any role (owners and top managers) |
+| DRAFT (PF-49) | a buyer without a role that has neither Owner nor C-level (was "owner or cxo") | a buyer without a role needs the level Owner or C-level |
+| APPROVED (2026-12-08, PF-49 round file, B5) | screen readers only, after a choice | {name} added |
+| APPROVED (2026-12-08, PF-49 round file, B4) | the "×" of a chip, and "Remove" on a buyer's row, for screen readers | "Remove United States" |
+
+A department with no level chosen shows the approved "No level chosen: any level". A picker at its limit shows the approved "That is the most you can choose. Remove one to add another."
