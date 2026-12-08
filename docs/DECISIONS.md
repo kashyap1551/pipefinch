@@ -773,3 +773,9 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-08 — Builder: **"Industries you already know"** shows its chosen ones between its heading and its box; in the profile they stand above the label "Add an industry".
 - 2026-12-08 — Builder: **tests changed with the round:** the lines that pressed "Add" are gone from e2e/industries.e2e.ts and e2e/profile.e2e.ts. No expected value changed.
 - 2026-12-08 — Builder: **the pictures are committed** in screenshots/pf-49/ (invented data only), so the reviewer can see them on GitHub.
+
+## The new look, and PF-49's leftovers (PF-50)
+
+- 2026-12-08 — **The reviewer accepts PF-49** (merged as `791d0b5`). No "Head" level: accepted, as the lead data has no such level. Arrow keys on a Mac moving the closed dropdown, with Enter adding: accepted. The raw codes on the Leads page are fixed in PF-50.
+- 2026-12-08 — **The owner approved PF-49's new words**, with one change: the profile form no longer offers the levels "Trainee" and "Unpaid role". The other eight level names, "Who signs or uses what you sell: their department and how senior they are." and "Add a department" are approved.
+- 2026-12-08 — **The owner approved the Product Family look:** one design system shared by Pipefinch, Career Co-pilot, Rival Radar and Pinquote, each with its own accent. Pipefinch's accent is blue: `#2563eb` in light, `#7aa2ff` in dark, with `#ffffff` / `#0a1430` on it. The reference files are in docs/design/.
