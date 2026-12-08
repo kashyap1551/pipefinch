@@ -111,11 +111,11 @@ export function Chips<T extends string>({ name, chosen, onChange, show, picker }
   return (
     <ul aria-label={name} className="mt-1 flex flex-wrap gap-2">
       {chosen.map((value) => (
-        <li key={value} className="flex min-w-0 items-center rounded-control border border-line bg-accent-soft pl-2">
+        <li key={value} className="flex min-w-0 items-center rounded-full bg-accent-soft pl-3 font-medium text-accent">
           <span className="break-words">{show(value)}</span>
           <button
             type="button"
-            className="min-h-8 min-w-8 cursor-pointer rounded-control text-base"
+            className="min-h-8 min-w-8 cursor-pointer rounded-full text-base"
             aria-label={`${UI.remove} ${show(value)}`}
             onClick={() => {
               onChange(chosen.filter((v) => v !== value));

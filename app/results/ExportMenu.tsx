@@ -9,9 +9,9 @@ import { UI } from "../wording";
 
 export const TARGET_NAME: Record<ExportTarget, string> = { hubspot: UI.hubspot, pipedrive: UI.pipedrive };
 
-type Props = { count: number; picked: boolean; onExport: (target: ExportTarget) => void };
+type Props = { count: number; picked: boolean; onExport: (target: ExportTarget) => void; /** False where another button is the view's main one. */ primary?: boolean };
 
-export function ExportMenu({ count, picked, onExport }: Props) {
+export function ExportMenu({ count, picked, onExport, primary = true }: Props) {
   const box = useRef<HTMLDetailsElement>(null);
 
   function close(refocus: boolean) {
@@ -28,8 +28,8 @@ export function ExportMenu({ count, picked, onExport }: Props) {
         if (e.key === "Escape") close(true);
       }}
     >
-      <summary className="btn-primary">{UI.exportTop}</summary>
-      <div className="card absolute right-0 z-30 mt-1 flex w-56 flex-col gap-2 shadow-lg">
+      <summary className={primary ? "btn-primary" : "btn"}>{UI.exportTop}</summary>
+      <div className="card absolute right-0 z-30 mt-1 flex w-56 flex-col gap-2 p-3 shadow-lg">
         <p className="text-muted">{fill(picked ? UI.exportTicked : UI.exportAllShown, { count })}</p>
         {EXPORT_TARGETS.map((target) => (
           <button

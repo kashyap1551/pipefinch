@@ -144,7 +144,7 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
           role="listbox"
           aria-labelledby={`${id}-label`}
           hidden={!expanded}
-          className="absolute inset-x-0 z-10 mt-1 max-h-72 overflow-y-auto rounded-control border border-edge bg-surface shadow-lg"
+          className="absolute inset-x-0 z-10 mt-1 max-h-72 overflow-y-auto rounded-control border border-edge bg-raised shadow-lg"
           onMouseDown={(e) => e.preventDefault()}
         >
           {sections.map((section, number) =>
@@ -152,7 +152,7 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
               section.industries.map((industry, index) => option(industry, startOf(number) + index))
             ) : (
               <div key={section.label} role="group" aria-labelledby={`${id}-group-${number}`}>
-                <div id={`${id}-group-${number}`} role="presentation" className="border-t border-line bg-paper px-3 py-1.5 text-xs font-semibold text-muted">
+                <div id={`${id}-group-${number}`} role="presentation" className="border-t border-subtle bg-sunken px-3 py-1.5 text-xs font-semibold text-muted">
                   {section.label}
                 </div>
                 {section.industries.map((industry, index) => option(industry, startOf(number) + index, index === 0))}

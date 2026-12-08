@@ -7,7 +7,8 @@ import { apiRequests, serverAiOn } from "./helpers";
 // PF-50: PF-49's leftovers in the browser, and pictures of the home page, Leads, Profile and Settings in screenshots/pf-50/. A
 // picture is taken only where none is there yet (`--update-snapshots=all` takes them again). Every person in them is invented.
 
-const PREFIX = "before";
+// The "before" pictures were taken with this file before the look changed; the ones taken now are "after".
+const PREFIX = "after";
 
 const group = (scope: Page | Locator, name: string) => scope.getByRole("group", { name, exact: true });
 
@@ -111,11 +112,27 @@ test("the profile on the Leads page is written as the form writes it", async ({ 
   await expect(page.getByRole("region", { name: UI.profileHeading, exact: true })).toContainText("Operations: Director, VP");
 });
 
+test("the home page's \"Enter access code\" opens the access-code box, ready to type in", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.getByRole("link", { name: UI.landingAccess }).click();
+  await page.waitForURL("**/start#access-code");
+  await expect(page.getByLabel(UI.ownerLabel)).toBeFocused();
+
+  // Without that ending the box stays closed.
+  await page.goto("/start", { waitUntil: "networkidle" });
+  await expect(page.getByLabel(UI.ownerLabel)).toBeHidden();
+});
+
 async function picture(page: Page, info: TestInfo, name: string, theme: string) {
   const path = `screenshots/pf-50/${PREFIX}-${name}-${info.project.name}-${theme}.png`;
   if (info.config.updateSnapshots !== "all" && existsSync(path)) return;
   await page.evaluate(() => document.fonts.ready);
-  // The window is made as tall as the page, so that nothing that sticks to its bottom covers the content.
+  // The home page's first screen is measured by the window's height, so it is photographed whole with the window as it is.
+  if (name === "home") {
+    await page.screenshot({ path, animations: "disabled", fullPage: true });
+    return;
+  }
+  // Elsewhere the window is made as tall as the page, so that nothing that sticks to its bottom covers the content.
   const screen = page.viewportSize()!;
   await page.setViewportSize({ width: screen.width, height: Math.max(screen.height, await page.evaluate(() => document.documentElement.scrollHeight)) });
   await page.screenshot({ path, animations: "disabled" });

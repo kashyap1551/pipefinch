@@ -1,14 +1,22 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { useSession } from "./session";
 import { UI } from "./wording";
 
 // The owner's access code. Not in a form, so no browser offers to save it; kept in page memory only (session.tsx).
+// An address that ends in "#access-code" (the home page's "Enter access code") opens the box and puts the keyboard in it.
 
 export function OwnerAccess() {
   const { accessCode, setAccessCode } = useSession();
+  const box = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (window.location.hash !== "#access-code" || !box.current) return;
+    box.current.open = true;
+    box.current.querySelector("input")?.focus();
+  }, []);
   return (
-    <details className="card py-0 md:py-1">
+    <details ref={box} className="card card-fold py-0 md:py-1">
       <summary className="min-h-8 cursor-pointer content-center font-semibold md:min-h-9">{UI.ownerHeading}</summary>
       <label htmlFor="access-code" className="mt-1 block font-semibold">
         {UI.ownerLabel}

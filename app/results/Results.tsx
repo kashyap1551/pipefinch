@@ -33,6 +33,8 @@ import { AddToOutreach } from "./AddToOutreach";
 import { CrmSend } from "./CrmSend";
 import { ExportMenu, TARGET_NAME } from "./ExportMenu";
 import { LeadActions, type DraftState, type LookupState } from "./LeadActions";
+import { LeadNumbers } from "./LeadNumbers";
+import { leadNumbers } from "./numbers";
 import { ThisIsWrong } from "./ThisIsWrong";
 import { listWords, whereInList } from "./wrongMail";
 
@@ -45,8 +47,10 @@ const NO_DRAFT: DraftState = { language: "en", busy: false };
 
 type Props = {
   list: OpenList;
-  /** With a title this is a whole screen: a top bar with "Export", and `children` above the table. */
+  /** With a title this is a whole screen: a top bar with "Export", the answer above the list, then `children` above the table. */
   title?: string;
+  /** Stands first on a whole screen, above the number cards. */
+  intro?: ReactNode;
   children?: ReactNode;
   /** Drafts written in advance for the invented demo leads. A real lead never gets one. */
   prepared?: readonly PreparedDraft[];
@@ -54,7 +58,7 @@ type Props = {
 
 const NONE_PREPARED: readonly PreparedDraft[] = [];
 
-export function Results({ list, title, children, prepared = NONE_PREPARED }: Props) {
+export function Results({ list, title, intro, children, prepared = NONE_PREPARED }: Props) {
   const { accessCode, workOf, changeWork } = useSession();
   const saved = useWorkspace();
   const { key, ranked, excluded, icp, description, keepAs, slot } = list;
@@ -145,7 +149,9 @@ export function Results({ list, title, children, prepared = NONE_PREPARED }: Pro
   /** The picked leads for the user's webhook, each with the draft shown for it, or else its newest saved one. */
   const crmPayload = () => buildPayload(all.filter((r) => picked.has(r.id)).map(({ id, item }) => ({ item, draft: drafts[id]?.open?.draft ?? draftOf(item)?.draft })));
 
-  const exportMenu = <ExportMenu picked={picked.size > 0} count={picked.size || rows.length} onExport={(to) => download(to, picked.size ? picked : new Set(rows.map((r) => r.id)))} />;
+  // The number cards belong to the whole screen only. On a phone they stand under the list, so that the leads still start high.
+  const numbers = title && !lowHidden ? leadNumbers(ranked, onBoardKeys) : null;
+  const exportMenu = <ExportMenu primary={!lowHidden} picked={picked.size > 0} count={picked.size || rows.length} onExport={(to) => download(to, picked.size ? picked : new Set(rows.map((r) => r.id)))} />;
   const notKept = saved && (saved.failed || !saved.available);
   const listKept = Boolean(saved?.workspace.lists[profileId]);
 
@@ -182,7 +188,7 @@ export function Results({ list, title, children, prepared = NONE_PREPARED }: Pro
   const body = (
     <>
       {lowHidden ? (
-        <section aria-labelledby="no-fit-heading" className="card">
+        <section aria-labelledby="no-fit-heading" className="card mt-2">
           <h2 id="no-fit-heading" className="sr-only">
             {list.listName}
           </h2>
@@ -216,6 +222,8 @@ export function Results({ list, title, children, prepared = NONE_PREPARED }: Pro
         />
       )}
 
+      {numbers && <LeadNumbers numbers={numbers} className="mt-3 grid sm:hidden" />}
+
       {/* Under the table, so that the leads start higher. */}
       {(notKept || (keepAs && listKept)) && (
         <p className="mt-2 flex flex-wrap items-center gap-x-3">
@@ -242,7 +250,7 @@ export function Results({ list, title, children, prepared = NONE_PREPARED }: Pro
                 </option>
               ))}
             </select>
-            <button type="button" className="btn-primary" onClick={() => download(target, picked)}>
+            <button type="button" className="btn" onClick={() => download(target, picked)}>
               {UI.download}
             </button>
           </div>
@@ -280,6 +288,8 @@ export function Results({ list, title, children, prepared = NONE_PREPARED }: Pro
     <>
       <TopBar title={title}>{exportMenu}</TopBar>
       <main className="page max-sm:pt-1.5">
+        {intro}
+        {numbers && <LeadNumbers numbers={numbers} className="mt-2.5 mb-2 hidden sm:grid" />}
         {children}
         {body}
       </main>

@@ -175,7 +175,7 @@ export function OutreachScreen() {
                   {rows.map(({ key, item: { lead }, mark }) => (
                     <tr key={key} className="clickable" data-open={openKey === key} onClick={(e) => !(e.target as HTMLElement).closest("button") && setOpenKey(key)}>
                       <td>
-                        <button type="button" data-name aria-haspopup="dialog" className="cursor-pointer text-left font-medium break-words hover:text-accent hover:underline" onClick={() => setOpenKey(key)}>
+                        <button type="button" data-name aria-haspopup="dialog" className="cursor-pointer text-left font-medium break-words hover:underline" onClick={() => setOpenKey(key)}>
                           {lead.person.fullName}
                         </button>
                         <div className="text-xs text-muted">{lead.person.jobTitle}</div>
@@ -193,7 +193,7 @@ export function OutreachScreen() {
                   ))}
                 </tbody>
               </table>
-              {rows.length === 0 && <p className="border-t border-line px-3 py-3">{UI.noRows}</p>}
+              {rows.length === 0 && <p className="border-t border-subtle px-3 py-3">{UI.noRows}</p>}
             </div>
           </section>
         )}

@@ -889,3 +889,22 @@ The levels and departments are shown under these names; the values sent to the s
 | APPROVED (2026-12-08, PF-49 round file, B4) | the "×" of a chip, and "Remove" on a buyer's row, for screen readers | "Remove United States" |
 
 A department with no level chosen shows the approved "No level chosen: any level". A picker at its limit shows the approved "That is the most you can choose. Remove one to add another."
+
+## PF-50: the new look (app/wording.ts, app/page.tsx, app/results/)
+
+The numbers are counted from the list on screen and from the outreach board this browser keeps. "Strong" is a High fit. The home page's header uses sentences already listed above ("How it works", "Plans", "Privacy", "Find leads").
+
+| Status | Where | Sentence |
+| - | - | - |
+| APPROVED (2026-12-08, PF-50 round file, C4) | the headline of the Leads page | {n} strong leads for this profile |
+| DRAFT (PF-50) | the headline with exactly one | 1 strong lead for this profile |
+| DRAFT (PF-50) | the headline with none | No strong leads for this profile |
+| DRAFT (PF-50) | number card (one: "Strong fit") | Strong fits |
+| DRAFT (PF-50) | number card with exactly one | Strong fit |
+| DRAFT (PF-50) | number card (one: "Medium fit") | Medium fits |
+| DRAFT (PF-50) | number card with exactly one | Medium fit |
+| DRAFT (PF-50) | number card | Leads in this list |
+| DRAFT (PF-50) | number card with exactly one | Lead in this list |
+| APPROVED (2026-12-08, PF-50 round file, C5) | home page, top right | Enter access code |
+| DRAFT (PF-50) | home page, what the picture shows (for screen readers) | The Leads page: a headline, four numbers and a ranked list of invented leads, each with its fit. |
+

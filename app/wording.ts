@@ -154,6 +154,18 @@ export const UI = {
   notFoundText: "There is no page at this address. Go to Find leads, or back to the first page.",
   notFoundHome: "First page",
 
+  // The answer above the list on /results (PF-50). "{n} strong leads for this profile" is approved (round file PF-50).
+  headlineMany: "{n} strong leads for this profile",
+  // DRAFT (PF-50): the same sentence for one and for none, and the words under the number cards. "On the outreach board" is onOutreach.
+  headlineOne: "1 strong lead for this profile",
+  headlineNone: "No strong leads for this profile",
+  numberStrong: "Strong fits",
+  numberStrongOne: "Strong fit",
+  numberMedium: "Medium fits",
+  numberMediumOne: "Medium fit",
+  numberLeads: "Leads in this list",
+  numberLeadsOne: "Lead in this list",
+
   // The leads table (/results).
   leadsTitle: "Pipefinch — leads",
   leadsHeading: "Leads",
@@ -301,6 +313,10 @@ export const UI = {
   landingPlans: "Planned prices",
   previewName: "Preview of the leads table",
   previewNote: "Invented leads.",
+  // "Enter access code" is approved (round file PF-50).
+  landingAccess: "Enter access code",
+  // DRAFT (PF-50): what the picture of the Leads page shows, for someone who cannot see it.
+  previewAlt: "The Leads page: a headline, four numbers and a ranked list of invented leads, each with its fit.",
   stepsHeading: "How it works",
   stepDescribe: "Describe your business",
   stepDescribeText: "Say in two sentences what you sell, and to whom.",

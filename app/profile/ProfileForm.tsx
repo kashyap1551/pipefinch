@@ -22,7 +22,7 @@ function BuyerRow({ buyer, onChange, onRemove }: { buyer: Buyer; onChange: (leve
   const name = choiceName(buyer.role ?? NO_ROLE);
   const missing = buyer.role === null ? !allowsNoRole(buyer.levels) && UI.openBuyerNeeds : buyer.levels.length === 0 && UI.anyLevel;
   return (
-    <div role="group" aria-label={name} className="mt-2 border-t border-line pt-2">
+    <div role="group" aria-label={name} className="mt-2 border-t border-subtle pt-2">
       <div className="flex items-center justify-between gap-2">
         <p className="min-w-0 font-medium">{name}:</p>
         <button type="button" className="link min-h-8 cursor-pointer px-1 text-xs" aria-label={`${UI.remove} ${name}`} onClick={onRemove}>
@@ -59,7 +59,7 @@ function Field({ legend, evidence, chosen, children }: { legend: string; evidenc
       <div className="clear-both pt-1">
         {children}
         {(chosen || evidence !== null) && (
-          <p className="mt-2 border-t border-line pt-2 text-xs text-muted">
+          <p className="mt-2 border-t border-subtle pt-2 text-xs text-muted">
             {chosen ? (
               <span className="italic">{UI.chosenByYou}</span>
             ) : evidence === NOT_ENOUGH ? (
@@ -81,7 +81,7 @@ function Clash({ industries, announced }: { industries: readonly Industry[]; ann
   return (
     <div role={announced ? "status" : undefined}>
       {industries.map((industry) => (
-        <p key={industry} className="mt-2 border-l-4 border-medium pl-3 font-medium break-words">
+        <p key={industry} className="mt-2 border-l-4 border-warning pl-3 font-medium break-words">
           {UI.industryClash.replaceAll("{industry}", plain(industry))}
         </p>
       ))}

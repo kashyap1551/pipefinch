@@ -111,45 +111,68 @@ function contrast(a: string, b: string) {
   return (high + 0.05) / (low + 0.05);
 }
 
-/** Text on a background: 4.5 to 1 (WCAG 2.1 AA, 1.4.3). Edges and focus rings: 3 to 1 (1.4.11). */
+/**
+ * Text on a background: 4.5 to 1 (WCAG 2.1 AA, 1.4.3). Control borders, focus rings and icons: 3 to 1 (1.4.11).
+ * PF-50: the pairs are those of the new layers. An input's border is never put on "paper" (the canvas): the canvas holds only the
+ * sidebar, which has no inputs, and the design file's border-control reaches less than 3 to 1 on it in light.
+ */
+const GROUNDS = ["paper", "surface", "surface-raised", "surface-sunken", "surface-hover", "accent-soft"];
 const TEXT: [string, string][] = [
-  ["ink", "paper"],
-  ["ink", "surface"],
-  ["ink", "accent-soft"],
-  ["muted", "paper"],
-  ["muted", "surface"],
-  ["muted", "accent-soft"],
+  ...["ink", "muted", "ink-tertiary"].flatMap((fore): [string, string][] => GROUNDS.map((back) => [fore, back])),
+  // A picked or open row.
+  ["ink", "surface-selected"],
+  ["muted", "surface-selected"],
   ["accent", "paper"],
   ["accent", "surface"],
+  ["accent", "surface-raised"],
+  ["accent", "surface-sunken"],
   ["accent", "accent-soft"],
   ["on-accent", "accent"],
-  // The fit badges: the word on its own tint.
-  ["high", "high-soft"],
-  ["medium", "medium-soft"],
-  ["low", "low-soft"],
-  // A warning in words.
-  ["medium", "surface"],
+  // A status: its word on its own tint.
+  ["success", "success-soft"],
+  ["warning", "warning-soft"],
+  ["danger", "danger-soft"],
+  // The home page's sky.
+  ...["ink", "muted"].flatMap((fore): [string, string][] => ["sky-top", "sky-middle", "sky-low", "sky-end"].map((back) => [fore, back])),
 ];
 const EDGES: [string, string][] = [
-  ["edge", "paper"],
   ["edge", "surface"],
+  ["edge", "surface-raised"],
+  ["edge", "surface-sunken"],
   ["accent", "paper"],
   ["accent", "surface"],
-  ["medium", "surface"],
+  ["accent", "surface-raised"],
+  ["warning", "surface-raised"],
 ];
 
 describe("the colour tokens", () => {
   it("are one set: the same names in light and dark, and the two ways to dark agree", () => {
-    expect(Object.keys(light).sort()).toEqual(["accent", "accent-soft", "edge", "high", "high-soft", "ink", "line", "low", "low-soft", "medium", "medium-soft", "muted", "on-accent", "paper", "surface"]);
+    expect(Object.keys(light).sort()).toEqual(
+      [
+        ...["paper", "surface", "surface-raised", "surface-sunken", "surface-hover", "surface-selected", "border-subtle", "line", "edge"],
+        ...["ink", "muted", "ink-tertiary", "ink-disabled", "accent", "accent-soft", "on-accent"],
+        ...["success", "success-soft", "warning", "warning-soft", "danger", "danger-soft"],
+        ...["sky-top", "sky-middle", "sky-low", "sky-end"],
+      ].sort(),
+    );
     expect(Object.keys(chosenDark).sort()).toEqual(Object.keys(light).sort());
     expect(systemDark).toEqual(chosenDark);
   });
 
-  it("are white surfaces on a very light grey page, with one blue accent", () => {
+  // PF-50: the grey canvas, white layers and the blue accent; the one gradient is the home page's sky.
+  it("are white layers on a light grey canvas, with one blue accent", () => {
     expect(light.surface).toBe("#ffffff");
     expect(light.accent).toBe("#2563eb");
-    expect(luminance(light.paper)).toBeGreaterThan(0.9);
-    expect(css).not.toMatch(/gradient\(/);
+    expect(luminance(light.paper)).toBeGreaterThan(0.89);
+    expect(css.match(/gradient\(/g)).toHaveLength(1);
+    expect(css).toMatch(/\.sky \{\s*background: linear-gradient\(/);
+  });
+
+  // Dark is its own design: what stands higher is lighter.
+  it("stack lighter as they rise in dark", () => {
+    const [paper, surface, raised] = [chosenDark.paper, chosenDark.surface, chosenDark["surface-raised"]].map(luminance);
+    expect(paper).toBeLessThan(surface);
+    expect(surface).toBeLessThan(raised);
   });
 
   it("go with the Inter font, served by this site: no page asks another host for it", () => {

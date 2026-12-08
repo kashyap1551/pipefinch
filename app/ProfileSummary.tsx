@@ -11,7 +11,7 @@ export function ProfileSummary({ icp, heading }: { icp: Icp; heading: string }) 
       <h2 id="summary-heading" className="card-heading">
         {heading}
       </h2>
-      <ProfileFacts icp={icp} className="mt-1 lg:grid-cols-2" />
+      <ProfileFacts icp={icp} className="mt-1 grid gap-x-6 gap-y-0.5 lg:grid-cols-2" />
     </section>
   );
 }
@@ -27,7 +27,7 @@ export function ProfileFacts({ icp, className }: { icp: Icp; className: string }
     ...(icp.exclusions.titleKeywords.length ? [[UI.profileLeftOut, icp.exclusions.titleKeywords.join(", ")] as [string, string]] : []),
   ];
   return (
-    <dl className={`grid gap-x-6 gap-y-0.5 ${className}`}>
+    <dl className={className}>
       {rows.map(([term, value]) => (
         <div key={term}>
           <dt className="inline text-muted">{term}: </dt>

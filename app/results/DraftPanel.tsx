@@ -44,7 +44,7 @@ export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, lead
   }
 
   return (
-    <section aria-label={`${heading} ${name}`} className="rounded-card border border-line bg-paper p-3">
+    <section aria-label={`${heading} ${name}`} className="rounded-xl bg-sunken p-3">
       <h3 className="card-heading break-words">
         {heading} {name}
       </h3>
@@ -57,7 +57,7 @@ export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, lead
         {shown.source === "ai" ? UI.draftAi : shown.source === "prepared" ? `${UI.draftPrepared} ${UI.draftReadIt}` : UI.draftTemplate}
         {shown.source === "template" && shown.why && ` ${shown.why === "ai_off" ? UI.draftAiOff : UI.draftNoAccess}`}
       </p>
-      <div className="mt-2 rounded-control border border-line bg-surface p-3">
+      <div className="mt-2 rounded-control border border-subtle bg-raised p-3">
         <p className="break-words">
           <span className="font-medium">{UI.draftSubject}: </span>
           <span lang={language}>{draft.subject}</span>

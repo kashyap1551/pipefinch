@@ -30,7 +30,7 @@ function Filter({ label, value, choices, show, onChange }: { label: string; valu
   return (
     <label className="flex min-w-0 flex-col gap-1 text-xs font-semibold text-muted sm:flex-row sm:items-center sm:gap-2">
       {label}
-      <select aria-label={label} className="input w-full text-sm font-normal text-ink max-sm:pl-1 sm:w-auto sm:max-w-56" value={value} onChange={(e) => onChange(e.target.value)}>
+      <select aria-label={label} className="input w-full text-sm font-normal text-ink max-sm:min-h-9 max-sm:pl-1 sm:w-auto sm:max-w-48" value={value} onChange={(e) => onChange(e.target.value)}>
         <option value={EVERY}>{UI.filterAll}</option>
         {choices.map((choice) => (
           <option key={choice} value={choice}>
@@ -79,12 +79,13 @@ export function LeadTable({ listName, rows, total, sort, onSort, filters, onFilt
   }
 
   return (
-    <section aria-labelledby="leads-heading" className="relative mt-3 max-sm:mt-2">
+    <section aria-labelledby="leads-heading" className="relative mt-2">
+      <div className="sm:flex sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-2">
       <h2 id="leads-heading" className="section-heading max-sm:pr-28">
         {listName}
       </h2>
 
-      <div role="group" aria-label={UI.filtersName} className="mt-2 grid grid-cols-3 items-end gap-x-2 gap-y-1 max-sm:mt-1 sm:flex sm:flex-wrap sm:gap-2">
+      <div role="group" aria-label={UI.filtersName} className="grid grid-cols-3 items-end gap-x-2 gap-y-1 max-sm:mt-1 sm:flex sm:flex-1 sm:flex-wrap sm:gap-2">
         <Filter label={UI.filterFit} value={filters.fit} choices={FIT_CHOICES} show={(fit) => BAND[fit as keyof typeof BAND]} onChange={(fit) => onFilters({ ...filters, fit: fit as Filters["fit"] })} />
         <Filter label={UI.filterCountry} value={filters.country} choices={choices.countries} show={countryName} onChange={(country) => onFilters({ ...filters, country })} />
         <Filter label={UI.filterIndustry} value={filters.industry} choices={choices.industries} show={(industry) => industry} onChange={(industry) => onFilters({ ...filters, industry })} />
@@ -92,6 +93,7 @@ export function LeadTable({ listName, rows, total, sort, onSort, filters, onFilt
         <p role="status" className="text-muted max-sm:absolute max-sm:top-0 max-sm:right-0 max-sm:text-xs max-sm:leading-6 sm:ml-auto sm:self-center">
           {fill(UI.shownOf, { shown: rows.length, total })}
         </p>
+      </div>
       </div>
 
       <div className="table-box mt-2 max-sm:mt-1.5">
@@ -131,7 +133,7 @@ export function LeadTable({ listName, rows, total, sort, onSort, filters, onFilt
                   {/* On a phone this one cell stands under "Name", "Company" and "Fit" and holds the badge too, so that its lines get the whole width. */}
                   <td className={phoneCell} colSpan={phone ? 3 : undefined}>
                     <div className="max-sm:flex max-sm:items-start max-sm:justify-between max-sm:gap-2">
-                      <button type="button" data-name aria-haspopup="dialog" className="cursor-pointer text-left font-medium hover:text-accent hover:underline max-sm:min-w-0 max-sm:truncate" onClick={() => onOpen(id)} onKeyDown={move}>
+                      <button type="button" data-name aria-haspopup="dialog" className="cursor-pointer text-left font-medium hover:underline max-sm:min-w-0 max-sm:truncate" onClick={() => onOpen(id)} onKeyDown={move}>
                         {person.fullName}
                       </button>
                       {phone && (
@@ -172,7 +174,7 @@ export function LeadTable({ listName, rows, total, sort, onSort, filters, onFilt
             })}
           </tbody>
         </table>
-        {rows.length === 0 && <p className="border-t border-line px-3 py-3">{UI.noRows}</p>}
+        {rows.length === 0 && <p className="border-t border-subtle px-3 py-3">{UI.noRows}</p>}
       </div>
     </section>
   );
