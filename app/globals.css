@@ -487,6 +487,17 @@
     }
   }
 
+  /* The note's sentences, one after the other, an upright line between two of them. */
+  .note-run > p {
+    display: inline;
+  }
+
+  .note-run > p + p {
+    margin-left: 0.625rem;
+    border-left: 1px solid var(--edge);
+    padding-left: 0.625rem;
+  }
+
   /* Its bottom corners follow the card's, or a marked last row (and the ground itself) would stick out of them. */
   .table-inset {
     margin: 0.25rem 0.5rem;

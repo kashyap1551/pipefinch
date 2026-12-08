@@ -816,3 +816,10 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-08 — Builder: **PF-9's rule is now held for the searched state too** (e2e/pf53.e2e.ts): a stubbed live search with invented leads for all five examples, and a reopened saved search, light and dark. Before this round that state broke the rule: the fifth lead ended at 836px of 800.
 - 2026-12-08 — Builder: **tests changed with the round:** e2e/pf52.e2e.ts (the filters stand in the card, so their border is checked against the card and the canvas; "the list's block" is the card; the two-line note is 36px at 13px, was 32px).
 - 2026-12-08 — Builder: **GitHub's browser test job may take 25 minutes** (was 15), .github/workflows/ci.yml, as round file PF-53 allows.
+
+## The kept search in the card, then the new direction (PF-54)
+
+- 2026-12-08 — **The reviewer merged PF-53** (pull request #41). Answers to its report: (1) "Your last search was kept" moves into the list's card, as recommended; (2) the two search sentences that run on get a clear break.
+- 2026-12-08 — **The owner chose the new direction** (docs/design/new-direction/DEPTH.md): the website is dark, with glow, glass and fades; the app is calmer, with depth, and follows the visitor's setting. It is a layer on top of PF-49 to PF-53's structure.
+- 2026-12-08 — Builder: **the kept search is a line of its own in the list's card,** its button written as a link, under the filters and above the note. After a reload the fifth lead now ends at 784.5px of 800 (was 830.5).
+- 2026-12-08 — Builder: **the break between the two search sentences is a thin upright line,** not a line each: a line each does not fit (806px of 800, measured in PF-53), and a line drawn by the style adds no word and nothing for a screen reader to read out.

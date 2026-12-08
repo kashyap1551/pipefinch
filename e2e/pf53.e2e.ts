@@ -119,6 +119,32 @@ for (const theme of ["light", "dark"] as const) {
     await accessible(page);
   });
 
+  // PF-54: after a reload the page offers the kept search. The offer stood above everything and pushed the fifth lead to 830.5px.
+  test(`${theme}: after a reload the kept search is offered in the list's card, and the leads are still on the first screen`, async ({ page }, info) => {
+    await page.emulateMedia({ colorScheme: theme });
+    await stubLiveSearch(page);
+    await liveSearch(page, "US");
+    await page.reload({ waitUntil: "networkidle" });
+    const card = page.getByRole("region", { name: UI.listName, exact: true });
+    await expect(card.getByText(UI.lastSearchKept)).toBeVisible();
+    await expect(card.getByRole("button", { name: UI.lastSearchOpen })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    await startsHigh(page, UI.listName, info, "US, reloaded");
+    await accessible(page);
+  });
+
+  // PF-54: the two sentences ran on with only a gap. A thin upright line now stands between them.
+  test(`${theme}: the two sentences of a real search have a line between them`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    await stubLiveSearch(page);
+    await liveSearch(page, "US");
+    const sentences = noteOf(page).locator("p");
+    await expect(sentences).toHaveText([LEFT_LINE, FREE_LINE]);
+    await expect(sentences.first()).toHaveCSS("border-left-width", "0px");
+    await expect(sentences.last()).toHaveCSS("border-left-width", "1px");
+    await expect(sentences.last()).toHaveCSS("border-left-style", "solid");
+  });
+
   test(`pictures of Leads after a search, ${theme}`, async ({ page }, info) => {
     await page.emulateMedia({ colorScheme: theme });
     await stubLiveSearch(page);
