@@ -30,6 +30,8 @@ New words for users: none.
 
 Whole run on the Mac: 8.0 minutes. The three slowest files: `polish.e2e.ts` 45.7 s, `pf52.e2e.ts` 42.3 s, `look.e2e.ts` 39.9 s. The new `pf53.e2e.ts` adds 28.5 s.
 
+On GitHub (commit `099a98c`) the browser test job took 11 minutes 22 seconds of its 25; the tests themselves 10.7 minutes. 214 passed, 18 skipped, none needed a second try. `verify` passed too.
+
 ## Checks
 
 - `npm run verify`: exit 0. tsc OK; lint 0 errors, 0 warnings; 90 test files, 2331 passed; build OK.
