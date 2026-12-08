@@ -2,7 +2,9 @@
 
 /* The Product Family look (PF-50), shared with the owner's other products; Pipefinch's accent is blue. The values are those of
    docs/design/product-family-tokens.css, exactly (tests/tokens.test.ts). The look in one line: layers, not boxes. The grey canvas
-   ("paper") holds the sidebar and the page, and raised cards stand on it (PF-51: no panel; PF-52: on a phone too). The font is Inter, downloaded when the site is built and served by the site itself (app/layout.tsx). The colours are
+   ("paper") holds the sidebar and the page, and raised cards stand on it (PF-51: no panel; PF-52: on a phone too).
+   PF-54 adds depth on top (docs/design/new-direction/): the app's canvas glows, its sidebar and top bar are glass and its cards are
+   layered; the home page is a dark website of its own (".site"). tests/depth.test.ts measures the text on every see-through surface. The font is Inter, downloaded when the site is built and served by the site itself (app/layout.tsx). The colours are
    variables so that light and dark swap in one place; tests/theme.test.ts checks their contrast. */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -46,7 +48,7 @@
   --spacing-topbar: 3.5rem;
 }
 
-/* Light. The "sky" colours are the home page's background alone. */
+/* Light. */
 :root {
   color-scheme: light;
   --paper: #f3f4f6;
@@ -76,10 +78,25 @@
   --elevation-sm: 0 1px 2px rgba(16,24,40,0.06), 0 1px 3px rgba(16,24,40,0.08);
   --elevation-md: 0 4px 12px rgba(16,24,40,0.08), 0 2px 4px rgba(16,24,40,0.05);
   --elevation-lg: 0 16px 40px rgba(16,24,40,0.14), 0 4px 10px rgba(16,24,40,0.06);
-  --sky-top: #d9e5ff;
-  --sky-middle: #eef3ff;
-  --sky-low: #f8faff;
-  --sky-end: #ffffff;
+  /* Depth (PF-54). The canvas glows at two corners; the sidebar and the top bar are glass; cards throw two shadows and catch a
+     light on top. The "hero" colours fill the one number card, with white words, in both themes. */
+  --ground-glow: #ebf1ff;
+  --ground-low: #edf1fc;
+  --glass: rgba(255,255,255,0.62);
+  --glass-bar: rgba(255,255,255,0.84);
+  --glass-line: rgba(255,255,255,0.9);
+  --lift: 0 1px 2px rgba(16,24,40,0.05), 0 10px 28px -12px rgba(16,24,40,0.16);
+  --lift-hi: 0 2px 4px rgba(16,24,40,0.06), 0 22px 44px -16px rgba(16,24,40,0.24);
+  --highlight: inset 0 1px 0 rgba(255,255,255,0.85);
+  --hero-from: #12307c;
+  --hero-mid: #1a43b8;
+  --hero-to: #1d4ed8;
+  --hero-ink: #ffffff;
+  --hero-glow: rgba(96,165,250,0.2);
+  --hero-dot: rgba(255,255,255,0.09);
+  --hero-tile: rgba(255,255,255,0.16);
+  --hero-ring: rgba(37,99,235,0);
+  --hero-shadow: rgba(37,99,235,0.55);
   /* The arrow of a dropdown, in the ink colour: a picture cannot read a variable, so each theme has its own. */
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23111318' stroke-width='1.5'/%3E%3C/svg%3E");
 }
@@ -116,10 +133,23 @@
     --elevation-sm: 0 1px 2px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
     --elevation-md: 0 8px 24px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05);
     --elevation-lg: 0 24px 56px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
-    --sky-top: #172242;
-    --sky-middle: #141b31;
-    --sky-low: #12151f;
-    --sky-end: #111216;
+    --ground-glow: #1a2237;
+    --ground-low: #0f131f;
+    --glass: rgba(255,255,255,0.035);
+    --glass-bar: rgba(17,18,22,0.85);
+    --glass-line: rgba(255,255,255,0.08);
+    --lift: 0 1px 2px rgba(0,0,0,0.5), 0 16px 36px -16px rgba(0,0,0,0.8);
+    --lift-hi: 0 2px 4px rgba(0,0,0,0.5), 0 26px 50px -18px rgba(0,0,0,0.9);
+    --highlight: inset 0 1px 0 rgba(255,255,255,0.06);
+    --hero-from: #0f2660;
+    --hero-mid: #1a3f9e;
+    --hero-to: #1d4ed8;
+    --hero-ink: #ffffff;
+    --hero-glow: rgba(122,162,255,0.2);
+    --hero-dot: rgba(255,255,255,0.09);
+    --hero-tile: rgba(255,255,255,0.16);
+    --hero-ring: rgba(122,162,255,0.25);
+    --hero-shadow: rgba(122,162,255,0.45);
     --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23eceef2' stroke-width='1.5'/%3E%3C/svg%3E");
   }
 }
@@ -154,11 +184,72 @@
   --elevation-sm: 0 1px 2px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
   --elevation-md: 0 8px 24px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05);
   --elevation-lg: 0 24px 56px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
-  --sky-top: #172242;
-  --sky-middle: #141b31;
-  --sky-low: #12151f;
-  --sky-end: #111216;
+  --ground-glow: #1a2237;
+  --ground-low: #0f131f;
+  --glass: rgba(255,255,255,0.035);
+  --glass-bar: rgba(17,18,22,0.85);
+  --glass-line: rgba(255,255,255,0.08);
+  --lift: 0 1px 2px rgba(0,0,0,0.5), 0 16px 36px -16px rgba(0,0,0,0.8);
+  --lift-hi: 0 2px 4px rgba(0,0,0,0.5), 0 26px 50px -18px rgba(0,0,0,0.9);
+  --highlight: inset 0 1px 0 rgba(255,255,255,0.06);
+  --hero-from: #0f2660;
+  --hero-mid: #1a3f9e;
+  --hero-to: #1d4ed8;
+  --hero-ink: #ffffff;
+  --hero-glow: rgba(122,162,255,0.2);
+  --hero-dot: rgba(255,255,255,0.09);
+  --hero-tile: rgba(255,255,255,0.16);
+  --hero-ring: rgba(122,162,255,0.25);
+  --hero-shadow: rgba(122,162,255,0.45);
   --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23eceef2' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+/* The website (the home page) is dark whatever the visitor's setting (docs/design/new-direction/DEPTH.md). These are its own
+   colours, under the app's names, so that its buttons, cards and links are the same classes. */
+.site {
+  color-scheme: dark;
+  --paper: #04060c;
+  --surface: #0a0e18;
+  --surface-raised: #101524;
+  --surface-sunken: #070a12;
+  --surface-hover: #171d30;
+  --surface-selected: #1f2740;
+  --border-subtle: #1b2133;
+  --line: #262d43;
+  --edge: #6b7490;
+  --field-edge: #6b7490;
+  --ink: #eef2fb;
+  --muted: #b4bccd;
+  --ink-tertiary: #98a1b6;
+  --accent: #7aa2ff;
+  --accent-soft: #172242;
+  --on-accent: #0a1430;
+  --glow: rgba(122,162,255,0.3);
+  --glow-second: rgba(167,139,250,0.14);
+  --glow-side: rgba(122,162,255,0.13);
+  --site-glass: rgba(255,255,255,0.045);
+  --site-glass-line: rgba(255,255,255,0.09);
+  --site-ghost: rgba(255,255,255,0.05);
+  --site-card: rgba(10,14,26,0.9);
+  --title-from: #ffffff;
+  --title-to: #b4c8ff;
+  --pill-from: #b4c8ff;
+  --ribbon-core: #e6eeff;
+  --ribbon-light: #b4c8ff;
+  --ribbon-second: #a78bfa;
+  --elevation-xs: 0 1px 2px rgba(0,0,0,0.45);
+  --elevation-sm: 0 1px 2px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+  --elevation-md: 0 8px 24px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05);
+  --elevation-lg: 0 24px 56px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+html:has(.site) {
+  color-scheme: dark;
 }
 
 @layer base {
@@ -172,6 +263,28 @@
     color: var(--ink);
     font-size: 0.875rem;
     line-height: 1.25rem;
+    /* A change of theme fades over. */
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* The canvas's light: one glow at the top right, a fainter one at the bottom left. It stays with the window. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 50% 60% at 100% 0%, var(--ground-glow), transparent 70%),
+      radial-gradient(ellipse 40% 50% at 0% 100%, var(--ground-low), transparent 70%);
+  }
+
+  body:has(.site) {
+    background: #04060c;
+  }
+
+  body:has(.site)::before {
+    display: none;
   }
 
   /* Behind an open drawer the page stays where it is. */
@@ -370,8 +483,17 @@
     background: var(--surface-raised);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-card);
-    box-shadow: var(--elevation-sm);
+    box-shadow: var(--lift), var(--highlight);
     padding: var(--spacing-card);
+    transition: translate 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  /* A card that is worked in (fields, a table) stays still: a card that moves would take its own dropdowns along. */
+  @media (hover: hover) {
+    .card:hover:not(:has(input, select, textarea, table)) {
+      translate: 0 -2px;
+      box-shadow: var(--lift-hi), var(--highlight);
+    }
   }
 
   /* A card of one line that opens: smaller corners, or it would look like a pill. */
@@ -389,12 +511,33 @@
     padding: 0.625rem 0.875rem;
   }
 
-  /* The one card of a page that is filled with the accent: its most important number. */
+  /* The one card of a page that is filled with the accent: its most important number. A gradient from deep to light, a glow in the
+     top corner, a faint dotted pattern towards the right and a shadow in the accent's colour. */
   .card.card-accent {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     border-color: transparent;
-    background: var(--accent);
-    color: var(--on-accent);
-    box-shadow: var(--elevation-md);
+    background:
+      radial-gradient(ellipse 70% 90% at 90% 0%, var(--hero-glow), transparent 60%),
+      linear-gradient(135deg, var(--hero-from), var(--hero-mid) 50%, var(--hero-to));
+    color: var(--hero-ink);
+    box-shadow: 0 0 0 1px var(--hero-ring), 0 18px 36px -18px var(--hero-shadow), inset 0 1px 0 rgba(255,255,255,0.22);
+  }
+
+  .card.card-accent:hover {
+    box-shadow: 0 0 0 1px var(--hero-ring), 0 24px 44px -18px var(--hero-shadow), inset 0 1px 0 rgba(255,255,255,0.22);
+  }
+
+  .card.card-accent::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(var(--hero-dot) 1px, transparent 1.4px);
+    background-size: 14px 14px;
+    mask-image: linear-gradient(90deg, transparent 35%, #000);
   }
 
   /* A small tile with an icon, that opens a card. */
@@ -412,8 +555,8 @@
   }
 
   .card-accent .tile {
-    background: var(--on-accent);
-    color: var(--accent);
+    background: var(--hero-tile);
+    color: var(--hero-ink);
   }
 
   /* A key number, and what it counts. */
@@ -434,7 +577,7 @@
   }
 
   .card-accent .number-label {
-    color: var(--on-accent);
+    color: var(--hero-ink);
   }
 
   /* The answer a page leads with. */
@@ -501,6 +644,8 @@
   /* Its bottom corners follow the card's, or a marked last row (and the ground itself) would stick out of them. */
   .table-inset {
     margin: 0.25rem 0.5rem;
+    /* Room for a row to move into. */
+    padding-right: 2px;
     border-radius: 0 0 var(--radius-xl) var(--radius-xl);
     background: var(--surface-raised);
     overflow-x: auto;
@@ -580,7 +725,7 @@
     background: var(--surface-raised);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-card);
-    box-shadow: var(--elevation-sm);
+    box-shadow: var(--lift), var(--highlight);
     overflow-x: auto;
   }
 
@@ -634,6 +779,77 @@
     background: var(--surface-hover);
   }
 
+  /* A lead's row is its own rounded surface, with a rail on the left in the colour of its fit (the fit's word stands in the row
+     too), and moves a little under the pointer. Depth adds no height: the 4px between the rows come out of the cells' own room. */
+  .lead-rows {
+    border-collapse: separate;
+    border-spacing: 0 4px;
+    margin-block: -4px;
+  }
+
+  .lead-rows tbody tr {
+    transition: translate 0.2s ease;
+  }
+
+  .lead-rows tbody tr[data-fit="high"] {
+    --rail: var(--accent);
+  }
+
+  .lead-rows tbody tr[data-fit="medium"] {
+    --rail: var(--edge);
+  }
+
+  .lead-rows tbody tr[data-fit="low"] {
+    --rail: var(--line);
+  }
+
+  .lead-rows tbody td {
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface);
+    padding-block: 7px;
+  }
+
+  .lead-rows tbody td:first-child {
+    position: relative;
+    border-left: 1px solid var(--border-subtle);
+    border-radius: 14px 0 0 14px;
+  }
+
+  /* A phone's name cell spans to the row's end (app/RankedList.tsx); the cells after it are not shown. */
+  .lead-rows tbody td:last-child,
+  .lead-rows tbody td[colspan] {
+    border-right: 1px solid var(--border-subtle);
+    border-radius: 0 14px 14px 0;
+  }
+
+  .lead-rows tbody td:first-child::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--rail);
+  }
+
+  @media (hover: hover) {
+    .lead-rows tbody tr:hover {
+      translate: 2px 0;
+    }
+
+    .lead-rows tbody tr:hover td {
+      border-color: var(--line);
+      background: var(--surface-hover);
+    }
+  }
+
+  .lead-rows tbody tr[data-open="true"] td,
+  .lead-rows tbody tr[data-picked="true"] td {
+    background: var(--surface-selected);
+  }
+
   /* The app's own mark, in its tile. */
   .logo {
     display: inline-flex;
@@ -645,10 +861,82 @@
     border-radius: 9px;
     background: var(--accent);
     color: var(--on-accent);
-    box-shadow: var(--elevation-sm);
+    box-shadow: 0 6px 16px -4px var(--hero-shadow);
   }
 
-  /* The sidebar's places, straight on the canvas; the present one is a small raised layer. */
+  /* The sidebar: on a computer a glass panel that floats on the canvas, 12px inside its column. In the phone's menu, plain. */
+  .side {
+    padding: 1rem 0.875rem;
+  }
+
+  .app-side .side {
+    padding: 0.75rem 0 0.75rem 0.75rem;
+  }
+
+  .app-side .side-panel {
+    border-radius: 22px;
+    border: 1px solid var(--glass-line);
+    background: var(--glass);
+    box-shadow: var(--lift), var(--highlight);
+    padding: 0.875rem 0.5rem;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  /* The top bar: glass. A phone's runs edge to edge with a line under it; a computer's is a rounded panel, 11px from the window's
+     top, that meets the top when the page is scrolled. Both are 70px or 56px high, as before. */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: var(--spacing-topbar);
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--glass-bar);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+
+  .topbar-panel {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline: 0.5rem;
+  }
+
+  @media (width < 40rem) {
+    .topbar {
+      height: 3.25rem;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .topbar {
+      top: -11px;
+      width: 100%;
+      max-width: 76rem;
+      height: auto;
+      margin-inline: auto;
+      border-bottom: 0;
+      background: none;
+      padding: 11px 0 3px;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    .topbar-panel {
+      height: 3.5rem;
+      border-radius: 18px;
+      border: 1px solid var(--glass-line);
+      background: var(--glass-bar);
+      box-shadow: var(--lift), var(--highlight);
+      padding: 0 0.5rem 0 1.25rem;
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+  }
+
+  /* The sidebar's places; the present one is a small raised layer. */
   .nav-item {
     display: flex;
     min-height: 2.5rem;
@@ -730,31 +1018,113 @@
     background: rgb(0 0 0 / 0.45);
   }
 
-  /* The home page: a soft sky over the first screen, then plain surface. */
-  .sky {
-    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-middle) 40%, var(--sky-low) 70%, var(--sky-end) 100%) top / 100% max(100dvh, 44rem) no-repeat, var(--surface);
-  }
-
-  /* The first screen under the header: the words, then the picture of the leads page, which the screen's end cuts off. */
-  .first-screen {
-    display: flex;
-    flex-direction: column;
-    height: calc(max(100dvh, 44rem) - 5rem);
+  /* The website's light: a glow, a faint grid around the headline and two ribbons, fading out before the steps. */
+  .site-light {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 62rem;
     overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(#000 65%, transparent);
   }
 
-  .hero-title {
-    font-size: 2.5rem;
-    line-height: 2.75rem;
-    font-weight: 600;
-    letter-spacing: -0.04em;
-    text-wrap: balance;
+  .site-glow {
+    position: absolute;
+    top: -16rem;
+    left: 50%;
+    width: 94rem;
+    height: 68rem;
+    margin-left: -47rem;
+    background:
+      radial-gradient(ellipse 45% 40% at 50% 45%, var(--glow), transparent 70%),
+      radial-gradient(ellipse 30% 25% at 30% 60%, var(--glow-second), transparent 70%),
+      radial-gradient(ellipse 30% 25% at 72% 58%, var(--glow-second), transparent 70%);
+    animation: site-drift 14s ease-in-out infinite;
+  }
+
+  .site-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(ellipse 60% 40% at 50% 25%, #000, transparent 75%);
+  }
+
+  .ribbons {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 90rem;
+    height: 56.25rem;
+    margin-left: -45rem;
+  }
+
+  /* A phone has little room beside the headline: the ribbons are smaller there, so that they run down its edges, and fainter. They
+     still end under the navigation. */
+  @media (width < 48rem) {
+    .ribbons {
+      top: 3.25rem;
+      width: 32rem;
+      height: 20rem;
+      margin-left: -16rem;
+      opacity: 0.6;
+    }
+  }
+
+  .ribbons .flow {
+    stroke-dasharray: 180 620;
+    animation: site-flow 7s linear infinite;
+  }
+
+  .site-nav {
+    display: flex;
+    max-width: 67.5rem;
+    height: 3.75rem;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.25rem auto 0;
+    border-radius: 9999px;
+    border: 1px solid var(--site-glass-line);
+    background: var(--site-glass);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 24px 60px -24px rgba(0,0,0,0.9);
+    padding: 0 0.5rem 0 1.125rem;
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    backdrop-filter: blur(20px) saturate(140%);
   }
 
   @media (width >= 48rem) {
-    .hero-title {
-      font-size: 4rem;
-      line-height: 4.25rem;
+    .site-nav {
+      gap: 2rem;
+    }
+  }
+
+  .site-title {
+    background: linear-gradient(180deg, var(--title-from) 30%, var(--title-to));
+    background-clip: text;
+    color: transparent;
+    font-size: 2.5rem;
+    line-height: 2.75rem;
+    font-weight: 300;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+    /* So that the clipped gradient reaches the letters' tails. */
+    padding-bottom: 0.1em;
+  }
+
+  @media (width >= 48rem) {
+    .site-title {
+      font-size: 4.875rem;
+      line-height: 5.125rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .site-title {
+      background: none;
+      color: CanvasText;
     }
   }
 
@@ -772,31 +1142,194 @@
     }
   }
 
-  /* The frame around the picture, and the soft blue glow behind it. */
-  .glow {
-    position: absolute;
-    inset: -2.5rem 10% auto;
-    height: 15rem;
+  /* The website's buttons are pills: the filled one in the light accent with a soft glow, the others see-through. */
+  .site .btn,
+  .site .btn-primary {
     border-radius: 9999px;
-    background: var(--accent);
-    opacity: 0.18;
-    filter: blur(80px);
+    transition: translate 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   }
 
-  .frame {
+  .site .btn {
+    border-color: rgba(255,255,255,0.14);
+    background: var(--site-ghost);
+  }
+
+  .site .btn:hover {
+    background: rgba(255,255,255,0.09);
+  }
+
+  .site .btn-primary {
+    background: linear-gradient(180deg, var(--pill-from), var(--accent));
+    box-shadow: 0 0 0 1px rgba(180,200,255,0.5), 0 8px 30px -6px rgba(122,162,255,0.7), inset 0 1px 0 rgba(255,255,255,0.6);
+  }
+
+  .site .btn-primary:hover {
+    translate: 0 -1px;
+  }
+
+  /* The picture of the Leads page, tilted in a glass frame, with a glow beneath it. */
+  .site-shot {
+    position: relative;
+    perspective: 2000px;
+  }
+
+  .site-shot-glow {
+    position: absolute;
+    right: 12%;
+    bottom: -3.75rem;
+    left: 12%;
+    height: 11rem;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(122,162,255,0.5), transparent 70%);
+    filter: blur(30px);
+  }
+
+  .site-frame {
     position: relative;
     border-radius: 24px;
-    border: 1px solid color-mix(in srgb, var(--surface-raised) 90%, transparent);
-    background: color-mix(in srgb, var(--surface-raised) 60%, transparent);
+    border: 1px solid rgba(180,200,255,0.22);
+    background: var(--site-glass);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 60px 120px -40px #000;
     padding: 0.5rem;
-    box-shadow: 0 30px 80px -20px rgba(37,58,120,0.35), var(--elevation-md);
+    transform: rotateX(8deg);
+    transform-origin: 50% 100%;
   }
 
-  .frame img {
+  .site-frame img {
     display: block;
     width: 100%;
     height: auto;
     border-radius: 17px;
-    border: 1px solid var(--border-subtle);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* Two cards that float over the picture's edges, where there is room beside it. */
+  .site-float {
+    position: absolute;
+    display: none;
+    border-radius: 20px;
+    border: 1px solid var(--site-glass-line);
+    background: var(--site-card);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 24px 60px -24px #000;
+    padding: 1.125rem;
+    text-align: left;
+  }
+
+  @media (width >= 72rem) {
+    .site-float {
+      display: block;
+    }
+  }
+
+  /* A soft glow at one side of a section. */
+  .site-side-glow {
+    position: absolute;
+    z-index: -1;
+    width: 56rem;
+    max-width: 100%;
+    height: 40rem;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--glow-side), transparent 70%);
+    pointer-events: none;
+  }
+
+  .site-heading {
+    font-size: 2.25rem;
+    line-height: 2.75rem;
+    font-weight: 300;
+    letter-spacing: -0.035em;
+  }
+
+  @media (width >= 48rem) {
+    .site-heading {
+      font-size: 3rem;
+      line-height: 3.375rem;
+    }
+  }
+
+  /* The website's cards: glass, with a thin gradient along the top corner. */
+  .site .card {
+    position: relative;
+    border-radius: 22px;
+    border-color: var(--site-glass-line);
+    background: var(--site-glass);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 24px 60px -24px rgba(0,0,0,0.9);
+    padding: 1.625rem;
+    transition: translate 0.3s ease, border-color 0.3s ease;
+  }
+
+  .site .card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(160deg, rgba(180,200,255,0.45), transparent 45%);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    .site .card:hover {
+      translate: 0 -4px;
+      border-color: rgba(180,200,255,0.3);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 30px 60px -24px #000;
+    }
+  }
+
+  .site .tile {
+    border: 1px solid rgba(180,200,255,0.25);
+    background: rgba(122,162,255,0.12);
+    color: var(--pill-from);
+  }
+
+  /* The one load sequence: the headline, the line under it, the buttons, the picture. */
+  .rise {
+    animation: site-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .rise-2 {
+    animation-delay: 0.12s;
+  }
+
+  .rise-3 {
+    animation-delay: 0.24s;
+  }
+
+  .rise-4 {
+    animation-delay: 0.38s;
+    animation-duration: 1.1s;
+  }
+}
+
+@keyframes site-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes site-drift {
+  50% {
+    transform: translate3d(-2%, 1.5%, 0) scale(1.04);
+  }
+}
+
+@keyframes site-flow {
+  to {
+    stroke-dashoffset: -800;
+  }
+}
+
+/* A visitor who asks for less motion gets none: no load sequence, no flow, no drift, no lift that glides. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

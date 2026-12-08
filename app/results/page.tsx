@@ -1,26 +1,22 @@
 import type { Metadata } from "next";
-import { EXAMPLE_LEADS } from "@/lib/demo/exampleLeads";
-import { EXAMPLES } from "@/lib/demo/examples";
 import { PREPARED_DRAFTS } from "@/lib/demo/preparedSource";
-import { formToIcp, proposalToForm } from "@/lib/icp/form";
-import { rankLeads } from "@/lib/ranking/rank";
+import { exampleRanking } from "../exampleRanking";
 import type { OpenList } from "../session";
 import { UI } from "../wording";
 import { LeadsScreen } from "./LeadsScreen";
 
 export const metadata: Metadata = { title: UI.leadsTitle };
 
-/** What the page shows before anything is chosen: the first example's invented leads against its fixed profile. Never a search. */
+/** What the page shows before anything is chosen (app/exampleRanking.ts). */
 function exampleList(): OpenList {
-  const example = EXAMPLES[0];
-  const read = formToIcp(proposalToForm(example.proposal));
-  if (!read.ok) throw new Error(`the example ${example.id} has an incomplete profile`);
+  const { example, icp, ranked, excluded } = exampleRanking();
   return {
-    ...rankLeads(EXAMPLE_LEADS[example.id], read.icp),
+    ranked,
+    excluded,
     key: `example-${example.id}`,
     from: "example",
     example: example.id,
-    icp: read.icp,
+    icp,
     description: example.description,
     listName: UI.listName,
     excludedName: UI.excludedHeading,

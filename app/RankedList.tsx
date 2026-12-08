@@ -101,17 +101,17 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
       {note && <div className="mx-3 mt-1 max-sm:mt-0.5 sm:mx-5">{note}</div>}
 
       <div className="table-inset">
-        <table aria-labelledby="leads-heading" className="data-table max-sm:table-fixed">
+        <table aria-labelledby="leads-heading" className="data-table lead-rows max-sm:table-fixed">
           <thead>
             <tr>
-              <th scope="col" className="w-px max-sm:w-14 max-sm:py-0.5">
+              <th scope="col" className="w-px max-sm:w-14 max-sm:h-9 max-sm:py-0">
                 <span className="sr-only">{UI.colSelect}</span>
                 <label className={tickBox}>
                   <input type="checkbox" className={tick} aria-label={UI.selectAll} checked={allPicked} disabled={shown.length === 0} onChange={(e) => onPick(shown, e.target.checked)} />
                 </label>
               </th>
               {SORT_KEYS.map((key) => (
-                <th key={key} scope="col" aria-sort={sort.key === key ? (sort.direction === "asc" ? "ascending" : "descending") : undefined} className={`max-sm:py-0.5 ${WIDE.has(key) ? "hidden lg:table-cell" : key === "fit" ? "max-sm:w-22" : ""}`}>
+                <th key={key} scope="col" aria-sort={sort.key === key ? (sort.direction === "asc" ? "ascending" : "descending") : undefined} className={`max-sm:h-9 max-sm:py-0 ${WIDE.has(key) ? "hidden lg:table-cell" : key === "fit" ? "max-sm:w-22" : ""}`}>
                   <button type="button" className="inline-flex min-h-9 cursor-pointer items-center gap-1 font-semibold" onClick={() => onSort(toggleSort(sort, key))}>
                     {COLUMN[key]}
                     <span aria-hidden="true" className="inline-block w-3 text-accent">
@@ -128,7 +128,7 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
               const size = company.sizeRange ? sizeName(company.sizeRange) : NOT_STATED;
               const country = countryName(company.hqCountry);
               return (
-                <tr key={id} className="clickable" data-open={openId === id} data-picked={picked.has(id)} onClick={(e) => press(e, id)}>
+                <tr key={id} className="clickable" data-fit={fit} data-open={openId === id} data-picked={picked.has(id)} onClick={(e) => press(e, id)}>
                   <td className={phoneCell}>
                     <label className={`${tickBox} max-sm:-my-1.5`}>
                       <input type="checkbox" className={tick} aria-label={`${UI.pick} ${person.fullName}`} checked={picked.has(id)} onChange={(e) => onPick([id], e.target.checked)} />

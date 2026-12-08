@@ -79,7 +79,15 @@ export function watch(page: Page, baseURL: string) {
   };
 }
 
+/**
+ * Waits until what fades in or glides has arrived (PF-54): halfway, its words would count as faint and its box would still be moving.
+ * What repeats for ever is not waited for.
+ */
+export const settled = (page: Page) =>
+  page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect!.getTiming().iterations !== Infinity).map((a) => a.finished.catch(() => {}))));
+
 export async function accessible(page: Page) {
+  await settled(page);
   const scan = await new AxeBuilder({ page }).analyze();
   expect(scan.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
   // The page never scrolls sideways.

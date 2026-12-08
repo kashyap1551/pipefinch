@@ -132,8 +132,6 @@ const TEXT: [string, string][] = [
   ["success", "success-soft"],
   ["warning", "warning-soft"],
   ["danger", "danger-soft"],
-  // The home page's sky.
-  ...["ink", "muted"].flatMap((fore): [string, string][] => ["sky-top", "sky-middle", "sky-low", "sky-end"].map((back) => [fore, back])),
 ];
 const EDGES: [string, string][] = [
   ["edge", "surface"],
@@ -156,20 +154,21 @@ describe("the colour tokens", () => {
         ...["paper", "surface", "surface-raised", "surface-sunken", "surface-hover", "surface-selected", "border-subtle", "line", "edge", "field-edge"],
         ...["ink", "muted", "ink-tertiary", "ink-disabled", "accent", "accent-soft", "on-accent"],
         ...["success", "success-soft", "warning", "warning-soft", "danger", "danger-soft"],
-        ...["sky-top", "sky-middle", "sky-low", "sky-end"],
+        // PF-54: the canvas's glows and the gradient number card. Their see-through partners are measured in tests/depth.test.ts.
+        ...["ground-glow", "ground-low", "hero-from", "hero-mid", "hero-to", "hero-ink"],
       ].sort(),
     );
     expect(Object.keys(chosenDark).sort()).toEqual(Object.keys(light).sort());
     expect(systemDark).toEqual(chosenDark);
   });
 
-  // PF-50: the grey canvas, white layers and the blue accent; the one gradient is the home page's sky.
+  // PF-50: the grey canvas, white layers and the blue accent. PF-54 brought gradients for depth (the canvas's light, the number card,
+  // the website); an ordinary card is still a flat layer, and no screen paints a gradient of its own.
   it("are white layers on a light grey canvas, with one blue accent", () => {
     expect(light.surface).toBe("#ffffff");
     expect(light.accent).toBe("#2563eb");
     expect(luminance(light.paper)).toBeGreaterThan(0.89);
-    expect(css.match(/gradient\(/g)).toHaveLength(1);
-    expect(css).toMatch(/\.sky \{\s*background: linear-gradient\(/);
+    expect(css).toMatch(/\n  \.card \{\s*background: var\(--surface-raised\);/);
   });
 
   // Dark is its own design: what stands higher is lighter.
@@ -203,7 +202,7 @@ describe("the colour tokens", () => {
     const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? files(join(dir, e.name)) : [join(dir, e.name)]));
     for (const file of files("app").filter((f) => f.endsWith(".tsx"))) {
       const code = readFileSync(file, "utf8");
-      expect(code.match(/\b(?:bg|text|border)-(?:white|black)\b|\bborder-ink\/\d+|#[0-9a-fA-F]{6}\b|\b(?:bg|text|border)-\[/g), file).toBeNull();
+      expect(code.match(/\b(?:bg|text|border)-(?:white|black)\b|\bborder-ink\/\d+|#[0-9a-fA-F]{6}\b|\b(?:bg|text|border)-\[|\bbg-(?:gradient|linear|radial|conic)-/g), file).toBeNull();
     }
   });
 });

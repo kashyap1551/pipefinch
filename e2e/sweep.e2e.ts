@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { UI } from "../app/wording";
-import { names, openLead, rowsOf, watch } from "./helpers";
+import { names, openLead, rowsOf, settled, watch } from "./helpers";
 
 // PF-40 D4: a last sweep of the public demo. Every page, both themes, a computer and a phone. It looks for what a visitor should not see
 // (developer text), links that lead nowhere, errors in the console, a keyboard focus that cannot be seen, and contrast (axe). The test
@@ -69,6 +69,7 @@ for (const scheme of SCHEMES) {
         if (leftover) found.push(`${path}: developer text "${leftover[0]}" near "${text.slice(Math.max(0, leftover.index - 40), leftover.index + 60).replace(/\s+/g, " ")}"`);
 
         // Contrast and the other rules of axe, and no sideways scrolling.
+        await settled(page);
         const scan = await new AxeBuilder({ page }).analyze();
         for (const violation of scan.violations) found.push(`${path}: axe ${violation.id}: ${violation.help} (${violation.nodes.length})`);
         const width = await page.evaluate(() => document.documentElement.scrollWidth);

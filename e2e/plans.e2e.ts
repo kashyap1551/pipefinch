@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { PLANS } from "../app/plans/text";
 import { UI } from "../app/wording";
-import { accessible, apiRequests, watch } from "./helpers";
+import { accessible, apiRequests, settled, watch } from "./helpers";
 
 // The business side: planned prices, nothing for sale. Screenshots go to e2e/screenshots/pf-25/ (not kept in git).
 
@@ -47,6 +47,7 @@ test("every page has a footer link to the plans, and the first page one under 'V
 
   await page.goto("/", { waitUntil: "networkidle" });
   const link = page.getByRole("main").getByRole("link", { name: UI.landingPlans, exact: true });
+  await settled(page); // the home page's text rises into place (PF-54)
   const above = (await page.getByRole("link", { name: UI.viewGitHub }).boundingBox())!;
   const below = (await link.boundingBox())!;
   expect(below.y, "under the button").toBeGreaterThanOrEqual(above.y + above.height);
