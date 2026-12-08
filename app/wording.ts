@@ -114,10 +114,10 @@ export const UI = {
   addIndustry: "Add an industry",
   addSize: "Add a company size",
   addCountry: "Add a country",
-  // DRAFT (PF-49): was "Add a buyer role".
+  /** Approved by the owner, 2026-12-08 (PF-49): was "Add a buyer role". */
   addBuyer: "Add a department",
   addExcluded: "Add an industry to leave out",
-  // DRAFT (PF-49): the line under "Buyers".
+  /** Approved by the owner, 2026-12-08 (PF-49): the line under "Buyers". */
   buyersHelp: "Who signs or uses what you sell: their department and how senior they are.",
   confirmNote: "Sends the profile, not your text, to Pipefinch's server. Saved in this browser.",
   confirm: "Confirm profile and find leads",
@@ -145,7 +145,7 @@ export const UI = {
 
   // A buyer without a role.
   openBuyer: "any role (owners and top managers)",
-  // DRAFT (PF-49): the level's names as the form shows them (was "owner or cxo").
+  /** Approved by the owner, 2026-12-08 (PF-49): the level's names as the form shows them (was "owner or cxo"). */
   openBuyerNeeds: "a buyer without a role needs the level Owner or C-level",
 
   // DRAFT (PF-35): the page for an address that matches nothing.
@@ -420,7 +420,10 @@ export const UI = {
   wrongBodyUnknown: "not known",
 } as const;
 
-/** DRAFT (PF-49): the seniority levels written for people. The values sent to the server are the keys, as before. */
+/**
+ * Approved by the owner, 2026-12-08 (PF-49): the seniority levels written for people. The values sent to the server are the keys.
+ * "Trainee" and "Unpaid role" are no longer offered (PF-50); a profile that holds one still shows its name.
+ */
 export const LEVEL_NAMES: Record<JobLevel, string> = {
   owner: "Owner",
   cxo: "C-level",

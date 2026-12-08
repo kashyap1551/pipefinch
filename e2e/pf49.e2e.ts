@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { expect, test, type Locator, type Page, type TestInfo } from "@playwright/test";
 import { LEVEL_NAMES, UI } from "../app/wording";
+import { LEVEL_CHOICES, RETIRED_LEVELS } from "../lib/icp/pickers";
 import { accessible, apiRequests, bulkBar, goTo, names, rowsOf, tick } from "./helpers";
 
 // The profile form (PF-49): one choice is one action, the chosen ones stand above their picker, and every dropdown's arrow has
@@ -64,8 +65,9 @@ test("with the mouse: each choice is one action, appears above its picker and is
   await expect(department.locator('option[value="operations"]')).toHaveCount(0);
   await expect(buyers.getByRole("status")).toHaveText("Operations added");
 
-  // All levels at once, under the names people use.
-  for (const name of Object.values(LEVEL_NAMES)) await expect(row.getByRole("button", { name, exact: true })).toBeVisible();
+  // All offered levels at once, under the names people use (PF-50: eight; "Trainee" and "Unpaid role" are no longer offered).
+  for (const code of LEVEL_CHOICES) await expect(level(row, code)).toBeVisible();
+  for (const code of RETIRED_LEVELS) await expect(level(row, code)).toHaveCount(0);
   for (const code of ["director", "vp"] as const) {
     await expect(level(row, code)).toHaveAttribute("aria-pressed", "false");
     await level(row, code).click();

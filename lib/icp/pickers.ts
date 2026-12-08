@@ -59,8 +59,14 @@ export function dropdownKey(state: Keys, key: string, choices: readonly { value:
 
 // The buyers.
 
-/** The levels in the order the form shows them, the most senior first. */
-export const LEVEL_CHOICES: readonly JobLevel[] = ["owner", "cxo", "vp", "director", "manager", "partner", "senior", "entry", "training", "unpaid"];
+/** The levels the form offers, in the order it shows them, the most senior first. */
+export const LEVEL_CHOICES: readonly JobLevel[] = ["owner", "cxo", "vp", "director", "manager", "partner", "senior", "entry"];
+
+/** No longer offered (PF-50, the owner's decision). A profile that holds one still shows it, so that it can be turned off. */
+export const RETIRED_LEVELS: readonly JobLevel[] = ["training", "unpaid"];
+
+/** The level buttons of one buyer: the offered ones, then any retired one it holds. */
+export const levelsShown = (held: readonly JobLevel[]): JobLevel[] => [...LEVEL_CHOICES, ...RETIRED_LEVELS.filter((level) => held.includes(level))];
 
 /** In the list of departments to add, the entry for a buyer without one. */
 export const NO_ROLE = "no role";

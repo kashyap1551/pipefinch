@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type Ref, type RefObject } from "react";
 import { addPick, dropdownKey, NO_KEYS, offer } from "@/lib/icp/pickers";
 import { fill } from "../fill";
 import { UI } from "../wording";
@@ -30,9 +30,11 @@ type AddProps<T extends string> = {
   /** Gets the chosen values with the new one at the end, and the new one. */
   onAdd: (chosen: T[], value: T) => void;
   max?: number;
+  /** The dropdown itself, for what moves the focus to it. */
+  ref?: Ref<HTMLSelectElement>;
 };
 
-export function AddOne<T extends string>({ label, options, chosen, show, onAdd, max }: AddProps<T>) {
+export function AddOne<T extends string>({ label, options, chosen, show, onAdd, max, ref }: AddProps<T>) {
   const id = useId();
   const keys = useRef(NO_KEYS);
   const [pending, setPending] = useState<string | null>(null);
@@ -57,6 +59,7 @@ export function AddOne<T extends string>({ label, options, chosen, show, onAdd, 
     <>
       {/* At the limit the dropdown stays, with nothing to offer, so that the focus is not lost. */}
       <select
+        ref={ref}
         aria-label={label}
         aria-describedby={open.full ? `${id}-full` : undefined}
         className="input mt-2 w-full"
@@ -94,14 +97,31 @@ export function AddOne<T extends string>({ label, options, chosen, show, onAdd, 
   );
 }
 
+type ChipsProps<T extends string> = {
+  name: string;
+  chosen: readonly T[];
+  onChange: (chosen: T[]) => void;
+  show: (value: T) => string;
+  /** The field's picker: the focus goes there after a removal, as the pressed button is gone. */
+  picker: RefObject<HTMLElement | null>;
+};
+
 /** The chosen values, each with a remove button. */
-export function Chips<T extends string>({ name, chosen, onChange, show }: { name: string; chosen: readonly T[]; onChange: (chosen: T[]) => void; show: (value: T) => string }) {
+export function Chips<T extends string>({ name, chosen, onChange, show, picker }: ChipsProps<T>) {
   return (
     <ul aria-label={name} className="mt-1 flex flex-wrap gap-2">
       {chosen.map((value) => (
         <li key={value} className="flex min-w-0 items-center rounded-control border border-line bg-accent-soft pl-2">
           <span className="break-words">{show(value)}</span>
-          <button type="button" className="min-h-8 min-w-8 cursor-pointer rounded-control text-base" aria-label={`${UI.remove} ${show(value)}`} onClick={() => onChange(chosen.filter((v) => v !== value))}>
+          <button
+            type="button"
+            className="min-h-8 min-w-8 cursor-pointer rounded-control text-base"
+            aria-label={`${UI.remove} ${show(value)}`}
+            onClick={() => {
+              onChange(chosen.filter((v) => v !== value));
+              picker.current?.focus();
+            }}
+          >
             <span aria-hidden="true">×</span>
           </button>
         </li>
@@ -121,10 +141,11 @@ type Props<T extends string> = {
 };
 
 export function ChipField<T extends string>({ name, options, chosen, onChange, addLabel, show }: Props<T>) {
+  const picker = useRef<HTMLSelectElement>(null);
   return (
     <>
-      {chosen.length === 0 ? <p className="mt-1 text-muted">{UI.noneChosen}</p> : <Chips name={name} chosen={chosen} onChange={onChange} show={show} />}
-      <AddOne label={addLabel} options={options} chosen={chosen} show={show} onAdd={onChange} />
+      {chosen.length === 0 ? <p className="mt-1 text-muted">{UI.noneChosen}</p> : <Chips name={name} chosen={chosen} onChange={onChange} show={show} picker={picker} />}
+      <AddOne ref={picker} label={addLabel} options={options} chosen={chosen} show={show} onAdd={onChange} />
     </>
   );
 }

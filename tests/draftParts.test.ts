@@ -130,7 +130,7 @@ describe("draftEmail with the answer in parts", () => {
   });
 
   it.each(DRAFT_PARTS)("refuses an answer that leaves the part “%s” out altogether, and names it", async (part) => {
-    const { [part]: _left, ...rest } = answer;
+    const rest = Object.fromEntries(Object.entries(answer).filter(([key]) => key !== part));
     const result = await draftEmail(en, deps(rest));
     expect(!result.ok && result.error.kind).toBe("rejected");
     expect(!result.ok && result.error.message).toContain(`${DRAFT_REASONS.partMissing}: ${part}.`);
