@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 import { UI } from "../app/wording";
-import { goTo, rowsOf, tick } from "./helpers";
+import { confirmExample, goTo, rowsOf, tick } from "./helpers";
 
 // PF-52: the phone's pages stand on the grey canvas with their cards and list raised on it, a field's border can be seen against
 // that grey, and the Leads page's blocks stand apart on a computer. Pictures of Leads and "Find leads" go to screenshots/pf-52/;
@@ -91,6 +91,22 @@ test("on a computer, 20px between the headline's block, the number cards and the
   const list = (await page.locator("main .notice").boundingBox())!;
   expect(cards.y - (head.y + head.height), "above the number cards").toBe(20);
   expect(list.y - (cards.y + cards.height), "under the number cards").toBe(20);
+});
+
+// GitHub's Linux draws text a little wider than a Mac and keeps room for a scroll bar, so a searched demo list's note takes two
+// lines there. PF-9's rule must hold with it: this makes the second line on any machine.
+test("on a computer, five leads still need no scrolling when the note above the list takes two lines", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "the phone's note takes two lines anyway");
+  await page.goto("/start", { waitUntil: "networkidle" });
+  await confirmExample(page, "US");
+  const rows = rowsOf(page, UI.listName);
+  await expect(rows.first()).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const note = page.locator("main .notice p").first();
+  await note.evaluate((p) => (p.style.maxWidth = "40rem"));
+  expect((await note.boundingBox())!.height, "two lines").toBe(32);
+  const fifth = (await rows.nth(4).boundingBox())!;
+  expect(fifth.y + fifth.height).toBeLessThanOrEqual(800);
 });
 
 async function picture(page: Page, info: TestInfo, name: string, theme: string) {

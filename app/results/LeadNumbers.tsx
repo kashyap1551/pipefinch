@@ -7,7 +7,7 @@ export function LeadNumbers({ numbers, className }: { numbers: readonly LeadNumb
   return (
     <ul className={`grid-cols-2 gap-3 lg:grid-cols-4 ${className}`}>
       {numbers.map(({ icon, value, label }, index) => (
-        <li key={icon} className={`card flex min-w-0 items-center gap-3 px-4 py-3 max-sm:flex-col max-sm:items-start max-sm:gap-2 ${index === 0 ? "card-accent" : ""}`}>
+        <li key={icon} className={`card flex min-w-0 items-center gap-3 px-4 py-3 md:py-2 max-sm:flex-col max-sm:items-start max-sm:gap-2 ${index === 0 ? "card-accent" : ""}`}>
           <span className="tile">
             <Icon name={icon} />
           </span>
