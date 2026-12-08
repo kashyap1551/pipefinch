@@ -44,6 +44,7 @@ async function startsHigh(page: Page, table: string, info: TestInfo) {
   } else {
     expect(page.viewportSize()).toEqual({ width: 1280, height: 800 });
     const fifth = (await rows.nth(4).boundingBox())!;
+    console.log(`${table}: the fifth row ends at ${fifth.y + fifth.height}px`);
     expect(fifth.y + fifth.height, `${table}: five rows without scrolling`).toBeLessThanOrEqual(800);
   }
 }
