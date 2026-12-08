@@ -25,6 +25,8 @@ async function showAnyway(page: Page, ranked: { fit: string }[]) {
   await accessible(page);
   await page.screenshot({ path: `e2e/screenshots/pf-35/no-demo-fit-${page.viewportSize()?.width}.png`, fullPage: true });
   await page.getByRole("button", { name: UI.showAnyway }).click();
+  // The button is gone with its box: the keyboard goes to the first lead (PF-56).
+  await expect(page.locator("button[data-name]").first()).toBeFocused();
 }
 
 const group = (page: Page, name: string) => page.getByRole("group", { name, exact: true });

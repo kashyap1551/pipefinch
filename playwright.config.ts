@@ -1,4 +1,5 @@
-import { defineConfig } from "@playwright/test";
+import { existsSync } from "node:fs";
+import { defineConfig, firefox, webkit } from "@playwright/test";
 
 // The page in a real browser. The PRODUCTION build is served on port 3200 (3000 is for `npm run dev`; 3100 is Career Co-pilot's browser test),
 // with data and AI switched off in the server. Specs are e2e/*.e2e.ts: vitest only looks in tests/.
@@ -6,6 +7,12 @@ import { defineConfig } from "@playwright/test";
 const PORT = 3200;
 /** An invented code for this server only, so that the browser test can try a right and a wrong one. It opens nothing: data and AI are off. */
 export const E2E_ACCESS_CODE = "invented-e2e-access-code-000000";
+
+/** The smoke set for Safari's and Firefox's engines (PF-56). Chromium has all the other tests. */
+const SMOKE = "**/engines.e2e.ts";
+// An engine is tried only where it is installed (`npm run e2e` stays usable without it). GitHub installs both and asks for both by
+// name (`npm run e2e:engines`), so a missing one fails there instead of being skipped.
+const ENGINES = Object.entries({ webkit, firefox }).filter(([, engine]) => existsSync(engine.executablePath()));
 
 export default defineConfig({
   testDir: "./e2e",
@@ -18,8 +25,9 @@ export default defineConfig({
   outputDir: "test-results",
   use: { baseURL: `http://127.0.0.1:${PORT}`, trace: "retain-on-failure" },
   projects: [
-    { name: "desktop", use: { browserName: "chromium", viewport: { width: 1280, height: 800 } } },
-    { name: "phone", use: { browserName: "chromium", viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
+    { name: "desktop", testIgnore: SMOKE, use: { browserName: "chromium", viewport: { width: 1280, height: 800 } } },
+    { name: "phone", testIgnore: SMOKE, use: { browserName: "chromium", viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } },
+    ...ENGINES.map(([name]) => ({ name, testMatch: SMOKE, use: { browserName: name as "webkit" | "firefox", viewport: { width: 1280, height: 800 } } })),
   ],
   webServer: {
     command: `npm run build && npm run start -- -p ${PORT}`,

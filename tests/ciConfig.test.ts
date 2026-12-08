@@ -15,6 +15,12 @@ describe("the CI workflow", () => {
     expect(ci).not.toMatch(/API_KEY|ACCESS_CODE/);
   });
 
+  it("installs the two other engines and runs the smoke set on them (PF-56)", () => {
+    expect(ci).toContain("npx playwright install --with-deps webkit firefox");
+    expect(ci).toContain("npm run e2e:engines");
+    expect(JSON.parse(readFileSync("package.json", "utf8")).scripts["e2e:engines"]).toBe("playwright test --project=webkit --project=firefox");
+  });
+
   it("runs the verify gates and the browser test", () => {
     expect(ci).toContain("npm run verify");
     expect(ci).toContain("npm run e2e");

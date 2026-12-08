@@ -921,6 +921,32 @@
     border-left: 0;
   }
 
+  /* A panel can have the keyboard itself: its ring is drawn inside, where it can be seen (PF-56). */
+  .drawer:focus-visible {
+    outline-offset: -3px;
+  }
+
+  /* The bars that stick to the window must not cover what the keyboard is on: the page scrolls that much further (PF-56). */
+  html:has(.topbar) {
+    scroll-padding-top: 5rem;
+  }
+
+  html:has(.sticky-foot) {
+    scroll-padding-bottom: 10rem;
+  }
+
+  @media (width < 40rem) {
+    html:has(.sticky-foot) {
+      scroll-padding-bottom: 20rem;
+    }
+  }
+
+  /* A date field's parts take the keyboard one by one, and its calendar button shows no ring: the whole field keeps one (PF-56). */
+  input[type="date"]:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
   .drawer::backdrop {
     background: rgb(0 0 0 / 0.45);
   }

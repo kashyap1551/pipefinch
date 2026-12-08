@@ -60,6 +60,9 @@ type Session = {
   /** The form of "Find leads" as it was left. */
   builder: BuilderDraft | null;
   setBuilder: (builder: BuilderDraft | null) => void;
+  /** What the frame's live region says to a screen reader (app/Shell.tsx): the end of a search (PF-56). */
+  said: string;
+  say: (words: string) => void;
   /** Forgets everything but the access code. */
   reset: () => void;
 };
@@ -77,6 +80,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [list, setList] = useState<OpenList | null | undefined>(undefined);
   const [work, setWork] = useState<Record<string, Work>>({});
   const [builder, setBuilder] = useState<BuilderDraft | null>(null);
+  const [said, say] = useState("");
 
   const changeWork = useCallback((key: string, change: (before: Work) => Work) => setWork((all) => ({ ...all, [key]: change(all[key] ?? NO_WORK) })), []);
 
@@ -89,7 +93,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <SessionContext value={{ accessCode, setAccessCode, confirmed, setConfirmed, imported, setImported, list, setList, workOf: (key) => work[key] ?? NO_WORK, changeWork, builder, setBuilder, reset }}>
+    <SessionContext value={{ accessCode, setAccessCode, confirmed, setConfirmed, imported, setImported, list, setList, workOf: (key) => work[key] ?? NO_WORK, changeWork, builder, setBuilder, said, say, reset }}>
       {children}
     </SessionContext>
   );

@@ -27,6 +27,7 @@ import { post } from "../post";
 import { ExcludedList, LeadTable } from "../RankedList";
 import { useSession, type OpenList, type Work } from "../session";
 import { TopBar } from "../TopBar";
+import { useFocusNext } from "../useFocusNext";
 import { UI } from "../wording";
 import { changeWorkspace, useWorkspace } from "../workspace/useWorkspace";
 import { AddToOutreach } from "./AddToOutreach";
@@ -78,6 +79,7 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
   const lowHidden = Boolean(list.nothingFits) && !anyway;
   /** How many leads the last "Add to outreach" put on the board; null before one, or when the browser did not keep it. */
   const [outreachAdded, setOutreachAdded] = useState<number | null>(null);
+  const focusNext = useFocusNext();
   const onBoardKeys = new Set(saved ? boardRows(saved.workspace).map((row) => row.key) : []);
 
   const all = tableRows(ranked);
@@ -202,7 +204,14 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
             <Link href="/start" className="btn">
               {UI.exampleLabel}
             </Link>
-            <button type="button" className="btn" onClick={() => setAnyway(true)}>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                focusNext(() => document.querySelector<HTMLElement>("button[data-name]"));
+                setAnyway(true);
+              }}
+            >
               {UI.showAnyway}
             </button>
           </p>
@@ -238,7 +247,7 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
       )}
 
       {picked.size > 0 && (
-        <div role="region" aria-label={UI.bulkName} className="card sticky bottom-2 z-10 mt-2 flex max-h-[70dvh] flex-wrap items-start gap-2 overflow-y-auto border-accent shadow-lg">
+        <div role="region" aria-label={UI.bulkName} className="card sticky-foot sticky bottom-2 z-10 mt-2 flex max-h-[70dvh] flex-wrap items-start gap-2 overflow-y-auto border-accent shadow-lg">
           <p className="flex min-h-9 items-center gap-1">
             <strong>
               {picked.size} {UI.pickedCount}
@@ -261,7 +270,15 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
             {UI.addToOutreach}
           </button>
           <CrmSend payload={crmPayload} disabled={picked.size === 0} onSent={(count) => changeWorkspace((workspace) => logExport(workspace, { format: "webhook", count }, new Date()))} />
-          <button type="button" className="btn" onClick={() => set(() => ({ picked: new Set() }))}>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              // The bar goes with the picks: the keyboard goes to "select all".
+              focusNext(() => document.querySelector<HTMLElement>("[data-select-all]"));
+              set(() => ({ picked: new Set() }));
+            }}
+          >
             {UI.clearPicks}
           </button>
         </div>

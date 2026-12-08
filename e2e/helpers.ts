@@ -103,3 +103,79 @@ export function apiRequests(page: Page) {
   });
   return asked;
 }
+
+// The keyboard (PF-56).
+
+/** The focused thing, in words, for a message. "body" means that no thing has the keyboard. */
+export const focused = (page: Page) =>
+  page.evaluate(() => {
+    const el = document.activeElement as HTMLElement | null;
+    if (!el || el === document.body) return "body";
+    const said = el.getAttribute("aria-label") || el.innerText || (el as HTMLInputElement).labels?.[0]?.innerText || el.id;
+    return `${el.tagName.toLowerCase()} "${(said ?? "").trim().replace(/\s+/g, " ").slice(0, 50)}"`;
+  });
+
+/**
+ * How well the focus ring shows. The window round the focused thing is pictured with its outline and without; the pixels that
+ * differ are the ring, and in the second picture they are what is next to it. The answer is how many of them reach 3 to 1,
+ * counted in lines round the thing: 1 is one full pixel line all round, a 2px ring is about 2. A ring that is covered, cut off
+ * or faint comes out near 0.
+ */
+export async function ringLines(page: Page) {
+  // A link that wraps over two lines has two boxes, each with its own ring.
+  const { at, boxes } = await page.evaluate(() => {
+    const el = document.activeElement as HTMLElement;
+    const sides = ({ left, top, right, bottom }: DOMRect) => ({ left, top, right, bottom });
+    return { at: sides(el.getBoundingClientRect()), boxes: [...el.getClientRects()].map(sides) };
+  });
+  const view = page.viewportSize()!;
+  const x = Math.max(0, Math.floor(at.left) - 6);
+  const y = Math.max(0, Math.floor(at.top) - 6);
+  const clip = { x, y, width: Math.min(view.width, Math.ceil(at.right) + 6) - x, height: Math.min(view.height, Math.ceil(at.bottom) + 6) - y };
+  if (clip.width <= 0 || clip.height <= 0) return 0;
+  const shot = () => page.screenshot({ clip, animations: "disabled", caret: "hide", scale: "css" });
+  const outline = (colour: string) =>
+    page.evaluate((value) => {
+      const style = (document.activeElement as HTMLElement).style;
+      if (value) style.setProperty("outline-color", value, "important");
+      else style.removeProperty("outline-color");
+    }, colour);
+  const ringed = await shot();
+  await outline("transparent");
+  const bare = await shot();
+  await outline("");
+  const strong = await page.evaluate(
+    async ([a, b]) => {
+      const pixels = async (png: string) => {
+        const img = new Image();
+        img.src = `data:image/png;base64,${png}`;
+        await img.decode();
+        const canvas = document.createElement("canvas");
+        [canvas.width, canvas.height] = [img.width, img.height];
+        const ink = canvas.getContext("2d")!;
+        ink.drawImage(img, 0, 0);
+        return ink.getImageData(0, 0, img.width, img.height).data;
+      };
+      const [one, two] = [await pixels(a), await pixels(b)];
+      const part = (v: number) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+      const light = (d: Uint8ClampedArray, i: number) => 0.2126 * part(d[i]) + 0.7152 * part(d[i + 1]) + 0.0722 * part(d[i + 2]);
+      let count = 0;
+      for (let i = 0; i < one.length; i += 4) {
+        const [hi, lo] = [light(one, i), light(two, i)].sort((m, n) => n - m);
+        if ((hi + 0.05) / (lo + 0.05) >= 3) count++;
+      }
+      return count;
+    },
+    [ringed.toString("base64"), bare.toString("base64")],
+  );
+  // Once round each box, as far as it is inside the window.
+  const round = boxes.reduce((sum, b) => sum + 2 * (Math.max(1, Math.min(view.width, b.right) - Math.max(0, b.left)) + Math.max(1, Math.min(view.height, b.bottom) - Math.max(0, b.top))), 0);
+  return strong / round;
+}
+
+/** The focused thing shows a ring that can be seen. */
+export async function expectRing(page: Page) {
+  const what = await focused(page);
+  expect(what, "something has the keyboard").not.toBe("body");
+  expect(await ringLines(page), `a visible focus ring on ${what} (${new URL(page.url()).pathname})`).toBeGreaterThanOrEqual(1);
+}

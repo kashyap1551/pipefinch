@@ -47,7 +47,7 @@ export default function Landing() {
             </span>
             {UI.brand}
           </p>
-          <nav className="hidden gap-7 font-medium text-muted md:flex">
+          <nav aria-label={UI.brand} className="hidden gap-7 font-medium text-muted md:flex">
             <a href="#how-it-works" className="inline-flex min-h-9 items-center hover:text-ink">
               {UI.stepsHeading}
             </a>

@@ -107,7 +107,7 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
               <th scope="col" className="w-px max-sm:w-14 max-sm:h-9 max-sm:py-0">
                 <span className="sr-only">{UI.colSelect}</span>
                 <label className={tickBox}>
-                  <input type="checkbox" className={tick} aria-label={UI.selectAll} checked={allPicked} disabled={shown.length === 0} onChange={(e) => onPick(shown, e.target.checked)} />
+                  <input type="checkbox" data-select-all className={tick} aria-label={UI.selectAll} checked={allPicked} disabled={shown.length === 0} onChange={(e) => onPick(shown, e.target.checked)} />
                 </label>
               </th>
               {SORT_KEYS.map((key) => (

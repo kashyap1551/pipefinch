@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { checkWebhookUrl, readWebhook, saveWebhook, sendToWebhook, type AddressProblem, type CrmPayload } from "@/lib/crm/webhook";
 import { browserStorage } from "@/lib/workspace/store";
 import { Consent } from "../Consent";
 import { fill } from "../fill";
+import { useFocusNext } from "../useFocusNext";
 import { useOwnComputer } from "../useOwnComputer";
 import { UI } from "../wording";
 
@@ -30,6 +31,13 @@ export function CrmSend({ payload, disabled, onSent }: Props) {
   // The address as given on this page, for a browser that keeps nothing.
   const [typed, setTyped] = useState<string | null>(null);
   const ownComputer = useOwnComputer();
+  // When a step closes and takes its buttons with it, the keyboard goes back to "Send to my CRM".
+  const button = useRef<HTMLButtonElement>(null);
+  const focusNext = useFocusNext();
+  function close() {
+    focusNext(() => button.current);
+    setStep({ name: "closed" });
+  }
 
   function ask(address: string) {
     const checked = checkWebhookUrl(address);
@@ -58,7 +66,7 @@ export function CrmSend({ payload, disabled, onSent }: Props) {
     setMessage("");
     const result = await sendToWebhook(url, leads);
     setSending(false);
-    setStep({ name: "closed" });
+    close();
     if (result.ok) {
       onSent(leads.leads.length);
       setMessage(fill(UI.crmSent, { host, count: leads.leads.length }));
@@ -71,7 +79,7 @@ export function CrmSend({ payload, disabled, onSent }: Props) {
 
   return (
     <div className="flex min-w-0 flex-1 basis-72 flex-col">
-      <button type="button" className="btn self-start" aria-expanded={step.name !== "closed"} aria-describedby="crm-what" disabled={disabled || sending} onClick={start}>
+      <button ref={button} type="button" className="btn self-start" aria-expanded={step.name !== "closed"} aria-describedby="crm-what" disabled={disabled || sending} onClick={start}>
         {UI.crmSend}
       </button>
       <Consent id="crm-what">{UI.crmWhat}</Consent>
@@ -113,7 +121,7 @@ export function CrmSend({ payload, disabled, onSent }: Props) {
             <button type="submit" className="btn-primary">
               {UI.crmContinue}
             </button>
-            <button type="button" className="btn" onClick={() => setStep({ name: "closed" })}>
+            <button type="button" className="btn" onClick={close}>
               {UI.cancel}
             </button>
           </div>
@@ -130,7 +138,7 @@ export function CrmSend({ payload, disabled, onSent }: Props) {
             <button type="button" className="btn" disabled={sending} onClick={() => setStep({ name: "address", text: step.url })}>
               {UI.crmChange}
             </button>
-            <button type="button" className="btn" disabled={sending} onClick={() => setStep({ name: "closed" })}>
+            <button type="button" className="btn" autoFocus disabled={sending} onClick={close}>
               {UI.cancel}
             </button>
           </div>

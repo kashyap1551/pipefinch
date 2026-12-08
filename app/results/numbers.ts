@@ -15,6 +15,11 @@ export function leadHeadline(ranked: readonly RankedLead[]): string {
   return strong === 1 ? UI.headlineOne : fill(UI.headlineMany, { n: strong });
 }
 
+/** What a screen reader is told when a search ends (PF-56). It repeats no sentence of the page. */
+export function searchSaid(count: number): string {
+  return count === 1 ? UI.searchDoneOne : fill(UI.searchDone, { count });
+}
+
 export type LeadNumber = { icon: IconName; value: number; label: string };
 
 export function leadNumbers(ranked: readonly RankedLead[], onBoard: ReadonlySet<string>): LeadNumber[] {

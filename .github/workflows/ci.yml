@@ -54,3 +54,27 @@ jobs:
             playwright-report
             test-results
           retention-days: 7
+
+  # Safari's engine (webkit) and Firefox, with the smoke set (e2e/engines.e2e.ts). Beside the job above, not in it, so neither
+  # runs out of time.
+  engines:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps webkit firefox
+      - run: npm run e2e:engines
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: engines
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
