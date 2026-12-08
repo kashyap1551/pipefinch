@@ -77,12 +77,13 @@ for (const theme of ["light", "dark"] as const) {
   });
 }
 
-test("on a phone the page is as it was: its own ground edge to edge, and the line under the top bar", async ({ page }, info) => {
-  test.skip(info.project.name !== "phone", "a wide screen has no ground of its own");
+// PF-52: the phone stands on the canvas too. Before, it had a white ground of its own.
+test("on a phone the page stands on the canvas too, edge to edge, with the line under the top bar", async ({ page }, info) => {
+  test.skip(info.project.name !== "phone", "a wide screen is checked above");
   await page.goto("/results", { waitUntil: "networkidle" });
   const seen = await around(page);
-  expect(seen.boxes[0]).toEqual({ background: "rgb(255, 255, 255)", edges: NO_EDGES, shadow: "none" });
-  expect(seen.bar).toEqual({ background: "rgb(255, 255, 255)", edges: "0px 0px 1px 0px", shadow: "none" });
+  for (const box of [...seen.boxes, seen.main]) expect(box).toEqual({ background: CLEAR, edges: NO_EDGES, shadow: "none" });
+  expect(seen.bar).toEqual({ background: seen.canvas, edges: "0px 0px 1px 0px", shadow: "none" });
   const main = (await page.locator("main").boundingBox())!;
   expect([main.x, main.width]).toEqual([0, 390]);
 });

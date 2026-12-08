@@ -796,3 +796,11 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-08 — Builder: **the three words are in one place** (lib/ranking/fitNames.ts), used by the screens and the downloaded file, which now writes "Strong", "Medium", "Low" (was "high", "medium", "low"). Saved data and the codes are unchanged. The case study's "all High fit" and its two pictures, and docs/RANKING.md, were changed too.
 - 2026-12-08 — Builder: **the tab icon** is app/icon.svg (the sidebar's tile) and app/apple-icon.png, drawn from it by e2e/pf51.e2e.ts with square corners, as a phone rounds them itself. app/favicon.ico is deleted. Source: node_modules/next/dist/docs/app/api-reference/file-conventions/metadata/app-icons.md.
 - 2026-12-08 — Builder: **tests changed with the round:** tests/csvExport.test.ts and tests/board.test.ts (the file writes the words shown); tests/theme.test.ts (a comment only: some inputs now stand on the canvas).
+
+## Three touches from PF-51's report (PF-52)
+
+- 2026-12-08 — **The reviewer merged PF-51** (PR #39, `2ea4d66`). Answers to its five points: (1) the phone gets the grey canvas too; (2) the filter dropdowns' border reaches 3 to 1 against the grey; (3) Settings, Privacy and Plans starting under their title: accepted; (4) the case study's "all Strong fit" and its new pictures: accepted, as the owner chose "Strong" everywhere; (5) the blocks on the Leads page open up as in the approved picture.
+- 2026-12-08 — Builder: **one shared border for fields, dropdowns and toggles,** `field-edge` (app/globals.css): `#848b98` in light, 3.11 to 1 on the canvas; `#6b7280` in dark, as before. The design file's `border-control` (`edge`, `#8a919e` in light, 2.88 to 1) keeps its value, as the design files are binding and tests/tokens.test.ts holds the app to them.
+- 2026-12-08 — Builder: **the phone keeps the thin line under its top bar,** now on the canvas; a computer has none.
+- 2026-12-08 — Builder: **the 20px on the Leads page** (768px and wider) stand above and under the number cards. The headline and the three folded boxes under it stay one block, 8px apart.
+- 2026-12-08 — Builder: **tests changed with the round:** e2e/pf51.e2e.ts (the phone's ground is the canvas, was white); tests/theme.test.ts (the new token and its pairs). The README's, home page's and PF-9's pictures are taken again.

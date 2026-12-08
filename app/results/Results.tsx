@@ -288,8 +288,9 @@ export function Results({ list, title, intro, children, prepared = NONE_PREPARED
     <>
       <TopBar title={title}>{exportMenu}</TopBar>
       <main className="page max-sm:pt-1.5">
+        {/* On a computer the cards stand 20px from the headline's block and from the list, as in the approved picture. */}
         {intro}
-        {numbers && <LeadNumbers numbers={numbers} className="mt-2.5 mb-2 hidden sm:grid" />}
+        {numbers && <LeadNumbers numbers={numbers} className="mt-2.5 mb-2 hidden sm:grid md:my-5" />}
         {children}
         {body}
       </main>
