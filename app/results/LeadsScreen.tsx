@@ -69,7 +69,7 @@ export function LeadsScreen({ example, prepared }: { example: OpenList; prepared
             </div>
           )}
           {/* The answer first, then the profile it is for, and how it was reached. */}
-          <h2 className="headline mb-2 max-sm:mb-1">{leadHeadline(shown.ranked)}</h2>
+          <h2 className="headline mb-2 max-sm:mb-1 md:mb-1">{leadHeadline(shown.ranked)}</h2>
           <div className="grid gap-1 md:gap-3 lg:grid-cols-[minmax(0,1fr)_12rem_11rem] lg:items-start">
             <ProfileFold icp={shown.icp} heading={shown.profileHeading} />
             <details className="card card-fold py-0 md:py-1">
@@ -88,7 +88,7 @@ export function LeadsScreen({ example, prepared }: { example: OpenList; prepared
       }
     >
       {(shown.notes.length > 0 || shown.live) && (
-        <div className="notice mt-2 py-1 text-xs max-sm:mt-1 max-sm:px-2.5">
+        <div className="notice mt-2 py-1 text-xs max-sm:mt-1 max-sm:px-2.5 md:py-0.5">
           {shown.notes.map((note) => (
             <p key={note}>{note}</p>
           ))}

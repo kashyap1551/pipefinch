@@ -2,8 +2,7 @@
 
 /* The Product Family look (PF-50), shared with the owner's other products; Pipefinch's accent is blue. The values are those of
    docs/design/product-family-tokens.css, exactly (tests/tokens.test.ts). The look in one line: layers, not boxes. The grey canvas
-   ("paper") holds the sidebar and the page, and raised cards stand on it (PF-51: no panel; a phone's page keeps the "surface"
-   ground). The font is Inter, downloaded when the site is built and served by the site itself (app/layout.tsx). The colours are
+   ("paper") holds the sidebar and the page, and raised cards stand on it (PF-51: no panel; PF-52: on a phone too). The font is Inter, downloaded when the site is built and served by the site itself (app/layout.tsx). The colours are
    variables so that light and dark swap in one place; tests/theme.test.ts checks their contrast. */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -59,6 +58,7 @@
   --border-subtle: #ebedf0;
   --line: #dfe2e7;
   --edge: #8a919e;
+  --field-edge: #848b98;
   --ink: #111318;
   --muted: #4b5160;
   --ink-tertiary: #646b78;
@@ -98,6 +98,7 @@
     --border-subtle: #202228;
     --line: #2b2e35;
     --edge: #6b7280;
+    --field-edge: #6b7280;
     --ink: #eceef2;
     --muted: #adb2bf;
     --ink-tertiary: #8d93a1;
@@ -135,6 +136,7 @@
   --border-subtle: #202228;
   --line: #2b2e35;
   --edge: #6b7280;
+  --field-edge: #6b7280;
   --ink: #eceef2;
   --muted: #adb2bf;
   --ink-tertiary: #8d93a1;
@@ -188,16 +190,11 @@
 }
 
 @layer components {
-  /* The app's column beside the sidebar: the top bar, the page, the footer. On a computer it stands straight on the canvas, with
+  /* The app's column beside the sidebar: the top bar, the page, the footer. It stands straight on the canvas. On a computer it has
      the approved picture's room around it (docs/design/kit.css, k-main: 28px right, 32px bottom, 12px left; the 18px at the top
-     is the top bar's, which sticks to the window). On a phone it has its own ground, edge to edge. */
-  .app-column {
-    background: var(--surface);
-  }
-
+     is the top bar's, which sticks to the window). */
   @media (width >= 48rem) {
     .app-column {
-      background: none;
       padding: 0 1.75rem 2rem 0.75rem;
     }
 
@@ -218,7 +215,10 @@
     padding-inline: 1rem;
   }
 
+  /* A field's, dropdown's and toggle's border is "field-edge": the design file's border-control ("edge") is 2.88 to 1 against the
+     canvas in light, under the 3 to 1 a control's border needs, and these may stand straight on the canvas (tests/theme.test.ts). */
   .input {
+    border-color: var(--field-edge);
     padding-inline: 0.75rem;
   }
 
@@ -293,7 +293,7 @@
   .toggle {
     min-height: 2rem;
     border-radius: 9999px;
-    border: 1px solid var(--edge);
+    border: 1px solid var(--field-edge);
     background: var(--surface-raised);
     padding-inline: 0.625rem;
     font-weight: 500;

@@ -113,9 +113,8 @@ function contrast(a: string, b: string) {
 
 /**
  * Text on a background: 4.5 to 1 (WCAG 2.1 AA, 1.4.3). Control borders, focus rings and icons: 3 to 1 (1.4.11).
- * PF-50: the pairs are those of the new layers. PF-51 took the panel away, so a few inputs (the filters of a table) now stand on
- * "paper" (the canvas), where the design file's border-control reaches 2.88 to 1 in light, outside the box; inside, on the box's
- * own white, it passes. The pair is not listed here, and docs/rounds/PF-51-REPORT.md puts it to the reviewer.
+ * PF-50: the pairs are those of the new layers. PF-52: fields, dropdowns and toggles may stand straight on "paper" (the canvas),
+ * where the design file's border-control ("edge") reaches only 2.88 to 1 in light, so they have a border of their own: "field-edge".
  */
 const GROUNDS = ["paper", "surface", "surface-raised", "surface-sunken", "surface-hover", "accent-soft"];
 const TEXT: [string, string][] = [
@@ -140,6 +139,10 @@ const EDGES: [string, string][] = [
   ["edge", "surface"],
   ["edge", "surface-raised"],
   ["edge", "surface-sunken"],
+  ["field-edge", "paper"],
+  ["field-edge", "surface"],
+  ["field-edge", "surface-raised"],
+  ["field-edge", "surface-sunken"],
   ["accent", "paper"],
   ["accent", "surface"],
   ["accent", "surface-raised"],
@@ -150,7 +153,7 @@ describe("the colour tokens", () => {
   it("are one set: the same names in light and dark, and the two ways to dark agree", () => {
     expect(Object.keys(light).sort()).toEqual(
       [
-        ...["paper", "surface", "surface-raised", "surface-sunken", "surface-hover", "surface-selected", "border-subtle", "line", "edge"],
+        ...["paper", "surface", "surface-raised", "surface-sunken", "surface-hover", "surface-selected", "border-subtle", "line", "edge", "field-edge"],
         ...["ink", "muted", "ink-tertiary", "ink-disabled", "accent", "accent-soft", "on-accent"],
         ...["success", "success-soft", "warning", "warning-soft", "danger", "danger-soft"],
         ...["sky-top", "sky-middle", "sky-low", "sky-end"],
@@ -188,6 +191,12 @@ describe("the colour tokens", () => {
   ])("reach WCAG AA in %s for every text and edge pair", (_, theme) => {
     for (const [fore, back] of TEXT) expect(contrast(theme[fore], theme[back]), `text ${fore} on ${back}`).toBeGreaterThanOrEqual(4.5);
     for (const [fore, back] of EDGES) expect(contrast(theme[fore], theme[back]), `edge ${fore} on ${back}`).toBeGreaterThanOrEqual(3);
+  });
+
+  it("draw every field, dropdown and toggle with the one border that passes on the canvas", () => {
+    // Every <input>, <select> and <textarea> with a border wears .input; a choice that is on or off wears .toggle.
+    expect(css).toMatch(/\n  \.input \{[^}]*border-color: var\(--field-edge\);/);
+    expect(css).toMatch(/\n  \.toggle \{[^}]*border: 1px solid var\(--field-edge\);/);
   });
 
   it("are the only colours the screens use", () => {
