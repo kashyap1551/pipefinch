@@ -138,7 +138,7 @@ It worked, on the third try. The reviewer ran it on the public site, in my brows
 
 1. **Refused.** The People Data Labs key I had typed into Vercel was wrong. I pasted it again.
 2. **Answered, and then lost.** The page had been opened before the site was deployed again, and moving to the Leads page reloaded it. The access code and the list were only in the page's memory, so the demo appeared instead. Credits may have been spent for nothing. That was our fault: a result that costs credits has to survive a reload. The list is now saved in the browser the moment it arrives.
-3. **Worked.** 10 real leads, all High fit; about 70 real leads left for the month; one work email, labelled as guessed and not verified; a Claude Haiku draft that the reviewer would send; and a wrong code was refused.
+3. **Worked.** 10 real leads, all Strong fit; about 70 real leads left for the month; one work email, labelled as guessed and not verified; a Claude Haiku draft that the reviewer would send; and a wrong code was refused.
 
 **What else the reviewer's check found:**
 

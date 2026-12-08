@@ -1,6 +1,7 @@
 import { cityName, countryName } from "../leads/display";
 import { NAME_SPLIT_NOTE, namesForExport } from "../leads/names";
 import type { Lead } from "../leads/types";
+import { FIT_NAMES } from "../ranking/fitNames";
 import type { Fit, RankNote, Reason } from "../ranking/rank";
 import { neutralizeFormulas } from "./formulas";
 import { hubspotIndustry } from "./hubspotIndustry";
@@ -57,7 +58,7 @@ const OWN_COLUMNS: Column[] = [
   ["Pipefinch company HQ city", ({ lead }) => lead.company.hqCity && cityName(lead.company.hqCity)],
   ["Pipefinch job start date", ({ lead }) => lead.jobStartDate],
   ["Pipefinch last verified", ({ lead }) => lead.lastVerified],
-  ["Pipefinch fit", ({ fit }) => fit],
+  ["Pipefinch fit", ({ fit }) => fit && FIT_NAMES[fit]],
   ["Pipefinch reasons", ({ reasons, notes }) => reasons && reasonLines(reasons, notes).join("; ")],
   ["Pipefinch email status", ({ lead }) => lead.email?.status],
   // Says that the first and last name in this row were not in the record: they were split off the full name (lib/leads/names.ts).

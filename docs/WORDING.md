@@ -42,7 +42,7 @@ On every screen but the first page: a sidebar (a drawer on a phone), a top bar w
 | APPROVED (2026-12-04) | profile row | Buyers |
 | APPROVED (2026-12-04) | profile row | Left out: job titles containing |
 | APPROVED (2026-12-04) | rule heading, opens the rule | How fit is decided |
-| APPROVED (2026-12-04) | rule | High: every point is met. |
+| APPROVED (2026-12-08, the owner's choice of "Strong", PF-51; was "High") | rule | Strong: every point is met. |
 | APPROVED (2026-12-06, the reviewer; PF-35, replaces the sentence approved on 2026-12-04, which ended "A known buyer level that is not asked for is always Low.") | rule | Medium: the buyer role is met, and exactly one other point is not met or has no evidence. A known buyer level below the levels asked is always Low. |
 | APPROVED (2026-12-04) | rule | Low: everything else. |
 | APPROVED (2026-12-04) | rule | “No evidence” means the record does not say. It never counts as met. |
@@ -56,8 +56,8 @@ On every screen but the first page: a sidebar (a drawer on a phone), a top bar w
 | APPROVED (2026-12-04) | columns | "Select", "Name", "Company", "Industry", "Size", "Country", "Fit" |
 | APPROVED (2026-12-04) | tick box over the column (screen readers) | Select all shown leads |
 | APPROVED (2026-12-04) | tick box of a row, followed by the person's name (screen readers) | Select |
-| APPROVED (2026-12-04) | fit badge in the table, and in the fit filter | "High", "Medium", "Low" |
-| APPROVED (2026-12-04) | fit badge in the panel | "High fit", "Medium fit", "Low fit" |
+| APPROVED (2026-12-08, the owner, PF-51; was "High") | fit badge in the table, and in the fit filter | "Strong", "Medium", "Low" |
+| APPROVED (2026-12-08, the owner, PF-51; was "High fit") | fit badge in the panel | "Strong fit", "Medium fit", "Low fit" |
 | APPROVED (2026-12-04) | name of the panel, for screen readers | Lead details |
 | APPROVED (2026-12-04) | headings in the panel | "Person", "Company", "Why this fit" |
 | APPROVED (2026-12-04) | a reason's point | "Industry", "Company size", "Company HQ country", "Buyer role", "Buyer level" |
@@ -660,7 +660,7 @@ Shown on the import page.
 
 ## CSV export (lib/csv/export.ts)
 
-Column names in the downloaded file ("Export"). A company size is written as for example "201-500 people"; the values of fit are "high", "medium", "low"; a reason reads "field: outcome (value)", or "field: outcome (title, role from job title)" and the same for level when it was read from the title.
+Column names in the downloaded file ("Export"). A company size is written as for example "201-500 people"; the values of fit are "Strong", "Medium", "Low" (the owner, 2026-12-08, PF-51; before that "high", "medium", "low"); a reason reads "field: outcome (value)", or "field: outcome (title, role from job title)" and the same for level when it was read from the title.
 
 | Status | File | Column names |
 | - | - | - |
@@ -685,6 +685,8 @@ Read on GitHub; not shown by the app. The whole file, with the descriptions of i
 | - | - | - |
 | APPROVED (2026-12-05) | README.md, heading (PF-25) | The business side |
 | APPROVED (2026-12-05) | README.md, the line under it, with its two links | How it could earn money: planned prices (nothing is for sale) and a one-page business case. |
+| DRAFT (PF-51) | README.md, the description of the first picture (was "… a small table of invented leads and three steps", true before PF-50) | The first page: the promise, a way into the demo and a picture of the Leads page with invented leads |
+| DRAFT (PF-51) | docs/RANKING.md, above the three levels | The screens and the downloaded file call the three levels Strong, Medium and Low (the owner, 2026-12-08). In the code and in what a browser keeps, a Strong fit is still `high`. |
 
 ## The business case (PF-25)
 
@@ -719,7 +721,7 @@ Every sentence row here was **APPROVED by the reviewer on 2026-12-06** (PF-36), 
 | APPROVED (2026-12-06, the reviewer; PF-35) | Person facts in a lead's panel: the role and level read from the title, after the value | (from job title) (the existing words "from job title", approved with the reasons) |
 | APPROVED (2026-12-06, the reviewer, with this one edit made by the reviewer in PF-36; PF-35) | first page when the server has AI off | AI is switched off on this public demo. Try an example, fill in the profile yourself, or rank your own list. |
 | APPROVED (2026-12-06, the reviewer; PF-35) | first page, button that opens the import page | Rank your own list (CSV) |
-| APPROVED (2026-12-06, the reviewer; PF-35) | leads page, when no invented lead is High or Medium for a profile of the visitor's own | None of the 40 invented demo leads fit this profile. Rank your own list instead, or try an example. |
+| APPROVED (2026-12-06, the reviewer; PF-35) | leads page, when no invented lead is Strong or Medium for a profile of the visitor's own | None of the 40 invented demo leads fit this profile. Rank your own list instead, or try an example. |
 | APPROVED (2026-12-06, the reviewer; PF-35) | the button that shows the Low rows after that | Show them anyway |
 | APPROVED (2026-12-06, the reviewer; PF-35) | import page, opens the list of columns | Which columns are read |
 | APPROVED (2026-12-06, the reviewer; PF-35) | import page, the list of columns | Needed: a name (Full Name, or First Name and Last Name) and a Company. |
@@ -730,7 +732,7 @@ Every sentence row here was **APPROVED by the reviewer on 2026-12-06** (PF-36), 
 | APPROVED (2026-12-06, the reviewer; PF-35) | import page, when no profile is confirmed in this tab and some are saved: field name and its first choice | "Use a saved profile", "Choose a saved profile" |
 | APPROVED (2026-12-06, the reviewer; PF-35) | name of an imported file's saved list (lib/workspace/store.ts, `IMPORT_NAME_PREFIX`) | Imported: {file name} |
 | APPROVED (2026-12-06, the reviewer; PF-35) | a lead's panel and the bar over ticked leads, button | Add to outreach |
-| APPROVED (2026-12-06, the reviewer; PF-35) | a lead's panel, when the lead is already on the board | On the outreach board |
+| APPROVED (2026-12-06, the reviewer; PF-35; and the owner, 2026-12-08) | a lead's panel, when the lead is already on the board, and the fourth number card of the Leads page | On the outreach board |
 | APPROVED (2026-12-06, the reviewer; PF-35) | under the table, after "Add to outreach" | Added to the outreach board: {count}. |
 | APPROVED (2026-12-06, the reviewer; PF-35) | the page for an address that matches nothing: tab title, heading, text, second link | "Pipefinch — page not found", "Page not found", "There is no page at this address. Go to Find leads, or back to the first page.", "First page" |
 | APPROVED (2026-12-06, the reviewer; PF-35) | "Facts from the record used in this draft": a country and a city are written as names (United Kingdom, Stuttgart) | no new words |
@@ -892,19 +894,19 @@ A department with no level chosen shows the approved "No level chosen: any level
 
 ## PF-50: the new look (app/wording.ts, app/page.tsx, app/results/)
 
-The numbers are counted from the list on screen and from the outreach board this browser keeps. "Strong" is a High fit. The home page's header uses sentences already listed above ("How it works", "Plans", "Privacy", "Find leads").
+The numbers are counted from the list on screen and from the outreach board this browser keeps. "Strong" is the highest of the three fit levels, as every screen names it since PF-51. The home page's header uses sentences already listed above ("How it works", "Plans", "Privacy", "Find leads").
 
 | Status | Where | Sentence |
 | - | - | - |
 | APPROVED (2026-12-08, PF-50 round file, C4) | the headline of the Leads page | {n} strong leads for this profile |
-| DRAFT (PF-50) | the headline with exactly one | 1 strong lead for this profile |
-| DRAFT (PF-50) | the headline with none | No strong leads for this profile |
-| DRAFT (PF-50) | number card (one: "Strong fit") | Strong fits |
-| DRAFT (PF-50) | number card with exactly one | Strong fit |
-| DRAFT (PF-50) | number card (one: "Medium fit") | Medium fits |
-| DRAFT (PF-50) | number card with exactly one | Medium fit |
-| DRAFT (PF-50) | number card | Leads in this list |
-| DRAFT (PF-50) | number card with exactly one | Lead in this list |
+| APPROVED (2026-12-08, the owner) | the headline with exactly one | 1 strong lead for this profile |
+| APPROVED (2026-12-08, the owner) | the headline with none | No strong leads for this profile |
+| APPROVED (2026-12-08, the owner) | number card (one: "Strong fit") | Strong fits |
+| APPROVED (2026-12-08, the owner) | number card with exactly one | Strong fit |
+| APPROVED (2026-12-08, the owner) | number card (one: "Medium fit") | Medium fits |
+| APPROVED (2026-12-08, the owner) | number card with exactly one | Medium fit |
+| APPROVED (2026-12-08, the owner) | number card | Leads in this list |
+| APPROVED (2026-12-08, the owner) | number card with exactly one | Lead in this list |
 | APPROVED (2026-12-08, PF-50 round file, C5) | home page, top right | Enter access code |
-| DRAFT (PF-50) | home page, what the picture shows (for screen readers) | The Leads page: a headline, four numbers and a ranked list of invented leads, each with its fit. |
+| APPROVED (2026-12-08, the owner) | home page, what the picture shows (for screen readers) | The Leads page: a headline, four numbers and a ranked list of invented leads, each with its fit. |
 

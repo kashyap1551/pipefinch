@@ -4,7 +4,7 @@ Pipefinch is a workspace for B2B sales. You describe your business in two senten
 
 **Live demo: https://pipefinch.vercel.app** (invented people and companies only)
 
-![The first page: the promise, a way into the demo, a small table of invented leads and three steps](docs/img/first-page.png)
+![The first page: the promise, a way into the demo and a picture of the Leads page with invented leads](docs/img/first-page.png)
 
 | Find leads | Leads | A lead's panel |
 | - | - | - |

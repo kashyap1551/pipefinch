@@ -62,7 +62,7 @@ describe.each(EXPORT_TARGETS)("export for %s", (target) => {
 
   it("writes fit, reasons naming fields, and the email status", () => {
     const row = table(exportCsv(rankLeads([exampleLead({ email: { address: "jane.sample@example.com", status: "guessed", source: "hunter" }, company: { ...exampleLead().company, hqCountry: "austria", sizeRange: null } })], exampleIcp()).ranked, target))[0];
-    expect(row["Pipefinch fit"]).toBe("low");
+    expect(row["Pipefinch fit"]).toBe("Low"); // PF-51: the file writes the words shown, not the stored code
     expect(row["Pipefinch email status"]).toBe("guessed");
     expect(row["Pipefinch reasons"]).toBe(
       "company.industry: met (industrial automation); company.sizeRange: no evidence; company.hqCountry: not met (austria); person.role: met (sales); person.levels: met (director)",

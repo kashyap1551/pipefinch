@@ -1,5 +1,6 @@
 // Every sentence here is listed in docs/WORDING.md with its status: approved by the owner, or DRAFT until then.
 import type { JobLevel } from "@/lib/leads/vocab";
+import { FIT_NAMES } from "@/lib/ranking/fitNames";
 
 export const UI = {
   title: "Pipefinch — demo mode",
@@ -14,7 +15,7 @@ export const UI = {
   profileLeftOut: "Left out: job titles containing",
 
   ruleHeading: "How fit is decided",
-  ruleHigh: "High: every point is met.",
+  ruleHigh: "Strong: every point is met.",
   // DRAFT (PF-35): ruleMedium now says "below the levels asked" (was "that is not asked for"); ruleLevelAbove is new.
   ruleMedium: "Medium: the buyer role is met, and exactly one other point is not met or has no evidence. A known buyer level below the levels asked is always Low.",
   ruleLow: "Low: everything else.",
@@ -24,12 +25,13 @@ export const UI = {
   listName: "Demo leads (invented)",
   excludedHeading: "Left out by the example profile",
 
-  fitHigh: "High fit",
-  fitMedium: "Medium fit",
-  fitLow: "Low fit",
-  bandHigh: "High",
-  bandMedium: "Medium",
-  bandLow: "Low",
+  // The three levels (PF-51, the owner's words). The keys keep the codes' names.
+  fitHigh: `${FIT_NAMES.high} fit`,
+  fitMedium: `${FIT_NAMES.medium} fit`,
+  fitLow: `${FIT_NAMES.low} fit`,
+  bandHigh: FIT_NAMES.high,
+  bandMedium: FIT_NAMES.medium,
+  bandLow: FIT_NAMES.low,
 
   criterionIndustry: "Industry",
   criterionSize: "Company size",
@@ -126,7 +128,7 @@ export const UI = {
   liveListName: "Leads",
   demoFit: "The demo leads were not made for your profile, so many may fit poorly.",
   demoForExample: "These demo leads were invented to go with the example you chose.",
-  // DRAFT (PF-35): an own profile against the 40 invented leads, none of which comes out High or Medium.
+  // DRAFT (PF-35): an own profile against the 40 invented leads, none of which comes out Strong or Medium.
   noDemoFit: "None of the 40 invented demo leads fit this profile. Rank your own list instead, or try an example.",
   showAnyway: "Show them anyway",
   excludedByYours: "Left out by your profile",
@@ -156,7 +158,7 @@ export const UI = {
 
   // The answer above the list on /results (PF-50). "{n} strong leads for this profile" is approved (round file PF-50).
   headlineMany: "{n} strong leads for this profile",
-  // DRAFT (PF-50): the same sentence for one and for none, and the words under the number cards. "On the outreach board" is onOutreach.
+  // Approved by the owner, 2026-12-08: the same sentence for one and for none, and the words under the number cards. "On the outreach board" is onOutreach.
   headlineOne: "1 strong lead for this profile",
   headlineNone: "No strong leads for this profile",
   numberStrong: "Strong fits",
@@ -315,7 +317,7 @@ export const UI = {
   previewNote: "Invented leads.",
   // "Enter access code" is approved (round file PF-50).
   landingAccess: "Enter access code",
-  // DRAFT (PF-50): what the picture of the Leads page shows, for someone who cannot see it.
+  // Approved by the owner, 2026-12-08: what the picture of the Leads page shows, for someone who cannot see it.
   previewAlt: "The Leads page: a headline, four numbers and a ranked list of invented leads, each with its fit.",
   stepsHeading: "How it works",
   stepDescribe: "Describe your business",

@@ -183,7 +183,7 @@ describe("export", () => {
     expect(lines).toHaveLength(rows.length);
     const at = (line: string[], header: string) => line[head.indexOf(header)];
     expect(at(lines[0], "Pipefinch full name") ?? at(lines[0], "Person - Name")).toBe(rows[0].item.lead.person.fullName);
-    expect(at(lines[0], "Pipefinch fit")).toBe(rows[0].item.fit);
+    expect(at(lines[0], "Pipefinch fit")).toBe({ high: "Strong", medium: "Medium", low: "Low" }[rows[0].item.fit]); // PF-51: the words shown
     expect(at(lines[0], "Pipefinch status")).toBe("Emailed");
     expect(at(lines[0], "Pipefinch next step date")).toBe("2026-12-12");
     // A note that a spreadsheet would run as a formula is made harmless, like every other cell.

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30">
+  <!-- The sidebar's tile (app/globals.css, .logo): 30 by 30, the accent, and the mark of app/icons.tsx at 18 by 18 in its middle. -->
+  <rect width="30" height="30" rx="9" fill="#2563eb"/>
+  <g transform="translate(6 6) scale(0.75)" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16zM12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7z"/>
+  </g>
+</svg>
