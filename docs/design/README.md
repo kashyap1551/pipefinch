@@ -1,5 +1,7 @@
 # Design reference: the Product Family look
 
+**Since PF-55 Pipefinch has its own look, "Signal": [own-look/DESIGN.md](own-look/DESIGN.md).** Of what follows, the app still takes the text, accent, status and shadow values (tests/tokens.test.ts); `new-direction/` is superseded for Pipefinch.
+
 The owner approved this look on 2026-12-08. It is shared by four products (Pipefinch, Career Co-pilot, Rival Radar and Pinquote); only the accent colour changes from product to product. The files here are the reviewer's export of the approved mockups.
 
 ## What is binding
