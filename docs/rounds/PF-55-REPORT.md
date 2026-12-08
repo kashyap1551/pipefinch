@@ -52,7 +52,7 @@ None. The home page reuses sentences that are already approved.
 
 - `npm run verify`: exit 0. tsc OK; lint 0 errors, 0 warnings; 92 test files, 2373 passed; build OK.
 - `npm run e2e`: exit 0, 245 passed, 19 skipped (10.6 minutes).
-- GitHub's checks: see below.
+- On GitHub (commit `55b7879`): `verify` passed; the browser tests passed, 245 passed, 19 skipped. That job took 15 minutes of its 25 (PF-54: 15 minutes 23 seconds).
 - Contrast is measured for white on the navy (sidebar, hero, band), white on the blue card at its lightest point, and text on the light and dark canvas.
 - Break checks, each seen red in a unit test and a browser test, then restored:
   1. A name typed into a home chip.
