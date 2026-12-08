@@ -34,6 +34,7 @@ Branch `pf-51-polish`. Pushed, not merged. No AI call, no provider call, no pack
 - `npm run e2e`: exit 0, 184 passed, 16 skipped (tests for one screen size only, and the picture makers).
 - Break checks, each seen red and restored: (1) "High" written on the pill turned a unit test and a browser test red; (2) the panel's border put back turned the look test red on the Leads page.
 - Two tests changed their expected value because the round changed the file's words: `tests/csvExport.test.ts`, `tests/board.test.ts`.
+- **GitHub's first two runs failed** on the new look test alone: it measured the right-hand space from the window's edge, and on Linux 15 px beside the page are kept for a scroll bar. It now measures from the page's edge; the expected 28 px did not change. For this, browser test failures are now also written as notes on GitHub's run (`playwright.config.ts`).
 
 ## The 4D lines
 

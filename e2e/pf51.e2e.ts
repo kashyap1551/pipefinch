@@ -55,7 +55,9 @@ for (const theme of ["light", "dark"] as const) {
     const main = (await page.locator("main").boundingBox())!;
     const title = (await page.getByRole("heading", { level: 1, name: UI.leadsHeading }).locator("..").boundingBox())!;
     const button = (await page.getByRole("button", { name: /theme/i }).boundingBox())!;
-    const width = await page.evaluate(() => document.documentElement.clientWidth);
+    // The page's own right edge, not the window's: where scroll bars take room (Linux, Windows), the app keeps that room free
+    // beside the page (app/globals.css, scrollbar-gutter).
+    const width = await page.evaluate(() => document.body.getBoundingClientRect().right);
     expect(main.x - (nav.x + nav.width), "left of the content").toBe(12);
     expect(title.x - (nav.x + nav.width), "left of the top bar").toBe(12);
     expect(width - (main.x + main.width), "right of the content").toBe(28);
