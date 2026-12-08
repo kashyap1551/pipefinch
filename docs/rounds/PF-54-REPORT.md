@@ -49,6 +49,7 @@ Compared with Pipefinch's own mockups in `docs/design/new-direction/`, which arr
 
 - `npm run verify`: exit 0. tsc OK; lint 0 errors, 0 warnings; 91 test files, 2352 passed; build OK.
 - `npm run e2e`: exit 0, 241 passed, 19 skipped (9.4 minutes).
+- On GitHub (commit `c597ce9`): `verify` passed; the browser tests passed, 241 passed, 19 skipped, none needed a second try. That job took 15 minutes 23 seconds of its 25 (PF-53: 11 minutes 22 seconds), so there is less room than before.
 - Break checks, each seen red and then restored:
   1. Kept line back above the card: its browser test failed.
   2. Reduced-motion rule removed: the unit test failed, and the browser test found the ribbons, glow and load sequence running.
