@@ -166,7 +166,7 @@ export function SettingsScreen() {
             {UI.signNote}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
-            <button type="submit" className="btn-primary">
+            <button type="submit" className="btn">
               {UI.signSave}
             </button>
             {name && (

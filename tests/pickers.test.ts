@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LEVEL_NAMES } from "@/app/wording";
 import { emptyForm, formToIcp, type ProfileForm } from "@/lib/icp/form";
-import { addPick, BUYER_CHOICES, departmentName, dropdownKey, LEVEL_CHOICES, newBuyer, NO_KEYS, NO_ROLE, offer, toggle, type BuyerChoice, type Keys } from "@/lib/icp/pickers";
+import { addPick, BUYER_CHOICES, departmentName, dropdownKey, LEVEL_CHOICES, levelsShown, newBuyer, NO_KEYS, NO_ROLE, offer, RETIRED_LEVELS, toggle, type BuyerChoice, type Keys } from "@/lib/icp/pickers";
 import { MAX_BUYERS, type Buyer } from "@/lib/icp/types";
 import { JOB_LEVELS, JOB_ROLES, SIZE_BANDS, type JobLevel } from "@/lib/leads/vocab";
 
@@ -101,10 +101,26 @@ describe("a dropdown by keyboard: moving adds nothing, Enter adds", () => {
 });
 
 describe("the buyers", () => {
-  it("shows every level once, with a name written for people", () => {
-    expect([...LEVEL_CHOICES].sort()).toEqual([...JOB_LEVELS].sort());
+  // PF-50: two levels are no longer offered (the owner's decision), so the offered and the retired ones together are the list.
+  it("offers eight levels, each once, with a name written for people", () => {
+    expect(LEVEL_CHOICES).toHaveLength(8);
+    expect(RETIRED_LEVELS).toEqual(["training", "unpaid"]);
+    expect([...LEVEL_CHOICES, ...RETIRED_LEVELS].sort()).toEqual([...JOB_LEVELS].sort());
     expect(LEVEL_CHOICES.slice(0, 5).map((level) => LEVEL_NAMES[level])).toEqual(["Owner", "C-level", "VP", "Director", "Manager"]);
     for (const level of JOB_LEVELS) expect(LEVEL_NAMES[level], level).not.toBe(level);
+  });
+
+  it("still shows a retired level that a buyer holds, so that it can be turned off", () => {
+    expect(levelsShown([])).toEqual(LEVEL_CHOICES);
+    expect(levelsShown(["director", "training"])).toEqual([...LEVEL_CHOICES, "training"]);
+    expect(levelsShown(["unpaid", "training"])).toEqual([...LEVEL_CHOICES, "training", "unpaid"]);
+    expect(toggle<JobLevel>(["director", "training"], "training")).toEqual(["director"]);
+  });
+
+  it("sends a retired level a profile holds, unchanged", () => {
+    const form: ProfileForm = { ...emptyForm(), anyIndustry: true, sizeBands: ["11-50"], hqCountries: ["germany"], buyers: [{ role: "operations", levels: ["training", "unpaid"] }] };
+    const read = formToIcp(form);
+    expect(read.ok && read.icp.buyers).toEqual([{ role: "operations", levels: ["training", "unpaid"] }]);
   });
 
   it("offers every department, and the buyer without one", () => {

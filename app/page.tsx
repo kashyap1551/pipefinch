@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EXAMPLE_LEADS } from "@/lib/demo/exampleLeads";
-import { EXAMPLES } from "@/lib/demo/examples";
-import { formToIcp, proposalToForm } from "@/lib/icp/form";
-import { rankLeads, type RankedLead } from "@/lib/ranking/rank";
-import { FitBadge } from "./LeadCard";
+import { Icon } from "./icons";
 import { ThemeButton } from "./ThemeSwitch";
 import { UI } from "./wording";
 
@@ -20,90 +16,90 @@ const STEPS: [title: string, text: string][] = [
 const DEMO_EXAMPLE = "US";
 const REPOSITORY = "https://github.com/kashyap1551/pipefinch";
 
-/** A few rows of the example list, two of each fit at most: invented leads, ranked by the same rule as everywhere. */
-function previewRows(): RankedLead[] {
-  const example = EXAMPLES[0];
-  const read = formToIcp(proposalToForm(example.proposal));
-  if (!read.ok) throw new Error(`the example ${example.id} has an incomplete profile`);
-  const { ranked } = rankLeads(EXAMPLE_LEADS[example.id], read.icp);
-  return (["high", "medium", "low"] as const).flatMap((fit) => ranked.filter((r) => r.fit === fit).slice(0, 2));
-}
-
-// The first page, outside the app's frame: what it is in one line, the way in, a picture of the leads table built in HTML, and three
-// steps. The tool itself starts at /start.
+// The first page, outside the app's frame: what it is in one line, the way in, a picture of the Leads page, and three steps. The
+// tool itself starts at /start. The picture is a screenshot of this app with its invented demo leads, made by
+// e2e/homePicture.e2e.ts ("npm run picture:home").
 export default function Landing() {
-  const rows = previewRows();
   return (
     <>
-      <header className="border-b border-line bg-surface">
-        <div className="column flex h-topbar items-center justify-between gap-2">
-          <p className="text-base font-semibold">{UI.brand}</p>
-          <ThemeButton />
+      <header>
+        <div className="column flex h-20 items-center gap-3 md:gap-8">
+          <p className="inline-flex items-center gap-2.5 text-base font-semibold tracking-tight">
+            <span className="logo">
+              <Icon name="mark" />
+            </span>
+            {UI.brand}
+          </p>
+          <nav className="hidden gap-7 font-medium text-muted md:flex">
+            <a href="#how-it-works" className="inline-flex min-h-9 items-center hover:text-ink">
+              {UI.stepsHeading}
+            </a>
+            <Link href="/plans" className="inline-flex min-h-9 items-center hover:text-ink">
+              {UI.footerPlans}
+            </Link>
+            <Link href="/privacy" className="inline-flex min-h-9 items-center hover:text-ink">
+              {UI.footerPrivacy}
+            </Link>
+          </nav>
+          <div className="ml-auto flex items-center gap-2">
+            <ThemeButton />
+            {/* The start screen's own access-code box, opened and ready (app/OwnerAccess.tsx). */}
+            <Link href="/start#access-code" className="inline-flex min-h-10 items-center rounded-control px-2 font-medium hover:bg-hover">
+              {UI.landingAccess}
+            </Link>
+            <Link href="/start" className="btn max-sm:hidden">
+              {UI.navFind}
+            </Link>
+          </div>
         </div>
       </header>
 
-      <main className="column pt-8 pb-10">
-        <div className="grid gap-6 lg:grid-cols-2 lg:items-center">
-          <div className="min-w-0">
-            <h1 className="text-2xl font-semibold text-balance">{UI.landingPromise}</h1>
-            <p className="mt-3 text-muted">{UI.landingLine}</p>
-            <div className="mt-4 flex flex-wrap items-start gap-2">
-              <Link href={`/start?example=${DEMO_EXAMPLE}`} className="btn-primary">
+      <main>
+        <section className="first-screen border-b border-subtle">
+          <div className="column flex flex-col items-center pt-6 text-center md:pt-10">
+            <h1 className="hero-title max-w-4xl">{UI.landingPromise}</h1>
+            <p className="hero-line mt-4 max-w-2xl">{UI.landingLine}</p>
+            <div className="mt-6 flex flex-wrap items-start justify-center gap-3">
+              <Link href={`/start?example=${DEMO_EXAMPLE}`} className="btn-primary btn-large">
                 {UI.tryDemo}
               </Link>
               <div className="flex flex-col items-center">
-                <a href={REPOSITORY} rel="noreferrer" className="btn">
+                <a href={REPOSITORY} rel="noreferrer" className="btn btn-large">
                   {UI.viewGitHub}
                 </a>
-                <Link href="/plans" className="text-link">
+                <Link href="/plans" className="text-link text-ink underline underline-offset-4">
                   {UI.landingPlans}
                 </Link>
               </div>
             </div>
-            <p className="notice mt-2">{UI.landingNote}</p>
+            <p className="mt-1 max-w-xl text-xs text-muted">{UI.landingNote}</p>
           </div>
 
-          <figure aria-label={UI.previewName} className="min-w-0">
-            <div className="table-box">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th scope="col">{UI.colName}</th>
-                    <th scope="col">{UI.colCompany}</th>
-                    <th scope="col">{UI.colFit}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rows.map(({ lead, fit }) => (
-                    <tr key={lead.person.fullName}>
-                      <td>
-                        <span className="font-medium">{lead.person.fullName}</span>
-                        <div className="text-xs text-muted">{lead.person.jobTitle}</div>
-                      </td>
-                      <td>{lead.company.name}</td>
-                      <td>
-                        <FitBadge fit={fit} />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+          <figure aria-label={UI.previewName} className="column mt-6 max-w-5xl">
+            <figcaption className="mb-2 text-center text-xs text-muted">{UI.previewNote}</figcaption>
+            <div className="relative">
+              <div aria-hidden="true" className="glow" />
+              <div className="frame">
+                <picture>
+                  <source media="(max-width: 639px)" srcSet="/home/leads-phone.png" width={390} height={720} />
+                  <img src="/home/leads.png" width={1280} height={900} alt={UI.previewAlt} />
+                </picture>
+              </div>
             </div>
-            <figcaption className="mt-1 text-xs text-muted">{UI.previewNote}</figcaption>
           </figure>
-        </div>
+        </section>
 
-        <section aria-labelledby="steps-heading" className="mt-10">
-          <h2 id="steps-heading" className="section-heading">
+        <section id="how-it-works" aria-labelledby="steps-heading" className="column py-14">
+          <h2 id="steps-heading" className="headline text-center">
             {UI.stepsHeading}
           </h2>
-          <ol aria-labelledby="steps-heading" className="mt-3 grid gap-3 sm:grid-cols-3">
+          <ol aria-labelledby="steps-heading" className="mt-6 grid gap-4 sm:grid-cols-3">
             {STEPS.map(([title, text], index) => (
               <li key={title} className="card">
-                <span aria-hidden="true" className="inline-flex size-6 items-center justify-center rounded-full bg-accent text-xs font-semibold text-on-accent">
+                <span aria-hidden="true" className="tile font-semibold">
                   {index + 1}
                 </span>
-                <h3 className="mt-2 font-semibold">{title}</h3>
+                <h3 className="mt-3 text-base font-semibold">{title}</h3>
                 <p className="mt-1 text-muted">{text}</p>
               </li>
             ))}

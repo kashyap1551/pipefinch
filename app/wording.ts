@@ -114,10 +114,10 @@ export const UI = {
   addIndustry: "Add an industry",
   addSize: "Add a company size",
   addCountry: "Add a country",
-  // DRAFT (PF-49): was "Add a buyer role".
+  /** Approved by the owner, 2026-12-08 (PF-49): was "Add a buyer role". */
   addBuyer: "Add a department",
   addExcluded: "Add an industry to leave out",
-  // DRAFT (PF-49): the line under "Buyers".
+  /** Approved by the owner, 2026-12-08 (PF-49): the line under "Buyers". */
   buyersHelp: "Who signs or uses what you sell: their department and how senior they are.",
   confirmNote: "Sends the profile, not your text, to Pipefinch's server. Saved in this browser.",
   confirm: "Confirm profile and find leads",
@@ -145,7 +145,7 @@ export const UI = {
 
   // A buyer without a role.
   openBuyer: "any role (owners and top managers)",
-  // DRAFT (PF-49): the level's names as the form shows them (was "owner or cxo").
+  /** Approved by the owner, 2026-12-08 (PF-49): the level's names as the form shows them (was "owner or cxo"). */
   openBuyerNeeds: "a buyer without a role needs the level Owner or C-level",
 
   // DRAFT (PF-35): the page for an address that matches nothing.
@@ -153,6 +153,18 @@ export const UI = {
   notFoundHeading: "Page not found",
   notFoundText: "There is no page at this address. Go to Find leads, or back to the first page.",
   notFoundHome: "First page",
+
+  // The answer above the list on /results (PF-50). "{n} strong leads for this profile" is approved (round file PF-50).
+  headlineMany: "{n} strong leads for this profile",
+  // DRAFT (PF-50): the same sentence for one and for none, and the words under the number cards. "On the outreach board" is onOutreach.
+  headlineOne: "1 strong lead for this profile",
+  headlineNone: "No strong leads for this profile",
+  numberStrong: "Strong fits",
+  numberStrongOne: "Strong fit",
+  numberMedium: "Medium fits",
+  numberMediumOne: "Medium fit",
+  numberLeads: "Leads in this list",
+  numberLeadsOne: "Lead in this list",
 
   // The leads table (/results).
   leadsTitle: "Pipefinch — leads",
@@ -301,6 +313,10 @@ export const UI = {
   landingPlans: "Planned prices",
   previewName: "Preview of the leads table",
   previewNote: "Invented leads.",
+  // "Enter access code" is approved (round file PF-50).
+  landingAccess: "Enter access code",
+  // DRAFT (PF-50): what the picture of the Leads page shows, for someone who cannot see it.
+  previewAlt: "The Leads page: a headline, four numbers and a ranked list of invented leads, each with its fit.",
   stepsHeading: "How it works",
   stepDescribe: "Describe your business",
   stepDescribeText: "Say in two sentences what you sell, and to whom.",
@@ -420,7 +436,10 @@ export const UI = {
   wrongBodyUnknown: "not known",
 } as const;
 
-/** DRAFT (PF-49): the seniority levels written for people. The values sent to the server are the keys, as before. */
+/**
+ * Approved by the owner, 2026-12-08 (PF-49): the seniority levels written for people. The values sent to the server are the keys.
+ * "Trainee" and "Unpaid role" are no longer offered (PF-50); a profile that holds one still shows its name.
+ */
 export const LEVEL_NAMES: Record<JobLevel, string> = {
   owner: "Owner",
   cxo: "C-level",

@@ -18,7 +18,7 @@ export function ThisIsWrong({ preset, ...where }: Where & { preset?: WrongChoice
         {UI.thisIsWrong}
       </button>
       {open && (
-        <div id={id} className="mt-1 flex flex-col items-start gap-2 rounded-control border border-line bg-surface p-3">
+        <div id={id} className="mt-1 flex flex-col items-start gap-2 rounded-xl bg-sunken p-3">
           <fieldset>
             <legend className="font-medium">{UI.wrongWhat}</legend>
             {WRONG_CHOICES.map((value) => (

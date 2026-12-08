@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { industrySections, moveActive } from "@/lib/leads/industrySearch";
 import type { Industry } from "@/lib/leads/vocab";
 import { UI } from "../wording";
@@ -28,6 +28,7 @@ type Props = {
 
 export function IndustryPicker({ label, name, chosen, onChange, show, max, hint, empty, labelIsHeading }: Props) {
   const id = useId();
+  const box = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
   const [last, setLast] = useState<Industry | null>(null);
   const [open, setOpen] = useState(false);
@@ -96,7 +97,7 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
   );
 
   // The chosen ones always stand above the box that adds them.
-  const picked = chosen.length > 0 ? <Chips name={name} chosen={chosen} onChange={onChange} show={show} /> : empty && <p className="mt-1 text-muted">{empty}</p>;
+  const picked = chosen.length > 0 ? <Chips name={name} chosen={chosen} onChange={onChange} show={show} picker={box} /> : empty && <p className="mt-1 text-muted">{empty}</p>;
 
   return (
     <div className="mt-2 min-w-0">
@@ -112,6 +113,7 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
       {labelIsHeading && picked}
       <div className="relative mt-1">
         <input
+          ref={box}
           id={`${id}-input`}
           type="text"
           role="combobox"
@@ -142,7 +144,7 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
           role="listbox"
           aria-labelledby={`${id}-label`}
           hidden={!expanded}
-          className="absolute inset-x-0 z-10 mt-1 max-h-72 overflow-y-auto rounded-control border border-edge bg-surface shadow-lg"
+          className="absolute inset-x-0 z-10 mt-1 max-h-72 overflow-y-auto rounded-control border border-edge bg-raised shadow-lg"
           onMouseDown={(e) => e.preventDefault()}
         >
           {sections.map((section, number) =>
@@ -150,7 +152,7 @@ export function IndustryPicker({ label, name, chosen, onChange, show, max, hint,
               section.industries.map((industry, index) => option(industry, startOf(number) + index))
             ) : (
               <div key={section.label} role="group" aria-labelledby={`${id}-group-${number}`}>
-                <div id={`${id}-group-${number}`} role="presentation" className="border-t border-line bg-paper px-3 py-1.5 text-xs font-semibold text-muted">
+                <div id={`${id}-group-${number}`} role="presentation" className="border-t border-subtle bg-sunken px-3 py-1.5 text-xs font-semibold text-muted">
                   {section.label}
                 </div>
                 {section.industries.map((industry, index) => option(industry, startOf(number) + index, index === 0))}

@@ -13,7 +13,7 @@ export function ProfileFold({ icp, heading }: { icp: Icp; heading: string }) {
   const wide = useMedia("(width >= 48rem)"); // Tailwind's `md`, from where the sidebar shows
   const open = chosen ?? wide;
   return (
-    <section aria-labelledby="summary-heading" className="card min-w-0 py-0 md:py-1">
+    <section aria-labelledby="summary-heading" className="card card-fold min-w-0 py-0 md:py-1">
       <h2 id="summary-heading" className="card-heading">
         <button type="button" aria-expanded={open} aria-controls="summary-facts" className="flex min-h-8 w-full cursor-pointer items-center gap-1.5 text-left md:min-h-9" onClick={() => setChosen(!open)}>
           <span aria-hidden="true" className={`inline-block w-3 shrink-0 text-center text-xs ${chosen === null ? "md:rotate-90" : chosen ? "rotate-90" : ""}`}>
@@ -23,7 +23,7 @@ export function ProfileFold({ icp, heading }: { icp: Icp; heading: string }) {
         </button>
       </h2>
       <div id="summary-facts" className={`pb-2 ${chosen === null ? "hidden md:block" : chosen ? "" : "hidden"}`}>
-        <ProfileFacts icp={icp} className="" />
+        <ProfileFacts icp={icp} className="flex flex-wrap gap-x-4 text-xs leading-[1.125rem]" />
       </div>
     </section>
   );

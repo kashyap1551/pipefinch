@@ -1,99 +1,162 @@
 @import "tailwindcss";
 
-/* One set of tokens for colour and spacing. The font is Inter, downloaded when the site is built and served by the site itself
-   (app/layout.tsx). The colours are variables so that light and dark swap in one place; tests/theme.test.ts checks their contrast. */
+/* The Product Family look (PF-50), shared with the owner's other products; Pipefinch's accent is blue. The values are those of
+   docs/design/product-family-tokens.css, exactly (tests/tokens.test.ts). The look in one line: layers, not boxes. The grey canvas
+   ("paper") holds the sidebar, one "surface" panel holds the page, raised cards stand on it. The font is Inter, downloaded when
+   the site is built and served by the site itself (app/layout.tsx). The colours are variables so that light and dark swap in one
+   place; tests/theme.test.ts checks their contrast. */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-tertiary: var(--ink-tertiary);
   --color-paper: var(--paper);
   --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-sunken: var(--surface-sunken);
+  --color-hover: var(--surface-hover);
+  --color-selected: var(--surface-selected);
+  --color-subtle: var(--border-subtle);
   --color-line: var(--line);
   --color-edge: var(--edge);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
-  --color-high: var(--high);
-  --color-high-soft: var(--high-soft);
-  --color-medium: var(--medium);
-  --color-medium-soft: var(--medium-soft);
-  --color-low: var(--low);
-  --color-low-soft: var(--low-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --shadow-xs: var(--elevation-xs);
+  --shadow-sm: var(--elevation-sm);
+  --shadow-md: var(--elevation-md);
+  --shadow-lg: var(--elevation-lg);
 }
 
 @theme {
-  --radius-card: 0.375rem;
-  --radius-control: 0.375rem;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-card: 20px;
+  --radius-control: 12px;
   --spacing-page: 1rem;
-  --spacing-card: 1rem;
+  --spacing-card: 1.25rem;
   --spacing-sidebar: 14.5rem;
   --spacing-topbar: 3.5rem;
 }
 
-/* Light: white surfaces on a very light grey page, one blue accent. High, medium and low are the three fit badges only. */
+/* Light. The "sky" colours are the home page's background alone. */
 :root {
   color-scheme: light;
-  --paper: #f6f7f9;
+  --paper: #f3f4f6;
   --surface: #ffffff;
-  --ink: #111827;
-  --muted: #5b6472;
-  --line: #e5e7eb;
-  --edge: #848b98;
+  --surface-raised: #ffffff;
+  --surface-sunken: #f8f9fa;
+  --surface-hover: #f1f2f4;
+  --surface-selected: #eaecf0;
+  --border-subtle: #ebedf0;
+  --line: #dfe2e7;
+  --edge: #8a919e;
+  --ink: #111318;
+  --muted: #4b5160;
+  --ink-tertiary: #646b78;
+  --ink-disabled: #a2a8b3;
   --accent: #2563eb;
+  --accent-soft: #eef3ff;
   --on-accent: #ffffff;
-  --accent-soft: #eef4ff;
-  --high: #166534;
-  --high-soft: #dcfce7;
-  --medium: #92400e;
-  --medium-soft: #fef3c7;
-  --low: #4b5563;
-  --low-soft: #f1f2f4;
+  --success: #13743a;
+  --success-soft: #e8f6ec;
+  --warning: #b45309;
+  --warning-soft: #fdf3e2;
+  --danger: #b91c1c;
+  --danger-soft: #fdecec;
+  --elevation-xs: 0 1px 2px rgba(16,24,40,0.05);
+  --elevation-sm: 0 1px 2px rgba(16,24,40,0.06), 0 1px 3px rgba(16,24,40,0.08);
+  --elevation-md: 0 4px 12px rgba(16,24,40,0.08), 0 2px 4px rgba(16,24,40,0.05);
+  --elevation-lg: 0 16px 40px rgba(16,24,40,0.14), 0 4px 10px rgba(16,24,40,0.06);
+  --sky-top: #d9e5ff;
+  --sky-middle: #eef3ff;
+  --sky-low: #f8faff;
+  --sky-end: #ffffff;
   /* The arrow of a dropdown, in the ink colour: a picture cannot read a variable, so each theme has its own. */
-  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23111827' stroke-width='1.5'/%3E%3C/svg%3E");
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23111318' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 
-/* Dark, because the system asks for it and no choice says light. The two dark blocks hold the same values. */
+/* Dark is its own design: higher layers are lighter, and shadows get a faint light on top. First because the system asks for it
+   and no choice says light. The two dark blocks hold the same values. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #0e1014;
-    --surface: #171a21;
-    --ink: #e8eaf0;
-    --muted: #a3abba;
-    --line: #2a2f3a;
-    --edge: #6b7383;
-    --accent: #7aa7ff;
-    --on-accent: #0b1220;
-    --accent-soft: #1c2a47;
-    --high: #86efac;
-    --high-soft: #11301f;
-    --medium: #fcd34d;
-    --medium-soft: #35280c;
-    --low: #c2c8d2;
-    --low-soft: #272c36;
-    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e8eaf0' stroke-width='1.5'/%3E%3C/svg%3E");
+    --paper: #0a0b0d;
+    --surface: #111216;
+    --surface-raised: #17181d;
+    --surface-sunken: #0d0e11;
+    --surface-hover: #1d1f24;
+    --surface-selected: #25272e;
+    --border-subtle: #202228;
+    --line: #2b2e35;
+    --edge: #6b7280;
+    --ink: #eceef2;
+    --muted: #adb2bf;
+    --ink-tertiary: #8d93a1;
+    --ink-disabled: #555b66;
+    --accent: #7aa2ff;
+    --accent-soft: #172242;
+    --on-accent: #0a1430;
+    --success: #4ade80;
+    --success-soft: #0f2a19;
+    --warning: #fbbf24;
+    --warning-soft: #2b1f06;
+    --danger: #f87171;
+    --danger-soft: #2e1214;
+    --elevation-xs: 0 1px 2px rgba(0,0,0,0.45);
+    --elevation-sm: 0 1px 2px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+    --elevation-md: 0 8px 24px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05);
+    --elevation-lg: 0 24px 56px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
+    --sky-top: #172242;
+    --sky-middle: #141b31;
+    --sky-low: #12151f;
+    --sky-end: #111216;
+    --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23eceef2' stroke-width='1.5'/%3E%3C/svg%3E");
   }
 }
 
 /* Dark, because it was chosen. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0e1014;
-  --surface: #171a21;
-  --ink: #e8eaf0;
-  --muted: #a3abba;
-  --line: #2a2f3a;
-  --edge: #6b7383;
-  --accent: #7aa7ff;
-  --on-accent: #0b1220;
-  --accent-soft: #1c2a47;
-  --high: #86efac;
-  --high-soft: #11301f;
-  --medium: #fcd34d;
-  --medium-soft: #35280c;
-  --low: #c2c8d2;
-  --low-soft: #272c36;
-  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e8eaf0' stroke-width='1.5'/%3E%3C/svg%3E");
+  --paper: #0a0b0d;
+  --surface: #111216;
+  --surface-raised: #17181d;
+  --surface-sunken: #0d0e11;
+  --surface-hover: #1d1f24;
+  --surface-selected: #25272e;
+  --border-subtle: #202228;
+  --line: #2b2e35;
+  --edge: #6b7280;
+  --ink: #eceef2;
+  --muted: #adb2bf;
+  --ink-tertiary: #8d93a1;
+  --ink-disabled: #555b66;
+  --accent: #7aa2ff;
+  --accent-soft: #172242;
+  --on-accent: #0a1430;
+  --success: #4ade80;
+  --success-soft: #0f2a19;
+  --warning: #fbbf24;
+  --warning-soft: #2b1f06;
+  --danger: #f87171;
+  --danger-soft: #2e1214;
+  --elevation-xs: 0 1px 2px rgba(0,0,0,0.45);
+  --elevation-sm: 0 1px 2px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+  --elevation-md: 0 8px 24px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05);
+  --elevation-lg: 0 24px 56px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
+  --sky-top: #172242;
+  --sky-middle: #141b31;
+  --sky-low: #12151f;
+  --sky-end: #111216;
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23eceef2' stroke-width='1.5'/%3E%3C/svg%3E");
 }
 
 @layer base {
@@ -106,7 +169,7 @@
     background: var(--paper);
     color: var(--ink);
     font-size: 0.875rem;
-    line-height: 1.5;
+    line-height: 1.25rem;
   }
 
   /* Behind an open drawer the page stays where it is. */
@@ -125,14 +188,33 @@
 }
 
 @layer components {
-  /* Buttons and inputs: 36px high, 6px corners, thin borders. */
+  /* The page of the app: one surface panel on the canvas. On a phone it fills the width. `clip` rounds what stands in its corners
+     and, unlike `hidden`, leaves the top bar free to stick to the window. */
+  .panel {
+    background: var(--surface);
+  }
+
+  @media (width >= 48rem) {
+    .panel {
+      margin: 0.5rem 0.5rem 0.5rem 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-xl);
+      overflow: clip;
+    }
+  }
+
+  /* Buttons and inputs: 42px high, 12px corners. A button's words show what it is; an input's border does. */
   .btn,
   .btn-primary,
   .input {
-    min-height: 2.25rem;
+    min-height: 2.625rem;
     border-radius: var(--radius-control);
     border: 1px solid var(--edge);
-    background: var(--surface);
+    background: var(--surface-raised);
+    padding-inline: 1rem;
+  }
+
+  .input {
     padding-inline: 0.75rem;
   }
 
@@ -143,26 +225,47 @@
     justify-content: center;
     gap: 0.5rem;
     font-weight: 500;
+    box-shadow: var(--elevation-xs);
     cursor: pointer;
   }
 
+  .btn {
+    border-color: var(--line);
+  }
+
   .btn:hover:not(:disabled) {
-    background: var(--paper);
+    background: var(--surface-hover);
   }
 
   .btn-primary {
-    border-color: var(--accent);
+    border-color: transparent;
     background: var(--accent);
     color: var(--on-accent);
+    font-weight: 600;
+    box-shadow: var(--elevation-sm);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.06);
   }
 
   .btn:disabled,
   .btn-primary:disabled {
     cursor: default;
-    opacity: 0.6;
+    border-color: var(--border-subtle);
+    background: var(--surface-sunken);
+    color: var(--ink-disabled);
+    box-shadow: none;
   }
 
-  /* Every dropdown: our own arrow (--arrow, below the colours), 12px inside the right border and in the middle of the height.
+  /* The two buttons under the home page's headline. */
+  .btn-large {
+    min-height: 3rem;
+    padding-inline: 1.375rem;
+    font-size: 0.9375rem;
+  }
+
+  /* Every dropdown: our own arrow (--arrow, with the colours), 12px inside the right border and in the middle of the height.
      The browser's own arrow sat against the border. No page styles a dropdown's arrow or right padding itself. */
   select.input {
     appearance: none;
@@ -187,35 +290,40 @@
     min-height: 2rem;
     border-radius: 9999px;
     border: 1px solid var(--edge);
-    background: var(--surface);
+    background: var(--surface-raised);
     padding-inline: 0.625rem;
+    font-weight: 500;
     cursor: pointer;
   }
 
   .toggle:hover {
-    background: var(--accent-soft);
+    background: var(--surface-hover);
   }
 
   .toggle[aria-pressed="true"] {
     border-color: var(--accent);
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--accent-soft);
+    color: var(--accent);
   }
 
   /* A button that is only a picture. */
   .icon-btn {
     display: inline-flex;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.625rem;
+    height: 2.625rem;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
     border-radius: var(--radius-control);
+    border: 1px solid var(--border-subtle);
+    background: var(--surface-raised);
+    color: var(--muted);
+    box-shadow: var(--elevation-xs);
     cursor: pointer;
   }
 
   .icon-btn:hover {
-    background: var(--low-soft);
+    background: var(--surface-hover);
   }
 
   /* A page of the app, under its top bar. */
@@ -224,6 +332,12 @@
     max-width: 76rem;
     margin-inline: auto;
     padding: 1rem var(--spacing-page) 2rem;
+  }
+
+  @media (width >= 48rem) {
+    .page {
+      padding: 0.75rem 1.25rem 2rem;
+    }
   }
 
   /* A page of running text. */
@@ -239,28 +353,99 @@
     padding-inline: var(--spacing-page);
   }
 
-  /* A box of content; a notice (something to read first) and a note (something about what follows). */
-  .card,
+  /* A raised box of content. */
+  .card {
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+    box-shadow: var(--elevation-sm);
+    padding: var(--spacing-card);
+  }
+
+  /* A card of one line that opens: smaller corners, or it would look like a pill. */
+  .card-fold {
+    border-radius: var(--radius-control);
+    padding-inline: 0.875rem;
+  }
+
+  /* A notice (something to read first) and a note (something about what follows): a sunken layer, never a second box. */
   .notice,
   .note {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-card);
-    padding: 0.75rem var(--spacing-card);
+    background: var(--surface-sunken);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-control);
+    padding: 0.625rem 0.875rem;
   }
 
-  .notice {
-    border-left: 3px solid var(--medium);
+  /* The one card of a page that is filled with the accent: its most important number. */
+  .card.card-accent {
+    border-color: transparent;
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: var(--elevation-md);
   }
 
-  .note {
-    border-left: 3px solid var(--accent);
+  /* A small tile with an icon, that opens a card. */
+  .tile {
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-control);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .card-accent .tile {
+    background: var(--on-accent);
+    color: var(--accent);
+  }
+
+  /* A key number, and what it counts. */
+  .number {
+    display: block;
+    font-size: 1.875rem;
+    line-height: 2.25rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .number-label {
+    display: block;
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+    color: var(--muted);
+  }
+
+  .card-accent .number-label {
+    color: var(--on-accent);
+  }
+
+  /* The answer a page leads with. */
+  .headline {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  @media (width >= 40rem) {
+    .headline {
+      font-size: 1.75rem;
+      line-height: 2.25rem;
+      letter-spacing: -0.025em;
+    }
   }
 
   .section-heading {
     font-size: 1.125rem;
     line-height: 1.5rem;
     font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   .card-heading {
@@ -295,37 +480,43 @@
     text-decoration: underline;
   }
 
-  /* Fit: always the word, never the colour alone. */
+  /* Pills: 24px. Fit is always the word, never the colour alone: a strong (high) fit in the accent, the others neutral. */
   .badge {
-    display: inline-block;
+    display: inline-flex;
+    height: 1.5rem;
+    align-items: center;
     border-radius: 9999px;
-    padding: 0.125rem 0.5rem;
+    border: 1px solid transparent;
+    padding-inline: 0.5625rem;
     font-size: 0.75rem;
-    line-height: 1.125rem;
+    line-height: 1rem;
     font-weight: 600;
     white-space: nowrap;
   }
 
   .badge-high {
-    background: var(--high-soft);
-    color: var(--high);
+    background: var(--accent-soft);
+    color: var(--accent);
   }
 
-  .badge-medium {
-    background: var(--medium-soft);
-    color: var(--medium);
-  }
-
+  .badge-medium,
   .badge-low {
-    background: var(--low-soft);
-    color: var(--low);
+    border-color: var(--border-subtle);
+    background: var(--surface-sunken);
+    color: var(--muted);
   }
 
-  /* Tables: 40px rows, thin lines between them. */
+  .badge-warning {
+    background: var(--warning-soft);
+    color: var(--warning);
+  }
+
+  /* Tables: small grey heads, thin lines between the rows, 12px in a cell. */
   .table-box {
-    background: var(--surface);
-    border: 1px solid var(--line);
+    background: var(--surface-raised);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-card);
+    box-shadow: var(--elevation-sm);
     overflow-x: auto;
   }
 
@@ -337,19 +528,28 @@
 
   .data-table th {
     height: 2.5rem;
-    padding: 0.25rem 0.5rem;
-    color: var(--muted);
+    padding: 0.25rem 0.75rem;
+    color: var(--ink-tertiary);
     font-size: 0.75rem;
-    font-weight: 600;
+    line-height: 1rem;
+    font-weight: 500;
     white-space: nowrap;
   }
 
   .data-table td {
     height: 2.5rem;
-    padding: 0.5rem;
-    border-top: 1px solid var(--line);
+    padding: 0.625rem 0.75rem;
+    border-top: 1px solid var(--border-subtle);
     vertical-align: middle;
     overflow-wrap: anywhere;
+  }
+
+  /* On a phone the columns are narrow. */
+  @media (width < 40rem) {
+    .data-table th,
+    .data-table td {
+      padding-inline: 0.5rem;
+    }
   }
 
   .data-table th:first-child,
@@ -359,35 +559,79 @@
 
   .data-table tbody tr[data-open="true"],
   .data-table tbody tr[data-picked="true"] {
-    background: var(--accent-soft);
+    background: var(--surface-selected);
   }
 
   .data-table tbody tr.clickable {
     cursor: pointer;
   }
 
-  .data-table tbody tr.clickable:hover {
-    background: var(--accent-soft);
+  .data-table tbody tr.clickable:hover:not([data-open="true"], [data-picked="true"]) {
+    background: var(--surface-hover);
   }
 
-  /* The sidebar's places. */
+  /* The app's own mark, in its tile. */
+  .logo {
+    display: inline-flex;
+    width: 1.875rem;
+    height: 1.875rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: var(--elevation-sm);
+  }
+
+  /* The sidebar's places, straight on the canvas; the present one is a small raised layer. */
   .nav-item {
     display: flex;
-    min-height: 2.25rem;
+    min-height: 2.5rem;
     align-items: center;
-    gap: 0.5rem;
-    border-radius: var(--radius-control);
-    padding-inline: 0.5rem;
+    gap: 0.6875rem;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    padding-inline: 0.75rem;
+    color: var(--muted);
     font-weight: 500;
   }
 
   .nav-item:hover {
-    background: var(--low-soft);
+    background: var(--surface-hover);
+    color: var(--ink);
   }
 
   .nav-item[aria-current="page"] {
-    background: var(--accent-soft);
+    border-color: var(--border-subtle);
+    background: var(--surface-raised);
+    color: var(--ink);
+    box-shadow: var(--elevation-sm);
+  }
+
+  .nav-item[aria-current="page"] svg {
     color: var(--accent);
+  }
+
+  /* How many there are in a place, at the right of its link. */
+  .nav-count {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    display: inline-flex;
+    height: 1.25rem;
+    min-width: 1.375rem;
+    translate: 0 -50%;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--accent-soft);
+    padding-inline: 0.375rem;
+    color: var(--accent);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    font-weight: 600;
+    pointer-events: none;
   }
 
   /* A panel that slides in from a side: a modal <dialog> (app/Drawer.tsx). */
@@ -404,18 +648,91 @@
     border-left: 1px solid var(--line);
     background: var(--surface);
     color: var(--ink);
+    box-shadow: var(--elevation-lg);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
 
+  /* The menu on a phone is the sidebar, on the canvas as on a computer. */
   .drawer-left {
     inset: 0 auto 0 0;
     width: min(var(--spacing-sidebar), 85vw);
     border-left: 0;
     border-right: 1px solid var(--line);
+    background: var(--paper);
   }
 
   .drawer::backdrop {
     background: rgb(0 0 0 / 0.45);
+  }
+
+  /* The home page: a soft sky over the first screen, then plain surface. */
+  .sky {
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-middle) 40%, var(--sky-low) 70%, var(--sky-end) 100%) top / 100% max(100dvh, 44rem) no-repeat, var(--surface);
+  }
+
+  /* The first screen under the header: the words, then the picture of the leads page, which the screen's end cuts off. */
+  .first-screen {
+    display: flex;
+    flex-direction: column;
+    height: calc(max(100dvh, 44rem) - 5rem);
+    overflow: hidden;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+    line-height: 2.75rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  @media (width >= 48rem) {
+    .hero-title {
+      font-size: 4rem;
+      line-height: 4.25rem;
+    }
+  }
+
+  .hero-line {
+    font-size: 1.0625rem;
+    line-height: 1.625rem;
+    color: var(--muted);
+    text-wrap: balance;
+  }
+
+  @media (width >= 48rem) {
+    .hero-line {
+      font-size: 1.125rem;
+      line-height: 1.75rem;
+    }
+  }
+
+  /* The frame around the picture, and the soft blue glow behind it. */
+  .glow {
+    position: absolute;
+    inset: -2.5rem 10% auto;
+    height: 15rem;
+    border-radius: 9999px;
+    background: var(--accent);
+    opacity: 0.18;
+    filter: blur(80px);
+  }
+
+  .frame {
+    position: relative;
+    border-radius: 24px;
+    border: 1px solid color-mix(in srgb, var(--surface-raised) 90%, transparent);
+    background: color-mix(in srgb, var(--surface-raised) 60%, transparent);
+    padding: 0.5rem;
+    box-shadow: 0 30px 80px -20px rgba(37,58,120,0.35), var(--elevation-md);
+  }
+
+  .frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 17px;
+    border: 1px solid var(--border-subtle);
   }
 }

@@ -228,11 +228,11 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
 
             <div className="order-4 mt-3 flex flex-wrap items-center gap-2">
               {aiOn ? (
-                <button type="submit" aria-describedby="send-notice" disabled={busy === "suggest"} className="btn-primary">
+                <button type="submit" aria-describedby="send-notice" disabled={busy === "suggest"} className={shown ? "btn" : "btn-primary"}>
                   {busy === "suggest" ? UI.suggesting : UI.suggest}
                 </button>
               ) : null}
-              <button type="button" className={aiOn ? "btn" : "btn-primary"} onClick={fillMyself}>
+              <button type="button" className={aiOn || shown ? "btn" : "btn-primary"} onClick={fillMyself}>
                 {UI.fillMyself}
               </button>
               {!aiOn && (

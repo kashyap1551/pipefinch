@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { checkDraft, closingReasons } from "@/lib/email/draftCheck";
 import { DRAFT_REASONS } from "@/lib/email/draftMessages";
 import { CLOSING_PHRASES } from "@/lib/email/draftWords";
-import type { Draft } from "@/lib/email/draftTypes";
 import { signDraft } from "@/lib/email/signature";
 import { templateDraft } from "@/lib/email/template";
 import { bakeryCase, COLDCHAIN_LEAD, coldChainCase, warehouseCase } from "@/lib/eval/emailCases";

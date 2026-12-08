@@ -6,7 +6,7 @@ import { UI } from "./wording";
 export function Footer() {
   return (
     <footer className="mt-auto text-sm">
-      <nav aria-label={UI.footerName} className="column flex flex-wrap gap-x-5 border-t border-line py-2">
+      <nav aria-label={UI.footerName} className="column flex flex-wrap gap-x-5 border-t border-subtle py-2">
         <Link href="/privacy" className="text-link">
           {UI.footerPrivacy}
         </Link>

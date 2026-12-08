@@ -1,27 +1,28 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { clashingIndustries, type ProfileForm as Form } from "@/lib/icp/form";
-import { BUYER_CHOICES, capital, departmentName, LEVEL_CHOICES, newBuyer, NO_ROLE, toggle, type BuyerChoice } from "@/lib/icp/pickers";
+import { BUYER_CHOICES, levelsShown, newBuyer, NO_ROLE, RETIRED_LEVELS, toggle, type BuyerChoice } from "@/lib/icp/pickers";
 import { NOT_ENOUGH, type Proposal, type ProposalField } from "@/lib/icp/proposal";
 import { allowsNoRole, MAX_BUYERS, MAX_EXCLUSIONS, MAX_INDUSTRIES, type Buyer } from "@/lib/icp/types";
 import { countryName, plainName as plain, sizeName } from "@/lib/leads/display";
 import { COUNTRIES, SIZE_BANDS, type Industry } from "@/lib/leads/vocab";
-import { LEVEL_NAMES, UI } from "../wording";
+import { UI } from "../wording";
+import { buyerName, levelName } from "./buyerNames";
 import { AddOne, ChipField } from "./ChipField";
 import { IndustryPicker } from "./IndustryPicker";
 
 // The profile as a form, proposed or empty. Under each field of a proposal: the words of the description it rests on, or
 // "not enough information"; under industries the user picked beforehand, that they chose them. A form the user fills in has neither.
 
-const choiceName = (choice: BuyerChoice) => (choice === NO_ROLE ? capital(UI.openBuyer) : departmentName(choice));
+const choiceName = (choice: BuyerChoice) => buyerName(choice === NO_ROLE ? null : choice);
 
 /** One buyer on a row: the department, and every level as a button that is on or off. */
 function BuyerRow({ buyer, onChange, onRemove }: { buyer: Buyer; onChange: (levels: Buyer["levels"]) => void; onRemove: () => void }) {
   const name = choiceName(buyer.role ?? NO_ROLE);
   const missing = buyer.role === null ? !allowsNoRole(buyer.levels) && UI.openBuyerNeeds : buyer.levels.length === 0 && UI.anyLevel;
   return (
-    <div role="group" aria-label={name} className="mt-2 border-t border-line pt-2">
+    <div role="group" aria-label={name} className="mt-2 border-t border-subtle pt-2">
       <div className="flex items-center justify-between gap-2">
         <p className="min-w-0 font-medium">{name}:</p>
         <button type="button" className="link min-h-8 cursor-pointer px-1 text-xs" aria-label={`${UI.remove} ${name}`} onClick={onRemove}>
@@ -29,9 +30,19 @@ function BuyerRow({ buyer, onChange, onRemove }: { buyer: Buyer; onChange: (leve
         </button>
       </div>
       <div className="flex flex-wrap gap-1.5">
-        {LEVEL_CHOICES.map((level) => (
-          <button key={level} type="button" className="toggle" aria-pressed={buyer.levels.includes(level)} onClick={() => onChange(toggle(buyer.levels, level))}>
-            {LEVEL_NAMES[level]}
+        {levelsShown(buyer.levels).map((level) => (
+          <button
+            key={level}
+            type="button"
+            className="toggle"
+            aria-pressed={buyer.levels.includes(level)}
+            onClick={(e) => {
+              // A retired level leaves the row when it is turned off: the focus goes to the button before it.
+              if (RETIRED_LEVELS.includes(level)) (e.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
+              onChange(toggle(buyer.levels, level));
+            }}
+          >
+            {levelName(level)}
           </button>
         ))}
       </div>
@@ -48,7 +59,7 @@ function Field({ legend, evidence, chosen, children }: { legend: string; evidenc
       <div className="clear-both pt-1">
         {children}
         {(chosen || evidence !== null) && (
-          <p className="mt-2 border-t border-line pt-2 text-xs text-muted">
+          <p className="mt-2 border-t border-subtle pt-2 text-xs text-muted">
             {chosen ? (
               <span className="italic">{UI.chosenByYou}</span>
             ) : evidence === NOT_ENOUGH ? (
@@ -70,7 +81,7 @@ function Clash({ industries, announced }: { industries: readonly Industry[]; ann
   return (
     <div role={announced ? "status" : undefined}>
       {industries.map((industry) => (
-        <p key={industry} className="mt-2 border-l-4 border-medium pl-3 font-medium break-words">
+        <p key={industry} className="mt-2 border-l-4 border-warning pl-3 font-medium break-words">
           {UI.industryClash.replaceAll("{industry}", plain(industry))}
         </p>
       ))}
@@ -91,6 +102,7 @@ export function ProfileForm({ proposal, industriesPicked, form, onChange }: Form
   const evidence = (field: ProposalField) => proposal?.[field].evidence ?? null;
   const clash = clashingIndustries(form);
   const setLevels = (role: Buyer["role"], levels: Buyer["levels"]) => onChange({ buyers: form.buyers.map((b) => (b.role === role ? { ...b, levels } : b)) });
+  const buyerPicker = useRef<HTMLSelectElement>(null);
 
   return (
     <div className="mt-2 flex flex-col gap-2">
@@ -121,10 +133,15 @@ export function ProfileForm({ proposal, industriesPicked, form, onChange }: Form
             key={buyer.role ?? NO_ROLE}
             buyer={buyer}
             onChange={(levels) => setLevels(buyer.role, levels)}
-            onRemove={() => onChange({ buyers: form.buyers.filter((b) => b.role !== buyer.role) })}
+            onRemove={() => {
+              onChange({ buyers: form.buyers.filter((b) => b.role !== buyer.role) });
+              // The row and its "Remove" are gone: the keyboard goes on from the picker.
+              buyerPicker.current?.focus();
+            }}
           />
         ))}
         <AddOne
+          ref={buyerPicker}
           label={UI.addBuyer}
           options={BUYER_CHOICES}
           chosen={form.buyers.map((b) => b.role ?? NO_ROLE)}

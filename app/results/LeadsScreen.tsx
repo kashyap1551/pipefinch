@@ -9,6 +9,7 @@ import { TopBar } from "../TopBar";
 import { UI } from "../wording";
 import { savedOpenList } from "../workspace/openSaved";
 import { useWorkspace } from "../workspace/useWorkspace";
+import { leadHeadline } from "./numbers";
 import { ProfileFold } from "./ProfileFold";
 import { Results } from "./Results";
 
@@ -45,24 +46,49 @@ export function LeadsScreen({ example, prepared }: { example: OpenList; prepared
   }
 
   return (
-    <Results key={shown.key} list={shown} title={UI.leadsHeading} prepared={prepared}>
-      {kept && (
-        <div className="notice mb-2 flex flex-wrap items-center gap-2 py-1.5 max-sm:mb-1 max-sm:px-2.5 max-sm:py-1 max-sm:text-xs">
-          <p className="font-medium">{UI.lastSearchKept}</p>
-          <button
-            type="button"
-            className="btn"
-            onClick={() => {
-              setConfirmed({ icp: kept.profile.icp, description: kept.profile.description });
-              setList(savedOpenList(kept.profile, kept.list));
-            }}
-          >
-            {UI.lastSearchOpen}
-          </button>
-        </div>
-      )}
+    <Results
+      key={shown.key}
+      list={shown}
+      title={UI.leadsHeading}
+      prepared={prepared}
+      intro={
+        <>
+          {kept && (
+            <div className="notice mb-2 flex flex-wrap items-center gap-2 py-1.5 max-sm:mb-1 max-sm:px-2.5 max-sm:py-1 max-sm:text-xs">
+              <p className="font-medium">{UI.lastSearchKept}</p>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  setConfirmed({ icp: kept.profile.icp, description: kept.profile.description });
+                  setList(savedOpenList(kept.profile, kept.list));
+                }}
+              >
+                {UI.lastSearchOpen}
+              </button>
+            </div>
+          )}
+          {/* The answer first, then the profile it is for, and how it was reached. */}
+          <h2 className="headline mb-2 max-sm:mb-1">{leadHeadline(shown.ranked)}</h2>
+          <div className="grid gap-1 md:gap-3 lg:grid-cols-[minmax(0,1fr)_12rem_11rem] lg:items-start">
+            <ProfileFold icp={shown.icp} heading={shown.profileHeading} />
+            <details className="card card-fold py-0 md:py-1">
+              <summary className="min-h-8 cursor-pointer content-center font-semibold md:min-h-9">{UI.ruleHeading}</summary>
+              <div className="pb-2">
+                {[UI.ruleHigh, UI.ruleMedium, UI.ruleLow, UI.ruleEvidence, UI.ruleLevelAbove].map((rule) => (
+                  <p key={rule} className="py-0.5">
+                    {rule}
+                  </p>
+                ))}
+              </div>
+            </details>
+            <OwnerAccess />
+          </div>
+        </>
+      }
+    >
       {(shown.notes.length > 0 || shown.live) && (
-        <div className="notice mb-2 py-1.5 max-sm:mb-1 max-sm:px-2.5 max-sm:py-1 max-sm:text-xs">
+        <div className="notice mt-2 py-1 text-xs max-sm:mt-1 max-sm:px-2.5">
           {shown.notes.map((note) => (
             <p key={note}>{note}</p>
           ))}
@@ -77,20 +103,6 @@ export function LeadsScreen({ example, prepared }: { example: OpenList; prepared
           )}
         </div>
       )}
-      <div className="grid gap-1 md:gap-2 lg:grid-cols-[minmax(0,1fr)_14rem_14rem] lg:items-start">
-        <ProfileFold icp={shown.icp} heading={shown.profileHeading} />
-        <details className="card py-0 md:py-1">
-          <summary className="min-h-8 cursor-pointer content-center font-semibold md:min-h-9">{UI.ruleHeading}</summary>
-          <div className="pb-2">
-            {[UI.ruleHigh, UI.ruleMedium, UI.ruleLow, UI.ruleEvidence, UI.ruleLevelAbove].map((rule) => (
-              <p key={rule} className="py-0.5">
-                {rule}
-              </p>
-            ))}
-          </div>
-        </details>
-        <OwnerAccess />
-      </div>
     </Results>
   );
 }

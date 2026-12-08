@@ -879,13 +879,32 @@ The levels and departments are shown under these names; the values sent to the s
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-49) | under "Buyers" | Who signs or uses what you sell: their department and how senior they are. |
-| DRAFT (PF-49) | the dropdown that adds a buyer (was "Add a buyer role") | Add a department |
-| DRAFT (PF-49) | level buttons | "Owner", "C-level", "VP", "Director", "Manager" |
-| DRAFT (PF-49) | level buttons (not named in the round file) | "Partner", "Senior", "Entry level", "Trainee", "Unpaid role" |
-| DRAFT (PF-49) | a buyer without a department: its name on its row and in the dropdown (the approved words with a first capital) | Any role (owners and top managers) |
-| DRAFT (PF-49) | a buyer without a role that has neither Owner nor C-level (was "owner or cxo") | a buyer without a role needs the level Owner or C-level |
+| APPROVED (2026-12-08) | under "Buyers" | Who signs or uses what you sell: their department and how senior they are. |
+| APPROVED (2026-12-08) | the dropdown that adds a buyer (was "Add a buyer role") | Add a department |
+| APPROVED (2026-12-08) | level buttons, and the profile on the Leads page (PF-50) | "Owner", "C-level", "VP", "Director", "Manager", "Partner", "Senior", "Entry level" |
+| NOT OFFERED (PF-50) | shown only on a profile that already holds the level | "Trainee", "Unpaid role" |
+| APPROVED (2026-12-08) | a buyer without a department: its name on its row, in the dropdown and on the Leads page (the approved words with a first capital) | Any role (owners and top managers) |
+| APPROVED (2026-12-08) | a buyer without a role that has neither Owner nor C-level (was "owner or cxo") | a buyer without a role needs the level Owner or C-level |
 | APPROVED (2026-12-08, PF-49 round file, B5) | screen readers only, after a choice | {name} added |
 | APPROVED (2026-12-08, PF-49 round file, B4) | the "×" of a chip, and "Remove" on a buyer's row, for screen readers | "Remove United States" |
 
 A department with no level chosen shows the approved "No level chosen: any level". A picker at its limit shows the approved "That is the most you can choose. Remove one to add another."
+
+## PF-50: the new look (app/wording.ts, app/page.tsx, app/results/)
+
+The numbers are counted from the list on screen and from the outreach board this browser keeps. "Strong" is a High fit. The home page's header uses sentences already listed above ("How it works", "Plans", "Privacy", "Find leads").
+
+| Status | Where | Sentence |
+| - | - | - |
+| APPROVED (2026-12-08, PF-50 round file, C4) | the headline of the Leads page | {n} strong leads for this profile |
+| DRAFT (PF-50) | the headline with exactly one | 1 strong lead for this profile |
+| DRAFT (PF-50) | the headline with none | No strong leads for this profile |
+| DRAFT (PF-50) | number card (one: "Strong fit") | Strong fits |
+| DRAFT (PF-50) | number card with exactly one | Strong fit |
+| DRAFT (PF-50) | number card (one: "Medium fit") | Medium fits |
+| DRAFT (PF-50) | number card with exactly one | Medium fit |
+| DRAFT (PF-50) | number card | Leads in this list |
+| DRAFT (PF-50) | number card with exactly one | Lead in this list |
+| APPROVED (2026-12-08, PF-50 round file, C5) | home page, top right | Enter access code |
+| DRAFT (PF-50) | home page, what the picture shows (for screen readers) | The Leads page: a headline, four numbers and a ranked list of invented leads, each with its fit. |
+

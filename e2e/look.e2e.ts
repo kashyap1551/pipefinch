@@ -27,14 +27,15 @@ const PLACES: [path: string, label: string][] = [
   ["/settings", UI.navSettings],
   ["/privacy", UI.navPrivacy],
 ];
-const LIGHT = "rgb(246, 247, 249)";
-const DARK = "rgb(14, 16, 20)";
+// The canvas of the Product Family look (PF-50).
+const LIGHT = "rgb(243, 244, 246)";
+const DARK = "rgb(10, 11, 13)";
 
 const background = (page: Page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 const drawer = (page: Page) => page.getByRole("dialog", { name: UI.menuName });
 const themeButton = (page: Page, theme: string) => page.getByRole("button", { name: UI.themeChange.replace("{theme}", theme) });
 
-test("the first page: promise, two buttons, a small table of invented leads, three steps; 'Try the demo' opens an example", async ({ page, baseURL }) => {
+test("the first page: promise, two buttons, a picture of the Leads page, three steps; 'Try the demo' opens an example", async ({ page, baseURL }) => {
   const seen = watch(page, baseURL!);
   await seen.start();
   const asked = apiRequests(page);
@@ -44,9 +45,11 @@ test("the first page: promise, two buttons, a small table of invented leads, thr
   await expect(page.getByText(UI.landingLine)).toBeVisible();
   await expect(page.getByRole("link", { name: UI.viewGitHub })).toHaveAttribute("href", "https://github.com/kashyap1551/pipefinch");
   const preview = page.getByRole("figure", { name: UI.previewName });
-  await expect(preview.locator("tbody > tr")).toHaveCount(6);
-  await expect(preview.locator("tbody > tr").first()).toContainText(UI.bandHigh);
-  await expect(preview.locator("img")).toHaveCount(0);
+  // PF-50: the picture is a screenshot of the Leads page, made from the demo data (e2e/homePicture.e2e.ts). It has loaded.
+  const picture = preview.getByRole("img", { name: UI.previewAlt });
+  await expect(picture).toBeVisible();
+  expect(await picture.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  await expect(preview.getByText(UI.previewNote)).toBeVisible();
   await expect(page.getByRole("list", { name: UI.stepsHeading }).getByRole("heading", { level: 3 })).toHaveText([UI.stepDescribe, UI.stepCheck, UI.stepRank]);
   await expect(page.getByText(UI.landingNote)).toBeVisible();
   // The first page stands outside the app's frame.

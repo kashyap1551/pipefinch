@@ -80,7 +80,7 @@ export function ImportScreen() {
         <label htmlFor="csv" className="mt-3 block font-semibold">
           {UI.importFile}
         </label>
-        <input id="csv" type="file" accept=".csv,text/csv" aria-describedby="import-note" className="input mt-1 w-full max-w-md py-1.5" onChange={(e) => void read(e.target.files?.[0])} />
+        <input id="csv" type="file" accept=".csv,text/csv" aria-describedby="import-note" className="input mt-1 w-full max-w-md py-2.5" onChange={(e) => void read(e.target.files?.[0])} />
         <p className="mt-2">
           <button type="button" className="btn" onClick={() => downloadCsv(sampleCsv(), SAMPLE_FILE_NAME)}>
             {UI.importSample}
