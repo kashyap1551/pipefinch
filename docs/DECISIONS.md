@@ -943,3 +943,9 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-09 — Builder: **the key and the rule come from the round file, not from Vercel's documentation, which I did not read** (no network this round). The test holds the file to what the round says; whether Vercel reads it as described shows on the next push to a branch (no deployment) and the next merge (one deployment).
 - 2026-12-09 — Builder: **nothing in the repository used a preview link.** Searched code, CI, tests, docs and rounds for `VERCEL_URL`, `VERCEL_ENV`, `VERCEL_GIT`, "preview deploy", "preview link" and any `vercel.app` address other than the production one: none. The only "preview" in the code is the landing page's "Preview of the leads table", which is a picture on the page.
 
+
+## Launch check on the live site (PF-67)
+
+- 2026-12-09 — **A pasted link gets a preview picture.** The live walk found no `og:image`. `app/opengraph-image.tsx` draws a 1200 by 630 picture from the landing page's approved promise and line (no new sentence), and `app/siteMetadata.ts` sets the site name, a large card and `metadataBase` to https://pipefinch.vercel.app. Source: node_modules/next/dist/docs/app/api-reference/file-conventions/metadata/opengraph-image.md (read in this round). The picture's colours are in `app/ogColours.ts` because the renderer cannot read CSS variables; `tests/sharing.test.ts` holds them to `.navy` in app/globals.css.
+- 2026-12-09 — **The Leads filters are 40px high** (were 36px), to meet the polish check's hit area; `tests/dropdowns.test.ts` holds it. The first row on a phone is 4px lower (at most 409.5px; limit 422).
+- 2026-12-09 — Builder: **listed, not changed:** "Suggest my customer profile" answers "needs the access code" to a visitor without one. It is honest, but it is the first thing a recruiter may try on `/start`. For the reviewer's decision.

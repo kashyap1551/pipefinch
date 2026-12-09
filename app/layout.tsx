@@ -7,12 +7,9 @@ import { Footer } from "./Footer";
 import "./globals.css";
 import { SessionProvider } from "./session";
 import { Shell } from "./Shell";
-import { UI } from "./wording";
+import { SITE_METADATA } from "./siteMetadata";
 
-export const metadata: Metadata = {
-  title: UI.title,
-  description: UI.description,
-};
+export const metadata: Metadata = SITE_METADATA;
 
 // Inter is downloaded when the site is built and served by the site itself: a visitor's browser asks no other host for it
 // (node_modules/next/dist/docs/app/getting-started/fonts.md).

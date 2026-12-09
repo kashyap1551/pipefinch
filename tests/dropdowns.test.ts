@@ -17,6 +17,16 @@ describe("dropdowns", () => {
     expect(written).toBeGreaterThanOrEqual(8);
   });
 
+  // PF-67: the live walk measured the Leads page's three filters at 36px high; the polish check asks for 40 to press. `.input` itself is 40.
+  it("are not given a height under 40px", () => {
+    for (const { file, classes } of selects) {
+      expect(
+        classes.filter((name) => /(^|:)(min-)?h-(\d|\[)/.test(name) && !/(^|:)(min-)?h-(1\d|[4-9]\d)$/.test(name)),
+        file,
+      ).toEqual([]);
+    }
+  });
+
   it("wear the shared style and set no right padding of their own", () => {
     for (const { file, classes } of selects) {
       expect(classes, file).toContain("input");
