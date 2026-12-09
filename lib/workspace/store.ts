@@ -22,7 +22,7 @@ export const MAX_EXPORTS = 100;
 /** The longest name of a list: one the user gives, and one code makes. */
 const MAX_NAME = 80;
 export const MAX_AUTO_NAME = 48;
-/** DRAFT (PF-35): the start of the name of an imported file's list, "Imported: {file name}". */
+/** Approved (was DRAFT, PF-35): the start of the name of an imported file's list, "Imported: {file name}". */
 export const IMPORT_NAME_PREFIX = "Imported: ";
 
 export type KeyStore = Pick<Storage, "getItem" | "setItem" | "removeItem" | "key" | "length">;

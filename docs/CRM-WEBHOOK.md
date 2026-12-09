@@ -72,7 +72,7 @@ A Google Sheet is not a CRM: no real CRM has been tried.
 
 ## Connecting it in n8n
 
-**Tried on 2026-12-09, in n8n Cloud version 3.5, with Google Sheets as the place the leads go (DRAFT words).** The steps are as they were done; the words of n8n's screens are as they showed then and may change. The workflow can also be imported: see "Import the workflow" below.
+**Tried on 2026-12-09, in n8n Cloud version 3.5, with Google Sheets as the place the leads go (approved 2026-12-09 by the reviewer for the owner).** The steps are as they were done; the words of n8n's screens are as they showed then and may change. The workflow can also be imported: see "Import the workflow" below.
 
 1. Make a new workflow and add a **Webhook** step as its start.
 2. Set **HTTP Method** to `POST`, and **Path** to `pipefinch-leads` (or a name of your own).
@@ -104,7 +104,7 @@ n8n Cloud's trial ends after 14 days. The workflow file below is what survives i
 
 ## Import the workflow
 
-The tried workflow is kept in this repository: [pipefinch-to-google-sheets.json](n8n/pipefinch-to-google-sheets.json). It holds no sheet link and no sign-in of anyone: you add your own (DRAFT words).
+The tried workflow is kept in this repository: [pipefinch-to-google-sheets.json](n8n/pipefinch-to-google-sheets.json). It holds no sheet link and no sign-in of anyone: you add your own (approved 2026-12-09 by the reviewer for the owner).
 
 1. In n8n, open a new workflow.
 2. Open the `...` menu at the top right and choose **Import from File**.

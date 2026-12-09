@@ -5,8 +5,16 @@ import { buildSheet, groupOf, listRows, place, questionsOf } from "../scripts/ap
 // PF-70: the approval sheet. One HTML file, private/approve.html, shows every DRAFT sentence of docs/WORDS-TO-APPROVE.md where it shows, for
 // the owner to approve or change. What the page does in a browser is scripts/approve-sheet-client.js, loaded here as it is.
 
-const list = readFileSync("docs/WORDS-TO-APPROVE.md", "utf8");
-const wording = readFileSync("docs/WORDING.md", "utf8");
+const listNow = readFileSync("docs/WORDS-TO-APPROVE.md", "utf8");
+const wordingNow = readFileSync("docs/WORDING.md", "utf8");
+
+// PF-71: the reviewer approved every sentence for the owner, so the list has no DRAFT row left. The sheet is tested on the list as it was
+// before: the table "Approved by the reviewer for you on 9 December 2026" becomes the table "On the site" again, and the rows of
+// docs/WORDING.md that say "was DRAFT" are DRAFT again. The list as it is now must give an empty sheet.
+const APPROVED_ROWS = /^## Approved by the reviewer for you on 9 December 2026 \(PF-71\)[\s\S]*?\n(\| Words[\s\S]*?)(?=\n## |(?![\s\S]))/m;
+const approvedTable = APPROVED_ROWS.exec(listNow)?.[1] ?? "";
+const list = `## On the site\n\n${approvedTable}\n\n## Not on the site\n`;
+const wording = wordingNow.replace(/APPROVED \(2026-12-09, approved by the reviewer for the owner, at his request; was DRAFT, (PF-\d+)\)/g, "DRAFT ($1)");
 
 type State = Record<string, { s: "a" | "c"; t?: string }>;
 const client = new Function(`${readFileSync("scripts/approve-sheet-client.js", "utf8")}\nreturn { copyText, restore, restoreAnswers, hash, ranges };`)() as {
@@ -19,6 +27,21 @@ const client = new Function(`${readFileSync("scripts/approve-sheet-client.js", "
 
 const listedRows = listRows(list);
 const sheet = buildSheet(list, wording, "");
+
+describe("the list as it is now", () => {
+  it("has nothing left to approve, so the sheet is empty and says 0 left", () => {
+    const now = buildSheet(listNow, wordingNow, "");
+    expect(now.rows).toEqual([]);
+    expect(now.html).toContain('<p id="count">0 left</p>');
+    expect(now.html).toContain("No sentence is waiting for approval.");
+  });
+
+  it("keeps the eleven rows of PF-71 to rebuild the sheet from", () => {
+    expect(listRows(list)).toHaveLength(11);
+    expect(wording).toContain("DRAFT (PF-68)");
+    expect(wordingNow).not.toMatch(/^\| DRAFT \(PF-/m);
+  });
+});
 
 describe("the rows", () => {
   it("has every DRAFT row of the list exactly once", () => {
@@ -150,15 +173,16 @@ describe("the questions", () => {
     expect(html).toContain("Your answer to Q1");
   });
 
-  it("is left out when the file does not exist or has no questions", () => {
+  it("is left out when the file does not exist or has no block of questions", () => {
     expect(questionsOf("")).toEqual([]);
+    expect(questionsOf("# Case study\n\n## What I would do next\n\n1. **Get feedback.** Ask five sellers.\n")).toEqual([]);
     expect(buildSheet(list, wording, "").html).not.toContain('data-question="');
   });
 
   // private/ is not in the repository, so this runs only on the owner's computer.
-  it.skipIf(!existsSync("private/CASE-STUDY-SITE.md"))("reads the real file, when it is there", () => {
-    const real = questionsOf(readFileSync("private/CASE-STUDY-SITE.md", "utf8"));
-    expect(real.map((q) => q.n)).toEqual([1, 2, 3, 4, 5]);
+  it.skipIf(!existsSync("private/CASE-STUDY-SITE.md"))("finds no question left in the real file, when it is there", () => {
+    // PF-71: the owner's questions were answered, so the file has none left.
+    expect(questionsOf(readFileSync("private/CASE-STUDY-SITE.md", "utf8"))).toEqual([]);
   });
 });
 

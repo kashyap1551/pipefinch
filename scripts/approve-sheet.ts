@@ -81,6 +81,8 @@ function neighbours(wording: string, text: string, group: string): { before: str
 
 /** The numbered questions in the top block of private/CASE-STUDY-SITE.md, above the line "THE CASE STUDY STARTS HERE". */
 export function questionsOf(file: string): Question[] {
+  // Without the marker the file has no block for the owner (PF-71 removed it), and its numbered lists are the case study's own.
+  if (!/^THE CASE STUDY STARTS HERE/m.test(file)) return [];
   const top = file.split(/^THE CASE STUDY STARTS HERE/m)[0];
   const questions: Question[] = [];
   const lines = top.split("\n");
