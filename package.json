@@ -16,6 +16,7 @@
     "e2e:engines": "playwright test --project=webkit --project=firefox",
     "e2e:sweep": "playwright test --grep @sweep",
     "smoke:live": "playwright test -c playwright.live.config.ts",
+    "approve-sheet": "tsx scripts/approve-sheet.ts",
     "picture:home": "playwright test e2e/homePicture.e2e.ts --project=desktop --update-snapshots=all",
     "e2e:install": "playwright install chromium"
   },
