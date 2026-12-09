@@ -1,22 +1,12 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { isRepositoryPath as isFile, pathOf, referencesIn } from "./support/markdown";
 
 // PF-62: the README is the first page a visitor reads. Every relative link and picture in it must exist, and every picture must have
 // words for a person who cannot see it and be small enough to load at once. Web addresses and anchors are not files.
 
 const MAX_PICTURE_BYTES = 300 * 1024;
-
-/** Both kinds of reference in markdown, with the words of a picture; `![alt](path)` first so that its `](path)` is not read as a link. */
-export function referencesIn(markdown: string) {
-  const pictures = [...markdown.matchAll(/!\[([^\]]*)\]\(([^)\s]+)\)/g)].map(([, alt, path]) => ({ alt, path }));
-  const withoutPictures = markdown.replace(/!\[[^\]]*\]\([^)]*\)/g, "");
-  const links = [...withoutPictures.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)].map(([, path]) => path);
-  return { pictures, links };
-}
-
-const isFile = (target: string) => !/^([a-z][a-z0-9+.-]*:|#)/i.test(target);
-const pathOf = (target: string) => decodeURIComponent(target.split("#")[0]);
 
 describe("referencesIn", () => {
   it("tells a picture from a link and reads the words of a picture", () => {
