@@ -29,6 +29,7 @@ The block at the top lists what only the owner can confirm about it.
 - `npm run verify`: exit 0. tsc OK; lint 0 errors, 0 warnings; 92 test files, 2375 passed; build OK.
 - `npm run e2e`: exit 0, 285 passed, 22 skipped (11.8 minutes).
 - `git check-ignore private/CASE-STUDY-DRAFT.md`: ignored, so not committed.
+- On GitHub (commit `ce1fdbb`): all checks passed.
 
 ## The 4D lines
 
