@@ -49,3 +49,24 @@ export function useNewHeading(heading: RefObject<HTMLElement | null>) {
     heading.current?.focus({ preventScroll: true });
   }, [heading]);
 }
+
+/**
+ * For a button whose result is drawn further down (PF-60): once the work ends, the result is scrolled into view and takes the
+ * keyboard, unless the user has meanwhile put it somewhere else. Call the returned function with the button when it is pressed.
+ */
+export function useShowResult(busy: boolean, result: () => HTMLElement | null | undefined, block: ScrollLogicalPosition = "nearest") {
+  const pressed = useRef<Element | null>(null);
+  useEffect(() => {
+    const button = pressed.current;
+    if (!button || busy) return;
+    pressed.current = null;
+    const here = document.activeElement;
+    if (here && here !== document.body && here !== button && !here.matches(":disabled, dialog")) return;
+    const found = result();
+    found?.scrollIntoView({ block });
+    found?.focus({ preventScroll: true });
+  });
+  return (button: Element) => {
+    pressed.current = button;
+  };
+}

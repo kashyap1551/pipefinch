@@ -128,12 +128,13 @@ test("find leads from the example, open a lead, export, add to outreach and save
   await expect(open.getByRole("button", { name: UI.findEmail })).toHaveCount(0);
   expect(await focused(page), "the keyboard stays in the panel after finding the email").not.toBe("body");
   await expectRing(page);
-  // The draft button is off while it works, and has the keyboard again when the draft is there.
+  // When the draft is there, the keyboard is on its heading (PF-60; until then it went back to the button).
   const write = open.getByRole("button", { name: UI.draftEmail });
   await tabTo(page, write);
   await page.keyboard.press("Enter");
-  await expect(open.getByRole("button", { name: UI.copy })).toBeVisible();
-  await expect(write).toBeFocused();
+  const drafted = open.getByRole("region", { name: new RegExp(`^${UI.draftHeading} `) });
+  await expect(drafted.getByRole("button", { name: UI.copy })).toBeVisible();
+  await expect(drafted.getByRole("heading", { level: 3 })).toBeFocused();
   await expectRing(page);
   await tabTo(page, open.getByRole("button", { name: UI.addToOutreach }));
   await page.keyboard.press("Enter");

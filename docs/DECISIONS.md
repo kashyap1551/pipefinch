@@ -885,3 +885,11 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 ## The owner's word approvals (PF-59)
 
 - 2026-12-09 — **The owner approved all 23 sentences of docs/WORDS-TO-APPROVE.md as written,** the privacy line of PF-40 among them, in chat with the reviewer.
+
+## Every click in the lead panel shows its result (PF-60)
+
+- 2026-12-09 — **The reviewer's walk through the demo.** What works: home, then "Try the demo", then the example profile, then "Confirm", then the leads table; a click on a lead opens a side panel, the pattern the owner wants everywhere. The gaps: 1. "Draft first email" puts the draft below the bottom of the panel. 2. Two links both say "This is wrong". 3. "Find email" shows its result in place, but the button stays and a second press does nothing visible.
+- 2026-12-09 — Builder: **after "Draft first email" the keyboard goes to the draft's heading,** as the round asks. Until now it went back to the button (PF-56); the keyboard test says so.
+- 2026-12-09 — Builder: **"Find email" goes once a lookup is done**: an address found, or none exists. It stays after a lookup that failed for the moment (a limit, no connection), so that it can be tried again.
+- 2026-12-09 — Builder: **the same treatment** for "Find email", the two report forms and "Show the record". Not for the language buttons: moving the keyboard away from them would stop the arrow keys from changing the choice.
+- 2026-12-09 — Builder: **the privacy line that names the link** now names the two links. It is DRAFT again, with the two links' words (docs/WORDS-TO-APPROVE.md).

@@ -317,7 +317,8 @@ Since PF-55 ("Signal") the home page also shows sentences listed elsewhere, word
 | APPROVED (2026-12-04) | section heading | Email |
 | APPROVED (2026-12-04) | Email | Pipefinch never sends emails. You copy a draft and send it yourself. |
 | REPLACED (PF-48b, B1) | Email, before | If you press 'This is wrong', your email app opens a message to us with what you chose and wrote. Nothing is sent unless you send it. |
-| APPROVED (2026-12-08, the owner; PF-48b round file, B1) | Email (reworded, PF-48b) | Under 'This is wrong', the button 'Open in my email app' opens a message to us with what you chose and wrote, the lead's place in the list, the kind of list and short codes for its reasons. Nothing is sent unless you send it. |
+| REPLACED (PF-60: the link has two names now) | Email (reworded, PF-48b) | Under 'This is wrong', the button 'Open in my email app' opens a message to us with what you chose and wrote, the lead's place in the list, the kind of list and short codes for its reasons. Nothing is sent unless you send it. |
+| DRAFT (PF-60) | Email (only the links' names changed, PF-60) | Under 'Report a wrong lead' or 'Report a wrong draft', the button 'Open in my email app' opens a message to us with what you chose and wrote, the lead's place in the list, the kind of list and short codes for its reasons. Nothing is sent unless you send it. |
 | APPROVED (2026-12-04) | Email | 'Open on LinkedIn' opens LinkedIn in a new tab, only when you press it. |
 | APPROVED (2026-12-04) | Email (new, PF-8) | 'View on GitHub' on the first page opens GitHub, only when you press it. |
 
@@ -847,7 +848,9 @@ Pipefinch sends nothing: these words stand on the page, and in a message that th
 
 | Status | Where | Sentence |
 | - | - | - |
-| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | the small link in a lead's panel and under an email draft | This is wrong |
+| REPLACED (PF-60: the two links below) | the small link in a lead's panel and under an email draft | This is wrong |
+| DRAFT (PF-60) | the small link under an email draft, on the Leads page and on Saved lists | Report a wrong draft |
+| DRAFT (PF-60) | the small link at the end of a lead's panel | Report a wrong lead |
 | APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | the form, above the choices | What is wrong? |
 | APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | choice | The company is not a fit |
 | APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | choice | The person is not the right contact |

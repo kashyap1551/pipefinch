@@ -45,7 +45,8 @@ export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, lead
 
   return (
     <section aria-label={`${heading} ${name}`} className="rounded-xl bg-sunken p-3">
-      <h3 className="card-heading break-words">
+      {/* Takes the keyboard when a press has just made the draft (app/results/LeadActions.tsx). */}
+      <h3 tabIndex={-1} className="card-heading scroll-mt-4 break-words">
         {heading} {name}
       </h3>
       {shown.source === "template" && shown.problem && (

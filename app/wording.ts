@@ -419,7 +419,9 @@ export const UI = {
   eraseFailed: "This could not be deleted. Clear this site's data in your browser's settings.",
 
   // "This is wrong" (PF-47): in a lead's panel and under an email draft.
-  thisIsWrong: "This is wrong",
+  // DRAFT (PF-60): the two links, each saying what it reports (both said "This is wrong" before).
+  reportDraft: "Report a wrong draft",
+  reportLead: "Report a wrong lead",
   wrongWhat: "What is wrong?",
   wrongCompany: "The company is not a fit",
   wrongPerson: "The person is not the right contact",
