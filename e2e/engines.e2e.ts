@@ -146,44 +146,30 @@ test.describe("at a phone's size", () => {
   });
 });
 
-// TEMPORARY (PF-56): where does Firefox crash? Removed once known.
-for (const [name, start, without] of [
-  ["A fresh list", "fresh", false],
-  ["B fresh list, without the :has rules", "fresh", true],
-  ["C after a search", "search", false],
-  ["D after a search, without the :has rules", "search", true],
-] as const) {
-  test(`probe ${name}`, async ({ page }) => {
-    const step = (words: string) => console.log(`probe ${name}: ${words}`);
-    let crashed = false;
-    page.on("crash", () => ((crashed = true), step("CRASH")));
-    if (start === "fresh") await page.goto("/results", { waitUntil: "networkidle" });
-    else {
-      await page.goto("/start", { waitUntil: "networkidle" });
-      await confirmExample(page, "US");
-    }
-    if (without)
-      await page.evaluate(() => {
-        const drop = (list: CSSRuleList, owner: CSSStyleSheet | CSSGroupingRule) => {
-          for (let i = list.length - 1; i >= 0; i--) {
-            const rule = list[i] as CSSStyleRule & CSSGroupingRule;
-            if (rule.selectorText?.includes(":has(")) owner.deleteRule(i);
-            else if (rule.cssRules) drop(rule.cssRules, rule);
-          }
-        };
-        for (const sheet of document.styleSheets) drop(sheet.cssRules, sheet);
-      });
-    step("page ready");
+// TEMPORARY (PF-56): what makes Firefox crash? Removed once known.
+const PROBES: Record<string, (page: Page, info: TestInfo, lead: string) => Promise<void>> = {
+  "E a user's own steps: open a lead and close it": async (page, _, lead) => {
+    const open = await openLead(page, lead);
+    await open.getByRole("button", { name: UI.closePanel }).click();
+  },
+  "F the same, then Escape by keyboard": async (page) => {
+    await names(rowsOf(page, UI.listName)).first().click();
+    await expect(panel(page)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(panel(page)).toHaveCount(0);
+  },
+  "G the ring measure only": async (page, info) => panelByKeyboard(page, info),
+  "H the accessibility scan only": async (page) => accessible(page),
+  "I a screenshot only": async (page, info) => picture(page, info, "probe"),
+};
+for (const [name, before] of Object.entries(PROBES)) {
+  test(`probe ${name}`, async ({ page }, info) => {
+    await page.goto("/start", { waitUntil: "networkidle" });
+    await confirmExample(page, "US");
     const lead = (await names(rowsOf(page, UI.listName)).first().innerText()).trim();
+    await before(page, info, lead);
     await tick(page, lead).check();
-    step("ticked");
-    await page.waitForTimeout(1500);
-    step(`waited, crashed: ${crashed}`);
-    await expect(bulkBar(page)).toBeVisible();
-    step("bar visible");
     await bulkBar(page).getByRole("button", { name: UI.addToOutreach }).click();
-    step("clicked");
     await expect(page.getByText(fill(UI.addedToOutreach, { count: 1 }))).toBeVisible();
-    step("added");
   });
 }
