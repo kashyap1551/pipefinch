@@ -81,6 +81,10 @@ test("Find leads with the example, then Leads, Saved lists, Outreach and Setting
   await seen.start();
   await page.goto("/start", { waitUntil: "networkidle" });
   await confirmExample(page, "US");
+  // The new page's heading has the keyboard, and after a click it draws no ring (PF-58).
+  const heading = page.getByRole("heading", { level: 1, name: UI.leadsHeading, exact: true });
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveCSS("outline-style", "none");
   await expect(page.locator("[data-announcer]")).toHaveText(/^Search finished: \d+ leads\.$/);
   await leadsStartHigh(page);
   await drawn(page, info);
