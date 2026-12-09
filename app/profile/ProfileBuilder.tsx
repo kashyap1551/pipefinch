@@ -18,7 +18,7 @@ import { useFlags } from "../flags";
 import { fill } from "../fill";
 import { OwnerAccess } from "../OwnerAccess";
 import { post, type Problem } from "../post";
-import { useFocusAfterWork } from "../useFocusNext";
+import { focusNewHeading, useFocusAfterWork } from "../useFocusNext";
 import { nextSerial, useSession } from "../session";
 import { searchSaid } from "../results/numbers";
 import { changeWorkspace } from "../workspace/useWorkspace";
@@ -178,6 +178,7 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
       nothingFits: demo && !shown.set && !result.ranked.some((r) => r.fit !== "low"),
     });
     say(searchSaid(result.ranked.length));
+    focusNewHeading();
     router.push("/results");
   }
 

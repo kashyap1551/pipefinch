@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 /**
  * For a button that goes away when pressed (PF-56): say where the keyboard goes, and it gets there once the page is redrawn.
@@ -32,4 +32,20 @@ export function useFocusAfterWork(busy: boolean, back: () => HTMLElement | null 
   return () => {
     asked.current = true;
   };
+}
+
+let arriving = false;
+
+/** For a move to a new list (PF-58): call before it, and the heading over that list takes the keyboard when it is drawn. */
+export function focusNewHeading() {
+  arriving = true;
+}
+
+/** The other half, in the heading itself (app/TopBar.tsx). A reload or a plain link forgets nothing and moves nothing. */
+export function useNewHeading(heading: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    if (!arriving) return;
+    arriving = false;
+    heading.current?.focus({ preventScroll: true });
+  }, [heading]);
 }

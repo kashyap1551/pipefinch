@@ -70,6 +70,8 @@ test("a real search is saved in the browser the moment its answer arrives, befor
   await expect(page.getByText(UI.lastSearchKept)).toBeVisible();
   await accessible(page);
   await page.getByRole("button", { name: UI.lastSearchOpen }).click();
+  // The link goes away with the offer: the keyboard goes to the page's heading (PF-58).
+  await expect(page.getByRole("heading", { level: 1, name: UI.leadsHeading, exact: true })).toBeFocused();
   await expect(rowsOf(page, UI.savedListName)).toHaveCount(5);
   await expect(page.getByText(UI.lastSearchKept)).toHaveCount(0);
 

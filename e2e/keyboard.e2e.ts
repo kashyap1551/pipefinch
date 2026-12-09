@@ -42,6 +42,12 @@ async function keepsKeyboard(page: Page, dialog: Locator) {
   }
 }
 
+/** On a new list's page the keyboard is on its heading (PF-58): the reader starts at the top of what is new. */
+async function onHeading(page: Page) {
+  await expect(page.getByRole("heading", { level: 1, name: UI.leadsHeading, exact: true })).toBeFocused();
+  await expectRing(page);
+}
+
 /** Goes round the page with Tab: each stop shows its ring, the round ends, and nothing on show was left out. */
 async function walk(page: Page) {
   let stops = 0;
@@ -97,6 +103,7 @@ test("find leads from the example, open a lead, export, add to outreach and save
   await tabTo(page, page.getByRole("button", { name: UI.confirm }));
   await page.keyboard.press("Enter");
   await page.waitForURL("**/results");
+  await onHeading(page);
 
   const rows = rowsOf(page, UI.listName);
   const [first, second] = [names(rows).nth(0), names(rows).nth(1)];
@@ -203,6 +210,7 @@ test("find leads from the example, open a lead, export, add to outreach and save
   await tabTo(page, row.getByRole("button", { name: `${UI.openProfile}: Invented list` }), "Shift+Tab");
   await page.keyboard.press("Enter");
   await page.waitForURL("**/results");
+  await onHeading(page);
 
   // The outreach board.
   await go(page, UI.navOutreach);
@@ -231,6 +239,17 @@ test("find leads from the example, open a lead, export, add to outreach and save
   await expect(erase).toBeFocused();
   await expectRing(page);
   await accessible(page);
+});
+
+test("a search started with the mouse moves the keyboard too, and draws no ring for it; a reload does not move it", async ({ page }) => {
+  await page.goto("/start", { waitUntil: "networkidle" });
+  await confirmExample(page, "US");
+  const heading = page.getByRole("heading", { level: 1, name: UI.leadsHeading, exact: true });
+  await expect(heading).toBeFocused();
+  expect(await heading.evaluate((el) => getComputedStyle(el).outlineStyle)).toBe("none");
+  await page.reload({ waitUntil: "networkidle" });
+  await expect(heading).toBeVisible();
+  await expect(heading).not.toBeFocused();
 });
 
 test("a search that fails leaves the keyboard on the button that started it", async ({ page }) => {

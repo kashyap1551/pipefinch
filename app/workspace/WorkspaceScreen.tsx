@@ -11,7 +11,7 @@ import { AddToOutreach } from "../results/AddToOutreach";
 import { DraftPanel } from "../results/DraftPanel";
 import { listWords, whereInList } from "../results/wrongMail";
 import { useSession } from "../session";
-import { useFocusNext } from "../useFocusNext";
+import { focusNewHeading, useFocusNext } from "../useFocusNext";
 import { UI } from "../wording";
 import { savedOpenList } from "./openSaved";
 import { changeWorkspace, useWorkspace } from "./useWorkspace";
@@ -140,6 +140,7 @@ export function WorkspaceScreen() {
     const list = workspace.lists[profile.id];
     setConfirmed({ icp: profile.icp, description: profile.description });
     setList(savedOpenList(profile, list));
+    focusNewHeading();
     router.push("/results");
   }
 
