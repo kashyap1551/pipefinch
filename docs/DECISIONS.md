@@ -881,3 +881,7 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-09 — Builder: **the owner's list is docs/WORDS-TO-APPROVE.md** (23 sentences). "On the site" is read as: its row in docs/WORDING.md says DRAFT and the sentence is a string in `app/` or `lib/` (`lib/eval/` aside, which only prints in the Terminal). Words approved by the reviewer alone are not listed as DRAFT; the file says so and says where they are.
 
 - 2026-12-09 — Builder, PF-56's small leftover: **after a search, after opening a saved list and after "Open the saved leads", the keyboard goes to the new page's heading.** A mouse user sees no ring there (tests/e2e: keyboard, liveKept). PF-56's other two leftovers are not small and stay: the full keyboard and screen-reader tests run in Chromium only, and nothing was heard through a real screen reader. PF-57 listed none.
+
+## The owner's word approvals (PF-59)
+
+- 2026-12-09 — **The owner approved all 23 sentences of docs/WORDS-TO-APPROVE.md as written,** the privacy line of PF-40 among them, in chat with the reviewer.
