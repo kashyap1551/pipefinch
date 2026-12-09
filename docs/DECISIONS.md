@@ -866,3 +866,10 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-09 — Builder: **the smoke set skips the accessibility scan in Firefox only.** On GitHub, ticking a lead after a scan crashed Playwright's Firefox page every time; the same steps without a scan, with a panel opened and closed, screenshots taken and the ring measured, never did. So a visitor cannot meet it. WebKit and Chromium scan as before. Temporary probe tests found it and were removed.
 - 2026-12-09 — Builder: **the engine tests reach a lead with Tab** (Option+Tab in WebKit on a Mac, where Tab passes buttons by). The first try put the keyboard there by script after mouse clicks, and Firefox shows no ring for that.
 
+## The README and the case study draft after "Signal" (PF-57)
+
+- 2026-12-09 — **The reviewer answers PF-55's and PF-56's reports in the next round.**
+- 2026-12-09 — Builder: **the public pictures did not change.** All twelve of the README and the case study were taken again and came out byte for byte as PF-55 left them, which was already "Signal". Their `alt` texts are still true.
+- 2026-12-09 — Builder: **three public sentences are no longer true once PF-56 is merged** (the README's and two in the case study, all saying the browser tests run in Chromium only). They are not edited; corrected sentences are in the private draft for the owner.
+- 2026-12-09 — Builder: **the private draft was rebuilt from the public case study.** The old private file was the copy from before publication (it said "the owner" and "High fit"), so adding to it would have undone approved words. The old file is kept beside it, in `private/`.
+
