@@ -15,7 +15,7 @@ export function ProfileFold({ icp, heading }: { icp: Icp; heading: string }) {
   return (
     <section aria-labelledby="summary-heading" className="card card-fold min-w-0 py-0 md:py-1">
       <h2 id="summary-heading" className="card-heading">
-        <button type="button" aria-expanded={open} aria-controls="summary-facts" className="flex min-h-8 w-full cursor-pointer items-center gap-1.5 text-left md:min-h-9" onClick={() => setChosen(!open)}>
+        <button data-qa-small="on a phone the folded lines are 32px, so that what is under them starts high" type="button" aria-expanded={open} aria-controls="summary-facts" className="flex min-h-8 w-full cursor-pointer items-center gap-1.5 text-left md:min-h-10" onClick={() => setChosen(!open)}>
           <span aria-hidden="true" className={`inline-block w-3 shrink-0 text-center text-xs ${chosen === null ? "md:rotate-90" : chosen ? "rotate-90" : ""}`}>
             ▶
           </span>

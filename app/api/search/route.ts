@@ -2,6 +2,7 @@ import { z } from "zod";
 import { accessRefusal, answer, PDL_KEY_HEADER, readBody, refusal, serverContext } from "@/lib/api/http";
 import { EXAMPLE_IDS } from "@/lib/demo/examples";
 import { icpSchema } from "@/lib/icp/types";
+import { logRouteError } from "@/lib/log/routeError";
 import { PDL_MAX_SIZE } from "@/lib/providers/pdl";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import { APP_MESSAGES } from "@/lib/search/messages";
@@ -26,8 +27,9 @@ export async function POST(request: Request) {
       { ...deps, ownerAccess: access === "granted", ourKey: process.env.PDL_API_KEY },
     );
     return result.ok ? answer(result) : refusal(result.error);
-  } catch {
-    // Swallowed on purpose: an unexpected error printed by the server could carry a key.
+  } catch (error) {
+    // The error's own words are dropped: printed by the server, they could carry a key.
+    logRouteError("/api/search", error);
     return refusal({ kind: "unknown", message: PROVIDER_MESSAGES.pdl.unknown });
   }
 }

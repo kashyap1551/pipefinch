@@ -115,7 +115,7 @@ export function Chips<T extends string>({ name, chosen, onChange, show, picker }
           <span className="break-words">{show(value)}</span>
           <button
             type="button"
-            className="min-h-8 min-w-8 cursor-pointer rounded-full text-base"
+            className="min-h-10 min-w-10 cursor-pointer rounded-full text-base"
             aria-label={`${UI.remove} ${show(value)}`}
             onClick={() => {
               onChange(chosen.filter((v) => v !== value));

@@ -7,6 +7,7 @@ import { LANGUAGES } from "@/lib/email/draftTypes";
 import { DESCRIPTION_MAX } from "@/lib/icp/proposal";
 import { icpSchema } from "@/lib/icp/types";
 import { leadSchema } from "@/lib/leads/types";
+import { logRouteError } from "@/lib/log/routeError";
 
 // POST /api/draft: { lead, icp, sellerDescription, language } → a first email to read, copy and send yourself. NOTHING IS SENT.
 // With AI off, or without the owner's access code, it is a template made by code. With AI, our key has the daily cap.
@@ -34,8 +35,9 @@ export async function POST(request: Request) {
     const allowance = serverAllowance(access === "granted", deps.caps, deps.usage, deps.now);
     const result = await draftEmail(body, serverDraftDeps(process.env, allowance));
     return result.ok ? answer(result) : refusal(result.error);
-  } catch {
-    // Swallowed on purpose: an unexpected error printed by the server could carry a name.
+  } catch (error) {
+    // The error's own words are dropped: printed by the server, they could carry a name.
+    logRouteError("/api/draft", error);
     return refusal(draftError("unknown"));
   }
 }

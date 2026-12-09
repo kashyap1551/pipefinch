@@ -80,6 +80,8 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
   const lowHidden = Boolean(list.nothingFits) && !anyway;
   /** How many leads the last "Add to outreach" put on the board; null before one, or when the browser did not keep it. */
   const [outreachAdded, setOutreachAdded] = useState<number | null>(null);
+  // The bar says itself when the browser did not keep the picks (PF-61).
+  const [bulkRefused, setBulkRefused] = useState(false);
   const focusNext = useFocusNext();
   const onBoardKeys = new Set(saved ? boardRows(saved.workspace).map((row) => row.key) : []);
 
@@ -139,6 +141,7 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
       return addToBoard(base, items.map((item) => item.lead));
     });
     setOutreachAdded(kept ? fresh : null);
+    return kept;
   }
 
   /** A file of the leads named, in the ranking's order. */
@@ -267,9 +270,14 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
               {UI.download}
             </button>
           </div>
-          <button type="button" className="btn" onClick={() => addToOutreach(all.filter((r) => picked.has(r.id)).map((r) => r.item))}>
+          <button type="button" className="btn" onClick={() => setBulkRefused(!addToOutreach(all.filter((r) => picked.has(r.id)).map((r) => r.item)))}>
             {UI.addToOutreach}
           </button>
+          {bulkRefused && (
+            <p role="alert" className="flex min-h-9 items-center font-medium">
+              {UI.saveFailed}
+            </p>
+          )}
           <CrmSend payload={crmPayload} disabled={picked.size === 0} onSent={(count) => changeWorkspace((workspace) => logExport(workspace, { format: "webhook", count }, new Date()))} />
           <button
             type="button"

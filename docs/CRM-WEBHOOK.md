@@ -59,25 +59,62 @@ The receiving tool must accept requests from a web page (browsers call this CORS
 4. One `POST` of 984 bytes arrived from `https://pipefinch.vercel.app`. Its JSON matched "What is sent": `source` "pipefinch" and one lead with `fullName`, `firstName`, `lastName`, `jobTitle`, `company`, `companyDomain`, `companyCountry`, `linkedinUrl`, five lines of `reasons`, `draftSubject` and `draftBody`. No email address, key or access code.
 5. The address was then removed in Settings. Passed.
 
-No CRM and no n8n has been tried.
+## Tried with n8n on 2026-12-09
+
+**Tried by the owner and the reviewer, about 03:42 Berlin time (PF-63).** In the owner's n8n Cloud trial: a Webhook step (`POST`, path `pipefinch-leads`, allowed origin https://pipefinch.vercel.app), Split Out on `body.leads`, and Google Sheets "Append row" to a sheet in the owner's Google Drive (n8n has access to Google Sheets only, not to Drive).
+From https://pipefinch.vercel.app two invented demo leads, Taylor Example and Alex Sample, both with a draft, were ticked and sent with n8n's production address. Pipefinch showed "Sent to" and the n8n host, then "Leads: 2."
+Two rows arrived in the sheet, every column filled, with no email address. Passed, first try.
+A Google Sheet is not a CRM: no real CRM has been tried.
+
+![The three steps in n8n: Webhook (POST), Split Out, and Append row in sheet](n8n/n8n-workflow.png)
+
+![The sheet after the send: a header row and two rows of invented leads, Taylor Example and Alex Sample, with their drafts](n8n/sheet-rows.png)
 
 ## Connecting it in n8n
 
-These steps are written in general terms. They have **not** been tried against a running n8n, and nothing here was checked against n8n's documentation.
+**Tried on 2026-12-09, in n8n Cloud version 3.5, with Google Sheets as the place the leads go (DRAFT words).** The steps are as they were done; the words of n8n's screens are as they showed then and may change. The workflow can also be imported: see "Import the workflow" below.
 
-1. Make a new workflow and add a "Webhook" step as its start.
-2. Set the step to accept `POST`.
-3. The browser sends the request from Pipefinch's page to n8n's address, so n8n has to allow requests from that page. If the step has a setting for allowed origins (often called CORS), put your Pipefinch address there, for example `https://pipefinch.example.com`, or `http://localhost:3000` on your own computer.
-4. Copy the step's address that is meant for real use (not only for testing). It must start with `https://`.
-5. Add a step that splits the list `leads` into one item per lead.
-6. Add your CRM's step (for example "create or update a contact") and match the fields from the table above.
-7. Switch the workflow on. In Pipefinch, pick one invented demo lead and send it first.
+1. Make a new workflow and add a **Webhook** step as its start.
+2. Set **HTTP Method** to `POST`, and **Path** to `pipefinch-leads` (or a name of your own).
+3. The browser sends the request from Pipefinch's page to n8n's address, so n8n has to allow requests from that page. Press **Add Option**, choose **Allowed Origins (CORS)**, and type your Pipefinch address: `https://pipefinch.vercel.app`, or `http://localhost:3000` on your own computer.
+4. Add a **Split Out** step after it and set the field to split out to `body.leads`. It makes one item of each lead.
+5. In Google Sheets, make a sheet whose first row has these ten column names, in this order: `Received at`, `Full name`, `Job title`, `Company`, `Company website`, `Company country`, `LinkedIn`, `Why it fits`, `Email subject`, `Email draft`.
+6. Add a **Google Sheets** step after Split Out. Choose the action **Append row in sheet**. Sign in with Google; n8n needs access to Google Sheets only. Under **Document**, choose **By URL** and paste the link of your sheet. Choose the first sheet.
+7. Set the columns to **Map Each Column Manually**, with these expressions:
 
-A CRM that offers its own incoming webhook works the same way, if it accepts a request from a web page. Many services meant for server-to-server use do not; n8n (or something like it) can stand in between.
+   | Column | Expression |
+   | - | - |
+   | Received at | `{{ $now.toFormat('yyyy-MM-dd HH:mm') }}` |
+   | Full name | `{{ $json.fullName }}` |
+   | Job title | `{{ $json.jobTitle }}` |
+   | Company | `{{ $json.company }}` |
+   | Company website | `{{ $json.companyDomain }}` |
+   | Company country | `{{ $json.companyCountry }}` |
+   | LinkedIn | `{{ $json.linkedinUrl }}` |
+   | Why it fits | `{{ ($json.reasons || []).join(' \| ') }}` |
+   | Email subject | `{{ $json.draftSubject }}` |
+   | Email draft | `{{ $json.draftBody }}` |
+
+8. **Publish** the workflow. Copy the Webhook step's **Production URL** (not the Test URL). It must start with `https://`.
+9. In Pipefinch, tick one or two invented demo leads, press "Send to my CRM", paste the address, and press "Yes, send". Pipefinch should say how many leads were sent, and the rows should appear in the sheet.
+
+A CRM that offers its own incoming webhook works the same way, if it accepts a request from a web page. Many services meant for server-to-server use do not; n8n (or something like it) can stand in between. Instead of Google Sheets, put your CRM's step (for example "create or update a contact") after Split Out and match the fields from the table above.
+
+n8n Cloud's trial ends after 14 days. The workflow file below is what survives it.
+
+## Import the workflow
+
+The tried workflow is kept in this repository: [pipefinch-to-google-sheets.json](n8n/pipefinch-to-google-sheets.json). It holds no sheet link and no sign-in of anyone: you add your own (DRAFT words).
+
+1. In n8n, open a new workflow.
+2. Open the `...` menu at the top right and choose **Import from File**.
+3. Pick `docs/n8n/pipefinch-to-google-sheets.json` from this repository.
+4. In the Google Sheets step, paste the link of your own sheet under **Document**, and choose your own Google credential.
+5. Give the sheet the ten column names of step 5 above, **Publish**, and copy the Production URL.
 
 ## Try it with n8n on your own computer
 
-**General steps, read by the reviewer on 2026-12-05; not read by the owner and not tried against a running n8n.**
+**Not tried on a computer of your own.** General steps, read by the reviewer on 2026-12-05; not read by the owner. The try of 2026-12-09 used n8n Cloud, not an n8n on a computer of your own.
 
 n8n is a workflow tool that can receive webhooks. In this try it runs only on your computer, and it receives only two invented demo leads. Nothing goes to n8n's cloud service: you do not sign up for it, and the leads travel from your browser to the n8n on your own computer. By itself, an n8n you run yourself does send usage data to n8n's servers; the long start line in step 2 switches that off, as n8n's documentation describes. (Installing it downloads the package from the internet.)
 

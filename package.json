@@ -14,6 +14,7 @@
     "verify": "tsx scripts/verify.ts",
     "e2e": "playwright test",
     "e2e:engines": "playwright test --project=webkit --project=firefox",
+    "e2e:sweep": "playwright test --grep @sweep",
     "picture:home": "playwright test e2e/homePicture.e2e.ts --project=desktop --update-snapshots=all",
     "e2e:install": "playwright install chromium"
   },
