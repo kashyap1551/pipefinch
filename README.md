@@ -76,6 +76,10 @@ Variable names for the live features are in `.env.example`.
 | - | - | - | - |
 | ![The Leads page in the dark theme](docs/img/leads-dark.png) | ![The first page on a phone](docs/img/first-page-phone.png) | ![The Leads page on a phone: each lead as a compact row](docs/img/leads-phone.png) | ![The Leads page on a phone, dark theme](docs/img/leads-phone-dark.png) |
 
+## Credits
+
+The checks for dead clicks, silent failures and polish (docs/qa-kit/) are adapted from [ECC](https://github.com/affaan-m/ECC), MIT licence, © 2026 Affaan Mustafa. ECC itself is not installed.
+
 ## More
 
 [The case study](docs/CASE-STUDY.md), what was built, what failed and what is left · [Privacy](https://pipefinch.vercel.app/privacy) · [Planned prices](https://pipefinch.vercel.app/plans) (nothing is for sale) and [a one-page business case](docs/BUSINESS-CASE.md) · [Decisions, with sources](docs/DECISIONS.md) · [Send to your own webhook](docs/CRM-WEBHOOK.md) · A personal portfolio project.

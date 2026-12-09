@@ -893,3 +893,9 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-09 — Builder: **"Find email" goes once a lookup is done**: an address found, or none exists. It stays after a lookup that failed for the moment (a limit, no connection), so that it can be tried again.
 - 2026-12-09 — Builder: **the same treatment** for "Find email", the two report forms and "Show the record". Not for the language buttons: moving the keyboard away from them would stop the arrow keys from changing the choice.
 - 2026-12-09 — Builder: **the privacy line that names the link** now names the two links. It is DRAFT again, with the two links' words (docs/WORDS-TO-APPROVE.md).
+
+## The QA kit (PF-61)
+
+- 2026-12-09 — **The QA kit is adapted from ECC** (github.com/affaan-m/ECC, MIT licence), **not installed.** We take its ideas for a click-path audit (every click's result is seen), a silent-failure reviewer (errors hidden as empty results) and a polish list. The three files are in docs/qa-kit/.
+- 2026-12-09 — **Why not installed:** ECC's installer would add 72 agents, 328 skills and about 30 hooks that run on every tool call on the owner's computer; that would change how every builder works, two days before the deadline; and our own checks (`verify`, browser tests, break checks, zero-tolerance gates) already cover most of what its hooks do.
+- 2026-12-09 — **The owner's rule,** after Career's "Open" did nothing: a click must show its result where the visitor is looking.

@@ -689,6 +689,7 @@ Read on GitHub; not shown by the app. The whole file, with the descriptions of i
 | APPROVED (2026-12-05) | README.md, heading (PF-25) | The business side |
 | APPROVED (2026-12-05) | README.md, the line under it, with its two links | How it could earn money: planned prices (nothing is for sale) and a one-page business case. |
 | DRAFT (PF-51) | README.md, the description of the first picture (was "… a small table of invented leads and three steps", true before PF-50) | The first page: the promise, a way into the demo and a picture of the Leads page with invented leads |
+| DRAFT (PF-61) | README.md, under "Credits" | The checks for dead clicks, silent failures and polish (docs/qa-kit/) are adapted from [ECC](https://github.com/affaan-m/ECC), MIT licence, © 2026 Affaan Mustafa. ECC itself is not installed. |
 | DRAFT (PF-51) | docs/RANKING.md, above the three levels | The screens and the downloaded file call the three levels Strong, Medium and Low (the owner, 2026-12-08). In the code and in what a browser keeps, a Strong fit is still `high`. |
 
 ## The business case (PF-25)
