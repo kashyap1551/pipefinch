@@ -41,13 +41,30 @@ describe("the README", () => {
   const readme = readFileSync("README.md", "utf8");
 
   // Relative paths, so that GitHub shows them from the repository itself.
-  // PF-40 D3: the pictures grew from three to eight: the pages wide and light, the dark theme, and a phone light and dark (e2e/readme.e2e.ts).
+  // PF-40 D3: eight pictures (the pages wide and light, the dark theme, a phone light and dark). PF-62: today's in-place results added, so eleven;
+  // the lead panel is the first picture, under the demo link, and three are JPEG because a PNG of them is over 300 KB (e2e/readme.e2e.ts).
   it("shows its pictures, which are in the repository, linked by relative paths", () => {
     const pictures = [...readme.matchAll(/!\[[^\]]+\]\(([^)]+)\)/g)].map(([, path]) => path);
     expect(pictures).toEqual(
-      ["first-page", "start", "leads", "lead-panel", "leads-dark", "first-page-phone", "leads-phone", "leads-phone-dark"].map((name) => `docs/img/${name}.png`),
+      [
+        "lead-panel.jpg",
+        "first-page.jpg",
+        "start.png",
+        "leads.png",
+        "lead-draft.jpg",
+        "leads-dark.png",
+        "first-page-phone.png",
+        "leads-phone.png",
+        "leads-phone-dark.png",
+        "lead-draft-phone.png",
+        "lead-draft-phone-dark.png",
+      ].map((name) => `docs/img/${name}`),
     );
-    for (const path of pictures) expect(readFileSync(path).subarray(1, 4).toString(), path).toBe("PNG");
+    for (const path of pictures) {
+      const start = readFileSync(path).subarray(0, 4);
+      if (path.endsWith(".png")) expect(start.subarray(1, 4).toString(), path).toBe("PNG");
+      else expect([...start.subarray(0, 3)], path).toEqual([0xff, 0xd8, 0xff]);
+    }
   });
 
   it("links the live demo, its privacy page and the case study", () => {

@@ -1,14 +1,18 @@
 # Pipefinch
 
-Pipefinch is a workspace for B2B sales. You describe your business in two sentences, an AI proposes a customer profile, and you confirm it. Pipefinch then finds leads, ranks them by a rule written in code, and shows a reason for each one that you can check against the lead's record. You pick the leads you like, find a work email, and get a first email drafted in English or German. You export a CSV for HubSpot or Pipedrive. Pipefinch never sends an email for you.
+Pipefinch helps a B2B seller decide whom to approach this week: it ranks leads by a rule written in code and gives a reason for each one that can be checked against the lead's record.
 
-**Live demo: https://pipefinch.vercel.app** (invented people and companies only)
+**Live site:** [pipefinch.vercel.app](https://pipefinch.vercel.app) (invented people and companies only)
 
-![The first page: the promise, a way into the demo and a picture of the Leads page with invented leads](docs/img/first-page.png)
+**The demo, with no code and nothing to sign up for:** [Try the demo](https://pipefinch.vercel.app/start?example=US), then press "Confirm".
 
-| Find leads | Leads | A lead's panel |
-| - | - | - |
-| ![Find leads: pick an example or describe your business, then confirm the profile](docs/img/start.png) | ![The Leads page: the customer profile, filters and a table of invented leads ranked by fit](docs/img/leads.png) | ![A lead's panel: the person, the company and "Why this fit", each reason with the record field it rests on](docs/img/lead-panel.png) |
+![A lead's panel on the Leads page: the person, the company and "Why this fit", each reason with the record field it rests on. Invented lead.](docs/img/lead-panel.jpg)
+
+**Time to first value:** two clicks, "Try the demo" and "Confirm", take you from the home page to the first ranked lead, in about 1.4 seconds on a computer and on a phone-sized screen. A browser test measured it on 9 December 2026 on the local build, not on the live site, and it is the app's own time, not the time a person takes to read.
+
+You describe your business in two sentences, an AI proposes a customer profile, and you confirm it. Pipefinch then finds leads, ranks them by a rule written in code, and shows a reason for each one that you can check against the lead's record. You pick the leads you like, find a work email, and get a first email drafted in English or German. You export a CSV for HubSpot or Pipedrive. Pipefinch never sends an email for you.
+
+**Built with Claude Code.** Claude Code was the builder and the owner, a product management student, was the product manager. The instruction and the report of every round are in [docs/rounds/](docs/rounds/), and every decision, with its source, is in [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## What works in the demo, and what needs an access code
 
@@ -44,7 +48,7 @@ Next.js 16 (App Router), TypeScript in strict mode, Tailwind 4, zod, the AI SDK 
 
 ## How quality is kept
 
-- **Tests.** More than 2,100 unit tests and more than 120 browser tests, including an accessibility scan of the pages. No test may reach the network: a guard fails any test that calls out without a mock. Logic is tested first.
+- **Tests, from the runs of 9 December 2026.** 2,400 unit tests in 97 files and 351 browser tests passed; 22 browser tests are skipped by design (each belongs to one screen size, or takes pictures). The browser tests include an accessibility scan of the pages, the app used by keyboard alone, the structure a screen reader is given, and a sweep that presses every control on every page, on a computer and on a phone, and fails on a click that shows nothing or on a control smaller than 40 by 40 pixels. No test may reach the network: a guard fails any test that calls out without a mock. Logic is tested first.
 - **The email checks.** Code refuses a draft that has no greeting, no closing phrase, more than 120 words, a link, a name, job title, place or number that neither the lead's record nor your description holds, a product claim you did not make, a filler opening ("I am reaching out"), a sentence that tells the person whom you sell to, or English words in a German draft. The checks cannot judge whether an email is good, so every draft says to read it before you use it.
 - **Privacy.** No cookies, no analytics. Your descriptions, profiles, leads and drafts are not stored on the server; saved lists live in your browser. Keys stay in the server's settings and never reach the browser. The privacy page says what is sent where, and a test holds the page to its approved wording. There is no real personal data in this repository: every person and company in the tests and the demo is invented.
 - **Cost caps.** Every service runs on a free plan with no payment card, and each stops at its own limit. On top of that: a search returns at most 5 records and one that asks for more is refused, a search is refused when People Data Labs is known to have fewer than 10 credits left, an email lookup when Hunter has fewer than 2, daily caps count the calls, and a run that asks an AI model for many drafts keeps a cap of 50 cents.
@@ -57,7 +61,8 @@ Next.js 16 (App Router), TypeScript in strict mode, Tailwind 4, zod, the AI SDK 
 - **The daily caps are counted in each server's memory,** so a restart or a second server starts again from zero. They are a fairness limit; the money limit is the free plans themselves.
 - **AI drafts are good, not perfect.** In the last live check our checks accepted 4 of 5 drafts, and the reviewer would have sent 4 of 5 as written. One draft was refused over a wrong fact in its list, and some carry a padding sentence. The template is the fallback, and it is what you get when nothing is set.
 - **The profile builder** matches the answer key on 3 of 5 test businesses (the target was 4 of 5) and on 3 of 3 held-out ones.
-- **The CSV files** have not been test-imported into HubSpot, Pipedrive or Apollo, and the browser tests run in Chromium only.
+- **The CSV files** have not been test-imported into HubSpot, Pipedrive or Apollo.
+- **The full browser tests run in Chromium only.** A shorter set runs on Safari's engine and on Firefox. Nothing has been tried on a real iPhone, and nobody has listened to the pages with a screen reader such as VoiceOver; the tests check the keyboard and the structure a screen reader is given, which is not the same.
 
 ## Run it locally
 
@@ -70,11 +75,17 @@ npm run dev   # http://localhost:3000, a demo until you add settings
 
 Variable names for the live features are in `.env.example`.
 
-## Pictures on a dark theme and on a phone
+## Pictures
 
-| Leads, dark | First page, phone | Leads, phone | Leads, phone, dark |
+Taken by a browser test from the local build on 9 December 2026, with invented data. A press on "Draft first email" shows the draft in place, and the picture is taken then.
+
+| The first page | Find leads | Leads | A draft, shown in place |
 | - | - | - | - |
-| ![The Leads page in the dark theme](docs/img/leads-dark.png) | ![The first page on a phone](docs/img/first-page-phone.png) | ![The Leads page on a phone: each lead as a compact row](docs/img/leads-phone.png) | ![The Leads page on a phone, dark theme](docs/img/leads-phone-dark.png) |
+| ![The first page: the promise, a way into the demo and a picture of the Leads page with invented leads](docs/img/first-page.jpg) | ![Find leads: pick an example or describe your business, then confirm the profile](docs/img/start.png) | ![The Leads page: the example profile, filters and a table of invented leads ranked by fit](docs/img/leads.png) | ![A lead's panel after one press on Draft first email: a template made by code, the record fields it used, and Copy](docs/img/lead-draft.jpg) |
+
+| Leads, dark | First page, phone | Leads, phone | Leads, phone, dark | A draft, phone | A draft, phone, dark |
+| - | - | - | - | - | - |
+| ![The Leads page in the dark theme](docs/img/leads-dark.png) | ![The first page on a phone](docs/img/first-page-phone.png) | ![The Leads page on a phone: each lead as a compact row](docs/img/leads-phone.png) | ![The Leads page on a phone, dark theme](docs/img/leads-phone-dark.png) | ![A draft on a phone, shown in place under its heading](docs/img/lead-draft-phone.png) | ![A draft on a phone, dark theme](docs/img/lead-draft-phone-dark.png) |
 
 ## Credits
 
