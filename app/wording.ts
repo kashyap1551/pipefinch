@@ -16,7 +16,7 @@ export const UI = {
 
   ruleHeading: "How fit is decided",
   ruleHigh: "Strong: every point is met.",
-  // DRAFT (PF-35): ruleMedium now says "below the levels asked" (was "that is not asked for"); ruleLevelAbove is new.
+  // Approved (was DRAFT, PF-35): ruleMedium now says "below the levels asked" (was "that is not asked for"); ruleLevelAbove is new.
   ruleMedium: "Medium: the buyer role is met, and exactly one other point is not met or has no evidence. A known buyer level below the levels asked is always Low.",
   ruleLow: "Low: everything else.",
   ruleEvidence: "“No evidence” means the record does not say. It never counts as met.",
@@ -48,7 +48,18 @@ export const UI = {
   fromJobTitle: "from job title",
   reasonAnyIndustry: "Any industry is accepted",
   reasonAnyRole: "Any role is accepted at this level",
-  // DRAFT (PF-35): how a point was met in a looser way, and a start date that is recent. The record's field is shown behind "Show the record".
+  // Approved (was DRAFT, PF-68): the short answer over the reasons, and the fold that holds them one by one. {points} is a list such as "industry, company size and country".
+  whyMatches: "Matches your profile on {points}.",
+  whyNoMatch: "Does not match on {points}.",
+  whyNotSaid: "The record does not say: {points}.",
+  whyCannotJudge: "Cannot be judged from the record: {points}.",
+  whyReasonsFold: "The reasons, one by one",
+  pointIndustry: "industry",
+  pointSize: "company size",
+  pointHqCountry: "country",
+  pointRole: "buyer role",
+  pointLevel: "buyer level",
+  // Approved (was DRAFT, PF-35): how a point was met in a looser way, and a start date that is recent. The record's field is shown behind "Show the record".
   reasonLevelAbove: "{title} is above {level}, which counts as a match",
   reasonMuchMoreSenior: "Much more senior than the levels you chose",
   reasonSameFamily: "{industry} is in the same family as {with}",
@@ -88,8 +99,9 @@ export const UI = {
   characters: "characters",
   exampleLabel: "Try an example",
   exampleChoose: "Choose an example",
-  sendNotice: "Sends your text to Pipefinch's server, and to Groq if AI is on. Leave out names and contact details.",
-  // DRAFT (PF-35): the first page when the server has AI switched off (the public demo).
+  // Approved (was DRAFT, PF-68): Groq is explained where it is named.
+  sendNotice: "Sends your text to Pipefinch's server, and to Groq (the AI service Pipefinch uses) if AI is on. Leave out names and contact details.",
+  // Approved (was DRAFT, PF-35): the first page when the server has AI switched off (the public demo).
   noAiLine: "AI is switched off on this public demo. Try an example, fill in the profile yourself, or rank your own list.",
   rankOwnList: "Rank your own list (CSV)",
   suggest: "Suggest my customer profile",
@@ -128,7 +140,7 @@ export const UI = {
   liveListName: "Leads",
   demoFit: "The demo leads were not made for your profile, so many may fit poorly.",
   demoForExample: "These demo leads were invented to go with the example you chose.",
-  // DRAFT (PF-35): an own profile against the 40 invented leads, none of which comes out Strong or Medium.
+  // Approved (was DRAFT, PF-35): an own profile against the 40 invented leads, none of which comes out Strong or Medium.
   noDemoFit: "None of the 40 invented demo leads fit this profile. Rank your own list instead, or try an example.",
   showAnyway: "Show them anyway",
   excludedByYours: "Left out by your profile",
@@ -150,7 +162,7 @@ export const UI = {
   /** Approved by the owner, 2026-12-08 (PF-49): the level's names as the form shows them (was "owner or cxo"). */
   openBuyerNeeds: "a buyer without a role needs the level Owner or C-level",
 
-  // DRAFT (PF-35): the page for an address that matches nothing.
+  // Approved (was DRAFT, PF-35): the page for an address that matches nothing.
   notFoundTitle: "Pipefinch — page not found",
   notFoundHeading: "Page not found",
   notFoundText: "There is no page at this address. Go to Find leads, or back to the first page.",
@@ -277,7 +289,7 @@ export const UI = {
   importNoLeads: "No leads could be read from this file.",
   importProfile: "Ranked against your confirmed profile",
   importListName: "Imported leads",
-  // DRAFT (PF-35): what the file may hold, a sample, and a saved profile to rank against. The saved list's name is "Imported: {file name}" (lib/workspace/store.ts).
+  // Approved (was DRAFT, PF-35): what the file may hold, a sample, and a saved profile to rank against. The saved list's name is "Imported: {file name}" (lib/workspace/store.ts).
   importColumnsHeading: "Which columns are read",
   importColumnsNeeded: "Needed: a name (Full Name, or First Name and Last Name) and a Company.",
   importColumnsRead:
@@ -318,6 +330,8 @@ export const UI = {
   landingPlans: "Planned prices",
   previewName: "Preview of the leads table",
   previewNote: "Invented leads.",
+  // Approved (was DRAFT, PF-68): the label on the picture of the Leads page, which is a link to the demo.
+  openDemo: "Open the demo",
   // "Enter access code" is approved (round file PF-50).
   landingAccess: "Enter access code",
   // Approved by the owner, 2026-12-08: what the picture of the Leads page shows, for someone who cannot see it.
@@ -335,13 +349,13 @@ export const UI = {
   outreachTitle: "Pipefinch — outreach",
   outreachNote: "Pipefinch never sends emails. You send them yourself, from your own email.",
   boardName: "Saved leads and where they stand",
-  // DRAFT (PF-35): boardEmpty changed (the board no longer fills itself); the next three are new.
+  // Approved (was DRAFT, PF-35): boardEmpty changed (the board no longer fills itself); the next three are new.
   boardEmpty: "No leads yet. Open a lead on the Leads page and choose “Add to outreach”.",
   addToOutreach: "Add to outreach",
   onOutreach: "On the outreach board",
   addedToOutreach: "Added to the outreach board: {count}.",
   boardFilter: "Show by status",
-  // DRAFT (PF-36): above the board. Emailed is every lead at Emailed, Replied or Not now; a prepared draft counts as an AI draft.
+  // Approved (was DRAFT, PF-36): above the board. Emailed is every lead at Emailed, Replied or Not now; a prepared draft counts as an AI draft.
   repliesLine: "Replied: {replied} of {emailed} emailed. AI drafts: {aiReplied} of {aiEmailed}. Templates: {templateReplied} of {templateEmailed}.",
   statusToContact: "To contact",
   statusEmailed: "Emailed",
@@ -402,7 +416,7 @@ export const UI = {
   settingsForget: "Remove address",
   settingsSaved: "Address saved in this browser.",
   settingsForgotten: "Address removed from this browser.",
-  // DRAFT (PF-36): the sign-off name of email drafts.
+  // Approved (was DRAFT, PF-36): the sign-off name of email drafts.
   signHeading: "Email sign-off",
   signLabel: "Your name for the sign-off",
   signNote: "Put on its own line under the closing phrase of every draft, and in place of “[Your name]” in a template.",
@@ -419,7 +433,7 @@ export const UI = {
   eraseFailed: "This could not be deleted. Clear this site's data in your browser's settings.",
 
   // "This is wrong" (PF-47): in a lead's panel and under an email draft.
-  // DRAFT (PF-60): the two links, each saying what it reports (both said "This is wrong" before).
+  // Approved (was DRAFT, PF-60): the two links, each saying what it reports (both said "This is wrong" before).
   reportDraft: "Report a wrong draft",
   reportLead: "Report a wrong lead",
   wrongWhat: "What is wrong?",

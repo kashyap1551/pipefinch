@@ -1,17 +1,12 @@
 # Words to approve
 
-**4 sentences on the site wait for you** (PF-60, PF-61). The 23 listed here before them you approved on 9 December 2026 (PF-59).
+**Nothing waits for you.** On 9 December 2026 you asked the reviewer to approve every word that was still DRAFT, and he did (PF-71), so the list below is empty. **You have not read these yet.** Read them when you have time, and say in chat which to change: the sentences on the site are in the table near the end; the rest are named in "Not on the site". The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
 
-A new sentence lands here as **DRAFT**, with where it shows and the round that added it. To approve, say so in chat ("all", or the ones to change). A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
+A new sentence lands here as **DRAFT**, with where it shows and the round that added it. To approve, say so in chat ("all", or the ones to change). `npm run approve-sheet` makes a page to read and tick them (private/approve.html). A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
 
 ## On the site
 
-| Words | Where it shows | Added by |
-| - | - | - |
-| Report a wrong draft | the small link under an email draft, on the Leads page and on Saved lists (was "This is wrong") | PF-60 |
-| Report a wrong lead | the small link at the end of a lead's panel (was "This is wrong") | PF-60 |
-| Under 'Report a wrong lead' or 'Report a wrong draft', the button 'Open in my email app' opens a message to us with what you chose and wrote, the lead's place in the list, the kind of list and short codes for its reasons. Nothing is sent unless you send it. | Privacy page, under "Email"; only the two links' names changed | PF-60 |
-| If a part of the site breaks, the server writes one line to its log: which part, what kind of error and where in the code. The line holds nothing that was sent. | Privacy page, under "What is kept" | PF-61 |
+None.
 
 ## Heard only by a screen reader
 
@@ -19,13 +14,32 @@ None.
 
 ## Not on the site
 
-Still DRAFT, but no visitor of the app sees them. Their words are in the files named.
+Approved on 9 December 2026 by the reviewer for you, at your request (PF-71), and still unread by you. No visitor of the app sees them. Their words are in the files named.
 
 - **Two sentences read on GitHub (PF-51):** the description of the README's first picture, and one sentence in docs/RANKING.md about the names of the three fit levels.
 - **One section read on GitHub (PF-10):** "Try it with n8n on your own computer" in docs/CRM-WEBHOOK.md.
 - **Lines only you read in the Terminal (PF-42, PF-43):** the messages of the script that prepares the demo's email drafts.
+- **README and the docs read on GitHub (PF-51, PF-61 to PF-65):** the sentences of README.md, docs/DETAILS.md, docs/CRM-WEBHOOK.md, docs/MONITORING.md and docs/RANKING.md that were DRAFT; each is a row in [WORDING.md](WORDING.md) marked with the 9 December date.
 - **Ranking rules, not sentences:** the lists of job-title words and industry families, the order of the three levels and the "new in role" window (docs/RANKING.md). A family's name never appears on screen.
 - **Words of a feature that was not built:** docs/PLAN-REAL-COMPANIES.md, sections 8 and 12.
+
+## Approved by the reviewer for you on 9 December 2026 (PF-71)
+
+These eleven sentences on the site waited for you (PF-60, PF-61, PF-68). The reviewer approved them at your request. They are APPROVED in [WORDING.md](WORDING.md) with that date. Change any of them by saying so in chat. (A test rebuilds the approval sheet from this table, so keep the three columns.)
+
+| Words | Where it shows | Added by |
+| - | - | - |
+| Report a wrong draft | the small link under an email draft, on the Leads page and on Saved lists (was "This is wrong") | PF-60 |
+| Report a wrong lead | the small link at the end of a lead's panel (was "This is wrong") | PF-60 |
+| Under 'Report a wrong lead' or 'Report a wrong draft', the button 'Open in my email app' opens a message to us with what you chose and wrote, the lead's place in the list, the kind of list and short codes for its reasons. Nothing is sent unless you send it. | Privacy page, under "Email"; only the two links' names changed | PF-60 |
+| If a part of the site breaks, the server writes one line to its log: which part, what kind of error and where in the code. The line holds nothing that was sent. | Privacy page, under "What is kept" | PF-61 |
+| Matches your profile on {points}. | a lead's panel, "Why this fit", the first line; {points} is a list such as "industry, company size and country" | PF-68 |
+| Does not match on {points}. | a lead's panel, under the first line, when a point does not match | PF-68 |
+| The record does not say: {points}. | a lead's panel, when the record states nothing for a point | PF-68 |
+| Cannot be judged from the record: {points}. | a lead's panel, when what the record states is not on our lists | PF-68 |
+| The reasons, one by one | a lead's panel, the fold under the short answer; the five reasons are inside it | PF-68 |
+| Sends your text to Pipefinch's server, and to Groq (the AI service Pipefinch uses) if AI is on. Leave out names and contact details. | Find leads, under the description box (was above the question; the words "(the AI service Pipefinch uses)" are new) | PF-68 |
+| Open the demo | the home page, on the picture of the Leads page, which is a link to the demo | PF-68 |
 
 ## Approved by the reviewer, not by you
 

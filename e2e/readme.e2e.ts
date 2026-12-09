@@ -61,6 +61,8 @@ test("the README's pictures: the pages, wide and on a phone, light and dark", as
   await page.setViewportSize({ width: 1280, height: 900 });
   const open = await openLead(page, (await names(rows).first().innerText()).trim());
   await expect(open.getByRole("heading", { name: UI.whyFit })).toBeInViewport();
+  // PF-68: the short answer shows first; the picture also has the reasons one by one open, to show what each rests on.
+  await open.getByText(UI.whyReasonsFold, { exact: true }).click();
   await expect(open.getByRole("list", { name: UI.whyFit }).getByRole("listitem").first()).toBeInViewport();
   await picture(page, "lead-panel", info);
 

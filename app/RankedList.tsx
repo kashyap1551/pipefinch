@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
-import { countryName, NOT_STATED, sizeName } from "@/lib/leads/display";
+import { countryName, industryName, industryShown, NOT_STATED, sizeName } from "@/lib/leads/display";
 import type { ExcludedLead } from "@/lib/ranking/rank";
 import { EVERY, FIT_CHOICES, NOT_STATED_FILTER, SORT_KEYS, toggleSort, type Filters, type Sort, type SortKey, type TableRow } from "@/lib/results/table";
 import { fill } from "./fill";
-import { Field, FitBadge, Slashed } from "./LeadCard";
+import { Field, FitBadge } from "./LeadCard";
 import { useMedia } from "./useMedia";
 import { UI } from "./wording";
 
@@ -90,7 +90,7 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
       <div role="group" aria-label={UI.filtersName} className="grid grid-cols-3 items-end gap-x-2 gap-y-1 sm:flex sm:flex-1 sm:flex-wrap sm:gap-2">
         <Filter label={UI.filterFit} value={filters.fit} choices={FIT_CHOICES} show={(fit) => BAND[fit as keyof typeof BAND]} onChange={(fit) => onFilters({ ...filters, fit: fit as Filters["fit"] })} />
         <Filter label={UI.filterCountry} value={filters.country} choices={choices.countries} show={countryName} onChange={(country) => onFilters({ ...filters, country })} />
-        <Filter label={UI.filterIndustry} value={filters.industry} choices={choices.industries} show={(industry) => industry} onChange={(industry) => onFilters({ ...filters, industry })} />
+        <Filter label={UI.filterIndustry} value={filters.industry} choices={choices.industries} show={industryName} onChange={(industry) => onFilters({ ...filters, industry })} />
         {/* On a phone the count stands beside the list's name, so that it takes no line of its own. */}
         <p role="status" className="text-muted max-sm:absolute max-sm:top-0 max-sm:right-0 max-sm:text-xs max-sm:leading-6 sm:ml-auto sm:self-center">
           {fill(UI.shownOf, { shown: rows.length, total })}
@@ -135,7 +135,7 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
                     </label>
                   </td>
                   {/* On a phone this one cell stands under "Name", "Company" and "Fit" and holds the badge too, so that its lines get the whole width. */}
-                  <td className={phoneCell} colSpan={phone ? 3 : undefined}>
+                  <td className={`${phoneCell} lg:min-w-40`} colSpan={phone ? 3 : undefined}>
                     <div className="max-sm:flex max-sm:items-start max-sm:justify-between max-sm:gap-2">
                       <button type="button" data-name aria-haspopup="dialog" className="cursor-pointer text-left font-medium hover:underline max-sm:min-w-0 max-sm:truncate" onClick={() => onOpen(id)} onKeyDown={move}>
                         {person.fullName}
@@ -160,11 +160,11 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
                   <td className="hidden sm:table-cell">
                     {company.name}
                     <div className="text-xs text-muted lg:hidden">
-                      <Slashed text={company.industry ?? NOT_STATED} /> · {size} · {country}
+                      {industryShown(company.industry)} · {size} · {country}
                     </div>
                   </td>
                   <td className="hidden lg:table-cell">
-                    <Slashed text={company.industry ?? NOT_STATED} />
+                    {industryShown(company.industry)}
                   </td>
                   <td className="hidden whitespace-nowrap lg:table-cell">{size}</td>
                   <td className="hidden whitespace-nowrap lg:table-cell">{country}</td>

@@ -1245,6 +1245,43 @@
     margin: -4.5rem auto 0;
   }
 
+  /* PF-68: the whole picture is a link to the demo, with its label on the screen. */
+  .home-preview {
+    position: relative;
+    display: grid;
+  }
+
+  .home-preview > * {
+    grid-area: 1 / 1;
+  }
+
+  .home-open {
+    align-self: end;
+    justify-self: center;
+    margin-bottom: 1.75rem;
+    /* Above the picture, which the link's own ::after covers. */
+    z-index: 1;
+  }
+
+  /* The label stands on a light picture: the page's own ring on navy is white, which would not show there. */
+  .home-open:focus-visible {
+    outline-color: var(--navy-mid);
+  }
+
+  /* A translate would make the link the box that its own ::after is measured against, and the area would shrink under the pointer. */
+  .home-open:hover {
+    translate: none;
+  }
+
+  /* The whole picture is the link's area. */
+  .home-open::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    cursor: pointer;
+  }
+
   .home-bezel {
     border-radius: 28px;
     background: linear-gradient(180deg, #1f2a44, #0e1426);

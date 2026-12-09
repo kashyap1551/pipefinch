@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { noteFor, plainNote, plainReason } from "../app/results/plainReason";
+import { noteFor, plainNote, plainReason, whySummary } from "../app/results/plainReason";
 import { UI } from "../app/wording";
 import { EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
 import { EXAMPLES, type ExampleId } from "../lib/demo/examples";
@@ -69,8 +69,11 @@ test("example → profile → confirm → ranked leads with reasons, with AI and
   const rows = rowsOf(page, UI.listName);
   await expect(names(rows)).toHaveText(ranked.map((r) => r.lead.person.fullName));
   const open = await openLead(page, ranked[0].lead.person.fullName);
+  // PF-68: one short answer first; each reason on its own line is folded under "The reasons, one by one".
+  for (const sentence of whySummary(ranked[0].reasons)) await expect(open.getByText(sentence, { exact: true })).toBeVisible();
+  await open.getByText(UI.whyReasonsFold, { exact: true }).click();
   const reasons = open.getByRole("list", { name: UI.whyFit }).getByRole("listitem");
-  await expect(reasons).toHaveCount(ranked[0].reasons.length + (ranked[0].notes?.some((n) => n.kind === "newInRole") ? 1 : 0));
+  await expect(reasons).toHaveCount(ranked[0].reasons.length);
   const firstNote = noteFor(ranked[0].notes, ranked[0].reasons[0].criterion);
   await expect(reasons.first()).toContainText(firstNote ? plainNote(firstNote, ranked[0].lead) : plainReason(ranked[0].reasons[0]));
   await page.keyboard.press("Escape");
@@ -121,6 +124,8 @@ test("a profile that takes any industry says so in each reason", async ({ page }
   await page.waitForURL("**/results");
   const first = (await names(rowsOf(page, UI.listName)).first().textContent())!;
   const open = await openLead(page, first);
+  await expect(open.getByText(UI.reasonAnyIndustry, { exact: false }).first()).toBeVisible();
+  await open.getByText(UI.whyReasonsFold, { exact: true }).click();
   await expect(open.getByRole("list", { name: UI.whyFit }).getByRole("listitem").first()).toContainText(UI.reasonAnyIndustry);
 });
 

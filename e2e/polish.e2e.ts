@@ -5,7 +5,7 @@ import { UI } from "../app/wording";
 import { EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
 import { EXAMPLE_IDS, EXAMPLES, type ExampleId } from "../lib/demo/examples";
 import { formToIcp, proposalToForm } from "../lib/icp/form";
-import { countryName, sizeName } from "../lib/leads/display";
+import { countryName, industryName, sizeName } from "../lib/leads/display";
 import { rankLeads } from "../lib/ranking/rank";
 import { accessible, closeLead, confirmExample, goTo, names, openLead, panel, rowsOf, tick, watch, ownerSummary } from "./helpers";
 
@@ -169,7 +169,7 @@ for (const theme of ["light", "dark"] as const) {
       await confirmExample(page, "US");
       await expect(page.getByText(UI.savedHere, { exact: true })).toBeVisible();
       await goTo(page, UI.navSaved);
-      const short = "transportation/trucking/rail… +1 · United States";
+      const short = "Transportation, trucking and… +1 · United States";
       await expect(rowsOf(page, UI.savedProfiles).getByRole("rowheader")).toHaveText(short);
       await accessible(page);
 
@@ -177,7 +177,7 @@ for (const theme of ["light", "dark"] as const) {
       await page.waitForURL("**/results");
       const heading = `${UI.openedHeading}: ${short}`;
       if (onPhone(info)) await profileButton(page, heading).click();
-      for (const industry of ranking("US").icp.industries) await expect(profileFacts(page, heading)).toContainText(industry);
+      for (const industry of ranking("US").icp.industries) await expect(profileFacts(page, heading)).toContainText(industryName(industry));
       await accessible(page);
     });
 

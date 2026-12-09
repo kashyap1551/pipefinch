@@ -119,11 +119,18 @@ export default function Landing() {
         </section>
 
         <figure aria-label={UI.previewName} className="home-device rise rise-4">
-          <div className="home-bezel">
-            <picture>
-              <source media="(max-width: 639px)" srcSet="/home/leads-phone.png" width={390} height={720} />
-              <img src="/home/leads.png" width={1280} height={800} alt={UI.previewAlt} />
-            </picture>
+          {/* PF-68: the picture looks like the tool, so the whole of it opens the demo, and a label on it says so. The link is the label
+              (a small thing that can show a focus ring); its ::after covers the picture, so that a click anywhere on it is the same link. */}
+          <div className="home-preview">
+            <div className="home-bezel">
+              <picture>
+                <source media="(max-width: 639px)" srcSet="/home/leads-phone.png" width={390} height={720} />
+                <img src="/home/leads.png" width={1280} height={800} alt={UI.previewAlt} />
+              </picture>
+            </div>
+            <Link href={`/start?example=${DEMO_EXAMPLE}`} className="navy home-white home-open">
+              {UI.openDemo}
+            </Link>
           </div>
           <div aria-hidden="true" className="home-base" />
           <figcaption className="mt-4 text-center text-xs text-muted">{UI.previewNote}</figcaption>

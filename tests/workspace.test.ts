@@ -127,17 +127,17 @@ describe("the automatic name of a saved list", () => {
   const named = (change: Partial<Icp>) => saveRanking(emptyWorkspace(), { ...input, icp: { ...DEMO_ICP, ...change } }, now).profiles[0].name;
 
   it("is the first industry and the first country, with how many others there are", () => {
-    expect(named({ industries: ["restaurants"], hqCountries: ["germany"] })).toBe("restaurants · Germany");
-    expect(named({ industries: ["restaurants", "retail", "hospitality"], hqCountries: ["germany", "austria"] })).toBe("restaurants +2 · Germany +1");
+    expect(named({ industries: ["restaurants"], hqCountries: ["germany"] })).toBe("Restaurants · Germany");
+    expect(named({ industries: ["restaurants", "retail", "hospitality"], hqCountries: ["germany", "austria"] })).toBe("Restaurants +2 · Germany +1");
   });
 
   it("says that any industry will do", () => {
-    expect(named({ industries: [], industriesNote: "any industry", hqCountries: ["germany", "austria"] })).toBe("any industry · Germany +1");
+    expect(named({ industries: [], industriesNote: "any industry", hqCountries: ["germany", "austria"] })).toBe("Any industry · Germany +1");
   });
 
   it(`is at most ${MAX_AUTO_NAME} characters: a long industry is cut with "…", and the numbers and the country stay`, () => {
     const name = named({ industries: ["transportation/trucking/railroad", "logistics and supply chain"], hqCountries: ["united states"] });
-    expect(name).toBe("transportation/trucking/rail… +1 · United States");
+    expect(name).toBe("Transportation, trucking and… +1 · United States");
     expect(name).toHaveLength(48);
     expect(MAX_AUTO_NAME).toBe(48);
   });
@@ -145,7 +145,7 @@ describe("the automatic name of a saved list", () => {
   it("is cut at its end when there is no room for the industry either", () => {
     const name = named({ industries: ["transportation/trucking/railroad"], hqCountries: ["south georgia and the south sandwich islands"] });
     expect(name.length).toBeLessThanOrEqual(MAX_AUTO_NAME);
-    expect(name).toMatch(/^transp.*…$/);
+    expect(name).toMatch(/^Transp.*…$/);
   });
 
   it("is not given again to a list that was saved before", () => {

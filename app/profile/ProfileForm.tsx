@@ -5,7 +5,7 @@ import { clashingIndustries, type ProfileForm as Form } from "@/lib/icp/form";
 import { BUYER_CHOICES, levelsShown, newBuyer, NO_ROLE, RETIRED_LEVELS, toggle, type BuyerChoice } from "@/lib/icp/pickers";
 import { NOT_ENOUGH, type Proposal, type ProposalField } from "@/lib/icp/proposal";
 import { allowsNoRole, MAX_BUYERS, MAX_EXCLUSIONS, MAX_INDUSTRIES, type Buyer } from "@/lib/icp/types";
-import { countryName, plainName as plain, sizeName } from "@/lib/leads/display";
+import { countryName, industryName, sizeName } from "@/lib/leads/display";
 import { COUNTRIES, SIZE_BANDS, type Industry } from "@/lib/leads/vocab";
 import { UI } from "../wording";
 import { buyerName, levelName } from "./buyerNames";
@@ -82,7 +82,7 @@ function Clash({ industries, announced }: { industries: readonly Industry[]; ann
     <div role={announced ? "status" : undefined}>
       {industries.map((industry) => (
         <p key={industry} className="mt-2 border-l-4 border-warning pl-3 font-medium break-words">
-          {UI.industryClash.replaceAll("{industry}", plain(industry))}
+          {UI.industryClash.replaceAll("{industry}", industryName(industry))}
         </p>
       ))}
     </div>
@@ -112,7 +112,7 @@ export function ProfileForm({ proposal, industriesPicked, form, onChange }: Form
           {UI.anyIndustry}
         </label>
         {!form.anyIndustry && (
-          <IndustryPicker label={UI.addIndustry} name={UI.profileIndustries} chosen={form.industries} onChange={(industries) => onChange({ industries })} show={plain} max={MAX_INDUSTRIES} empty={UI.noneChosen} />
+          <IndustryPicker label={UI.addIndustry} name={UI.profileIndustries} chosen={form.industries} onChange={(industries) => onChange({ industries })} show={industryName} max={MAX_INDUSTRIES} empty={UI.noneChosen} />
         )}
         <Clash industries={clash} />
       </Field>
@@ -152,7 +152,7 @@ export function ProfileForm({ proposal, industriesPicked, form, onChange }: Form
       </Field>
 
       <Field legend={UI.excludedIndustries} evidence={evidence("exclusions")}>
-        <IndustryPicker label={UI.addExcluded} name={UI.excludedIndustries} chosen={form.excludedIndustries} onChange={(excludedIndustries) => onChange({ excludedIndustries })} show={plain} max={MAX_EXCLUSIONS} empty={UI.noneChosen} />
+        <IndustryPicker label={UI.addExcluded} name={UI.excludedIndustries} chosen={form.excludedIndustries} onChange={(excludedIndustries) => onChange({ excludedIndustries })} show={industryName} max={MAX_EXCLUSIONS} empty={UI.noneChosen} />
         <Clash industries={clash} announced />
       </Field>
     </div>

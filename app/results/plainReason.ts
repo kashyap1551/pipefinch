@@ -1,8 +1,11 @@
-import { plainName } from "@/lib/leads/display";
+import { departmentName } from "@/lib/icp/pickers";
+import { industryName } from "@/lib/leads/display";
 import type { Lead } from "@/lib/leads/types";
+import type { JobLevel, JobRole } from "@/lib/leads/vocab";
 import { shownValue } from "@/lib/ranking/display";
 import { monthYear } from "@/lib/ranking/newInRole";
 import type { Criterion, RankNote, Reason } from "@/lib/ranking/rank";
+import { levelName } from "../profile/buyerNames";
 import { fill } from "../fill";
 import { UI } from "../wording";
 
@@ -17,10 +20,17 @@ export const CRITERION_NAME: Record<Criterion, string> = {
   level: UI.criterionLevel,
 };
 
-/** The record's value as read aloud: our lists' underscores become spaces. A job title stays as written. */
+/**
+ * The record's value as people write it (PF-68): an industry with a capital and no slash, a role and the levels in the words of the
+ * profile. A job title stays as written. The fields as the record holds them are under "Show the record" (app/LeadCard.tsx).
+ */
 function said({ fieldPath, value }: Reason): string {
   const shown = shownValue(fieldPath, value);
-  return fieldPath === "person.role" || fieldPath === "person.levels" ? plainName(shown) : shown;
+  if (value === null || value.length === 0) return shown;
+  if (fieldPath === "company.industry") return industryName(shown);
+  if (fieldPath === "person.role") return departmentName(shown as JobRole);
+  if (fieldPath === "person.levels") return (Array.isArray(value) ? value : [value]).map((level) => levelName(level as JobLevel)).join(", ");
+  return shown;
 }
 
 /** "dairy" as the first word of a sentence. */
@@ -31,10 +41,13 @@ const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
  * level that the record states without a job title.
  */
 export function plainNote(note: RankNote, lead: Lead): string {
-  const stated = note.value === null ? "" : Array.isArray(note.value) ? note.value.map(plainName).join(", ") : note.value;
-  if (note.kind === "levelAbove") return fill(UI.reasonLevelAbove, { title: capital(lead.person.jobTitle ?? stated), level: plainName(note.with ?? "") });
+  const stated = note.value === null ? "" : Array.isArray(note.value) ? note.value.join(", ") : note.value;
+  if (note.kind === "levelAbove") {
+    const levels = Array.isArray(note.value) ? note.value.map((level) => levelName(level as JobLevel)).join(", ") : stated;
+    return fill(UI.reasonLevelAbove, { title: capital(lead.person.jobTitle ?? levels), level: levelName((note.with ?? "") as JobLevel) });
+  }
   if (note.kind === "muchMoreSenior") return UI.reasonMuchMoreSenior;
-  if (note.kind === "sameFamily") return fill(UI.reasonSameFamily, { industry: capital(stated), with: note.with ?? "" });
+  if (note.kind === "sameFamily") return fill(UI.reasonSameFamily, { industry: industryName(stated), with: industryName(note.with ?? "") });
   const sentence = fill(UI.reasonNewInRole, { month: monthYear(stated) });
   return note.asOf ? `${sentence} ${UI.reasonAsOf}` : sentence;
 }
@@ -47,7 +60,38 @@ export function plainReason(reason: Reason): string {
   const empty = reason.value === null || reason.value.length === 0;
   if (reason.anyIndustry) return empty ? UI.reasonAnyIndustry : `${UI.reasonAnyIndustry}: ${said(reason)}`;
   if (reason.anyRole) return `${UI.reasonAnyRole}: ${said(reason)}`;
-  if (reason.outcome === "no evidence") return empty ? fill(UI.reasonNotSaid, { point }) : fill(UI.reasonCannotJudge, { point, value: said(reason) });
+  if (reason.outcome === "no evidence") return empty ? fill(UI.reasonNotSaid, { point }) : fill(UI.reasonCannotJudge, { point, value: shownValue(reason.fieldPath, reason.value) });
   const sentence = fill(reason.outcome === "met" ? UI.reasonMatches : UI.reasonNoMatch, { point, value: said(reason) });
   return reason.inferred ? `${sentence} (${UI.fromJobTitle})` : sentence;
+}
+
+const POINT: Record<Criterion, string> = {
+  industry: UI.pointIndustry,
+  size: UI.pointSize,
+  hqCountry: UI.pointHqCountry,
+  role: UI.pointRole,
+  level: UI.pointLevel,
+};
+
+/** "a", "a and b", "a, b and c". */
+const listed = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`);
+
+/**
+ * The short answer over a lead's reasons (PF-68): what matches, what does not, what the record does not say. Each reason is still
+ * written out one by one under it. A point met only because any industry (or any role at a level) is accepted is not called a match.
+ */
+export function whySummary(reasons: readonly Reason[]): string[] {
+  const named = (keep: (reason: Reason) => boolean) => listed(reasons.filter(keep).map((reason) => POINT[reason.criterion]));
+  const empty = (reason: Reason) => reason.value === null || reason.value.length === 0;
+  const matches = (reason: Reason) => reason.outcome === "met" && !reason.anyIndustry && !reason.anyRole;
+  const groups: [(reason: Reason) => boolean, string][] = [
+    [matches, UI.whyMatches],
+    [(reason) => reason.outcome === "not met", UI.whyNoMatch],
+    [(reason) => reason.outcome === "no evidence" && empty(reason), UI.whyNotSaid],
+    [(reason) => reason.outcome === "no evidence" && !empty(reason), UI.whyCannotJudge],
+  ];
+  const sentences = groups.flatMap(([keep, text]) => (reasons.some(keep) ? [fill(text, { points: named(keep) })] : []));
+  const accepted = [reasons.some((reason) => reason.anyIndustry) ? `${UI.reasonAnyIndustry}.` : "", reasons.some((reason) => reason.anyRole) ? `${UI.reasonAnyRole}.` : ""].filter(Boolean);
+  // "Matches …" comes first; the accepted-anything lines come straight after it, before what does not match.
+  return [...sentences.slice(0, reasons.some(matches) ? 1 : 0), ...accepted, ...sentences.slice(reasons.some(matches) ? 1 : 0)];
 }

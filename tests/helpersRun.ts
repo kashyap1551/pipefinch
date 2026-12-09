@@ -31,7 +31,22 @@ export function runDrafts(): RunDraft[] {
   return parsed;
 }
 
-export const jobOf = (leadId: string, language: Language): DemoDraftJob => DEMO_DRAFT_JOBS.find((j) => j.leadId === leadId && j.language === language)!;
+/**
+ * Three job titles the run saw and the demo no longer has (PF-68 took the country out of them: "Operations Director, United States").
+ * The run's drafts are checked against its leads as they were that day; the facts a draft lists are what its record said then.
+ */
+const TITLES_OF_THE_RUN: Record<string, string> = {
+  "Morgan Test|Demo Haulage Corp.": "Operations Director, United States",
+  "Ellis Example|Demo Drinks SAS": "Operations Manager, Ireland",
+  "Karin Sample|Demo Sol Oy": "Head of Operations, Sweden",
+};
+
+export function jobOf(leadId: string, language: Language): DemoDraftJob {
+  const job = DEMO_DRAFT_JOBS.find((j) => j.leadId === leadId && j.language === language)!;
+  const title = TITLES_OF_THE_RUN[leadId];
+  if (!title) return job;
+  return { ...job, input: { ...job.input, lead: { ...job.input.lead, person: { ...job.input.lead.person, jobTitle: title } } } };
+}
 
 /** The run's draft for a lead, by the person's name (each demo lead has its own). */
 export function runDraft(name: string, language: Language): RunDraft {

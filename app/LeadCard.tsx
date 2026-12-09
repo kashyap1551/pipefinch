@@ -1,11 +1,14 @@
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { emailLookupFor } from "@/lib/email/lookup";
-import { countryName, NOT_STATED, plainName, sizeName } from "@/lib/leads/display";
+import { departmentName } from "@/lib/icp/pickers";
+import { countryName, industryShown, NOT_STATED, sizeName } from "@/lib/leads/display";
 import type { LeadFieldPath, LeadFieldValue } from "@/lib/leads/types";
 import { shownValue } from "@/lib/ranking/display";
 import type { Fit, RankedLead, RankNote, Reason } from "@/lib/ranking/rank";
+import type { JobLevel, JobRole } from "@/lib/leads/vocab";
 import { readTitle } from "@/lib/ranking/titleRules";
-import { noteFor, plainNote, plainReason } from "./results/plainReason";
+import { levelName } from "./profile/buyerNames";
+import { noteFor, plainNote, plainReason, whySummary } from "./results/plainReason";
 import { RecordFold } from "./results/RecordFold";
 import { UI } from "./wording";
 
@@ -31,24 +34,6 @@ export function Field({ path, value }: { path: LeadFieldPath; value: LeadFieldVa
   );
 }
 
-/** A long name such as "transportation/trucking/railroad" may wrap after a slash, not in the middle of a word. The text stays as it is. */
-export function Slashed({ text }: { text: string }) {
-  return (
-    <span className="[overflow-wrap:break-word]">
-      {text.split("/").map((part, index) => (
-        <Fragment key={index}>
-          {index > 0 && (
-            <>
-              /<wbr />
-            </>
-          )}
-          {part}
-        </Fragment>
-      ))}
-    </span>
-  );
-}
-
 function Facts({ heading, rows }: { heading: string; rows: [term: string, value: ReactNode][] }) {
   return (
     <section>
@@ -65,10 +50,10 @@ function Facts({ heading, rows }: { heading: string; rows: [term: string, value:
   );
 }
 
-/** What the record states, or else what its job title says, marked as read from the title. */
-function statedOrRead(stated: string[], fromTitle: string[]): string {
-  if (stated.length) return stated.map(plainName).join(", ");
-  return fromTitle.length ? `${fromTitle.map(plainName).join(", ")} (${UI.fromJobTitle})` : NOT_STATED;
+/** What the record states, or else what its job title says, marked as read from the title; each written as people write it. */
+function statedOrRead(stated: string[], fromTitle: string[], name: (value: string) => string): string {
+  if (stated.length) return stated.map(name).join(", ");
+  return fromTitle.length ? `${fromTitle.map(name).join(", ")} (${UI.fromJobTitle})` : NOT_STATED;
 }
 
 /**
@@ -101,15 +86,15 @@ export function LeadCard({ ranked: { lead, fit, reasons, notes }, children }: { 
       <Facts
         heading={UI.personHeading}
         rows={[
-          [UI.criterionRole, statedOrRead(person.role ? [person.role] : [], title.role ? [title.role] : [])],
-          [UI.criterionLevel, statedOrRead(person.levels, title.levels)],
+          [UI.criterionRole, statedOrRead(person.role ? [person.role] : [], title.role ? [title.role] : [], (role) => departmentName(role as JobRole))],
+          [UI.criterionLevel, statedOrRead(person.levels, title.levels, (level) => levelName(level as JobLevel))],
         ]}
       />
       <Facts
         heading={UI.companyHeading}
         rows={[
           [UI.colName, company.name],
-          [UI.criterionIndustry, <Slashed key="industry" text={company.industry ?? NOT_STATED} />],
+          [UI.criterionIndustry, industryShown(company.industry)],
           [UI.criterionSize, sizeName(company.sizeRange)],
           [UI.criterionHqCountry, countryName(company.hqCountry)],
         ]}
@@ -117,7 +102,16 @@ export function LeadCard({ ranked: { lead, fit, reasons, notes }, children }: { 
 
       <section>
         <h3 className="card-heading">{UI.whyFit}</h3>
-        <ul aria-label={UI.whyFit} className="mt-1 flex flex-col gap-2">
+        {/* One short answer first; the reasons one by one are folded under it. A new start date is its own line: it orders the list. */}
+        <div className="mt-1 flex flex-col gap-1">
+          {whySummary(reasons).map((sentence) => (
+            <p key={sentence} className="break-words">
+              {sentence}
+            </p>
+          ))}
+          {fresh && <p className="break-words">{plainNote(fresh, lead)}</p>}
+        </div>
+        <RecordFold summary={UI.whyReasonsFold} label={UI.whyFit}>
           {reasons.map((reason) => {
             const note = noteFor(notes, reason.criterion);
             return (
@@ -126,12 +120,7 @@ export function LeadCard({ ranked: { lead, fit, reasons, notes }, children }: { 
               </li>
             );
           })}
-          {fresh && (
-            <li key="newInRole" className="border-t border-line pt-2">
-              <p className="break-words">{plainNote(fresh, lead)}</p>
-            </li>
-          )}
-        </ul>
+        </RecordFold>
         {/* The sentences above are for reading; the fields they rest on are here, to check them against the record. */}
         <RecordFold summary={UI.showRecord}>
           {recordFields(reasons, fresh).map(({ fieldPath, value }) => (

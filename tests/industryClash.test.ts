@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { ProfileForm } from "@/app/profile/ProfileForm";
 import { UI } from "@/app/wording";
 import { clashingIndustries, emptyForm, formToIcp, type ProfileForm as Form } from "@/lib/icp/form";
+import { industryName } from "@/lib/leads/display";
 import { rankLeads } from "@/lib/ranking/rank";
 import { exampleLead } from "./helpers";
 
@@ -53,7 +54,7 @@ function fields(value: Form) {
 }
 
 const text = (markup: string) => markup.replaceAll("&#x27;", "'");
-const warning = (industry: string) => `You chose ${industry} and also 'never sell to' ${industry}. Leads in ${industry} will be left out.`;
+const warning = (industry: string) => `You chose ${industryName(industry)} and also 'never sell to' ${industryName(industry)}. Leads in ${industryName(industry)} will be left out.`;
 
 describe("the warning in the confirm form", () => {
   it("is worded as the round asks", () => {

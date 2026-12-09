@@ -28,12 +28,16 @@ const BANDS: Record<Example["id"], Record<string, Fit>> = {
   DE: { "Max Muster": "high", "Lena Beispiel": "high", "Tom Muster": "medium", "Paula Beispiel": "medium", "Jonas Muster": "medium", "Sarah Beispiel": "low", "Leon Muster": "low", "Emma Beispiel": "low" },
 };
 
-/** In each set one person's job title names a country the profile asks for, while the company's headquarters are elsewhere. */
-const ELSEWHERE: Record<Example["id"], { name: string; titleSays: string; hq: string }> = {
-  US: { name: "Morgan Test", titleSays: "United States", hq: "canada" },
-  UK: { name: "Ellis Example", titleSays: "Ireland", hq: "france" },
+/**
+ * In each set one person's company has its headquarters outside the profile's countries. Until PF-68 that person's job title also named
+ * a country the profile asks for ("Operations Director, United States"); a recruiter read that as a mistake in the data. Two titles still
+ * do, because the reviewer-read email drafts quote them (lib/demo/preparedDrafts.json) and a new draft run is closed.
+ */
+const ELSEWHERE: Record<Example["id"], { name: string; titleSays: string | null; hq: string }> = {
+  US: { name: "Morgan Test", titleSays: null, hq: "canada" },
+  UK: { name: "Ellis Example", titleSays: null, hq: "france" },
   IN: { name: "Vikram Sample", titleSays: "India", hq: "singapore" },
-  SE: { name: "Karin Sample", titleSays: "Sweden", hq: "finland" },
+  SE: { name: "Karin Sample", titleSays: null, hq: "finland" },
   DE: { name: "Paula Beispiel", titleSays: "Austria", hq: "italy" },
 };
 
@@ -90,7 +94,7 @@ describe.each(ids)("the invented leads for %s", (id) => {
   it("have one person whose title names a country the headquarters are not in, judged by the headquarters", () => {
     const { name, titleSays, hq } = ELSEWHERE[id];
     const lead = byName(leads, name);
-    expect(lead.person.jobTitle).toContain(titleSays);
+    if (titleSays) expect(lead.person.jobTitle).toContain(titleSays);
     expect(lead.company.hqCountry).toBe(hq);
     expect(ranked(name).fit).toBe("medium");
     expect(ranked(name).reasons.find((r) => r.criterion === "hqCountry")).toEqual({ criterion: "hqCountry", outcome: "not met", fieldPath: "company.hqCountry", value: hq });
@@ -105,6 +109,15 @@ describe.each(ids)("the invented leads for %s", (id) => {
 });
 
 describe("all invented leads together", () => {
+  it("have job titles that name no country, but the two that a prepared draft quotes", () => {
+    const quoted = ["Vikram Sample", "Paula Beispiel"];
+    const countryWords = (COUNTRIES as readonly string[]).map((c) => c.toLowerCase());
+    for (const lead of ALL_EXAMPLE_LEADS.filter((l) => !quoted.includes(l.person.fullName))) {
+      const title = (lead.person.jobTitle ?? "").toLowerCase();
+      expect(countryWords.filter((country) => new RegExp(`(^|[^a-z])${country}([^a-z]|$)`).test(title)), `${lead.person.fullName}: "${lead.person.jobTitle}"`).toEqual([]);
+    }
+  });
+
   it("are the five sets, 40 people", () => {
     expect(ALL_EXAMPLE_LEADS).toEqual(ids.flatMap((id) => EXAMPLE_LEADS[id]));
     expect(ALL_EXAMPLE_LEADS).toHaveLength(40);
