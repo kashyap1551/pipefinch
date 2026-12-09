@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { createContext, useContext, useId, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useState, type ReactNode } from "react";
 import { boardRows } from "@/lib/workspace/board";
 import { Drawer } from "./Drawer";
 import { Icon, type IconName } from "./icons";
@@ -101,6 +101,11 @@ export function Shell({ footer, demo, children }: Props) {
   const path = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const close = () => setMenuOpen(false);
+  const { said, say } = useSession();
+  // Once the user has moved on, the words are taken back, so that they are not read again as part of another page.
+  useEffect(() => {
+    if (path !== "/results") say("");
+  }, [path, say]);
 
   if (path === "/") {
     return (
@@ -120,6 +125,10 @@ export function Shell({ footer, demo, children }: Props) {
         <div className="app-column flex min-w-0 flex-1 flex-col">
           {children}
           {footer}
+          {/* Always there, so that a screen reader hears words that are put into it. */}
+          <p role="status" data-announcer className="sr-only">
+            {said}
+          </p>
         </div>
       </div>
       <Drawer open={menuOpen} onClose={close} label={UI.menuName} side="left">

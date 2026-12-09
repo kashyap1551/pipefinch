@@ -6,6 +6,7 @@ import { lastLiveSearch } from "@/lib/workspace/store";
 import { OwnerAccess } from "../OwnerAccess";
 import { useSession, type OpenList } from "../session";
 import { TopBar } from "../TopBar";
+import { focusNewHeading } from "../useFocusNext";
 import { UI } from "../wording";
 import { savedOpenList } from "../workspace/openSaved";
 import { useWorkspace } from "../workspace/useWorkspace";
@@ -82,6 +83,7 @@ export function LeadsScreen({ example, prepared }: { example: OpenList; prepared
                   type="button"
                   className="link cursor-pointer font-medium"
                   onClick={() => {
+                    focusNewHeading();
                     setConfirmed({ icp: kept.profile.icp, description: kept.profile.description });
                     setList(savedOpenList(kept.profile, kept.list));
                   }}

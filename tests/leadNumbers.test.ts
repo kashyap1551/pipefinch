@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { leadHeadline, leadNumbers } from "@/app/results/numbers";
+import { leadHeadline, leadNumbers, searchSaid } from "@/app/results/numbers";
 import { EXAMPLE_LEADS } from "@/lib/demo/exampleLeads";
 import { EXAMPLES } from "@/lib/demo/examples";
 import { formToIcp, proposalToForm } from "@/lib/icp/form";
@@ -46,5 +46,13 @@ describe("the number cards of a list", () => {
   it("name one as one", () => {
     expect(values([...of("high").slice(0, 1), ...of("medium").slice(0, 1)], new Set()).map(([, label]) => label)).toEqual(["Strong fit", "Medium fit", "Leads in this list", "On the outreach board"]);
     expect(values(of("high").slice(0, 1), new Set())[2]).toEqual([1, "Lead in this list"]);
+  });
+});
+
+describe("what a screen reader is told when a search ends (PF-56)", () => {
+  it("says that it finished and how many leads there are", () => {
+    expect(searchSaid(20)).toBe("Search finished: 20 leads.");
+    expect(searchSaid(1)).toBe("Search finished: 1 lead.");
+    expect(searchSaid(0)).toBe("Search finished: 0 leads.");
   });
 });

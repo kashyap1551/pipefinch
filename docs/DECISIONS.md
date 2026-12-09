@@ -848,3 +848,36 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-08 — Builder: **the field border is #828996** (was the family's #848b98): the new canvas's foot is bluer, and the family value is just under 3 to 1 there.
 - 2026-12-08 — Builder: **tests that held the old look were changed to hold Signal:** tests/depth.test.ts (rewritten), tests/tokens.test.ts (the canvas, layers and navies are now read from Signal's mockups, the rest from the family file), tests/theme.test.ts (token names), e2e/look, pf51, pf52, pf53 (colours; the top bar is solid), e2e/pf54 (replaced by e2e/pf55, which keeps its motion, blur and hover checks).
 - 2026-12-08 — Builder: **docs/design/README.md says at its top that Pipefinch now follows `own-look/`.**
+
+## Safari and Firefox engines, keyboard, screen readers (PF-56)
+
+- 2026-12-09 — **The reviewer's answers to PF-54's report:** PF-54 is merged together with PF-55, so visitors never see the in-between look; no theme button on the dark home page is accepted; the 17px of spare room for five leads is noted, and later rounds must not use it up.
+- 2026-12-09 — **The reviewer answers PF-55's report in the next round.**
+- 2026-12-09 — Builder: **Safari's engine (webkit) and Firefox run a smoke set, e2e/engines.e2e.ts,** at a computer's size and one phone size; every other browser test stays on Chromium. An engine is tried only where it is installed, so `npm run e2e` still works on a Mac without Firefox; GitHub names both (`npm run e2e:engines`), so a missing one fails there.
+- 2026-12-09 — Builder: **the engines have a CI job of their own,** beside the browser tests, so that neither runs out of time.
+- 2026-12-09 — Builder: **how a focus ring is judged:** the focused thing is pictured with its outline and without; the pixels that differ and reach 3 to 1 must make at least one full line round it. So a ring that is faint, cut off or covered fails, not only a missing one.
+- 2026-12-09 — Builder: **the bars that stick to the window may not cover what the keyboard is on:** the page is told to scroll that much further (CSS `scroll-padding`). The look is unchanged.
+- 2026-12-09 — Builder: **a button that goes away or switches off when pressed hands the keyboard on** (app/useFocusNext.ts): to what takes its place, or back to the button that started the step.
+- 2026-12-09 — Builder: **the export menu closes when the keyboard leaves it,** because left open it covers boxes under it.
+- 2026-12-09 — Builder: **the end of a search is said by a live region in the app's frame** (always there, so the words are read), with the number of leads. It repeats no sentence of the page (the first try said the "none of the demo leads fit" sentence there too, so a screen reader met it twice). Two new DRAFT sentences, never on screen.
+- 2026-12-09 — Builder: **the home page's top menu is named "Pipefinch" for screen readers.** "Main" is the app sidebar's name, and the home page stands outside the app (e2e/look.e2e.ts holds that).
+- 2026-12-09 — Builder: **the three main pages' shapes are pinned with Playwright's aria snapshots** at a computer's size, with the approved words filled in, so that a reword does not break them and a lost landmark, heading level or control name does.
+- 2026-12-09 — Builder: **the case study's item 5 under "What I would do next" is not edited.** Its words ("the browser tests run in Chromium only") stop being true with this round, and it is the owner's approved public text; the report proposes a new sentence.
+- 2026-12-09 — Builder: **the smoke set skips the accessibility scan in Firefox only.** On GitHub, ticking a lead after a scan crashed Playwright's Firefox page every time; the same steps without a scan, with a panel opened and closed, screenshots taken and the ring measured, never did. So a visitor cannot meet it. WebKit and Chromium scan as before. Temporary probe tests found it and were removed.
+- 2026-12-09 — Builder: **the engine tests reach a lead with Tab** (Option+Tab in WebKit on a Mac, where Tab passes buttons by). The first try put the keyboard there by script after mouse clicks, and Firefox shows no ring for that.
+
+## The README and the case study draft after "Signal" (PF-57)
+
+- 2026-12-09 — **The reviewer answers PF-55's and PF-56's reports in the next round.**
+- 2026-12-09 — Builder: **the public pictures did not change.** All twelve of the README and the case study were taken again and came out byte for byte as PF-55 left them, which was already "Signal". Their `alt` texts are still true.
+- 2026-12-09 — Builder: **three public sentences are no longer true once PF-56 is merged** (the README's and two in the case study, all saying the browser tests run in Chromium only). They are not edited; corrected sentences are in the private draft for the owner.
+- 2026-12-09 — Builder: **the private draft was rebuilt from the public case study.** The old private file was the copy from before publication (it said "the owner" and "High fit"), so adding to it would have undone approved words. The old file is kept beside it, in `private/`.
+
+## Words to approve, and the answers to PF-55 to PF-57 (PF-58)
+
+- 2026-12-09 — **The reviewer merged PF-54 and PF-55 together** (#42). Answers to PF-55: 1. Merged together: done. 2. Navy in dark mode: accepted. 3. The band heading, the last headline and the footer credit: the owner writes them, or they stay out. 4. The spare room of 22 and 20 px: noted.
+- 2026-12-09 — **The reviewer answers PF-56's and PF-57's reports in the pull request.**
+- 2026-12-09 — **The deadline: about 36 hours.** This is Pipefinch's last build round, before the owner's approvals.
+- 2026-12-09 — Builder: **the owner's list is docs/WORDS-TO-APPROVE.md** (23 sentences). "On the site" is read as: its row in docs/WORDING.md says DRAFT and the sentence is a string in `app/` or `lib/` (`lib/eval/` aside, which only prints in the Terminal). Words approved by the reviewer alone are not listed as DRAFT; the file says so and says where they are.
+
+- 2026-12-09 — Builder, PF-56's small leftover: **after a search, after opening a saved list and after "Open the saved leads", the keyboard goes to the new page's heading.** A mouse user sees no ring there (tests/e2e: keyboard, liveKept). PF-56's other two leftovers are not small and stay: the full keyboard and screen-reader tests run in Chromium only, and nothing was heard through a real screen reader. PF-57 listed none.

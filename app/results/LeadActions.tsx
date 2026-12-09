@@ -1,12 +1,13 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useRef } from "react";
 import { LANGUAGES, type Language } from "@/lib/email/draftTypes";
 import { emailLookupFor } from "@/lib/email/lookup";
 import { linkedInOf } from "@/lib/leads/linkedin";
 import type { EmailStatus, Lead, LeadEmail } from "@/lib/leads/types";
 import { leadKey } from "@/lib/workspace/store";
 import { Consent } from "../Consent";
+import { useFocusAfterWork } from "../useFocusNext";
 import { UI } from "../wording";
 import { DraftPanel, type OpenDraft } from "./DraftPanel";
 import type { Where } from "./wrongMail";
@@ -45,6 +46,11 @@ export function LeadActions({ lead, lookup, onFindEmail, draft, onLanguage, onDr
   const group = useId();
   const linkedIn = linkedInOf(lead);
   const canFind = !lead.email && !lookup.email && emailLookupFor(lead).offered;
+  // "Find email" goes when an address is found: the keyboard goes to the answer. "Draft email" is only off for a moment.
+  const answer = useRef<HTMLDivElement>(null);
+  const draftButton = useRef<HTMLButtonElement>(null);
+  const toAnswer = useFocusAfterWork(lookup.busy, () => answer.current);
+  const toDraft = useFocusAfterWork(draft.busy, () => draftButton.current);
 
   return (
     <div className="flex flex-col gap-3 border-t border-line pt-3">
@@ -58,13 +64,22 @@ export function LeadActions({ lead, lookup, onFindEmail, draft, onLanguage, onDr
 
       {canFind && (
         <div>
-          <button type="button" className="btn" aria-describedby={`${group}-lookup`} disabled={lookup.busy} onClick={onFindEmail}>
+          <button
+            type="button"
+            className="btn"
+            aria-describedby={`${group}-lookup`}
+            disabled={lookup.busy}
+            onClick={() => {
+              toAnswer();
+              onFindEmail();
+            }}
+          >
             {lookup.busy ? UI.findingEmail : UI.findEmail}
           </button>
           <Consent id={`${group}-lookup`}>{UI.lookupNotice}</Consent>
         </div>
       )}
-      <div role="status">
+      <div ref={answer} role="status" tabIndex={-1}>
         {lookup.email && <Email label={UI.emailFound} email={lookup.email} />}
         {lookup.message && <p className="font-medium">{lookup.message}</p>}
         {lookup.invented && <p className="text-muted">{UI.emailInvented}</p>}
@@ -81,7 +96,17 @@ export function LeadActions({ lead, lookup, onFindEmail, draft, onLanguage, onDr
               </label>
             ))}
           </fieldset>
-          <button type="button" className="btn-primary" aria-describedby={`${group}-draft`} disabled={draft.busy} onClick={onDraft}>
+          <button
+            ref={draftButton}
+            type="button"
+            className="btn-primary"
+            aria-describedby={`${group}-draft`}
+            disabled={draft.busy}
+            onClick={() => {
+              toDraft();
+              onDraft();
+            }}
+          >
             {draft.busy ? UI.drafting : UI.draftEmail}
           </button>
         </div>

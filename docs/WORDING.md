@@ -912,3 +912,11 @@ The numbers are counted from the list on screen and from the outreach board this
 | APPROVED (2026-12-08, PF-50 round file, C5) | home page, top right | Enter access code |
 | APPROVED (2026-12-08, the owner) | home page, what the picture shows (for screen readers) | The Leads page: a headline, four numbers and a ranked list of invented leads, each with its fit. |
 
+## PF-56: for screen readers (app/wording.ts, app/results/numbers.ts)
+
+Never on screen. A region that is always there in the app's frame says it when a search ends. The home page's top menu is named "Pipefinch" for screen readers (the approved brand name).
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-56) | after a search | Search finished: {count} leads. |
+| DRAFT (PF-56) | after a search that gives exactly one | Search finished: 1 lead. |

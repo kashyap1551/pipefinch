@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { checkWebhookUrl, forgetWebhook, readWebhook, saveWebhook } from "@/lib/crm/webhook";
 import { cleanSignature, MAX_SIGNATURE, readSignature, saveSignature } from "@/lib/email/signature";
 import { browserStorage } from "@/lib/workspace/store";
 import { Consent } from "../Consent";
 import { ADDRESS_PROBLEM } from "../results/CrmSend";
 import { useSession } from "../session";
+import { useFocusNext } from "../useFocusNext";
 import { forgetTheme, ThemeSwitch } from "../ThemeSwitch";
 import { useOwnComputer } from "../useOwnComputer";
 import { UI } from "../wording";
@@ -37,6 +38,11 @@ export function SettingsScreen() {
   const [note, setNote] = useState("");
   const [erasing, setErasing] = useState(false);
   const [erased, setErased] = useState("");
+  // Buttons that go once pressed hand the keyboard to what stays.
+  const addressBox = useRef<HTMLInputElement>(null);
+  const nameBox = useRef<HTMLInputElement>(null);
+  const eraseButton = useRef<HTMLButtonElement>(null);
+  const focusNext = useFocusNext();
 
   function keep() {
     setNote("");
@@ -49,6 +55,7 @@ export function SettingsScreen() {
   }
 
   function remove() {
+    focusNext(() => addressBox.current);
     forgetWebhook(browserStorage());
     setTyped(null);
     setProblem("");
@@ -62,6 +69,7 @@ export function SettingsScreen() {
   }
 
   function erase() {
+    focusNext(() => eraseButton.current);
     const done = eraseWorkspace();
     setErasing(false);
     if (done) {
@@ -94,6 +102,7 @@ export function SettingsScreen() {
             {UI.crmAddressLabel}
           </label>
           <input
+            ref={addressBox}
             id="webhook"
             type="url"
             inputMode="url"
@@ -150,6 +159,7 @@ export function SettingsScreen() {
             {UI.signLabel}
           </label>
           <input
+            ref={nameBox}
             id="sign-name"
             type="text"
             autoComplete="off"
@@ -170,7 +180,14 @@ export function SettingsScreen() {
               {UI.signSave}
             </button>
             {name && (
-              <button type="button" className="btn" onClick={() => keepName("")}>
+              <button
+                type="button"
+                className="btn"
+                onClick={() => {
+                  focusNext(() => nameBox.current);
+                  keepName("");
+                }}
+              >
                 {UI.signForget}
               </button>
             )}
@@ -201,6 +218,7 @@ export function SettingsScreen() {
         <div className="mt-2">
           {!erasing ? (
             <button
+              ref={eraseButton}
               type="button"
               className="btn"
               onClick={() => {
@@ -217,7 +235,15 @@ export function SettingsScreen() {
                 <button type="button" className="btn-primary" onClick={erase}>
                   {UI.eraseYes}
                 </button>
-                <button type="button" className="btn" autoFocus onClick={() => setErasing(false)}>
+                <button
+                  type="button"
+                  className="btn"
+                  autoFocus
+                  onClick={() => {
+                    focusNext(() => eraseButton.current);
+                    setErasing(false);
+                  }}
+                >
                   {UI.cancel}
                 </button>
               </div>

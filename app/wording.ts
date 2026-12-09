@@ -161,6 +161,9 @@ export const UI = {
   // Approved by the owner, 2026-12-08: the same sentence for one and for none, and the words under the number cards. "On the outreach board" is onOutreach.
   headlineOne: "1 strong lead for this profile",
   headlineNone: "No strong leads for this profile",
+  // DRAFT (PF-56): read out by a screen reader when a search ends. Never on screen.
+  searchDone: "Search finished: {count} leads.",
+  searchDoneOne: "Search finished: 1 lead.",
   numberStrong: "Strong fits",
   numberStrongOne: "Strong fit",
   numberMedium: "Medium fits",

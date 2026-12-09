@@ -27,6 +27,11 @@ export function ExportMenu({ count, picked, onExport, primary = true }: Props) {
       onKeyDown={(e) => {
         if (e.key === "Escape") close(true);
       }}
+      // Closed when the keyboard goes elsewhere, so that it covers nothing it goes to. With no new place (a press on a part that
+      // takes no keyboard) it stays, as before.
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) close(false);
+      }}
     >
       <summary className={primary ? "btn-primary" : "btn"}>{UI.exportTop}</summary>
       <div className="card absolute right-0 z-30 mt-1 flex w-56 flex-col gap-2 p-3 shadow-lg">

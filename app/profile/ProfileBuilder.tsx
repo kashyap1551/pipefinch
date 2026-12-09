@@ -18,7 +18,9 @@ import { useFlags } from "../flags";
 import { fill } from "../fill";
 import { OwnerAccess } from "../OwnerAccess";
 import { post, type Problem } from "../post";
+import { focusNewHeading, useFocusAfterWork } from "../useFocusNext";
 import { nextSerial, useSession } from "../session";
+import { searchSaid } from "../results/numbers";
 import { changeWorkspace } from "../workspace/useWorkspace";
 import { UI } from "../wording";
 import { IndustryPicker } from "./IndustryPicker";
@@ -56,7 +58,7 @@ const exampleShown = ({ id, proposal }: Example): Shown => ({ source: "example",
 export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
   const { aiOn } = useFlags();
   const router = useRouter();
-  const { accessCode, confirmed, setConfirmed, setList, builder, setBuilder } = useSession();
+  const { accessCode, confirmed, setConfirmed, setList, builder, setBuilder, say } = useSession();
   const start = EXAMPLES.find((e) => e.id === startWith);
   const left = start ? null : builder;
   const [description, setDescription] = useState(start?.description ?? left?.description ?? confirmed?.description ?? "");
@@ -77,6 +79,12 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
   }, []);
 
   useEffect(() => setBuilder({ description, picks, shown }), [description, picks, shown, setBuilder]);
+
+  // Both buttons are off while their work runs; when it ends without leaving the page, the keyboard goes back to the one pressed.
+  const suggestButton = useRef<HTMLButtonElement>(null);
+  const confirmButton = useRef<HTMLButtonElement>(null);
+  const backToSuggest = useFocusAfterWork(busy === "suggest", () => suggestButton.current);
+  const backToConfirm = useFocusAfterWork(busy === "search", () => confirmButton.current);
 
   function clearSearch() {
     setSearchProblem(null);
@@ -114,6 +122,7 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
     show(null);
     if (description.trim().length < DESCRIPTION_MIN) return setProblem(profileError("bad_request"));
     const ticket = current.current;
+    backToSuggest();
     setBusy("suggest");
     const result = await post<{ ok: true; proposal: Proposal }>("/api/profile", { description }, accessCode);
     if (ticket !== current.current) return;
@@ -139,6 +148,8 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
     if (!read.ok) return setMissing(read.missing);
     setConfirmed({ icp: read.icp, description });
     const ticket = ++current.current;
+    backToConfirm();
+    say("");
     setBusy("search");
     const size = accessCode.trim() ? ownerSize : DEMO_SIZE;
     const result = await post<Ranking & { ok: true; mode: LeadList["mode"]; realLeadsLeft?: number | null }>("/api/search", { icp: read.icp, size, demoSet: shown.set }, accessCode);
@@ -166,6 +177,8 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
       // The invented leads were not made for this profile, and not one comes close: say so instead of listing a wall of Low rows.
       nothingFits: demo && !shown.set && !result.ranked.some((r) => r.fit !== "low"),
     });
+    say(searchSaid(result.ranked.length));
+    focusNewHeading();
     router.push("/results");
   }
 
@@ -228,7 +241,7 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
 
             <div className="order-4 mt-3 flex flex-wrap items-center gap-2">
               {aiOn ? (
-                <button type="submit" aria-describedby="send-notice" disabled={busy === "suggest"} className={shown ? "btn" : "btn-primary"}>
+                <button ref={suggestButton} type="submit" aria-describedby="send-notice" disabled={busy === "suggest"} className={shown ? "btn" : "btn-primary"}>
                   {busy === "suggest" ? UI.suggesting : UI.suggest}
                 </button>
               ) : null}
@@ -292,9 +305,9 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
       </div>
 
       {shown && (
-        <div className="card sticky bottom-0 z-10 mt-3 shadow-lg">
+        <div className="card sticky-foot sticky bottom-0 z-10 mt-3 shadow-lg">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <button type="button" aria-describedby="confirm-note" disabled={busy === "search"} className="btn-primary" onClick={() => void confirm()}>
+            <button ref={confirmButton} type="button" aria-describedby="confirm-note" disabled={busy === "search"} className="btn-primary" onClick={() => void confirm()}>
               {busy === "search" ? UI.confirming : UI.confirm}
             </button>
             {accessCode.trim() && (

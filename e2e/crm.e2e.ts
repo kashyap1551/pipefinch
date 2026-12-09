@@ -85,6 +85,8 @@ test("address once → a question with the count and host → sent as documented
 
   await question.getByRole("button", { name: UI.crmYes }).click();
   await expect(page.getByText(fill(UI.crmSent, { host: HOST, count: 2 }))).toBeVisible();
+  // The question is gone: the keyboard is back where it started (PF-56).
+  await expect(page.getByRole("button", { name: UI.crmSend })).toBeFocused();
   expect(arrived).toHaveLength(1);
   const draft = templateDraft(leadForDraft(ranked[0].lead), "en");
   expect(JSON.parse(arrived[0].body)).toEqual(buildPayload([{ item: ranked[0], draft }, { item: ranked[1] }]));

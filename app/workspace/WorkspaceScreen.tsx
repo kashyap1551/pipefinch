@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Language } from "@/lib/email/draftTypes";
 import { addToBoard, boardRows, leadsOfLists } from "@/lib/workspace/board";
 import { deleteProfile, leadKey, profileIdOf, renameProfile, type SavedList, type SavedProfile, type SentFormat } from "@/lib/workspace/store";
@@ -11,6 +11,7 @@ import { AddToOutreach } from "../results/AddToOutreach";
 import { DraftPanel } from "../results/DraftPanel";
 import { listWords, whereInList } from "../results/wrongMail";
 import { useSession } from "../session";
+import { focusNewHeading, useFocusNext } from "../useFocusNext";
 import { UI } from "../wording";
 import { savedOpenList } from "./openSaved";
 import { changeWorkspace, useWorkspace } from "./useWorkspace";
@@ -29,6 +30,14 @@ type RowProps = { profile: SavedProfile; list?: SavedList; picked: boolean; onPi
 function ProfileRow({ profile, list, picked, onPick, onOpen, onDelete }: RowProps) {
   const [step, setStep] = useState<"rest" | "rename" | "delete">("rest");
   const [name, setName] = useState(profile.name);
+  // A step takes its own buttons away: the keyboard goes back to the one that started it.
+  const rename = useRef<HTMLButtonElement>(null);
+  const remove = useRef<HTMLButtonElement>(null);
+  const focusNext = useFocusNext();
+  const rest = (back: typeof rename) => {
+    focusNext(() => back.current);
+    setStep("rest");
+  };
 
   return (
     <tr>
@@ -44,7 +53,7 @@ function ProfileRow({ profile, list, picked, onPick, onOpen, onDelete }: RowProp
             onSubmit={(e) => {
               e.preventDefault();
               changeWorkspace((workspace) => renameProfile(workspace, profile.id, name));
-              setStep("rest");
+              rest(rename);
             }}
           >
             <label className="font-semibold">
@@ -54,7 +63,7 @@ function ProfileRow({ profile, list, picked, onPick, onOpen, onDelete }: RowProp
             <button type="submit" className="btn-primary">
               {UI.saveName}
             </button>
-            <button type="button" className="btn" onClick={() => setStep("rest")}>
+            <button type="button" className="btn" onClick={() => rest(rename)}>
               {UI.cancel}
             </button>
           </form>
@@ -69,7 +78,7 @@ function ProfileRow({ profile, list, picked, onPick, onOpen, onDelete }: RowProp
             <button type="button" className="btn-primary" onClick={onDelete}>
               {UI.deleteProfileYes}
             </button>
-            <button type="button" className="btn" autoFocus onClick={() => setStep("rest")}>
+            <button type="button" className="btn" autoFocus onClick={() => rest(remove)}>
               {UI.cancel}
             </button>
           </div>
@@ -79,6 +88,7 @@ function ProfileRow({ profile, list, picked, onPick, onOpen, onDelete }: RowProp
               {UI.openProfile}
             </button>
             <button
+              ref={rename}
               type="button"
               className="btn"
               aria-label={`${UI.renameProfile}: ${profile.name}`}
@@ -89,7 +99,7 @@ function ProfileRow({ profile, list, picked, onPick, onOpen, onDelete }: RowProp
             >
               {UI.renameProfile}
             </button>
-            <button type="button" className="btn" aria-label={`${UI.deleteProfile}: ${profile.name}`} onClick={() => setStep("delete")}>
+            <button ref={remove} type="button" className="btn" aria-label={`${UI.deleteProfile}: ${profile.name}`} onClick={() => setStep("delete")}>
               {UI.deleteProfile}
             </button>
           </div>
@@ -119,6 +129,8 @@ export function WorkspaceScreen() {
   const { confirmed, setConfirmed, setImported, setList, builder, setBuilder } = useSession();
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
   const [added, setAdded] = useState<number | null>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const focusNext = useFocusNext();
 
   if (!snapshot) return <p>{UI.workspaceReading}</p>;
   const { workspace, available, failed } = snapshot;
@@ -128,6 +140,7 @@ export function WorkspaceScreen() {
     const list = workspace.lists[profile.id];
     setConfirmed({ icp: profile.icp, description: profile.description });
     setList(savedOpenList(profile, list));
+    focusNewHeading();
     router.push("/results");
   }
 
@@ -154,6 +167,8 @@ export function WorkspaceScreen() {
   }
 
   function remove(profile: SavedProfile) {
+    // Its row goes: the keyboard goes to the heading over the lists.
+    focusNext(() => heading.current);
     changeWorkspace((w) => deleteProfile(w, profile.id));
     // The page's memory must not bring it back: forget it there too.
     if (confirmed && profileIdOf(confirmed.icp, confirmed.description) === profile.id) {
@@ -170,7 +185,7 @@ export function WorkspaceScreen() {
       {(!available || failed) && <p className="mt-2 font-medium">{available ? UI.saveFailed : UI.workspaceBlocked}</p>}
 
       <section aria-labelledby="profiles-heading" className="mt-4">
-        <h2 id="profiles-heading" className="section-heading">
+        <h2 ref={heading} id="profiles-heading" tabIndex={-1} className="section-heading">
           {UI.savedProfiles}
         </h2>
         {workspace.profiles.length === 0 ? (
