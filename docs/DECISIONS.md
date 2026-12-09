@@ -873,3 +873,11 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-09 — Builder: **three public sentences are no longer true once PF-56 is merged** (the README's and two in the case study, all saying the browser tests run in Chromium only). They are not edited; corrected sentences are in the private draft for the owner.
 - 2026-12-09 — Builder: **the private draft was rebuilt from the public case study.** The old private file was the copy from before publication (it said "the owner" and "High fit"), so adding to it would have undone approved words. The old file is kept beside it, in `private/`.
 
+## Words to approve, and the answers to PF-55 to PF-57 (PF-58)
+
+- 2026-12-09 — **The reviewer merged PF-54 and PF-55 together** (#42). Answers to PF-55: 1. Merged together: done. 2. Navy in dark mode: accepted. 3. The band heading, the last headline and the footer credit: the owner writes them, or they stay out. 4. The spare room of 22 and 20 px: noted.
+- 2026-12-09 — **The reviewer answers PF-56's and PF-57's reports in the pull request.**
+- 2026-12-09 — **The deadline: about 36 hours.** This is Pipefinch's last build round, before the owner's approvals.
+- 2026-12-09 — Builder: **the owner's list is docs/WORDS-TO-APPROVE.md** (23 sentences). "On the site" is read as: its row in docs/WORDING.md says DRAFT and the sentence is a string in `app/` or `lib/` (`lib/eval/` aside, which only prints in the Terminal). Words approved by the reviewer alone are not listed as DRAFT; the file says so and says where they are.
+
+- 2026-12-09 — Builder, PF-56's small leftover: **after a search, after opening a saved list and after "Open the saved leads", the keyboard goes to the new page's heading.** A mouse user sees no ring there (tests/e2e: keyboard, liveKept). PF-56's other two leftovers are not small and stay: the full keyboard and screen-reader tests run in Chromium only, and nothing was heard through a real screen reader. PF-57 listed none.
