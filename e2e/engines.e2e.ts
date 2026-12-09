@@ -14,10 +14,21 @@ const picture = async (page: Page, info: TestInfo, name: string) => {
 
 const running = (page: Page) => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length);
 
+/** Safari's engine on a Mac passes buttons by with Tab alone; Option+Tab stops on every control. */
+const tab = (info: TestInfo) => (info.project.name === "webkit" && process.platform === "darwin" ? "Alt+Tab" : "Tab");
+
 /** The first lead's panel by keyboard: it takes the keyboard, and Escape gives it back to the name that was pressed. */
-async function panelByKeyboard(page: Page) {
+async function panelByKeyboard(page: Page, info: TestInfo) {
   const first = names(rowsOf(page, UI.listName)).first();
-  await first.focus();
+  // Reached with Tab, from "select all" over the column buttons, as a keyboard user does. A name that is given the keyboard by
+  // script after the mouse was used shows no ring in Firefox, and a person cannot get there that way.
+  await page.getByRole("checkbox", { name: UI.selectAll }).focus();
+  for (let press = 0; press < 12; press++) {
+    await page.keyboard.press(tab(info));
+    if (await first.evaluate((el) => el === document.activeElement)) break;
+  }
+  await expect(first).toBeFocused();
+  await expectRing(page);
   await page.keyboard.press("Enter");
   await expect(panel(page)).toBeVisible();
   await expect.poll(() => panel(page).evaluate((el) => el.contains(document.activeElement))).toBe(true);
@@ -63,7 +74,7 @@ test("Find leads with the example, then Leads, Saved lists, Outreach and Setting
   await leadsStartHigh(page);
   await accessible(page);
   await picture(page, info, "leads");
-  await panelByKeyboard(page);
+  await panelByKeyboard(page, info);
   const lead = (await names(rowsOf(page, UI.listName)).first().innerText()).trim();
   const open = await openLead(page, lead);
   await accessible(page);
@@ -114,7 +125,7 @@ test.describe("at a phone's size", () => {
     await leadsStartHigh(page);
     await accessible(page);
     await picture(page, info, "phone-leads");
-    await panelByKeyboard(page);
+    await panelByKeyboard(page, info);
 
     const menu = page.getByRole("button", { name: UI.openMenu });
     await menu.focus();
