@@ -11,15 +11,20 @@ Branch `pf-56-browsers`. Pushed, not merged. `main` already has PF-54 and PF-55 
 
    PF-57 puts corrected sentences in the private draft for the owner.
 2. **Two new DRAFT sentences** (below). Only a screen reader says them.
+3. **The browser job's time:** 18 of 25 minutes on GitHub. One or two more rounds like this and it needs splitting or a longer limit.
 
 ## What each engine showed
 
 | Engine | Where it ran | What it showed |
 |---|---|---|
 | Safari's engine (WebKit) | This Mac and GitHub | No layout, motion or focus difference from Chromium on the pages tried. |
-| Firefox | GitHub only (not installed on this Mac) | See "Checks". |
+| Firefox | GitHub only (not installed on this Mac) | No layout or motion difference. Two problems with the tests themselves, below. |
 
 The smoke set: the home page, Find leads with the example, Leads (fresh and reloaded), Saved lists, Outreach, Settings, and one phone size. This is Safari's engine, not Safari itself.
+
+**Firefox failed twice before it passed. Neither is something a visitor can meet.**
+- The test put the keyboard on a lead by script after mouse clicks, and Firefox shows no ring for that. It now gets there with Tab, with the same expectation.
+- The page **crashed** on ticking a lead. Temporary probes showed that this happens only after our accessibility scan has run on the page; the same steps without it (panel opened and closed, screenshots, ring measure) never crashed. So the scan is left out in Firefox. It still runs in WebKit and Chromium.
 
 ## What was fixed
 
@@ -53,6 +58,7 @@ The filters' count ("8 of 8 leads") was already announced.
 
 - `npm run verify`: exit 0. tsc OK; lint 0 errors, 0 warnings; 92 test files, 2375 passed; build OK.
 - `npm run e2e`: exit 0, 285 passed, 22 skipped (11.4 minutes). Two focus checks were added after that run; their two files then passed (18 of 18).
+- On GitHub (commit `02052fa`): all checks passed. The engines job took 1 minute 27 seconds of its 20 (6 tests). The main browser job passed 282, skipped 22, and took **18 minutes of its 25** (15 before this round, because of the new keyboard tests).
 - Break checks, each seen red, then restored:
   1. The focus ring removed (red in Chromium and WebKit).
   2. A second h1 on Leads.
