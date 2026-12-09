@@ -49,6 +49,7 @@ export const PRIVACY: { title: string; heading: string; intro: string; sections:
         "Pipefinch's server stores none of your descriptions, profiles, leads or email drafts. It keeps today's count of live calls in its memory, to hold daily limits.",
         "It also keeps in its memory the last number of free monthly credits the lead database and the email service reported, and the number of wrong access codes sent from each network address in the last 15 minutes.",
         "If an AI call fails, the server writes one line of technical detail to its log. The code is made to leave keys, names and the text that was sent out of that line.",
+        "If a part of the site breaks, the server writes one line to its log: which part, what kind of error and where in the code. The line holds nothing that was sent.",
         "For each call to an outside service, the server writes one line to its log: which service, whether it worked, how long it took, and how many tokens or records. The line holds no name, company, email address, description, draft, access code or network address.",
         "It also holds which part of the site asked, the AI model, a status number, a cost estimate and a short fingerprint of Pipefinch's own instructions.",
         "Our host, Vercel, keeps these lines for 1 hour.",

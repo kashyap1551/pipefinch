@@ -6,7 +6,7 @@ import { EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
 import { EXAMPLES } from "../lib/demo/examples";
 import { emailLookupFor } from "../lib/email/lookup";
 import { PROVIDER_MESSAGES } from "../lib/providers/messages";
-import { closeLead, confirmExample, expectRing, names, openLead, rowsOf } from "./helpers";
+import { bulkBar, closeLead, confirmExample, expectRing, names, openLead, rowsOf, tick } from "./helpers";
 
 // PF-60: every click in a lead's panel shows its result where the visitor is looking. Run at 1280 by 800 and at 390 by 844
 // (playwright.config.ts). Nothing is scrolled by hand between a press and the check of its result. Every person is invented.
@@ -73,6 +73,26 @@ test("a person with no address: the sentence says so, and there is nothing to pr
   await expect(answer(panel)).toContainText(PROVIDER_MESSAGES.hunter.no_match);
   await expect(findButton(panel)).toHaveCount(0);
   await expect(answer(panel).getByRole("button")).toHaveCount(0);
+});
+
+test("when the browser refuses to save, Add to outreach says so where it was pressed", async ({ page }) => {
+  // PF-61 (SILENT-2): the only word of it used to stand under the table, behind the panel.
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException("full", "QuotaExceededError");
+    };
+  });
+  await openExample(page);
+  const panel = await openLead(page, found.person.fullName);
+  const add = panel.getByRole("button", { name: UI.addToOutreach });
+  await add.click();
+  await expect(panel.getByRole("region", { name: UI.navOutreach }).getByText(UI.saveFailed)).toBeInViewport({ ratio: 1 });
+  await expect(add).toBeVisible();
+  // The bar over ticked leads says it too.
+  await closeLead(page);
+  await tick(page, found.person.fullName).check();
+  await bulkBar(page).getByRole("button", { name: UI.addToOutreach }).click();
+  await expect(bulkBar(page).getByText(UI.saveFailed)).toBeInViewport({ ratio: 1 });
 });
 
 test("while a draft is on its way, the place it will stand is marked and in view; Add to outreach is right under it", async ({ page }) => {

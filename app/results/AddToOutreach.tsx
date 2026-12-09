@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useFocusNext } from "../useFocusNext";
 import { UI } from "../wording";
 
 // In a lead's panel: put the lead on the outreach board, or say it is there. The board is kept in this browser; nothing is sent.
 
-export function AddToOutreach({ onBoard, onAdd }: { onBoard: boolean; onAdd: () => void }) {
+/** `onAdd` answers false when the browser did not keep it: that is said here, where the press was (PF-61). */
+export function AddToOutreach({ onBoard, onAdd }: { onBoard: boolean; onAdd: () => boolean }) {
+  const [refused, setRefused] = useState(false);
   // The button goes once the lead is on the board: the keyboard goes to the link that takes its place.
   const link = useRef<HTMLAnchorElement>(null);
   const focusNext = useFocusNext();
@@ -19,16 +21,23 @@ export function AddToOutreach({ onBoard, onAdd }: { onBoard: boolean; onAdd: () 
           </Link>
         </>
       ) : (
-        <button
-          type="button"
-          className="btn"
-          onClick={() => {
-            focusNext(() => link.current);
-            onAdd();
-          }}
-        >
-          {UI.addToOutreach}
-        </button>
+        <>
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              focusNext(() => link.current);
+              setRefused(!onAdd());
+            }}
+          >
+            {UI.addToOutreach}
+          </button>
+          {refused && (
+            <p role="alert" className="font-medium">
+              {UI.saveFailed}
+            </p>
+          )}
+        </>
       )}
     </section>
   );

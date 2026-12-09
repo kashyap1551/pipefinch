@@ -26,6 +26,7 @@ Good to know:
 - If the AI library sends a failed request again, each try has its own line.
 - Hunter gets two lines for some email searches: a free check of what is left (`results` empty), then the search.
 - A failed AI call also writes a second line that starts "AI call failed" and says why.
+- If a part of the site breaks for a reason of our own, one line says `"event":"route_error"` with the part, the kind of error and the file and line (PF-61). It never holds what was sent.
 - Commands you run yourself in the Terminal print the same lines there. They are not on Vercel.
 
 ### 2. The four dashboards: the lasting record of use and cost

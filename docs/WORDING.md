@@ -303,6 +303,7 @@ Since PF-55 ("Signal") the home page also shows sentences listed elsewhere, word
 | APPROVED (2026-12-04) | section heading | What is kept |
 | APPROVED (2026-12-05) | What is kept (reworded, PF-18) | Pipefinch's server stores none of your descriptions, profiles, leads or email drafts. It keeps today's count of live calls in its memory, to hold daily limits. |
 | APPROVED (2026-12-04) | What is kept | If an AI call fails, the server writes one line of technical detail to its log. The code is made to leave keys, names and the text that was sent out of that line. |
+| DRAFT (PF-61) | What is kept, after the line about a failed AI call | If a part of the site breaks, the server writes one line to its log: which part, what kind of error and where in the code. The line holds nothing that was sent. |
 | APPROVED (2026-12-08, the owner; PF-48 round file, B) | What is kept (new, PF-48) | For each call to an outside service, the server writes one line to its log: which service, whether it worked, how long it took, and how many tokens or records. The line holds no name, company, email address, description, draft, access code or network address. |
 | APPROVED (2026-12-08, the owner; PF-48b round file, B2) | What is kept (new, PF-48b) | It also holds which part of the site asked, the AI model, a status number, a cost estimate and a short fingerprint of Pipefinch's own instructions. |
 | APPROVED (2026-12-08, the owner; PF-48 round file, B) | What is kept (new, PF-48) | Our host, Vercel, keeps these lines for 1 hour. |
@@ -690,6 +691,7 @@ Read on GitHub; not shown by the app. The whole file, with the descriptions of i
 | APPROVED (2026-12-05) | README.md, the line under it, with its two links | How it could earn money: planned prices (nothing is for sale) and a one-page business case. |
 | DRAFT (PF-51) | README.md, the description of the first picture (was "… a small table of invented leads and three steps", true before PF-50) | The first page: the promise, a way into the demo and a picture of the Leads page with invented leads |
 | DRAFT (PF-61) | README.md, under "Credits" | The checks for dead clicks, silent failures and polish (docs/qa-kit/) are adapted from [ECC](https://github.com/affaan-m/ECC), MIT licence, © 2026 Affaan Mustafa. ECC itself is not installed. |
+| DRAFT (PF-61) | docs/MONITORING.md, under "Good to know" | If a part of the site breaks for a reason of our own, one line says `"event":"route_error"` with the part, the kind of error and the file and line (PF-61). It never holds what was sent. |
 | DRAFT (PF-51) | docs/RANKING.md, above the three levels | The screens and the downloaded file call the three levels Strong, Medium and Low (the owner, 2026-12-08). In the code and in what a browser keeps, a Strong fit is still `high`. |
 
 ## The business case (PF-25)

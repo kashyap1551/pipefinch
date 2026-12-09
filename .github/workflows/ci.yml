@@ -36,7 +36,7 @@ jobs:
   e2e:
     needs: verify
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -45,11 +45,34 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npm run e2e
+      - run: npm run e2e -- --grep-invert @sweep
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: e2e
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+
+  # Every control pressed, to find clicks that show nothing (e2e/deadClicks.e2e.ts). It takes long, so it stands beside the job above.
+  sweep:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e:sweep
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: sweep
           path: |
             playwright-report
             test-results

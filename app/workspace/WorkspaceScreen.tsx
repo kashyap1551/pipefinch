@@ -164,6 +164,7 @@ export function WorkspaceScreen() {
     const fresh = pickedLeads.filter((lead) => !onBoard.has(leadKey(lead))).length;
     const kept = changeWorkspace((w) => addToBoard(w, pickedLeads));
     setAdded(kept ? fresh : null);
+    return kept;
   }
 
   function remove(profile: SavedProfile) {
