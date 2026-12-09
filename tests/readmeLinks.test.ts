@@ -24,7 +24,7 @@ describe("the README, checked inside the repository", () => {
   const { pictures, links } = referencesIn(readme);
 
   it("finds something to check, so that the checks below cannot pass by finding nothing", () => {
-    expect(pictures.length).toBeGreaterThanOrEqual(8);
+    expect(pictures.length).toBeGreaterThanOrEqual(1);
     expect(links.filter(isFile)).toEqual(expect.arrayContaining(["docs/DECISIONS.md", "docs/rounds/"]));
   });
 
@@ -50,23 +50,53 @@ describe("the README, checked inside the repository", () => {
     expect(new Set(paths).size).toBe(paths.length);
   });
 
-  it("starts, in this order, with what it does, the live link, the demo link, a picture and the time to first value", () => {
+  it("starts, in this order, with the name, a sentence, the links, and one picture, all above the first heading", () => {
     const at = (text: string) => {
       const index = readme.indexOf(text);
       expect(index, text).toBeGreaterThan(-1);
       return index;
     };
-    const order = [at("https://pipefinch.vercel.app)"), at("https://pipefinch.vercel.app/start?example=US"), at("![")];
+    const order = [at("# Pipefinch"), at("[Live site](https://pipefinch.vercel.app)"), at("[Demo, no sign-up](https://pipefinch.vercel.app/start?example=US)"), at("![")];
     expect(order).toEqual([...order].sort((a, b) => a - b));
-    const firstPicture = order[2];
-    const firstValue = at("Time to first value");
-    expect(firstValue).toBeGreaterThan(firstPicture);
-    // All of it above the first heading below the title.
-    expect(firstValue).toBeLessThan(readme.indexOf("\n## "));
+    expect(order[3]).toBeLessThan(readme.indexOf("\n## "));
+    expect(pictures, "one picture, as the round asks").toHaveLength(1);
   });
 
-  it("says what the product was built with", () => {
-    expect(readme).toContain("Built with Claude Code");
+  it("is short: 120 lines or fewer, and what was cut lives in docs/DETAILS.md", () => {
+    expect(readme.trimEnd().split("\n").length).toBeLessThanOrEqual(120);
+    expect(links).toContain("docs/DETAILS.md");
+  });
+
+  it("ends with who built it, and says with what", () => {
+    const last = readme.trimEnd().split("\n").at(-1)!;
+    expect(last).toBe("Built by Chinmay Kashyap as a product portfolio project, with Claude Code as the builder.");
+  });
+
+  it("links the rounds and the decisions", () => {
     expect(links).toEqual(expect.arrayContaining(["docs/rounds/", "docs/DECISIONS.md"]));
+  });
+});
+
+// PF-65: the long README moved to docs/DETAILS.md. Its links and pictures are relative to docs/, and must resolve too.
+describe("docs/DETAILS.md, the README as it was before PF-65", () => {
+  const details = readFileSync("docs/DETAILS.md", "utf8");
+  const { pictures, links } = referencesIn(details);
+
+  it("kept the sections that were cut from the README", () => {
+    for (const heading of ["## What works in the demo", "## How it works", "## Tech stack", "## How quality is kept", "## The honest limits", "## Run it locally", "## Credits"]) {
+      expect(details, heading).toContain(heading);
+    }
+  });
+
+  it("shows the ten other pictures, each with words, under 300 KB, and links only to what exists", () => {
+    expect(pictures.map((p) => p.path.replace(/^img\//, ""))).toEqual(
+      ["first-page.jpg", "start.png", "leads.png", "lead-draft.jpg", "leads-dark.png", "first-page-phone.png", "leads-phone.png", "leads-phone-dark.png", "lead-draft-phone.png", "lead-draft-phone-dark.png"],
+    );
+    for (const { alt, path } of pictures) {
+      expect(alt.trim().length, `${path} has no alt text`).toBeGreaterThan(10);
+      expect(existsSync(join("docs", pathOf(path))), path).toBe(true);
+      expect(statSync(join("docs", pathOf(path))).size, path).toBeLessThanOrEqual(MAX_PICTURE_BYTES);
+    }
+    for (const target of links.filter(isFile)) expect(existsSync(join("docs", pathOf(target))) || existsSync(pathOf(target)), target).toBe(true);
   });
 });
