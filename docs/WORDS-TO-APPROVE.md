@@ -1,12 +1,16 @@
 # Words to approve
 
-**Nothing on the site waits for you.** You approved the 23 sentences that were listed here on 9 December 2026 (PF-59); they are marked APPROVED in [WORDING.md](WORDING.md).
+**3 sentences on the site wait for you** (PF-60). The 23 listed here before them you approved on 9 December 2026 (PF-59).
 
 A new sentence lands here as **DRAFT**, with where it shows and the round that added it. To approve, say so in chat ("all", or the ones to change). A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
 
 ## On the site
 
-None.
+| Words | Where it shows | Added by |
+| - | - | - |
+| Report a wrong draft | the small link under an email draft, on the Leads page and on Saved lists (was "This is wrong") | PF-60 |
+| Report a wrong lead | the small link at the end of a lead's panel (was "This is wrong") | PF-60 |
+| Under 'Report a wrong lead' or 'Report a wrong draft', the button 'Open in my email app' opens a message to us with what you chose and wrote, the lead's place in the list, the kind of list and short codes for its reasons. Nothing is sent unless you send it. | Privacy page, under "Email"; only the two links' names changed | PF-60 |
 
 ## Heard only by a screen reader
 

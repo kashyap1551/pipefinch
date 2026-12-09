@@ -33,7 +33,8 @@ import { changeWorkspace, useWorkspace } from "../workspace/useWorkspace";
 import { AddToOutreach } from "./AddToOutreach";
 import { CrmSend } from "./CrmSend";
 import { ExportMenu, TARGET_NAME } from "./ExportMenu";
-import { LeadActions, type DraftState, type LookupState } from "./LeadActions";
+import { LeadActions, type DraftState } from "./LeadActions";
+import { lookupAfter, type LookupState } from "./lookupState";
 import { LeadNumbers } from "./LeadNumbers";
 import { leadNumbers } from "./numbers";
 import { ThisIsWrong } from "./ThisIsWrong";
@@ -103,12 +104,12 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
   async function findEmail({ id, item: { lead } }: TableRow) {
     // A demo lead's result is invented here: nothing is sent, and no lookup is spent on people who do not exist.
     const invented = demoEmail(lead);
-    if (invented) return setLookup(id, invented.found ? { busy: false, email: invented.email, invented: true } : { busy: false, message: PROVIDER_MESSAGES.hunter.no_match, invented: true });
+    if (invented) return setLookup(id, { ...lookupAfter(invented.found ? { ok: true, email: invented.email } : { ok: false, error: { kind: "no_match", message: PROVIDER_MESSAGES.hunter.no_match } }), invented: true });
     const lookup = emailLookupFor(lead);
     if (lead.source === "demo" || !lookup.offered) return;
     setLookup(id, { busy: true });
     const result = await post<{ ok: true; email: LeadEmail }>("/api/email", { picked: true, lead: lookup.pick }, accessCode);
-    setLookup(id, result.ok ? { busy: false, email: result.email } : { busy: false, message: result.error.message });
+    setLookup(id, lookupAfter(result));
   }
 
   async function draft({ id, item: { lead } }: TableRow, language: Language) {

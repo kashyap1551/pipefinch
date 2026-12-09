@@ -8,7 +8,8 @@ import type { Lead } from "@/lib/leads/types";
 import type { Ranking } from "@/lib/ranking/rank";
 import type { ListSlot, ListSource } from "@/lib/workspace/store";
 import type { BuilderDraft } from "./profile/ProfileBuilder";
-import type { DraftState, LookupState } from "./results/LeadActions";
+import type { DraftState } from "./results/LeadActions";
+import type { LookupState } from "./results/lookupState";
 
 // What the screens share while the page stays open. It lives in React's memory: no cookie, no address. Moving between the pages by
 // their links keeps it; reloading forgets it. The owner's access code is held here and NOWHERE else.

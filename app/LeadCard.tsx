@@ -6,6 +6,7 @@ import { shownValue } from "@/lib/ranking/display";
 import type { Fit, RankedLead, RankNote, Reason } from "@/lib/ranking/rank";
 import { readTitle } from "@/lib/ranking/titleRules";
 import { noteFor, plainNote, plainReason } from "./results/plainReason";
+import { RecordFold } from "./results/RecordFold";
 import { UI } from "./wording";
 
 // One ranked lead in full, as the panel beside the table shows it: the person, the company, and why this fit.
@@ -132,16 +133,13 @@ export function LeadCard({ ranked: { lead, fit, reasons, notes }, children }: { 
           )}
         </ul>
         {/* The sentences above are for reading; the fields they rest on are here, to check them against the record. */}
-        <details className="mt-2">
-          <summary className="cursor-pointer font-medium">{UI.showRecord}</summary>
-          <ul className="mt-1 flex flex-col gap-1 text-xs text-muted">
-            {recordFields(reasons, fresh).map(({ fieldPath, value }) => (
-              <li key={`${fieldPath}|${String(value)}`}>
-                <Field path={fieldPath} value={value} />
-              </li>
-            ))}
-          </ul>
-        </details>
+        <RecordFold summary={UI.showRecord}>
+          {recordFields(reasons, fresh).map(({ fieldPath, value }) => (
+            <li key={`${fieldPath}|${String(value)}`}>
+              <Field path={fieldPath} value={value} />
+            </li>
+          ))}
+        </RecordFold>
       </section>
 
       {!lookup.offered && <p>{lookup.message}</p>}

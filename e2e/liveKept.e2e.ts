@@ -54,7 +54,7 @@ test("a real search is saved in the browser the moment its answer arrives, befor
   await expect(rowsOf(page, UI.liveListName)).toHaveCount(5);
   // "This is wrong" calls this list by its kind (PF-48).
   const lead = await openLead(page, (await names(rowsOf(page, UI.liveListName)).first().innerText()).trim());
-  await lead.getByRole("button", { name: UI.thisIsWrong }).click();
+  await lead.getByRole("button", { name: UI.reportLead, exact: true }).click();
   await lead.getByRole("radio", { name: UI.wrongCompany }).check();
   expect(decodeURIComponent((await lead.getByRole("link", { name: UI.wrongOpen }).getAttribute("href"))!)).toContain(`${UI.wrongBodyList}: ${UI.wrongBodySearch}`);
   await closeLead(page);

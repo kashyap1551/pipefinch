@@ -20,7 +20,9 @@ const third = ranked[2];
 const name = third.lead.person.fullName;
 
 const link = (box: Locator) => box.getByRole("link", { name: UI.wrongOpen });
-const open = (box: Locator) => box.getByRole("button", { name: UI.thisIsWrong });
+// PF-60: the two links say what each reports.
+const open = (box: Locator) => box.getByRole("button", { name: UI.reportLead, exact: true });
+const openForDraft = (box: Locator) => box.getByRole("button", { name: UI.reportDraft, exact: true });
 const expected = (choice: string, note: string, list: string = example.name) =>
   [
     `${UI.wrongBodyChoice}: ${choice}`,
@@ -82,7 +84,7 @@ test("under an email draft, with that choice made already; on the saved lists to
   await panel.getByRole("button", { name: UI.draftEmail }).click();
   const draft = panel.getByRole("region", { name: `${UI.draftHeading} ${name}` });
   await expect(draft).toBeVisible();
-  await open(draft).click();
+  await openForDraft(draft).click();
   await expect(draft.getByRole("radio", { name: UI.wrongDraft })).toBeChecked();
   await expect(link(draft)).toHaveAttribute("href", address(UI.wrongDraft, UI.wrongBodyNone));
 
@@ -97,7 +99,7 @@ test("under an email draft, with that choice made already; on the saved lists to
   await closeLead(page);
   await goTo(page, UI.navSaved);
   const saved = page.getByRole("region", { name: new RegExp(`^${UI.savedDraftFor} ${name}`) });
-  await open(saved).click();
+  await openForDraft(saved).click();
   await expect(link(saved)).toHaveAttribute("href", address(UI.wrongDraft, UI.wrongBodyNone, UI.wrongBodySaved));
   await accessible(page);
 });

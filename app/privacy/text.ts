@@ -68,7 +68,7 @@ export const PRIVACY: { title: string; heading: string; intro: string; sections:
       heading: "Email",
       lines: [
         "Pipefinch never sends emails. You copy a draft and send it yourself.",
-        "Under 'This is wrong', the button 'Open in my email app' opens a message to us with what you chose and wrote, the lead's place in the list, the kind of list and short codes for its reasons. Nothing is sent unless you send it.",
+        "Under 'Report a wrong lead' or 'Report a wrong draft', the button 'Open in my email app' opens a message to us with what you chose and wrote, the lead's place in the list, the kind of list and short codes for its reasons. Nothing is sent unless you send it.",
         "'Open on LinkedIn' opens LinkedIn in a new tab, only when you press it.",
         "'View on GitHub' on the first page opens GitHub, only when you press it.",
       ],
