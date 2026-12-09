@@ -102,8 +102,9 @@ describe("docs/CRM-WEBHOOK.md records the real try", () => {
 });
 
 describe("the README points to the try", () => {
-  it("says it was tried with n8n and Google Sheets, with a link that exists", () => {
+  it("says it was tried with n8n and Google Sheets, with a link that exists (PF-65: in the short README's limits)", () => {
     const readme = readFileSync("README.md", "utf8");
-    expect(readme).toContain("Tried with n8n and Google Sheets: see [docs/CRM-WEBHOOK.md](docs/CRM-WEBHOOK.md)");
+    expect(readme).toContain("tried once, with n8n and Google Sheets ([how](docs/CRM-WEBHOOK.md))");
+    expect(existsSync("docs/CRM-WEBHOOK.md")).toBe(true);
   });
 });
