@@ -1,57 +1,16 @@
 # Words to approve
 
-The sentences on the site that are still **DRAFT**: 23 of them, as of 9 December 2026 (PF-58). To approve, say so in chat ("all", or the ones to change). A round then marks each APPROVED in [WORDING.md](WORDING.md), writes the dated line in [DECISIONS.md](DECISIONS.md) and takes it off this list.
+**Nothing on the site waits for you.** You approved the 23 sentences that were listed here on 9 December 2026 (PF-59); they are marked APPROVED in [WORDING.md](WORDING.md).
 
-A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
+A new sentence lands here as **DRAFT**, with where it shows and the round that added it. To approve, say so in chat ("all", or the ones to change). A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
 
 ## On the site
 
-### "This is wrong": the link and its form
-
-| Words | Where it shows | Added by |
-| - | - | - |
-| This is wrong | a lead's panel and under an email draft: the small link that opens the form | PF-47 |
-| What is wrong? | the "This is wrong" form: above the choices | PF-47 |
-| The company is not a fit | the "This is wrong" form: a choice | PF-47 |
-| The person is not the right contact | the "This is wrong" form: a choice | PF-47 |
-| The reason given is wrong | the "This is wrong" form: a choice | PF-47 |
-| The email draft is wrong | the "This is wrong" form: a choice, already chosen under a draft | PF-47 |
-| Something else | the "This is wrong" form: a choice | PF-47 |
-| Note (optional) | the "This is wrong" form: above the note | PF-47 |
-| Open in my email app | the "This is wrong" form: the button | PF-47 |
-
-### "This is wrong": the email it opens
-
-The visitor's own email app opens the message; Pipefinch sends nothing. Its subject, "Pipefinch: this is wrong", is already approved.
-
-| Words | Where it shows | Added by |
-| - | - | - |
-| What is wrong | the email that form opens: first line, "What is wrong: …" | PF-47 |
-| Note | the email that form opens: second line, "Note: …" | PF-47 |
-| none | the email that form opens: after "Note:" when nothing was typed | PF-47 |
-| Position in the list | the email that form opens: third line, "Position in the list: 2 of 5" | PF-47 |
-| of | the email that form opens: between the two numbers | PF-47 |
-| List | the email that form opens: next line, "List: …" | PF-48 |
-| a search you ran | the email that form opens: after "List:" for a real search | PF-48 |
-| a saved list | the email that form opens: after "List:" for a saved list | PF-48 |
-| Reason codes | the email that form opens: last line, "Reason codes: …" | PF-47 |
-| not known | the email that form opens: where the app does not know the position, the list or the codes | PF-47 |
-
-### Elsewhere
-
-| Words | Where it shows | Added by |
-| - | - | - |
-| Too many wrong codes. Try again in 15 minutes. | the access code box, after ten wrong codes in 15 minutes | PF-40 |
-| It also keeps in its memory the last number of free monthly credits the lead database and the email service reported, and the number of wrong access codes sent from each network address in the last 15 minutes. | Privacy page, under "What is kept" | PF-40 |
+None.
 
 ## Heard only by a screen reader
 
-Never on screen.
-
-| Words | Where it shows | Added by |
-| - | - | - |
-| Search finished: {count} leads. | said when a search ends; {count} is the number of leads | PF-56 |
-| Search finished: 1 lead. | said when a search ends with exactly one lead | PF-56 |
+None.
 
 ## Not on the site
 

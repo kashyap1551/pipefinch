@@ -161,7 +161,7 @@ export const UI = {
   // Approved by the owner, 2026-12-08: the same sentence for one and for none, and the words under the number cards. "On the outreach board" is onOutreach.
   headlineOne: "1 strong lead for this profile",
   headlineNone: "No strong leads for this profile",
-  // DRAFT (PF-56): read out by a screen reader when a search ends. Never on screen.
+  // PF-56: read out by a screen reader when a search ends. Never on screen.
   searchDone: "Search finished: {count} leads.",
   searchDoneOne: "Search finished: 1 lead.",
   numberStrong: "Strong fits",
@@ -418,7 +418,7 @@ export const UI = {
   erased: "Everything Pipefinch saved in this browser was deleted.",
   eraseFailed: "This could not be deleted. Clear this site's data in your browser's settings.",
 
-  // "This is wrong" (PF-47): in a lead's panel and under an email draft. DRAFT, but for the subject (approved, round file PF-47).
+  // "This is wrong" (PF-47): in a lead's panel and under an email draft.
   thisIsWrong: "This is wrong",
   wrongWhat: "What is wrong?",
   wrongCompany: "The company is not a fit",

@@ -790,15 +790,15 @@ Every row here was **APPROVED by the owner on 2026-12-07**, except the first row
 
 ## PF-40: real leads for code holders (lib/search/messages.ts, app/wording.ts, app/privacy/text.ts)
 
-The sentences of the round file are approved as written (2026-12-07, the owner, through the reviewer's round file). The rows marked DRAFT are new sentences of PF-40 that the owner has not read yet.
+The sentences of the round file are approved as written (2026-12-07, the owner, through the reviewer's round file). The two sentences PF-40 added on its own were approved by the owner on 2026-12-09 (PF-59).
 
 | Status | Where | Sentence |
 | - | - | - |
 | APPROVED (2026-12-07, PF-40 round file) | APP_MESSAGES.search_used_up: a search is refused because the last answer of People Data Labs said fewer than 10 credits are left, or a 402 came back (shared key) | This month's free real leads are used up. Try an example, or rank your own list. |
 | APPROVED (2026-12-07, PF-40 round file) | APP_MESSAGES.email_used_up: an email lookup is refused because Hunter's account call said fewer than 2 are left, or a 429 came back (shared key) | This month's free email lookups are used up. |
 | APPROVED (2026-12-07, PF-40 round file; plan sentence 5) | on the leads page, above the list of a live search, only when a number is known; {n} is filled in by code | Real leads left this month: about {n} |
-| DRAFT (PF-40) | APP_MESSAGES.too_many_tries: ten wrong access codes from one network address within 15 minutes; a code from it is not looked at until the 15 minutes are over | Too many wrong codes. Try again in 15 minutes. |
-| DRAFT (PF-40) | Privacy page, "What is kept", after the line about today's count | It also keeps in its memory the last number of free monthly credits the lead database and the email service reported, and the number of wrong access codes sent from each network address in the last 15 minutes. |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-40) | APP_MESSAGES.too_many_tries: ten wrong access codes from one network address within 15 minutes; a code from it is not looked at until the 15 minutes are over | Too many wrong codes. Try again in 15 minutes. |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-40) | Privacy page, "What is kept", after the line about today's count | It also keeps in its memory the last number of free monthly credits the lead database and the email service reported, and the number of wrong access codes sent from each network address in the last 15 minutes. |
 
 ## PF-41: after the first real check (lib/search/messages.ts, app/wording.ts, app/plans/text.ts, app/privacy/text.ts)
 
@@ -843,27 +843,27 @@ Nothing here is shown on a page: these are lines the owner reads in the Terminal
 
 ## PF-47: "This is wrong", by email (app/wording.ts, app/results/ThisIsWrong.tsx, app/results/wrongMail.ts)
 
-Pipefinch sends nothing: these words stand on the page, and in a message that the visitor's own email app opens. The subject is approved by the round file; every other row is DRAFT until the owner has read it.
+Pipefinch sends nothing: these words stand on the page, and in a message that the visitor's own email app opens. The subject is approved by the round file; the owner approved every other sentence on 2026-12-09 (PF-59).
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-47) | the small link in a lead's panel and under an email draft | This is wrong |
-| DRAFT (PF-47) | the form, above the choices | What is wrong? |
-| DRAFT (PF-47) | choice | The company is not a fit |
-| DRAFT (PF-47) | choice | The person is not the right contact |
-| DRAFT (PF-47) | choice | The reason given is wrong |
-| DRAFT (PF-47) | choice (chosen already under a draft) | The email draft is wrong |
-| DRAFT (PF-47) | choice | Something else |
-| DRAFT (PF-47) | the form, above the note | Note (optional) |
-| DRAFT (PF-47) | the button, a mailto: link | Open in my email app |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | the small link in a lead's panel and under an email draft | This is wrong |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | the form, above the choices | What is wrong? |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | choice | The company is not a fit |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | choice | The person is not the right contact |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | choice | The reason given is wrong |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | choice (chosen already under a draft) | The email draft is wrong |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | choice | Something else |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | the form, above the note | Note (optional) |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | the button, a mailto: link | Open in my email app |
 | APPROVED (2026-12-08, PF-47 round file, C2) | the message's subject | Pipefinch: this is wrong |
-| DRAFT (PF-47) | the message's first line: "What is wrong: {choice}" | What is wrong |
-| DRAFT (PF-47) | the message's second line: "Note: {note}" | Note |
-| DRAFT (PF-47) | the message's third line: "Position in the list: {n} of {n}" | Position in the list |
-| DRAFT (PF-47) | between the two numbers | of |
-| DRAFT (PF-47) | the message's fourth line: "Reason codes: {codes}" | Reason codes |
-| DRAFT (PF-47) | after "Note:" when nothing was typed | none |
-| DRAFT (PF-47) | when the saved list no longer holds the draft's lead | not known |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | the message's first line: "What is wrong: {choice}" | What is wrong |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | the message's second line: "Note: {note}" | Note |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | the message's third line: "Position in the list: {n} of {n}" | Position in the list |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | between the two numbers | of |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | the message's fourth line: "Reason codes: {codes}" | Reason codes |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | after "Note:" when nothing was typed | none |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-47) | when the saved list no longer holds the draft's lead | not known |
 | REPLACED (PF-48: the approved sentence is under "Privacy page") | about this link | If you press "This is wrong", your email app opens a message to us with what you chose and wrote. Nothing is sent unless you send it. |
 | REPLACED (PF-48: the approved sentence is under "Privacy page") | about the log lines of this round | For each call to an outside service, the server writes one line to its log: which service, whether it worked, how long it took, and how many tokens or records. The line holds no name, company, email address, description, draft, access code or network address. |
 
@@ -873,9 +873,9 @@ The line stands after the position: "List: {one of: an example's name, the two b
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-48) | the message, after the position: "List: {kind}" | List |
-| DRAFT (PF-48) | after "List:" for a real search | a search you ran |
-| DRAFT (PF-48) | after "List:" for a saved list, on "Saved lists" or opened from there | a saved list |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-48) | the message, after the position: "List: {kind}" | List |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-48) | after "List:" for a real search | a search you ran |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-48) | after "List:" for a saved list, on "Saved lists" or opened from there | a saved list |
 
 ## PF-49: the profile form (app/wording.ts, app/profile/, lib/icp/pickers.ts)
 
@@ -918,5 +918,5 @@ Never on screen. A region that is always there in the app's frame says it when a
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-56) | after a search | Search finished: {count} leads. |
-| DRAFT (PF-56) | after a search that gives exactly one | Search finished: 1 lead. |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-56) | after a search | Search finished: {count} leads. |
+| APPROVED (2026-12-09, the owner; was DRAFT, PF-56) | after a search that gives exactly one | Search finished: 1 lead. |
