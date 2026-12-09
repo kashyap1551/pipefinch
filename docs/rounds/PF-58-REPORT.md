@@ -29,6 +29,7 @@ None.
 - `npm run verify`: exit 0. tsc OK; lint 0 errors, 0 warnings; 93 test files, 2379 passed; build OK.
 - `npm run e2e`: exit 0, 287 passed, 22 skipped (13.8 minutes). After it, one check was added to the Safari and Firefox smoke set (no ring on the heading after a click); run again on Safari's engine here, 3 of 3. Firefox runs on GitHub only.
 - The new keyboard checks failed before the fix (6 of 6) and passed after it.
+- GitHub: left to the reviewer (docs/rounds/NEXT.md, changed while this round ran: do not wait or poll).
 
 ## The 4D lines
 
