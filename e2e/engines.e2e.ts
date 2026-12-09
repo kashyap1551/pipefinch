@@ -145,3 +145,45 @@ test.describe("at a phone's size", () => {
     expect(seen.problems).toEqual([]);
   });
 });
+
+// TEMPORARY (PF-56): where does Firefox crash? Removed once known.
+for (const [name, start, without] of [
+  ["A fresh list", "fresh", false],
+  ["B fresh list, without the :has rules", "fresh", true],
+  ["C after a search", "search", false],
+  ["D after a search, without the :has rules", "search", true],
+] as const) {
+  test(`probe ${name}`, async ({ page }) => {
+    const step = (words: string) => console.log(`probe ${name}: ${words}`);
+    let crashed = false;
+    page.on("crash", () => ((crashed = true), step("CRASH")));
+    if (start === "fresh") await page.goto("/results", { waitUntil: "networkidle" });
+    else {
+      await page.goto("/start", { waitUntil: "networkidle" });
+      await confirmExample(page, "US");
+    }
+    if (without)
+      await page.evaluate(() => {
+        const drop = (list: CSSRuleList, owner: CSSStyleSheet | CSSGroupingRule) => {
+          for (let i = list.length - 1; i >= 0; i--) {
+            const rule = list[i] as CSSStyleRule & CSSGroupingRule;
+            if (rule.selectorText?.includes(":has(")) owner.deleteRule(i);
+            else if (rule.cssRules) drop(rule.cssRules, rule);
+          }
+        };
+        for (const sheet of document.styleSheets) drop(sheet.cssRules, sheet);
+      });
+    step("page ready");
+    const lead = (await names(rowsOf(page, UI.listName)).first().innerText()).trim();
+    await tick(page, lead).check();
+    step("ticked");
+    await page.waitForTimeout(1500);
+    step(`waited, crashed: ${crashed}`);
+    await expect(bulkBar(page)).toBeVisible();
+    step("bar visible");
+    await bulkBar(page).getByRole("button", { name: UI.addToOutreach }).click();
+    step("clicked");
+    await expect(page.getByText(fill(UI.addedToOutreach, { count: 1 }))).toBeVisible();
+    step("added");
+  });
+}
