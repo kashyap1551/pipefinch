@@ -339,6 +339,13 @@
     filter: brightness(1.06);
   }
 
+  /* Pressed: the button gives a little (PF-61). */
+  .btn:active:not(:disabled),
+  .btn-primary:active:not(:disabled),
+  .icon-btn:active {
+    scale: 0.98;
+  }
+
   .btn:disabled,
   .btn-primary:disabled {
     cursor: default;
@@ -382,7 +389,9 @@
 
   /* A choice that is on or off (a buyer's level). */
   .toggle {
-    min-height: 2rem;
+    /* 40 by 40 to press (PF-61). */
+    min-height: 2.5rem;
+    min-width: 2.5rem;
     border-radius: 9999px;
     border: 1px solid var(--field-edge);
     background: var(--surface-raised);
@@ -570,6 +579,13 @@
     font-weight: 600;
   }
 
+  /* Short headings that wrap do so in even lines (PF-61). */
+  .headline,
+  .section-heading,
+  .card-heading {
+    text-wrap: balance;
+  }
+
   /* The list of leads is one card: its heading, filters and note, then the table, as in the approved picture (docs/design/kit.css,
      k-h: 16px on 24px). The table stands 8px inside the card, so that its words line up with the heading's (8px and the cell's 12px). */
   .list-heading {
@@ -642,12 +658,21 @@
   /* A link that stands on a line of its own. */
   .text-link {
     display: inline-flex;
-    min-height: 2.25rem;
+    /* 40 by 40 to press (PF-61). */
+    min-height: 2.5rem;
+    min-width: 2.5rem;
     align-items: center;
     gap: 0.5rem;
     font-weight: 500;
     color: var(--accent);
     text-decoration: underline;
+  }
+
+  /* The page you are on: it is not drawn as something to press (PF-61). */
+  .text-link[aria-current="page"] {
+    color: var(--muted);
+    text-decoration: none;
+    cursor: default;
   }
 
   /* Pills: 24px. Fit is always the word, never the colour alone: a strong (high) fit in the accent, the others neutral. */
@@ -871,6 +896,8 @@
 
   /* How many there are in a place, at the right of its link. */
   .nav-count {
+    /* It changes as lists change (PF-61): digits of one width keep it still. */
+    font-variant-numeric: tabular-nums;
     position: absolute;
     top: 50%;
     right: 0.75rem;

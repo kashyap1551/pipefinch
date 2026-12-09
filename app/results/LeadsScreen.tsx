@@ -59,7 +59,7 @@ export function LeadsScreen({ example, prepared }: { example: OpenList; prepared
           <div className="grid gap-1 md:gap-3 lg:grid-cols-[minmax(0,1fr)_12rem_11rem] lg:items-start">
             <ProfileFold icp={shown.icp} heading={shown.profileHeading} />
             <details className="card card-fold py-0 md:py-1">
-              <summary className="min-h-8 cursor-pointer content-center font-semibold md:min-h-9">{UI.ruleHeading}</summary>
+              <summary data-qa-small="on a phone the folded lines are 32px, so that what is under them starts high" className="min-h-8 cursor-pointer content-center font-semibold md:min-h-10">{UI.ruleHeading}</summary>
               <div className="pb-2">
                 {[UI.ruleHigh, UI.ruleMedium, UI.ruleLow, UI.ruleEvidence, UI.ruleLevelAbove].map((rule) => (
                   <p key={rule} className="py-0.5">

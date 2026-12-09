@@ -112,7 +112,7 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
               </th>
               {SORT_KEYS.map((key) => (
                 <th key={key} scope="col" aria-sort={sort.key === key ? (sort.direction === "asc" ? "ascending" : "descending") : undefined} className={`max-sm:h-9 max-sm:py-0 ${WIDE.has(key) ? "hidden lg:table-cell" : key === "fit" ? "max-sm:w-22" : ""}`}>
-                  <button type="button" className="inline-flex min-h-9 cursor-pointer items-center gap-1 font-semibold" onClick={() => onSort(toggleSort(sort, key))}>
+                  <button type="button" className="inline-flex min-h-10 min-w-10 cursor-pointer items-center gap-1 font-semibold" onClick={() => onSort(toggleSort(sort, key))}>
                     {COLUMN[key]}
                     <span aria-hidden="true" className="inline-block w-3 text-accent">
                       {sort.key === key ? (sort.direction === "asc" ? "↑" : "↓") : ""}

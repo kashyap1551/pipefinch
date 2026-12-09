@@ -48,13 +48,13 @@ export default function Landing() {
             {UI.brand}
           </p>
           <nav aria-label={UI.brand} className="hidden gap-7 font-medium text-muted md:flex">
-            <a href="#how-it-works" className="inline-flex min-h-9 items-center hover:text-ink">
+            <a href="#how-it-works" className="inline-flex min-h-10 min-w-10 items-center hover:text-ink">
               {UI.stepsHeading}
             </a>
-            <Link href="/plans" className="inline-flex min-h-9 items-center hover:text-ink">
+            <Link href="/plans" className="inline-flex min-h-10 min-w-10 items-center hover:text-ink">
               {UI.footerPlans}
             </Link>
-            <Link href="/privacy" className="inline-flex min-h-9 items-center hover:text-ink">
+            <Link href="/privacy" className="inline-flex min-h-10 min-w-10 items-center hover:text-ink">
               {UI.footerPrivacy}
             </Link>
           </nav>

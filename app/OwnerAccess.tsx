@@ -17,7 +17,7 @@ export function OwnerAccess() {
   }, []);
   return (
     <details ref={box} className="card card-fold py-0 md:py-1">
-      <summary className="min-h-8 cursor-pointer content-center font-semibold md:min-h-9">{UI.ownerHeading}</summary>
+      <summary data-qa-small="on a phone the folded lines are 32px, so that what is under them starts high" className="min-h-8 cursor-pointer content-center font-semibold md:min-h-10">{UI.ownerHeading}</summary>
       <label htmlFor="access-code" className="mt-1 block font-semibold">
         {UI.ownerLabel}
       </label>

@@ -110,7 +110,7 @@ export function ImportScreen() {
           </div>
         )}
         <details className="mt-3">
-          <summary className="cursor-pointer font-semibold">{UI.importColumnsHeading}</summary>
+          <summary className="min-h-10 cursor-pointer content-center font-semibold">{UI.importColumnsHeading}</summary>
           <ul className="mt-1 list-disc pl-5">
             {[UI.importColumnsNeeded, UI.importColumnsRead, UI.importColumnsCountry, UI.importColumnsOther].map((line) => (
               <li key={line}>{line}</li>

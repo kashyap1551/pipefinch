@@ -16,7 +16,7 @@ export function RecordFold({ summary, children }: { summary: string; children: R
         fields.current?.focus({ preventScroll: true });
       }}
     >
-      <summary className="cursor-pointer font-medium">{summary}</summary>
+      <summary className="min-h-10 cursor-pointer content-center font-medium">{summary}</summary>
       <ul ref={fields} data-record tabIndex={-1} className="mt-1 flex flex-col gap-1 text-xs text-muted">
         {children}
       </ul>

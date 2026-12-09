@@ -25,7 +25,7 @@ function BuyerRow({ buyer, onChange, onRemove }: { buyer: Buyer; onChange: (leve
     <div role="group" aria-label={name} className="mt-2 border-t border-subtle pt-2">
       <div className="flex items-center justify-between gap-2">
         <p className="min-w-0 font-medium">{name}:</p>
-        <button type="button" className="link min-h-8 cursor-pointer px-1 text-xs" aria-label={`${UI.remove} ${name}`} onClick={onRemove}>
+        <button type="button" className="link min-h-10 cursor-pointer px-1 text-xs" aria-label={`${UI.remove} ${name}`} onClick={onRemove}>
           {UI.remove}
         </button>
       </div>
