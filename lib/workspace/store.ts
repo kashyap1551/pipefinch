@@ -2,7 +2,7 @@ import { z } from "zod";
 import { EXPORT_TARGETS } from "../csv/export";
 import { DRAFT_FIELDS, LANGUAGES, type Draft, type Language } from "../email/draftTypes";
 import { ANY_INDUSTRY, icpSchema, type Icp } from "../icp/types";
-import { countryName, plainName } from "../leads/display";
+import { countryName, industryName } from "../leads/display";
 import { LEAD_FIELD_PATHS, leadSchema, type Lead } from "../leads/types";
 import { CRITERIA, FITS, NOTE_KINDS, OUTCOMES, type ExcludedLead, type RankedLead } from "../ranking/rank";
 
@@ -224,7 +224,7 @@ const LEAST_INDUSTRY = 8;
 /** The name a new list gets: the first industry and the first country, each with "+N" for the others. */
 function profileName(icp: Icp): string {
   const others = (all: readonly string[]) => (all.length > 1 ? ` +${all.length - 1}` : "");
-  const industry = icp.industries.length ? plainName(icp.industries[0]) : ANY_INDUSTRY;
+  const industry = icp.industries.length ? industryName(icp.industries[0]) : industryName(ANY_INDUSTRY);
   const rest = `${others(icp.industries)} · ${countryName(icp.hqCountries[0])}${others(icp.hqCountries)}`;
   // A long industry is what gets cut, so that the numbers and the country can still be read; with no room for that, the end is.
   const room = MAX_AUTO_NAME - rest.length;

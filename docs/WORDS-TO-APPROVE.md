@@ -1,6 +1,6 @@
 # Words to approve
 
-**4 sentences on the site wait for you** (PF-60, PF-61). The 23 listed here before them you approved on 9 December 2026 (PF-59).
+**11 sentences on the site wait for you** (PF-60, PF-61, PF-68). The 23 listed here before them you approved on 9 December 2026 (PF-59).
 
 A new sentence lands here as **DRAFT**, with where it shows and the round that added it. To approve, say so in chat ("all", or the ones to change). A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
 
@@ -12,6 +12,13 @@ A new sentence lands here as **DRAFT**, with where it shows and the round that a
 | Report a wrong lead | the small link at the end of a lead's panel (was "This is wrong") | PF-60 |
 | Under 'Report a wrong lead' or 'Report a wrong draft', the button 'Open in my email app' opens a message to us with what you chose and wrote, the lead's place in the list, the kind of list and short codes for its reasons. Nothing is sent unless you send it. | Privacy page, under "Email"; only the two links' names changed | PF-60 |
 | If a part of the site breaks, the server writes one line to its log: which part, what kind of error and where in the code. The line holds nothing that was sent. | Privacy page, under "What is kept" | PF-61 |
+| Matches your profile on {points}. | a lead's panel, "Why this fit", the first line; {points} is a list such as "industry, company size and country" | PF-68 |
+| Does not match on {points}. | a lead's panel, under the first line, when a point does not match | PF-68 |
+| The record does not say: {points}. | a lead's panel, when the record states nothing for a point | PF-68 |
+| Cannot be judged from the record: {points}. | a lead's panel, when what the record states is not on our lists | PF-68 |
+| The reasons, one by one | a lead's panel, the fold under the short answer; the five reasons are inside it | PF-68 |
+| Sends your text to Pipefinch's server, and to Groq (the AI service Pipefinch uses) if AI is on. Leave out names and contact details. | Find leads, under the description box (was above the question; the words "(the AI service Pipefinch uses)" are new) | PF-68 |
+| Open the demo | the home page, on the picture of the Leads page, which is a link to the demo | PF-68 |
 
 ## Heard only by a screen reader
 

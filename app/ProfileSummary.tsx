@@ -1,5 +1,5 @@
 import type { Icp } from "@/lib/icp/types";
-import { countryName, plainName as plain, sizeName } from "@/lib/leads/display";
+import { countryName, industryName, sizeName } from "@/lib/leads/display";
 import { buyerLine } from "./profile/buyerNames";
 import { UI } from "./wording";
 
@@ -19,11 +19,11 @@ export function ProfileSummary({ icp, heading }: { icp: Icp; heading: string }) 
 /** The profile's points, one line each. */
 export function ProfileFacts({ icp, className }: { icp: Icp; className: string }) {
   const rows: [string, string][] = [
-    [UI.profileIndustries, icp.industries.map(plain).join(", ") || UI.anyIndustry],
+    [UI.profileIndustries, icp.industries.map(industryName).join(", ") || UI.anyIndustry],
     [UI.profileSizes, icp.sizeBands.map(sizeName).join(", ")],
     [UI.profileCountries, icp.hqCountries.map(countryName).join(", ")],
     [UI.profileBuyers, icp.buyers.map(buyerLine).join(" · ")],
-    ...(icp.exclusions.industries.length ? [[UI.excludedIndustries, icp.exclusions.industries.map(plain).join(", ")] as [string, string]] : []),
+    ...(icp.exclusions.industries.length ? [[UI.excludedIndustries, icp.exclusions.industries.map(industryName).join(", ")] as [string, string]] : []),
     ...(icp.exclusions.titleKeywords.length ? [[UI.profileLeftOut, icp.exclusions.titleKeywords.join(", ")] as [string, string]] : []),
   ];
   return (

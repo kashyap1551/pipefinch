@@ -7,7 +7,8 @@ import { company, people } from "./leads";
 //
 // Eight leads for each of the five examples (one market each), made so that against the example's fixed profile two are High,
 // three Medium and three Low (pinned in tests/exampleLeads.test.ts). In each set:
-// - one person's job title names a country the profile asks for, while the company's headquarters are elsewhere;
+// - one person's company has its headquarters outside the profile's countries (PF-68: their job titles no longer name a country, except
+//   two that the prepared email drafts quote);
 // - one record states no role and no level, so both are read from the job title;
 // - one Low fit has no profile address, so the panel is also seen without "Open on LinkedIn".
 // PF-35: the record without a role and a level, a High fit in each market, started in October or November 2026, so that "New in role"
@@ -53,7 +54,7 @@ export const EXAMPLE_LEADS: Record<ExampleId, Lead[]> = {
     ...people(freight, [["Alex", "Sample", "VP of Operations", "operations", ["vp"], "2022-04"]]),
     ...people(logistics, [["Taylor", "Example", "Director of Operations", null, [], "2026-11"]]),
     ...people(cartage, [["Casey", "Demo", "Director of Operations", "operations", ["director"], "2019-09"]]),
-    ...people(haulage, [["Morgan", "Test", "Operations Director, United States", "operations", ["director"]]]),
+    ...people(haulage, [["Morgan", "Test", "Operations Director", "operations", ["director"]]]),
     ...people(freight, [["Jamie", "Sample", "Operations, Dispatch", "operations", [], "2024-11"]]),
     ...people(logistics, [["Riley", "Example", "Marketing Director", "marketing", ["director"], "2023-06"]]),
     ...people(freight, [["Drew", "Sample", "Operations Coordinator", "operations", ["entry"], "2026-04"]], false),
@@ -63,7 +64,7 @@ export const EXAMPLE_LEADS: Record<ExampleId, Lead[]> = {
     ...people(foods, [["Jordan", "Example", "Operations Director", "operations", ["director"], "2021-08"]]),
     ...people(dairy, [["Sam", "Sample", "Operations Manager", null, [], "2026-10"]]),
     ...people(bakehouse, [["Charlie", "Test", "Operations Director", "operations", ["director"], "2018-02"]]),
-    ...people(drinks, [["Ellis", "Example", "Operations Manager, Ireland", "operations", ["manager"]]]),
+    ...people(drinks, [["Ellis", "Example", "Operations Manager", "operations", ["manager"]]]),
     ...people(foods, [["Frankie", "Sample", "Operations, Cold Rooms", "operations", [], "2025-01"]]),
     ...people(dairy, [["Harper", "Demo", "Head of Marketing", "marketing", ["director"], "2023-05"]]),
     ...people(foods, [["Kit", "Example", "Operations Apprentice", "operations", ["training"], "2026-09"]], false),
@@ -83,7 +84,7 @@ export const EXAMPLE_LEADS: Record<ExampleId, Lead[]> = {
     ...people(energi, [["Lars", "Exempel", "Head of Operations", "operations", ["director"], "2021-03"]]),
     ...people(vind, [["Astrid", "Test", "Engineering Director", null, [], "2026-10"]]),
     ...people(kraft, [["Nils", "Exempel", "Engineering Director", "engineering", ["director"], "2017"]]),
-    ...people(sol, [["Karin", "Sample", "Head of Operations, Sweden", "operations", ["director"]]]),
+    ...people(sol, [["Karin", "Sample", "Head of Operations", "operations", ["director"]]]),
     ...people(energi, [["Johan", "Exempel", "Operations, Grid", "operations", [], "2024-08"]]),
     ...people(vind, [["Sofia", "Test", "Marketing Manager", "marketing", ["manager"], "2025-02"]]),
     ...people(energi, [["Erik", "Demo", "Engineering Intern", "engineering", ["training"], "2026-10"]], false),

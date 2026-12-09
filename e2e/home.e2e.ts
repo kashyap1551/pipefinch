@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { noteFor, plainNote, plainReason } from "../app/results/plainReason";
+import { noteFor, plainNote, plainReason, whySummary } from "../app/results/plainReason";
 import { UI } from "../app/wording";
 import { EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
 import { EXAMPLES } from "../lib/demo/examples";
@@ -39,10 +39,14 @@ test("the leads page shows the invented demo leads as a table, best fit first, e
   const { lead, reasons, notes } = ranked[0];
   const open = await openLead(page, lead.person.fullName);
   await expect(open.getByText(UI.fitHigh)).toBeVisible();
-  // A reason is readable first: one sentence per point (and one for "new in role"). The sentence says no more than the record does.
+  // A reason is readable first (PF-68): one short answer, and "new in role" on its own line; each point has its sentence in the fold.
+  // The sentence says no more than the record does.
+  for (const sentence of whySummary(reasons)) await expect(open.getByText(sentence, { exact: true })).toBeVisible();
+  const fresh = notes?.find((n) => n.kind === "newInRole");
+  if (fresh) await expect(open.getByText(plainNote(fresh, lead), { exact: true })).toBeVisible();
+  await open.getByText(UI.whyReasonsFold, { exact: true }).click();
   const shown = open.getByRole("list", { name: UI.whyFit }).getByRole("listitem");
-  const fresh = notes?.some((n) => n.kind === "newInRole") ? 1 : 0;
-  await expect(shown).toHaveCount(reasons.length + fresh);
+  await expect(shown).toHaveCount(reasons.length);
   const firstNote = noteFor(notes, reasons[0].criterion);
   await expect(shown.first()).toContainText(firstNote ? plainNote(firstNote, lead) : plainReason(reasons[0]));
   // It is checkable: "Show the record" opens the field of the record and its value, for every sentence.
@@ -56,6 +60,7 @@ test("the leads page shows the invented demo leads as a table, best fit first, e
   // A role that was read from the job title says so, in the sentence and in the lines of the Person section.
   const read = ranked.find((r) => r.reasons.some((reason) => reason.inferred))!;
   await openLead(page, read.lead.person.fullName);
+  await panel(page).getByText(UI.whyReasonsFold, { exact: true }).click();
   await expect(panel(page).getByRole("list", { name: UI.whyFit })).toContainText(`(${UI.fromJobTitle})`);
   await panel(page).getByText(UI.showRecord, { exact: true }).click();
   await expect(panel(page)).toContainText(`person.jobTitle = ${read.lead.person.jobTitle}`);

@@ -89,7 +89,7 @@ Role, level and industry values are shown as our lists write them (an underscore
 | APPROVED (2026-12-04) | counter, after the numbers | "characters" |
 | APPROVED (2026-12-04) | example menu | Try an example |
 | APPROVED (2026-12-04) | example menu, first entry | Choose an example |
-| APPROVED (2026-12-04) | **by the suggest button: what is sent** | Sends your text to Pipefinch's server, and to Groq if AI is on. Leave out names and contact details. |
+| REPLACED (PF-68: Groq is explained, and the note stands under the box) | **by the suggest button: what is sent** | Sends your text to Pipefinch's server, and to Groq if AI is on. Leave out names and contact details. |
 | APPROVED (2026-12-04) | button | Suggest my customer profile |
 | APPROVED (2026-12-04) | button while waiting | Suggesting a profile… |
 | APPROVED (2026-12-04) | list under "AI is switched off" | Examples you can try |
@@ -946,3 +946,17 @@ Never on screen. A region that is always there in the app's frame says it when a
 | - | - | - |
 | APPROVED (2026-12-09, the owner; was DRAFT, PF-56) | after a search | Search finished: {count} leads. |
 | APPROVED (2026-12-09, the owner; was DRAFT, PF-56) | after a search that gives exactly one | Search finished: 1 lead. |
+
+## PF-68: what the reviewer found walking the live site (app/wording.ts)
+
+The short answer over a lead's reasons, the fold that holds them one by one, the note on Find leads, and the label on the home page's picture. {points} is a list of the profile's points in these words: industry, company size, country, buyer role, buyer level ("industry, country and buyer role"). The screens now show an industry, a role and a level as people write them ("Transportation, trucking and railroad", "Operations", "C-level"); the lists keep the provider's values.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-68) | a lead's panel, "Why this fit", first line | Matches your profile on {points}. |
+| DRAFT (PF-68) | a lead's panel, "Why this fit", after it, when a point does not match | Does not match on {points}. |
+| DRAFT (PF-68) | a lead's panel, "Why this fit", when the record states nothing for a point | The record does not say: {points}. |
+| DRAFT (PF-68) | a lead's panel, "Why this fit", when what the record states is not on our lists | Cannot be judged from the record: {points}. |
+| DRAFT (PF-68) | a lead's panel, the fold that holds each reason on its own line | The reasons, one by one |
+| DRAFT (PF-68) | Find leads, under the description box (was above the question; Groq is explained) | Sends your text to Pipefinch's server, and to Groq (the AI service Pipefinch uses) if AI is on. Leave out names and contact details. |
+| DRAFT (PF-68) | the home page, on the picture of the Leads page, which is a link to the demo | Open the demo |

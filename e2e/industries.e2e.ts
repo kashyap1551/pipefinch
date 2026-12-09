@@ -5,6 +5,7 @@ import { ALL_EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
 import { TEST_BUSINESSES } from "../lib/eval/businesses";
 import { checkProposal } from "../lib/icp/proposal";
 import type { Icp } from "../lib/icp/types";
+import { industryName } from "../lib/leads/display";
 import { INDUSTRY_GROUPS } from "../lib/leads/industryGroups";
 import { INDUSTRIES, type Industry } from "../lib/leads/vocab";
 import { rankLeads } from "../lib/ranking/rank";
@@ -125,13 +126,13 @@ test("the industry picker by keyboard: groups, filter, arrows, Enter, Escape, ch
   await expect(list.getByRole("group")).toHaveCount(INDUSTRY_GROUPS.length);
   for (const { name } of INDUSTRY_GROUPS) await expect(list.getByRole("group", { name, exact: true })).toHaveCount(1);
   const ordered = INDUSTRY_GROUPS.flatMap((g) => g.industries);
-  await expect(highlighted).toHaveText(ordered[0]);
+  await expect(highlighted).toHaveText(industryName(ordered[0]));
   await expect(box).toHaveAttribute("aria-activedescendant", (await highlighted.getAttribute("id"))!);
   await box.press("ArrowDown");
-  await expect(highlighted).toHaveText(ordered[1]);
+  await expect(highlighted).toHaveText(industryName(ordered[1]));
   await box.press("ArrowUp");
   await box.press("ArrowUp");
-  await expect(highlighted).toHaveText(ordered.at(-1)!);
+  await expect(highlighted).toHaveText(industryName(ordered.at(-1)!));
   await expect(highlighted).toBeInViewport();
   await box.press("ArrowDown");
   await toTop(box);
@@ -143,21 +144,21 @@ test("the industry picker by keyboard: groups, filter, arrows, Enter, Escape, ch
 
   // With text: one flat list, matched anywhere in the name.
   await box.fill("BANK");
-  await expect(options).toHaveText(["banking", "investment banking"]);
+  await expect(options).toHaveText(["Banking", "Investment banking"]);
   await expect(list.getByRole("group")).toHaveCount(0);
-  await expect(highlighted).toHaveText("banking");
+  await expect(highlighted).toHaveText("Banking");
   await accessible(page);
   await shot(page, "picker-search", testInfo.project.name);
   await box.press("ArrowDown");
   await box.press("Enter");
-  await expect(chips(page, UI.knownIndustries)).toHaveText([/^investment banking/]);
+  await expect(chips(page, UI.knownIndustries)).toHaveText([/^Investment banking/]);
   await expect(box).toHaveValue("");
   await expect(box).toHaveAttribute("aria-expanded", "false");
   await expect(box).toBeFocused();
 
   // What is chosen is not offered again.
   await box.fill("bank");
-  await expect(options).toHaveText(["banking"]);
+  await expect(options).toHaveText(["Banking"]);
   // Escape closes the list, and a second Escape empties the box.
   await box.press("Escape");
   await expect(box).toHaveAttribute("aria-expanded", "false");
@@ -180,7 +181,7 @@ test("the industry picker by keyboard: groups, filter, arrows, Enter, Escape, ch
   await shot(page, "picker-chosen", testInfo.project.name);
   await accessible(page);
   await page.getByRole("button", { name: `${UI.remove} investment banking` }).click();
-  await expect(chips(page, UI.knownIndustries)).toHaveText([/^dairy/]);
+  await expect(chips(page, UI.knownIndustries)).toHaveText([/^Dairy/]);
 
   // Leaving the box closes the list.
   await box.fill("bank");
@@ -215,7 +216,7 @@ test("pick before the AI: the picks win over a saved fake AI answer, and are not
   await expect(page.getByText(UI.sourceAi)).toBeVisible();
   const industries = group(page, UI.profileIndustries);
   await expect(industries.getByRole("checkbox", { name: UI.anyIndustry })).not.toBeChecked();
-  await expect(chips(industries, UI.profileIndustries)).toHaveText([/^banking/, /^retail/]);
+  await expect(chips(industries, UI.profileIndustries)).toHaveText([/^Banking/, /^Retail/]);
   await expect(industries).toContainText(UI.chosenByYou);
   await expect(industries).not.toContainText(checked.proposal.industries.evidence);
   // Everything else the AI proposed stays.

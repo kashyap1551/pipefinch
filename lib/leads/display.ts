@@ -5,6 +5,19 @@ export const NOT_STATED = "Not stated"; // DRAFT wording, see docs/WORDING.md
 /** A value of our lists as shown: as the list writes it, with a space for an underscore. */
 export const plainName = (value: string) => value.replaceAll("_", " ");
 
+/**
+ * An industry of our list as people write it (PF-68): a capital, and a slash read as "and", as in "Transportation, trucking and railroad".
+ * The lists keep the provider's value, which the search and the ranking use; only what a screen shows goes through here.
+ */
+export function industryName(value: string): string {
+  const parts = value.split("/").map((part) => part.trim()).filter(Boolean);
+  const text = parts.length > 2 ? `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}` : parts.join(" and ");
+  return text.replace(/^\p{L}/u, (letter) => letter.toUpperCase());
+}
+
+/** A lead's industry as shown, or "Not stated". */
+export const industryShown = (industry: string | null): string => (industry ? industryName(industry) : NOT_STATED);
+
 /** Written small inside a country's name, as in "Isle of Man" and "Trinidad and Tobago"; the first word always has its capital. */
 const SMALL_IN_COUNTRIES = new Set(["and", "of", "the"]);
 

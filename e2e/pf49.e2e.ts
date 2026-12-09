@@ -85,7 +85,7 @@ test("with the mouse: each choice is one action, appears above its picker and is
   // And in the box before the profile: under its heading, above the box.
   const known = page.getByRole("combobox", { name: UI.knownIndustries, exact: true });
   await known.click();
-  await page.getByRole("option", { name: "banking", exact: true }).first().click();
+  await page.getByRole("option", { name: "Banking", exact: true }).first().click();
   await isAbove(page.getByRole("list", { name: UI.knownIndustries }).getByRole("listitem"), known);
 
   // No picker has a second step left.

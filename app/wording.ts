@@ -48,6 +48,17 @@ export const UI = {
   fromJobTitle: "from job title",
   reasonAnyIndustry: "Any industry is accepted",
   reasonAnyRole: "Any role is accepted at this level",
+  // DRAFT (PF-68): the short answer over the reasons, and the fold that holds them one by one. {points} is a list such as "industry, company size and country".
+  whyMatches: "Matches your profile on {points}.",
+  whyNoMatch: "Does not match on {points}.",
+  whyNotSaid: "The record does not say: {points}.",
+  whyCannotJudge: "Cannot be judged from the record: {points}.",
+  whyReasonsFold: "The reasons, one by one",
+  pointIndustry: "industry",
+  pointSize: "company size",
+  pointHqCountry: "country",
+  pointRole: "buyer role",
+  pointLevel: "buyer level",
   // DRAFT (PF-35): how a point was met in a looser way, and a start date that is recent. The record's field is shown behind "Show the record".
   reasonLevelAbove: "{title} is above {level}, which counts as a match",
   reasonMuchMoreSenior: "Much more senior than the levels you chose",
@@ -88,7 +99,8 @@ export const UI = {
   characters: "characters",
   exampleLabel: "Try an example",
   exampleChoose: "Choose an example",
-  sendNotice: "Sends your text to Pipefinch's server, and to Groq if AI is on. Leave out names and contact details.",
+  // DRAFT (PF-68): Groq is explained where it is named.
+  sendNotice: "Sends your text to Pipefinch's server, and to Groq (the AI service Pipefinch uses) if AI is on. Leave out names and contact details.",
   // DRAFT (PF-35): the first page when the server has AI switched off (the public demo).
   noAiLine: "AI is switched off on this public demo. Try an example, fill in the profile yourself, or rank your own list.",
   rankOwnList: "Rank your own list (CSV)",
@@ -318,6 +330,8 @@ export const UI = {
   landingPlans: "Planned prices",
   previewName: "Preview of the leads table",
   previewNote: "Invented leads.",
+  // DRAFT (PF-68): the label on the picture of the Leads page, which is a link to the demo.
+  openDemo: "Open the demo",
   // "Enter access code" is approved (round file PF-50).
   landingAccess: "Enter access code",
   // Approved by the owner, 2026-12-08: what the picture of the Leads page shows, for someone who cannot see it.

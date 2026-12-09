@@ -191,6 +191,8 @@ test("the core flow: demo, leads, a lead's panel, its address and its draft, eac
   await c.run(`core: a click on ${withDraft.person.fullName} opens the panel with its reasons`, "block", async () => {
     await page.getByRole("button", { name: withDraft.person.fullName, exact: true }).click();
     await expect(panel.getByRole("heading", { level: 2, name: withDraft.person.fullName })).toBeVisible();
+    // PF-68: the reasons are folded under a short answer; open the fold, then read the first one.
+    await panel.getByText(UI.whyReasonsFold, { exact: true }).click();
     await expect(panel.getByRole("list", { name: UI.whyFit }).getByRole("listitem").first()).toBeVisible();
   });
   await c.run("core: 'Show the record' brings its lines into view", "block", async () => {

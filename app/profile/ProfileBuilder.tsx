@@ -8,7 +8,7 @@ import { emptyForm, formToIcp, proposalToForm, withPickedIndustries, type Profil
 import { profileError } from "@/lib/icp/messages";
 import { DESCRIPTION_MAX, DESCRIPTION_MIN, type Proposal } from "@/lib/icp/proposal";
 import { MAX_INDUSTRIES } from "@/lib/icp/types";
-import { plainName } from "@/lib/leads/display";
+import { industryName } from "@/lib/leads/display";
 import type { LeadList } from "@/lib/leads/source";
 import type { Industry } from "@/lib/leads/vocab";
 import type { Ranking } from "@/lib/ranking/rank";
@@ -233,10 +233,12 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
               <p id="count" className="text-right text-xs text-muted">
                 {description.length.toLocaleString("en-US")} / {DESCRIPTION_MAX.toLocaleString("en-US")} {UI.characters}
               </p>
+              {/* PF-68: the question first, then the box, then what sending it means (it stood above the question). */}
+              {aiOn && <Consent id="send-notice">{UI.sendNotice}</Consent>}
             </div>
 
             <div className="order-3 mt-2">
-              <IndustryPicker label={UI.knownIndustries} name={UI.knownIndustries} hint={UI.knownIndustriesNote} chosen={picks} onChange={choosePicks} show={plainName} max={MAX_INDUSTRIES} labelIsHeading />
+              <IndustryPicker label={UI.knownIndustries} name={UI.knownIndustries} hint={UI.knownIndustriesNote} chosen={picks} onChange={choosePicks} show={industryName} max={MAX_INDUSTRIES} labelIsHeading />
             </div>
 
             <div className="order-4 mt-3 flex flex-wrap items-center gap-2">
@@ -254,7 +256,6 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
                 </Link>
               )}
             </div>
-            {aiOn && <Consent id="send-notice">{UI.sendNotice}</Consent>}
           </form>
 
           {problem && (

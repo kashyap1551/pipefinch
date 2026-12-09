@@ -122,6 +122,7 @@ const SHAPES: Record<string, string> = {
       - link ${q(UI.viewGitHub)}
       - figure ${q(UI.previewName)}:
         - 'img ${q(UI.previewAlt)}'
+        - link ${q(UI.openDemo)}
       - region ${q(UI.stepsHeading)}:
         - heading ${q(UI.stepsHeading)} [level=2]
         - list:

@@ -44,7 +44,7 @@ function ProfileRow({ profile, list, picked, onPick, onOpen, onDelete }: RowProp
       <td className="border-t border-subtle align-middle">
         <input type="checkbox" className="size-4 accent-accent" aria-label={`${UI.pick}: ${profile.name}`} checked={picked} onChange={(e) => onPick(e.target.checked)} />
       </td>
-      <th scope="row" className="border-t border-subtle py-2 align-middle text-sm font-medium whitespace-normal text-ink break-words">
+      <th scope="row" className="border-t border-subtle py-2 align-middle text-sm font-medium whitespace-normal text-ink [overflow-wrap:anywhere]">
         {step !== "rename" ? (
           profile.name
         ) : (
