@@ -31,7 +31,7 @@ The scanner found no serious or critical accessibility problem. It also missed t
 - `app/globals.css`: the white button keeps navy words.
 - `e2e/pf72.e2e.ts`: the home page's white buttons must be readable, light and dark. It failed before the fix (contrast 1.0 to 1; at least 4.5 is needed) and passes after.
 
-`npm run verify` green (2,479 unit tests). The new test and the keyboard, polish and new-look browser tests: 68 passed, 2 skipped.
+`npm run verify` green (2,479 unit tests). The full browser suite (`npm run e2e`): 355 passed, 22 skipped, none failed.
 
 ## Listed, not fixed
 
