@@ -2,6 +2,14 @@
 
 Branch `pf-73-research-agent`, from `main` at 0ddb893. Pushed, not merged. **No paid AI call was made and no real company website was read.** GitHub: left to the reviewer.
 
+## Where it stands (wrap-up, 11 December)
+
+- **Done:** Phase A, all of it: built, tested, committed and pushed.
+- **Not done:** Phase B (no real run yet), the approval of the new words, the merge.
+- **Exact next step:** Chinmay adds `ANTHROPIC_API_KEY` to `.env.local`, names five companies (name, website, job title) and what he sells, and types **go PF-73-B**. The builder then writes `private/pf73-b/companies.json` and runs `PF73_B_GO=yes npm run pf73:b -- profile`, then `drafts`, then `research`.
+- **Batches running:** none, so there are no batch IDs. No background job is running either.
+- **Left uncommitted on purpose, not from this round:** the changed pictures in `screenshots/pf-64/`, `docs/rounds/NEXT.md` and the GIF in `docs/n8n/`.
+
 ## What is built
 
 In a lead's panel there is a new part, "Company research", with one button.
