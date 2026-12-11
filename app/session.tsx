@@ -10,6 +10,7 @@ import type { ListSlot, ListSource } from "@/lib/workspace/store";
 import type { BuilderDraft } from "./profile/ProfileBuilder";
 import type { DraftState } from "./results/LeadActions";
 import type { LookupState } from "./results/lookupState";
+import type { ResearchState } from "./results/ResearchPanel";
 
 // What the screens share while the page stays open. It lives in React's memory: no cookie, no address. Moving between the pages by
 // their links keeps it; reloading forgets it. The owner's access code is held here and NOWHERE else.
@@ -42,9 +43,9 @@ export type OpenList = Ranking & {
   example?: ExampleId;
 };
 
-/** What has been done with the leads of one list: picked, looked up, drafted. */
-export type Work = { picked: ReadonlySet<string>; lookups: Record<string, LookupState>; drafts: Record<string, DraftState> };
-export const NO_WORK: Work = { picked: new Set(), lookups: {}, drafts: {} };
+/** What has been done with the leads of one list: picked, looked up, drafted, researched. */
+export type Work = { picked: ReadonlySet<string>; lookups: Record<string, LookupState>; drafts: Record<string, DraftState>; researches: Record<string, ResearchState> };
+export const NO_WORK: Work = { picked: new Set(), lookups: {}, drafts: {}, researches: {} };
 
 type Session = {
   accessCode: string;

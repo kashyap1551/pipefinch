@@ -3,8 +3,12 @@
 // shape its field expects becomes null. So no name, company, address, description, draft, code or IP address can be written.
 // Where to read the lines: docs/MONITORING.md.
 
-const ROUTES = ["/api/search", "/api/email", "/api/profile", "/api/draft", "eval:icp", "eval:email", "demo:drafts", "osm:day0"] as const;
-const PROVIDERS = ["groq", "openrouter", "peopledatalabs", "hunter", "openstreetmap"] as const;
+import { AI_STEPS, type AiStep } from "../ai/models";
+
+const ROUTES = ["/api/search", "/api/email", "/api/profile", "/api/draft", "/api/research", "eval:icp", "eval:email", "demo:drafts", "osm:day0", "pf73:b"] as const;
+/** "website": the public pages of a company, read for its research (PF-73). */
+const PROVIDERS = ["groq", "openrouter", "anthropic", "peopledatalabs", "hunter", "openstreetmap", "website"] as const;
+const STEPS = Object.keys(AI_STEPS) as AiStep[];
 
 export type CallRoute = (typeof ROUTES)[number];
 export type CallProvider = (typeof PROVIDERS)[number];
@@ -27,6 +31,10 @@ export type Call = {
   costEstimateCents: number | null;
   /** How many records a data service returned; null for AI and for a call that returns no records. */
   results: number | null;
+  /** PF-73, for an AI call only: which step asked, the version of its instruction text, and the cost in US dollars. */
+  step?: AiStep;
+  promptVersion?: string;
+  costUsd?: number | null;
 };
 
 const oneOf = <T extends string>(allowed: readonly T[], value: unknown): T | null => (allowed.includes(value as T) ? (value as T) : null);
@@ -35,8 +43,10 @@ const count = (value: unknown): number | null => (typeof value === "number" && N
 
 const MODEL = /^[a-z0-9][a-z0-9._/:-]{0,79}$/i;
 const HASH = /^[0-9a-f]{10}$/;
+const VERSION = /^[a-z]{1,20}-\d{1,4}$/;
 
 export function logCall(call: Call): void {
+  const step = oneOf(STEPS, call.step);
   console.log(
     JSON.stringify({
       event: "call",
@@ -51,6 +61,7 @@ export function logCall(call: Call): void {
       tokensOut: count(call.tokensOut),
       costEstimateCents: count(call.costEstimateCents),
       results: count(call.results),
+      ...(step ? { step, promptVersion: shaped(VERSION, call.promptVersion), costUsd: count(call.costUsd) } : {}),
     }),
   );
 }

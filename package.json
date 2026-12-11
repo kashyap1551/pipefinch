@@ -10,6 +10,7 @@
     "eval:icp": "tsx scripts/eval-icp.ts",
     "eval:email": "tsx scripts/eval-email.ts",
     "demo:drafts": "tsx scripts/demo-drafts.ts",
+    "pf73:b": "tsx scripts/pf73-b.ts",
     "test": "vitest run",
     "verify": "tsx scripts/verify.ts",
     "e2e": "playwright test",
@@ -22,6 +23,7 @@
   },
   "dependencies": {
     "@ai-sdk/groq": "^4.0.90",
+    "@anthropic-ai/sdk": "^1.20.0",
     "@openrouter/ai-sdk-provider": "^3.1.0",
     "ai": "^7.0.188",
     "next": "16.5.0",

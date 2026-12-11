@@ -3,6 +3,8 @@ import { NO_ALLOWANCE, type AiAllowance } from "../ai/allowance";
 import { answerFormat } from "../ai/answerFormat";
 import { aiFailureKind, aiReport, type AiReport } from "../ai/failure";
 import { draftApiKey, draftProvider, getDraftModel } from "../ai/draftProvider";
+import { AI_STEPS } from "../ai/models";
+import { anthropicKeyInUse, direct, stepModel } from "../ai/provider";
 import { AI_TIMEOUT_MS, generationSettings, type GenerationSettings } from "../ai/settings";
 import { readSwitches, type Switches } from "../config/switches";
 import type { Icp } from "../icp/types";
@@ -25,7 +27,7 @@ export type DraftDeps = AiAllowance & {
   /** Built only when it is about to be asked. */
   model: () => LanguageModel;
   /** How the model is asked (PF-38: each provider has its own). Unset: Groq's. */
-  settings?: () => GenerationSettings;
+  settings?: () => GenerationSettings | { maxOutputTokens: number };
   instructions: () => string;
   /** Told about a call that failed. */
   report?: AiReport;
@@ -39,13 +41,14 @@ export type DraftDeps = AiAllowance & {
 
 export function serverDraftDeps(env: Record<string, string | undefined> = process.env, allowance: AiAllowance = NO_ALLOWANCE, callRoute: CallRoute = "/api/draft"): DraftDeps {
   // PF-38: DRAFT_PROVIDER picks Groq (the default) or OpenRouter for the drafts; the profile step stays on Groq.
+  // PF-73: AI_PROVIDER=anthropic comes first: then the draft is asked of Claude Haiku on the Anthropic API.
   return {
     ...allowance,
     switches: readSwitches(env),
-    model: () => getDraftModel(env),
-    settings: () => generationSettings(draftProvider(env)),
+    model: () => (direct(env) ? stepModel("draft", env) : getDraftModel(env)),
+    settings: () => (direct(env) ? { maxOutputTokens: AI_STEPS.draft.maxTokens } : generationSettings(draftProvider(env))),
     instructions: readEmailInstructions,
-    report: aiReport(console.error, draftApiKey(env)),
+    report: aiReport(console.error, anthropicKeyInUse(env) ?? draftApiKey(env)),
     callRoute,
   };
 }
@@ -107,7 +110,7 @@ export async function draftEmail(input: DraftInput, deps: DraftDeps = serverDraf
     const instructions = deps.instructions();
     sent.push(instructions);
     const result = await generateText({
-      model: deps.callRoute ? loggedModel(model, deps.callRoute, instructions) : model,
+      model: deps.callRoute ? loggedModel(model, deps.callRoute, instructions, "draft") : model,
       instructions,
       prompt,
       output: Output.object({ schema: answerFormat(draftSchema, draftReader) }),

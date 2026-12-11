@@ -1,0 +1,61 @@
+# Company research (PF-73)
+
+Written on 11 December 2026, **before any real run**. The pass bars and the cut order below are fixed from here; a change gets a dated line in [DECISIONS.md](DECISIONS.md).
+
+## PR/FAQ
+
+**Pipefinch now prepares you for the first call, and shows where every sentence came from.** Pick a lead and press "Research this company". Pipefinch reads up to five public pages of the company's own website and lists the reasons to call now (they are hiring for sales, they launched something), each with the exact words from their page. It gives the lead a fit score from 1 to 10 that you can add up yourself, and a one-page call brief: what the company does, what may be hurting them, five questions to ask and two ways to open. If a sentence cannot be traced to their website, your own description or the lead's record, it is not shown. Nothing is ever sent to anyone.
+
+**Who is it for?** A founder or a first salesperson who has a short list and ten minutes before a call.
+
+**Does AI decide the score?** No. Code adds points for what matches the confirmed customer profile and for reasons to call that passed the quote check. The same inputs always give the same score.
+
+**What if the AI makes something up?** A reason to call is shown only if its quote is word for word on the page it names. A sentence of the brief must also pass the claim checker the email drafts already use: no name, number, place, job title or product claim that is not in the sources.
+
+**What does it not do?** It reads only the company's own website, never LinkedIn or search results. It obeys the site's robots.txt. It does not run the page's scripts, so a site that shows its text only through scripts gives nothing, and it says so. The brief is in English. Research is not saved after the page is closed; your "this is wrong" notes are saved in your browser.
+
+**What does it cost?** About 15 US cents per company at the list price (an estimate until measured), inside the same daily limit as the other AI features.
+
+## Pass bars
+
+| # | Bar | How it is measured |
+| - | - | - |
+| 1 | **0** reasons to call, or facts of a brief, without a verified source | Every quote of every result of the real run is looked up again in the fetched text by code (the script prints the count) |
+| 2 | **The same inputs give the same score** | A test, and the real run scores each company twice |
+| 3 | **Chinmay rates 5 briefs** "useful" or "not useful" | The five briefs of the real run, one line each in `private/pf73-b/ratings.md`. Suggested bar: 4 of 5 useful |
+| 4 | Profile builder on Claude Sonnet 5.5: **at least 4 of 5** (T1 to T5), with H1 to H3 reported apart | The eval that already exists, run on today's model and on Sonnet 5.5 |
+
+## Cut order
+
+If something does not hold up, it is cut in this order: **openers, then the brief, then the score.**
+
+**Never cut:** the quote check, nothing is sent automatically, the daily caps.
+
+## How it works
+
+1. **Input gate.** The lead needs a web address of a public website. No address, no call.
+2. **Fetch.** Our code asks for robots.txt first, then the home page, then at most four pages linked from it (about, product, careers, news). Only https, only the company's own domain, only public network addresses, 6 seconds and 500 KB per page, 20 seconds in all.
+3. **Second gate.** Under 200 characters of text in all, no AI is asked.
+4. **Reasons to call.** Claude Sonnet 5.5 returns each with a type, a quote and the page. Code drops every one whose quote is not on that page.
+5. **Score.** Code only. See below.
+6. **Brief.** Claude Sonnet 5.5, from the same pages and your description. Code drops every item that fails the quote check or the claim checker.
+
+The person's name is not sent to the AI. Their job title is.
+
+## The fit score
+
+| Points | For |
+| - | - |
+| 2 | The industry matches the profile |
+| 1 | The company size matches |
+| 1 | The headquarters country matches |
+| 2 | The role matches |
+| 1 | The level matches (or the profile takes any level) |
+| 2 | A verified reason: they are hiring for sales |
+| 1 each | A verified reason: new product, expansion, funding, new leader, partnership |
+
+The reasons from the website count 3 at most, and each kind once. The profile counts 7 at most, so the total is 10. Nothing scores under 1.
+
+## Limits on cost
+
+Every AI call has a `max_tokens`, a prompt under 100,000 tokens (estimated from its size, refused before it is sent), at most two calls at once, retries after "too busy" answers (429, 529), a place in the daily cap and one log line with its cost. The model of each step is set in one file, `lib/ai/models.ts`.

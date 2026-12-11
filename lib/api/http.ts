@@ -64,6 +64,10 @@ const STATUS_BY_KIND: Record<string, number> = {
   ai_off: 503,
   needs_description: 400,
   rejected: 422,
+  no_website: 422,
+  site_unreadable: 422,
+  site_forbids: 422,
+  site_empty: 422,
   pending: 503,
   try_later: 503,
 };

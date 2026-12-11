@@ -20,6 +20,7 @@ const SERVICE_NAMES: Record<string, string> = {
   "api.peopledatalabs.com": "People Data Labs",
   "api.hunter.io": "Hunter",
   "@ai-sdk/groq": "Groq",
+  "api.anthropic.com": "Anthropic", // PF-73
 };
 
 function servicesInCode(): string[] {

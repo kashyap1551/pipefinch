@@ -960,3 +960,70 @@ The short answer over a lead's reasons, the fold that holds them one by one, the
 | APPROVED (2026-12-09, approved by the reviewer for the owner, at his request; was DRAFT, PF-68) | a lead's panel, the fold that holds each reason on its own line | The reasons, one by one |
 | APPROVED (2026-12-09, approved by the reviewer for the owner, at his request; was DRAFT, PF-68) | Find leads, under the description box (was above the question; Groq is explained) | Sends your text to Pipefinch's server, and to Groq (the AI service Pipefinch uses) if AI is on. Leave out names and contact details. |
 | APPROVED (2026-12-09, approved by the reviewer for the owner, at his request; was DRAFT, PF-68) | the home page, on the picture of the Leads page, which is a link to the demo | Open the demo |
+
+## PF-73: company research (app/wording.ts, lib/research/messages.ts, app/privacy/text.ts)
+
+The two AI instruction texts of this feature are DRAFT too: [RESEARCH-INSTRUCTIONS.md](wording/RESEARCH-INSTRUCTIONS.md) and [BRIEF-INSTRUCTIONS.md](wording/BRIEF-INSTRUCTIONS.md). The sentences of the five saved examples (lib/demo/researchSites.ts and researchAnswers.ts) are invented data, DRAFT as well.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-73) | a lead's panel, company research: heading | Company research |
+| DRAFT (PF-73) | a lead's panel, company research: the button | Research this company |
+| DRAFT (PF-73) | a lead's panel, company research: on the button while it works | Reading their website… |
+| DRAFT (PF-73) | a lead's panel, company research: under the button, for a real lead | Reads public pages of this company's website and sends their text, your description and the job title to the AI service. |
+| DRAFT (PF-73) | a lead's panel, company research: under the button, for an invented lead | A saved example for this invented company. Nothing is sent. |
+| DRAFT (PF-73) | a lead's panel, company research: over the saved example | These pages are invented and the answer was written by hand. Pipefinch's code checked every quote. |
+| DRAFT (PF-73) | a lead's panel, company research: heading of the score; {score} is 1 to 10 | Fit score: {score} out of 10 |
+| DRAFT (PF-73) | a lead's panel, company research: one point of the score from the profile | {points} of {max} · {point}: {outcome} |
+| DRAFT (PF-73) | a lead's panel, company research: one point of the score from their website | +{points} · {reason} |
+| DRAFT (PF-73) | a lead's panel, company research: in a point of the score | matches |
+| DRAFT (PF-73) | a lead's panel, company research: in a point of the score | does not match |
+| DRAFT (PF-73) | a lead's panel, company research: in a point of the score | the record does not say |
+| DRAFT (PF-73) | a lead's panel, company research: in a point of the score | any level will do |
+| DRAFT (PF-73) | a lead's panel, company research: heading of the reasons to call | Why now |
+| DRAFT (PF-73) | a lead's panel, company research: when there is no reason to call | No reason to call now was found on their website. |
+| DRAFT (PF-73) | a lead's panel, company research: kind of a reason to call | They are hiring for sales |
+| DRAFT (PF-73) | a lead's panel, company research: kind of a reason to call | They are hiring |
+| DRAFT (PF-73) | a lead's panel, company research: kind of a reason to call | They have something new |
+| DRAFT (PF-73) | a lead's panel, company research: kind of a reason to call | They are growing |
+| DRAFT (PF-73) | a lead's panel, company research: kind of a reason to call | They raised money |
+| DRAFT (PF-73) | a lead's panel, company research: kind of a reason to call | They have a new leader |
+| DRAFT (PF-73) | a lead's panel, company research: kind of a reason to call | They have a new partner |
+| DRAFT (PF-73) | a lead's panel, company research: kind of a reason to call | Also on their website |
+| DRAFT (PF-73) | a lead's panel, company research: under a quote, the page it is from | Their home page |
+| DRAFT (PF-73) | a lead's panel, company research: under a quote, the page it is from | Their about page |
+| DRAFT (PF-73) | a lead's panel, company research: under a quote, the page it is from | Their product page |
+| DRAFT (PF-73) | a lead's panel, company research: under a quote, the page it is from | Their careers page |
+| DRAFT (PF-73) | a lead's panel, company research: under a quote, the page it is from | Their news page |
+| DRAFT (PF-73) | a lead's panel, company research: when something failed the checks; {count} is how many | Left out because no source could be found for it: {count} |
+| DRAFT (PF-73) | a lead's panel, company research: heading of the brief | Call prep brief |
+| DRAFT (PF-73) | a lead's panel, company research: heading in the brief | What they do |
+| DRAFT (PF-73) | a lead's panel, company research: heading in the brief | What may be hurting them |
+| DRAFT (PF-73) | a lead's panel, company research: under that heading | These are guesses from their pages. |
+| DRAFT (PF-73) | a lead's panel, company research: heading in the brief | Questions to ask |
+| DRAFT (PF-73) | a lead's panel, company research: heading in the brief | Ways to open |
+| DRAFT (PF-73) | a lead's panel, company research: opens the quote behind a sentence | Where this comes from |
+| DRAFT (PF-73) | a lead's panel, company research: why there is no brief | No call brief: it needs your business description of 20 to 2,000 characters. |
+| DRAFT (PF-73) | a lead's panel, company research: why there is no brief | No call brief: today's AI calls are used up. |
+| DRAFT (PF-73) | a lead's panel, company research: why there is no brief | No call brief: the AI's answer could not be used. |
+| DRAFT (PF-73) | a lead's panel, company research: why there is no brief | No call brief: nothing the AI wrote could be traced to a source. |
+| DRAFT (PF-73) | a lead's panel, company research: why there is no brief, for an invented lead | The saved call brief was written for the example “Sample Dispatch”, so it is not shown for your own offer. |
+| DRAFT (PF-73) | a lead's panel, company research: the small link at its end | Report wrong research |
+| DRAFT (PF-73) | a lead's panel, company research: over the box for the note | What is wrong? |
+| DRAFT (PF-73) | a lead's panel, company research: the button under the box | Save note |
+| DRAFT (PF-73) | a lead's panel, company research: after the note is saved | Saved in this browser. It is not sent. |
+| DRAFT (PF-73) | a lead's panel, company research: when it cannot be done (ai_off) | Company research is switched off on this server. Nothing was sent to the AI. |
+| DRAFT (PF-73) | a lead's panel, company research: when it cannot be done (access) | Company research needs the access code. Nothing was sent to the AI. |
+| DRAFT (PF-73) | a lead's panel, company research: when it cannot be done (bad_request) | The research request was not understood. Open the lead again and try once more. |
+| DRAFT (PF-73) | a lead's panel, company research: when it cannot be done (no_website) | This lead has no company website, so there is nothing to read. Nothing was sent to the AI. |
+| DRAFT (PF-73) | a lead's panel, company research: when it cannot be done (site_unreadable) | The company's website could not be read. Nothing was sent to the AI. |
+| DRAFT (PF-73) | a lead's panel, company research: when it cannot be done (site_forbids) | The company's website asks programs not to read it, so Pipefinch did not. Nothing was sent to the AI. |
+| DRAFT (PF-73) | a lead's panel, company research: when it cannot be done (site_empty) | The website holds too little text to work with. Nothing was sent to the AI. |
+| DRAFT (PF-73) | a lead's panel, company research: when it cannot be done (daily_cap) | Today's AI calls with the shared key are used up. Try again tomorrow. |
+| DRAFT (PF-73) | a lead's panel, company research: when it cannot be done (not_set_up) | The AI service is not set up on this server, so nothing was sent to it. |
+| DRAFT (PF-73) | a lead's panel, company research: when it cannot be done (unknown) | The research did not work. Try again later. |
+| DRAFT (PF-73) | Privacy page, under "The public demo" | 'Research this company' on a demo lead shows a saved example made in your browser, and nothing is sent for it. |
+| DRAFT (PF-73) | Privacy page, under "With an access code: live features" | When you press 'Research this company', that lead's details go to Pipefinch's server, which reads up to five public pages of the company's own website, as far as the site's rules for robots allow. |
+| DRAFT (PF-73) | Privacy page, under "With an access code: live features" | The AI service then receives the text of those pages, which may name people, with the company's name, your business description and your lead's job title. It does not receive your lead's name. For research the AI service is OpenRouter, with no data collection and Zero Data Retention asked for, unless the server is set to Anthropic. |
+| DRAFT (PF-73) | Privacy page, under "With an access code: live features" | If the server is set to Anthropic, then Anthropic receives what is described here for Groq and OpenRouter: the profile suggestion, the email drafts and the research. |
+| DRAFT (PF-73) | Privacy page, under "What is kept" | A note you save about wrong research stays in this browser and is never sent. |

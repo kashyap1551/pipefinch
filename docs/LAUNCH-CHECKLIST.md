@@ -17,6 +17,7 @@ The public copy of Pipefinch has two states. **Demo** (today): invented people a
 | `HUNTER_API_KEY` | Hunter, Free plan | the key; **a free plan with "No payment card" only** |
 | `GROQ_API_KEY` | Groq, Free plan | the key; **the Free plan only** |
 | `DRAFT_PROVIDER`, `DRAFT_MODEL`, `OPENROUTER_API_KEY` | Optional: Claude Haiku writes the drafts. If not set, the AI that writes them is Groq's, and the template is the fallback in both cases | `openrouter`, `anthropic/claude-haiku-5.5`, and a prepaid key with its own $2 limit and automatic top-up off |
+| `AI_PROVIDER`, `ANTHROPIC_API_KEY` | Optional (PF-73): `anthropic` asks Anthropic directly for the profile (Claude Sonnet), the drafts (Claude Haiku) and the company research. If not set, nothing changes, and company research uses OpenRouter's key | leave unset until you decide; then `anthropic` and an Anthropic key with a spend limit set |
 | `PDL_DAILY_RECORD_CAP`, `HUNTER_DAILY_LOOKUP_CAP`, `AI_DAILY_CALL_CAP` | Optional daily caps, counted in each server's memory | whole numbers; the defaults are 20, 5 and 20 |
 
 **The switches.** `DATA_ENABLED` and `AI_ENABLED` are on only when set to exactly `true`; anything else, or unset, is off. With `DATA_ENABLED` off, a code holder gets the demo's invented leads and no lookup; with `AI_ENABLED` off, a template draft and no profile suggestion.

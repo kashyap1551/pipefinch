@@ -111,7 +111,7 @@ function safe(value: unknown, { key, sent = [], names = [] }: AiFailureContext, 
   if (typeof text !== "string" || !text.trim()) return "none";
   let clean = oneLine(text.slice(0, 5000));
   if (key?.trim()) clean = clean.replaceAll(key.trim(), "[key]");
-  clean = clean.replace(/gsk_[\w-]+/g, "[key]").replace(/sk-or-[\w-]+/g, "[key]").replace(/Bearer\s+\S+/gi, "Bearer [key]");
+  clean = clean.replace(/gsk_[\w-]+/g, "[key]").replace(/sk-or-[\w-]+/g, "[key]").replace(/sk-ant-[\w-]+/g, "[key]").replace(/Bearer\s+\S+/gi, "Bearer [key]");
   clean = withoutEchoes(clean, sent);
   for (const name of [...names].sort((a, b) => b.length - a.length)) {
     if (name.trim().length >= 3) clean = clean.replaceAll(name.trim(), "[name]");

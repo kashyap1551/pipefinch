@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DEFAULT_GROQ_MODEL } from "@/lib/ai/model";
+import { AI_STEPS } from "@/lib/ai/models";
 import { readEmailInstructions } from "@/lib/email/instructions";
 import { runDemoDrafts } from "@/lib/eval/demoDraftsRun";
 import { runEmailEval } from "@/lib/eval/emailRun";
@@ -154,7 +155,8 @@ describe.each([
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(lines()).toEqual([
       // 1,000 tokens in at $0.33 and 200 out at $0.71 per million: $0.000472, so 0.0472 cents.
-      { event: "call", route, provider: "groq", model: DEFAULT_GROQ_MODEL, promptHash: hash10(instructions()), ok: true, status: 200, ms: expect.any(Number), tokensIn: 1000, tokensOut: 200, costEstimateCents: 0.0472, results: null },
+      // PF-73: the owner asked for the step, the prompt version and the cost in dollars on the line of every AI call.
+      { event: "call", route, provider: "groq", model: DEFAULT_GROQ_MODEL, promptHash: hash10(instructions()), ok: true, status: 200, ms: expect.any(Number), tokensIn: 1000, tokensOut: 200, costEstimateCents: 0.0472, results: null, step: name, promptVersion: AI_STEPS[name].promptVersion, costUsd: 0.000472 },
     ]);
     expect(printed).toHaveLength(1);
     nothingPrivate();
