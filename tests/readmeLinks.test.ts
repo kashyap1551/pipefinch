@@ -50,6 +50,7 @@ describe("the README, checked inside the repository", () => {
     expect(new Set(paths).size).toBe(paths.length);
   });
 
+  // SHOWCASE-1 (the owner): the main screen above the first heading, and a second picture for what is new.
   it("starts, in this order, with the name, a sentence, the links, and one picture, all above the first heading", () => {
     const at = (text: string) => {
       const index = readme.indexOf(text);
@@ -59,7 +60,8 @@ describe("the README, checked inside the repository", () => {
     const order = [at("# Pipefinch"), at("[Live site](https://pipefinch.vercel.app)"), at("[Demo, no sign-up](https://pipefinch.vercel.app/start?example=US)"), at("![")];
     expect(order).toEqual([...order].sort((a, b) => a - b));
     expect(order[3]).toBeLessThan(readme.indexOf("\n## "));
-    expect(pictures, "one picture, as the round asks").toHaveLength(1);
+    expect(pictures.map((p) => p.path)).toEqual(["docs/pictures/showcase/desktop-hero.png", "docs/pictures/showcase/desktop-new.png"]);
+    expect(readme.indexOf("desktop-new.png")).toBeGreaterThan(at("## What is new in this version"));
   });
 
   it("is short: 120 lines or fewer, and what was cut lives in docs/DETAILS.md", () => {

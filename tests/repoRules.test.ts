@@ -42,11 +42,11 @@ describe("the README", () => {
 
   // Relative paths, so that GitHub shows them from the repository itself.
   // PF-40 D3: eight pictures. PF-62: eleven, three of them JPEG (a PNG of them is over 300 KB; e2e/readme.e2e.ts). PF-65: the README shows
-  // one, the lead's panel; the other ten are in docs/DETAILS.md (tests/readmeLinks.test.ts).
-  it("shows its one picture, which is in the repository, linked by a relative path", () => {
+  // one, the lead's panel; the other ten are in docs/DETAILS.md (tests/readmeLinks.test.ts). SHOWCASE-1: the two showcase pictures, PNG.
+  it("shows its two pictures, which are in the repository, linked by a relative path", () => {
     const pictures = [...readme.matchAll(/!\[[^\]]+\]\(([^)]+)\)/g)].map(([, path]) => path);
-    expect(pictures).toEqual(["docs/img/lead-panel.jpg"]);
-    expect([...readFileSync(pictures[0]).subarray(0, 3)]).toEqual([0xff, 0xd8, 0xff]);
+    expect(pictures).toEqual(["docs/pictures/showcase/desktop-hero.png", "docs/pictures/showcase/desktop-new.png"]);
+    for (const path of pictures) expect([...readFileSync(path).subarray(0, 4)], path).toEqual([0x89, 0x50, 0x4e, 0x47]);
   });
 
   it("links the live demo, its privacy page and the case study", () => {

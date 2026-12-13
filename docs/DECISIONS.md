@@ -1025,3 +1025,10 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-13 — Builder: **PF-75's run holds no sentence with "remote access and IT support"** (its lost one reads "TeamViewer began in 2005 as software for remote access to computers", refused for its quote). The test joins PF-74's two real sentences into one instead.
 - 2026-12-13 — Builder: **the brief's instructions now say a pain is the company's own** (DRAFT).
 
+## Showcase pictures and README (SHOWCASE-1)
+
+- 2026-12-14 — **The round, from the owner** (docs/rounds/SHOWCASE-1.md): three pictures of the new version and a new README top, on the PF-74 branch.
+- 2026-12-14 — Builder: **the README now holds two pictures** (it held one, PF-65): the Leads page at the top and company research under "What is new". The test was changed with the rule.
+- 2026-12-14 — Builder: **the pictures are stored with 256 colours** to stay under the 300 KB limit for README pictures. They are taken by e2e/showcase.e2e.ts from a local build with AI and live data off.
+- 2026-12-14 — Builder: **three README statements were no longer true and are changed:** the AI does more than two jobs; not every service is free (Claude is paid); the profile eval is 4 of 5, not 3 of 5 (PF-73's run). The new README sentences are DRAFT until the owner reads them.
+
