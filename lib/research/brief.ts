@@ -1,13 +1,15 @@
 import { z } from "zod";
-import { unsourcedReasons } from "../email/draftCheck";
+import { notInQuoteReasons, unsourcedReasons } from "../email/draftCheck";
 import { countryName, industryName } from "../leads/display";
 import type { Lead } from "../leads/types";
+import { guessLanguage, quoteLanguage } from "./language";
 import { flat, quoteOn } from "./quote";
 import type { Page, PageKind } from "./site";
 
 // The call prep brief: what the company does, what may hurt them, five questions and two openers. Every fact carries a quote from
 // their pages, which the quote check looks up; every sentence, the questions too, then goes through the claim checker of the email
-// drafts (lib/email/draftCheck.ts), against their pages, the seller's description and the lead record. What fails is not shown. Pure.
+// drafts (lib/email/draftCheck.ts), against their pages, the seller's description and the lead record. A fact's numbers and names
+// must besides stand in its own quote, and every sentence is in English (PF-74). What fails is not shown. Pure.
 
 const fact = z.strictObject({ text: z.string(), quote: z.string(), url: z.string() });
 
@@ -19,7 +21,8 @@ export const briefSchema = z.strictObject({
 });
 export type BriefAnswer = z.infer<typeof briefSchema>;
 
-export type Fact = { text: string; quote: string; url: string; kind: PageKind };
+/** `lang`: set when the quote is not in English. */
+export type Fact = { text: string; quote: string; url: string; kind: PageKind; lang?: string };
 export type Brief = { whatTheyDo: Fact[]; pains: Fact[]; questions: string[]; openers: Fact[] };
 
 export const MOST = { whatTheyDo: 3, pains: 3, questions: 5, openers: 2 } as const;
@@ -47,11 +50,17 @@ export function checkBrief(answer: BriefAnswer, pages: readonly Page[], sources:
   const known = sourceText(pages, sources);
   const dropped: string[] = [];
 
-  /** A sentence that may be shown; null (and noted) otherwise. */
-  const clean = (text: string): string | null => {
+  /** A sentence that may be shown; null (and noted) otherwise. With `quote`, its numbers and names must stand in it. */
+  const clean = (text: string, quote?: string): string | null => {
     const sentence = text.replace(/\s+/g, " ").trim();
     if (!sentence) return null;
-    const reasons = sentence.length > MAX_SENTENCE ? ["It is too long."] : unsourcedReasons(sentence, known);
+    const language = guessLanguage(sentence);
+    const reasons =
+      sentence.length > MAX_SENTENCE
+        ? ["It is too long."]
+        : language && language !== "en"
+          ? ["It is not in English."]
+          : [...unsourcedReasons(sentence, known), ...(quote === undefined ? [] : notInQuoteReasons(sentence, quote, sources.lead.company.name).map((reason) => `Against its own quote: ${reason}`))];
     if (reasons.length) dropped.push(`${sentence} — ${reasons.join(" ")}`);
     return reasons.length ? null : sentence;
   };
@@ -65,8 +74,9 @@ export function checkBrief(answer: BriefAnswer, pages: readonly Page[], sources:
           dropped.push(`${text} — Its quote is not on the page it names.`);
           return [];
         }
-        const sentence = clean(text);
-        return sentence ? [{ text: sentence, quote: quote.trim(), url: page.url, kind: page.kind }] : [];
+        const sentence = clean(text, quote);
+        const lang = quoteLanguage(quote, page.lang);
+        return sentence ? [{ text: sentence, quote: quote.trim(), url: page.url, kind: page.kind, ...(lang ? { lang } : {}) }] : [];
       }),
       (f) => flat(f.text),
       most,

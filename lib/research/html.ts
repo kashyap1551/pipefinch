@@ -1,3 +1,5 @@
+import { guessLanguage } from "./language";
+
 // The words and the links of a web page. No scripts are run. Written as one walk from the front to the end, with no pattern that
 // could take longer than the page is long: the pages come from strangers. Pure; safe to load in the browser.
 
@@ -66,6 +68,33 @@ export function pageText(html: string): string {
     .map(oneSpace)
     .filter(Boolean)
     .join("\n");
+}
+
+/** The language the page declares (<html lang="de-DE">: "de"), else the one its words show. Undefined when neither says. */
+export function pageLanguage(html: string, text: string): string | undefined {
+  for (const part of parts(html)) {
+    if ("text" in part || part.tag !== "html") continue;
+    const declared = /(?:^|\s)lang\s*=\s*["']?([a-zA-Z]{2,3})(?![a-zA-Z])/.exec(part.attributes.slice(0, 2000))?.[1];
+    if (declared) return declared.toLowerCase();
+    break;
+  }
+  return guessLanguage(text) ?? undefined;
+}
+
+/** The page's title and its first main heading: what the page says it is. */
+export function headingOf(html: string): string {
+  const title = /<title[^>]{0,500}>([^<]{0,300})/i.exec(html)?.[1] ?? "";
+  let heading = "";
+  let inside = false;
+  for (const part of parts(html)) {
+    if ("text" in part) {
+      if (inside && heading.length < 300) heading += part.text;
+    } else if (part.tag === "h1") {
+      if (part.closing) break;
+      inside = true;
+    }
+  }
+  return oneSpace(entities(`${title}\n${heading}`));
 }
 
 export type Link = { url: string; words: string };

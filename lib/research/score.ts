@@ -1,5 +1,5 @@
 import type { Criterion, Outcome, Reason } from "../ranking/rank";
-import type { Signal, SignalType } from "./signals";
+import type { ReasonType, Signal } from "./signals";
 
 // The fit score, 1 to 10. CODE ONLY, NO AI: points for what matches the confirmed profile (the reasons of the ranking,
 // lib/ranking/rank.ts) and for reasons to call that passed the quote check. Each point is shown with its reason, so the number can
@@ -8,7 +8,7 @@ import type { Signal, SignalType } from "./signals";
 export const PROFILE_POINTS: Record<Criterion, number> = { industry: 2, size: 1, hqCountry: 1, role: 2, level: 1 };
 
 /** In the order they are counted. A kind that is not here earns nothing. */
-export const SIGNAL_POINTS: readonly (readonly [SignalType, number])[] = [
+export const SIGNAL_POINTS: readonly (readonly [ReasonType, number])[] = [
   ["hiring_sales", 2],
   ["new_product", 1],
   ["expansion", 1],
@@ -21,7 +21,7 @@ const LOWEST = 1;
 
 export type ScorePoint =
   | { from: "profile"; criterion: Criterion; points: number; max: number; outcome: Outcome | "any level" }
-  | { from: "signal"; type: SignalType; points: number; quote: string };
+  | { from: "signal"; type: ReasonType; points: number; quote: string };
 
 export type FitScore = { score: number; points: ScorePoint[] };
 

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { quoteLanguage } from "./language";
 import { flat, quoteOn } from "./quote";
 import type { Page, PageKind } from "./site";
 
@@ -13,15 +14,34 @@ export const signalsSchema = z.strictObject({
 });
 export type SignalsAnswer = z.infer<typeof signalsSchema>;
 
-export type Signal = { type: SignalType; quote: string; url: string; kind: PageKind };
+/** The kinds that are a reason to call now (PF-74). "other" is the model's place for the rest, and is never shown. */
+export type ReasonType = Exclude<SignalType, "other">;
+/** `lang`: set when the quote is not in English. */
+export type Signal = { type: ReasonType; quote: string; url: string; kind: PageKind; lang?: string };
 
 export const MAX_SIGNALS = 6;
 
 const HIRING = /hiring|\bjoin\b|looking for|we are seeking|open (role|position)|vacanc|\bapply\b|recruit|\bsuchen\b|\bstelle\b|verstärk|\bsöker\b|anställ/;
 const SALES = /\bsales\b|account (executive|manager)|business development|\bsdrs?\b|\bbdrs?\b|vertrieb|verkauf|säljare|försälj/;
 
+/**
+ * A role's title (PF-74): "See open positions" or "Join our team" say nothing about who is wanted. English, German (also as the
+ * end of a compound), Swedish, and the mark German job adverts carry, "(m/w/d)". Ours, and not complete.
+ */
+const ROLE_TITLE = new RegExp(
+  [
+    "(?<!\\p{L})(manager|director|representative|rep|executive|engineer|developer|designer|analyst|consultant|specialist|coordinator|dispatcher|driver|planner|technician|mechanic|accountant|recruiter|administrator|assistant|associate|officer|architect|scientist|supervisor|operator|intern|apprentice|controller|buyer|clerk|writer|marketer|strategist|sdr|bdr|team lead|tech lead)s?(?!\\p{L})",
+    "(?<!\\p{L})head of (?!the(?!\\p{L}))\\p{L}+",
+    "(manager|berater|entwickler|ingenieur|fahrer|disponent|mechaniker|techniker|kaufmann|kauffrau|kaufleute|leiter|referent|sachbearbeiter|verkäufer|werkstudent|praktikant|auszubildende|azubi|buchhalter|monteur|elektriker)(in|innen|n|en|s)?(?!\\p{L})",
+    "\\p{L}mitarbeiter(in|innen|n)?(?!\\p{L})",
+    "(?<!\\p{L})(säljare|utvecklare|ingenjör|chaufför|konsult|tekniker|projektledare)",
+    "\\((?:[mwfdx]|gn)(?:\\s*[/|]\\s*[mwfdxi])+\\)|\\(all genders\\)",
+  ].join("|"),
+  "u",
+);
+
 /** Words one of which a quote must hold to count as this kind (English, German, Swedish). Ours, and not complete. */
-const KIND_WORDS: Record<Exclude<SignalType, "other" | "hiring" | "hiring_sales">, RegExp> = {
+const KIND_WORDS: Record<Exclude<ReasonType, "hiring" | "hiring_sales">, RegExp> = {
   new_product: /\bnew\b|launch|introduc|announc|now available|releas|unveil|\bneu|vorgestellt|lanser|\bny[ta]?\b/,
   expansion: /expan|open(ed|ing|s)?\b|new (office|warehouse|site|location|facility|depot|market|plant|terminal|branch|hub)|eröffn|standort|öppna/,
   funding: /\brais(ed|es|ing)\b|funding|\binvest|series [a-e]\b|financing|finanzierung|finansier/,
@@ -29,16 +49,24 @@ const KIND_WORDS: Record<Exclude<SignalType, "other" | "hiring" | "hiring_sales"
   partnership: /partner|team(s|ed|ing)? up|collaborat|joint|kooper|samarbet/,
 };
 
-/** Whether the company's own words bear the model's kind out. A job advert on the careers page needs no word for hiring. */
-function borneOut(type: SignalType, quote: string, kind: PageKind): boolean {
+/**
+ * The kind the company's own words bear out; null when they are no reason to call now. A job needs a role's title, and the
+ * careers page or a word for hiring. A job that is not in sales stays a reason under its own name.
+ */
+function borneOut(type: SignalType, quote: string, kind: PageKind): ReasonType | null {
   const words = flat(quote);
-  if (type === "other") return true;
-  if (type === "hiring") return kind === "careers" || HIRING.test(words);
-  if (type === "hiring_sales") return SALES.test(words) && (kind === "careers" || HIRING.test(words));
-  return KIND_WORDS[type].test(words);
+  if (type === "other") return null;
+  if (type === "hiring" || type === "hiring_sales") {
+    if (!ROLE_TITLE.test(words) || !(kind === "careers" || HIRING.test(words))) return null;
+    return type === "hiring_sales" && SALES.test(words) ? "hiring_sales" : "hiring";
+  }
+  return KIND_WORDS[type].test(words) ? type : null;
 }
 
-/** Only reasons whose quote stands on the page they name, each passage once. `dropped` counts those whose quote did not. */
+/**
+ * Only reasons to call now whose quote stands on the page they name, each passage once. `dropped` counts those whose quote did
+ * not; one that is no reason to call now is left out without being counted, since its source is not what is wrong with it.
+ */
 export function checkSignals(answer: SignalsAnswer, pages: readonly Page[]): { signals: Signal[]; dropped: number } {
   const signals: Signal[] = [];
   const seen = new Set<string>();
@@ -49,10 +77,12 @@ export function checkSignals(answer: SignalsAnswer, pages: readonly Page[]): { s
       dropped++;
       continue;
     }
+    const reason = borneOut(type, quote, page.kind);
     const key = flat(quote);
-    if (seen.has(key) || signals.length >= MAX_SIGNALS) continue;
+    if (!reason || seen.has(key) || signals.length >= MAX_SIGNALS) continue;
     seen.add(key);
-    signals.push({ type: borneOut(type, quote, page.kind) ? type : "other", quote: quote.trim(), url: page.url, kind: page.kind });
+    const lang = quoteLanguage(quote, page.lang);
+    signals.push({ type: reason, quote: quote.trim(), url: page.url, kind: page.kind, ...(lang ? { lang } : {}) });
   }
   return { signals, dropped };
 }

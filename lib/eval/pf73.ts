@@ -93,14 +93,15 @@ const profileOf = (given: unknown): Icp => {
 };
 
 function report(company: Company, research: Research, score: ReturnType<typeof fitScore>, dropped: string[]): string {
-  const facts = (heading: string, list: { text: string; quote: string; url: string }[]) => `### ${heading}\n${list.map((f) => `- ${f.text}\n  > ${f.quote}\n  ${f.url}`).join("\n") || "(nothing)"}`;
+  const mark = (lang?: string) => (lang ? ` [${lang}]` : "");
+  const facts = (heading: string, list: { text: string; quote: string; url: string; lang?: string }[]) => `### ${heading}\n${list.map((f) => `- ${f.text}\n  > ${f.quote}${mark(f.lang)}\n  ${f.url}`).join("\n") || "(nothing)"}`;
   return [
     `# ${company.name}`,
     `Pages read: ${research.pages.map((p) => p.url).join(" ")}`,
     `## Fit score ${score.score} of 10`,
     score.points.map((p) => (p.from === "profile" ? `- ${p.points}/${p.max} ${p.criterion}: ${p.outcome}` : `- +${p.points} ${p.type}: "${p.quote}"`)).join("\n"),
     `## Why now`,
-    research.signals.map((s) => `- ${s.type}: "${s.quote}" ${s.url}`).join("\n") || "(nothing found)",
+    research.signals.map((s) => `- ${s.type}: "${s.quote}"${mark(s.lang)} ${s.url}`).join("\n") || "(nothing found)",
     `## Call prep brief`,
     research.brief
       ? [facts("What they do", research.brief.whatTheyDo), facts("What may be hurting them", research.brief.pains), `### Questions\n${research.brief.questions.map((q, i) => `${i + 1}. ${q}`).join("\n")}`, facts("Openers", research.brief.openers)].join("\n\n")
@@ -111,7 +112,7 @@ function report(company: Company, research: Research, score: ReturnType<typeof f
   ].join("\n\n");
 }
 
-export type ResearchRun = { env: Env; budget: Budget; log: Log; list: ResearchList; folder: string; /** Saved pages and answers instead of the web and the AI. */ dry?: boolean };
+export type ResearchRun = { env: Env; budget: Budget; log: Log; list: ResearchList; folder: string; /** What the budget stops at, for the line that says how much is spent. */ limitUsd?: number; /** Saved pages and answers instead of the web and the AI. */ dry?: boolean };
 
 const savedGet: Get = async (url) => {
   const page = DEMO_SITES[url.hostname]?.[url.pathname];
@@ -129,7 +130,7 @@ const savedModel = (host: string, step: "research" | "brief"): LanguageModel =>
   });
 
 /** Returns how many reasons or facts shown have no verified source (the first pass bar: it must be 0). */
-export async function runResearchPart({ env, budget, log, list, folder, dry }: ResearchRun): Promise<number> {
+export async function runResearchPart({ env, budget, log, list, folder, limitUsd = BUDGET_USD, dry }: ResearchRun): Promise<number> {
   const anthropic = { ...env, AI_ENABLED: "true", DATA_ENABLED: "true", AI_PROVIDER: "anthropic" };
   const icp = profileOf(list.icp);
   mkdirSync(folder, { recursive: true });
@@ -170,7 +171,7 @@ export async function runResearchPart({ env, budget, log, list, folder, dry }: R
     writeFileSync(file, report(company, research, score, dropped));
     ratings.push(`| ${index + 1} | ${company.name} | | |`);
     log(`${index + 1}. ${company.name}: score ${score.score}, same twice: ${same ? "yes" : "NO"}; ${research.signals.length} reasons (${research.droppedSignals} left out); ${brief ? `${brief.questions.length} questions, ${dropped.length} sentences left out` : `no brief (${research.noBrief})`}; without a source: ${missing}. ${file}`);
-    log(`   Spent so far: ${usd(budget.spentUsd())} of ${usd(BUDGET_USD)}`);
+    log(`   Spent so far: ${usd(budget.spentUsd())} of ${usd(limitUsd)}`);
   }
   writeFileSync(join(folder, "ratings.md"), `${ratings.join("\n")}\n`);
   log(`Pass bar 1, shown without a verified source: ${unsourced} (must be 0). To rate: ${join(folder, "ratings.md")}`);

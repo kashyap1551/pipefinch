@@ -4,7 +4,7 @@ import { reasonsFor } from "@/lib/ranking/rank";
 import { checkBrief, type BriefAnswer } from "@/lib/research/brief";
 import { quoteOn } from "@/lib/research/quote";
 import { fitScore, MAX_SIGNAL_POINTS } from "@/lib/research/score";
-import { checkSignals, type Signal } from "@/lib/research/signals";
+import { checkSignals, type Signal, type SignalType } from "@/lib/research/signals";
 import type { Page } from "@/lib/research/site";
 import { exampleIcp, exampleLead } from "./helpers";
 
@@ -46,7 +46,7 @@ describe("the quote check", () => {
 });
 
 describe("the reasons to call", () => {
-  const answer = (...signals: { type: Signal["type"]; quote: string; url: string }[]) => checkSignals({ signals }, pages);
+  const answer = (...signals: { type: SignalType; quote: string; url: string }[]) => checkSignals({ signals }, pages);
 
   it("keeps a reason whose quote is on its page, and says which kind of page", () => {
     expect(answer({ type: "hiring_sales", quote: "We are hiring two account executives to grow our contract freight sales.", url: URL_JOBS })).toEqual({
@@ -65,17 +65,18 @@ describe("the reasons to call", () => {
     expect(checked.dropped).toBe(2);
   });
 
-  it("calls a reason 'other' when its quote has no word for the kind the model gave it", () => {
-    expect(answer({ type: "funding", quote: "Our dispatchers plan every route by hand", url: URL_HOME }).signals[0].type).toBe("other");
-    expect(answer({ type: "hiring_sales", quote: "CDL drivers: apply at the front desk", url: URL_JOBS }).signals[0].type).toBe("other");
+  it("shows no reason whose quote has no word for the kind the model gave it, and calls a job outside sales a job", () => {
+    expect(answer({ type: "funding", quote: "Our dispatchers plan every route by hand", url: URL_HOME }).signals).toEqual([]);
+    expect(answer({ type: "hiring_sales", quote: "CDL drivers: apply at the front desk", url: URL_JOBS }).signals[0].type).toBe("hiring");
     expect(answer({ type: "new_product", quote: "We introduced a new customer tracking page", url: URL_NEWS }).signals[0].type).toBe("new_product");
   });
 
   it("keeps each passage once, and six at most", () => {
     const same = { type: "expansion" as const, quote: "In October we opened a second terminal in Toledo", url: URL_NEWS };
     expect(answer(same, same).signals).toHaveLength(1);
-    const many = pages[0].text.split(/\s+/).slice(0, 12);
-    expect(answer(...many.map((_, i) => ({ type: "other" as const, quote: many.slice(i, i + 4).join(" "), url: URL_HOME }))).signals.length).toBeLessThanOrEqual(6);
+    const lines = ["one", "two", "three", "four", "five", "six", "seven", "eight"].map((n) => `We launched new tool ${n} this spring`);
+    const launches: Page[] = [{ url: URL_NEWS, kind: "news", text: lines.join("\n") }];
+    expect(checkSignals({ signals: lines.map((quote) => ({ type: "new_product" as const, quote, url: URL_NEWS })) }, launches).signals).toHaveLength(6);
   });
 });
 
@@ -109,10 +110,10 @@ describe("the fit score", () => {
     expect(MAX_SIGNAL_POINTS).toBe(3);
   });
 
-  it("counts each kind of reason once, and nothing for 'other' or for hiring that is not sales", () => {
+  it("counts each kind of reason once, and nothing for hiring that is not sales", () => {
     const none = reasons.map((r) => ({ ...r, outcome: "not met" as const }));
     expect(fitScore(none, [signal("funding"), signal("funding"), signal("funding")]).score).toBe(1);
-    expect(fitScore(none, [signal("other"), signal("hiring")]).score).toBe(1);
+    expect(fitScore(none, [signal("hiring")]).score).toBe(1);
     expect(fitScore(none, [signal("funding"), signal("expansion"), signal("partnership")]).score).toBe(3);
   });
 

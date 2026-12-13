@@ -244,7 +244,7 @@ function startNotListed(draft: Draft, { lead }: DraftInput): string[] {
  * industry or claim word that is in none of them is a reason; none means the sentence may be shown.
  */
 export function unsourcedReasons(text: string, sources: string): string[] {
-  const corpus: Corpus = { text: words(sources), numbers: new Set(digits(sources).map(([n]) => plainNumber(n))) };
+  const corpus = translatedCorpus(sources);
   const joined = plainJoins(text);
   const said = folded(text);
   const given = folded(sources);
@@ -260,6 +260,39 @@ export function unsourcedReasons(text: string, sources: string): string[] {
       ...englishNames(text, corpus),
       ...numbers(text, corpus),
       ...CLAIMS.flatMap(({ patterns }) => (patterns.some((p) => given.search(p) >= 0) ? [] : patterns.flatMap((p) => [...said.matchAll(p)].map(([found]) => named(DRAFT_REASONS.claim, found))))),
+    ]),
+  ];
+}
+
+/**
+ * PF-74: what an English sentence may be checked against when the sources are in another language: the sources' words and
+ * numbers, every spelling of a place they name ("Munich" for "München"), and "AI" for a German page's "KI".
+ */
+function translatedCorpus(raw: string): Corpus {
+  const there = words(raw);
+  const spellings = [...CITIES, ...COUNTRY_NAMES].filter((group) => group.some((name) => holds(there, name))).flat();
+  const acronyms = holds(there, "ki") ? ["AI"] : [];
+  return { text: words([raw, ...spellings, ...acronyms].join("\n")), numbers: new Set(digits(raw).map(([n]) => plainNumber(n))) };
+}
+
+/** Trade words written in capitals that name nobody. */
+const TRADE_WORDS = /(?<![\p{L}\p{N}])(ai|crm|api|saas|b2b|b2c|it|hr|faq)s?(?![\p{L}\p{N}])/giu;
+
+/**
+ * PF-74: the numbers and names of one English sentence of a call brief, against the ONE quote it rests on and the company's own
+ * name. A number, a company, a place or a capitalised word inside a sentence that is in neither is a reason. Its limit: the
+ * first word of a sentence is not taken for a name.
+ */
+export function notInQuoteReasons(text: string, quote: string, companyName: string): string[] {
+  const corpus = translatedCorpus(`${quote}\n${companyName}`);
+  const said = plainJoins(text).replace(TRADE_WORDS, "x");
+  return [
+    ...new Set([
+      ...companies(said, corpus),
+      ...places(said, corpus, CITIES, DRAFT_REASONS.city),
+      ...places(said, corpus, COUNTRY_NAMES, DRAFT_REASONS.country),
+      ...englishNames(said, corpus),
+      ...digits(said).flatMap(([n]) => (corpus.numbers.has(plainNumber(n)) ? [] : [named(DRAFT_REASONS.number, n)])),
     ]),
   ];
 }

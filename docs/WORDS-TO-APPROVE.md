@@ -1,18 +1,22 @@
 # Words to approve
 
-**Nothing waits for you.** On 13 December 2026 you asked the reviewer to approve the words of the company research (PF-73), and he did; on 9 December he did the same for every word that was DRAFT then (PF-71). **You have not read either set yet.** Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
+**One sentence on the site waits for you (PF-74)**, below, and so do the two AI instruction texts of the research, which PF-74 changed. Earlier rounds: on 13 December 2026 you asked the reviewer to approve the words of the company research (PF-73), and he did; on 9 December he did the same for every word that was DRAFT then (PF-71). **You have not read either set yet.** Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
 
 A new sentence lands here as **DRAFT**, with where it shows and the round that added it. To approve, say so in chat ("all", or the ones to change). `npm run approve-sheet` makes a page to read and tick them (private/approve.html). A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
 
 ## On the site
 
-None.
+| Words | Where it shows | Added by |
+| - | - | - |
+| In {language}, as they wrote it. | a lead's panel, company research, under a quote that is not in English; {language} is for example "German" | PF-74 |
 
 ## Heard only by a screen reader
 
 None.
 
 ## Not on the site
+
+**Waiting for you (PF-74):** the two AI instruction texts, docs/wording/RESEARCH-INSTRUCTIONS.md and docs/wording/BRIEF-INSTRUCTIONS.md.
 
 Approved on 9 December 2026 by the reviewer for you, at your request (PF-71), and still unread by you. No visitor of the app sees them. Their words are in the files named.
 
