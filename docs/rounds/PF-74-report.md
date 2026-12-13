@@ -24,7 +24,7 @@ Branch `pf-74-research-fixes`, from `main` with PF-73 merged. Pushed, not merged
 
 | # | Change | What happens now |
 | - | - | - |
-| 1 | One fact per sentence | The AI is asked for it, and code checks each "What they do" sentence alone. TeamViewer's "remote access and IT support" stays while "2005" goes |
+| 1 | One fact per sentence | The AI is asked for it, and code checks each "What they do" sentence alone. In the test, TeamViewer's "remote access and IT support" stays while "2005" goes; in the real run the AI did not write them as two sentences |
 | 2 | No menu labels as quotes | Text in a menu, or a short link repeated across pages, is refused. "Help center Find quick answers" is a test |
 | 3 | Launches and integrations | "Connect Claude, ChatGPT… to your account" counts, as "They have something new". A list of 500 tools does not |
 
