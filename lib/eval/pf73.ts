@@ -33,7 +33,7 @@ import { runEval } from "./run";
 //   research  research and brief for up to five companies the owner names; written to files for the owner to rate
 
 export const BUDGET_USD = 2;
-export const PARTS = ["profile", "drafts", "research"] as const;
+export const PARTS = ["profile", "drafts", "evals", "research"] as const;
 export type Part = (typeof PARTS)[number];
 
 export type Company = { name: string; domain: string; jobTitle?: string; industry?: string; sizeRange?: string; hqCountry?: string; role?: string; levels?: string[] };
@@ -45,8 +45,9 @@ type Log = (line: string) => void;
 
 const usd = (dollars: number) => `$${dollars.toFixed(4)}`;
 
+/** `env` must hold ICP_EVAL_GO=yes, set by the owner for this run (runEval refuses without it). This code never sets it. */
 export async function runProfilePart(env: Env, budget: Budget, log: Log): Promise<void> {
-  const base = { ...env, AI_ENABLED: "true", ICP_EVAL_GO: "yes" };
+  const base = { ...env, AI_ENABLED: "true" };
   log(`\n=== Profile builder, today's model ===`);
   await runEval([], { ...base, AI_PROVIDER: "openrouter" }, { log, model: () => budget.watch(getModel(env)) });
   log(`\n=== Profile builder, ${AI_STEPS.profile.model} ===`);
@@ -55,7 +56,9 @@ export async function runProfilePart(env: Env, budget: Budget, log: Log): Promis
   await runEval([], anthropic, { log, model: () => budget.watch(stepModel("profile", anthropic)), pause: async () => {} });
 }
 
+/** `env` must hold EMAIL_EVAL_GO=yes, set by the owner for this run. This code never sets it. */
 export async function runDraftsPart(env: Env, budget: Budget, log: Log): Promise<void> {
+  if (env.EMAIL_EVAL_GO !== "yes") return log("No call was made. A real run of the drafts needs EMAIL_EVAL_GO=yes, set by the owner for that run.");
   const anthropic = { ...env, AI_ENABLED: "true", AI_PROVIDER: "anthropic" };
   log(`\n=== Drafts, ${AI_STEPS.draft.model} ===`);
   let accepted = 0;

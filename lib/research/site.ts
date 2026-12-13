@@ -6,9 +6,9 @@ import { allows, parseRobots, type Rules } from "./robots";
 // its product, its jobs and its news. robots.txt comes first (RFC 9309). No network of its own: the reader is handed in
 // (lib/research/net.ts on the server, saved pages for the demo and the tests). Pure; safe to load in the browser.
 
-/** The name a site's robots.txt can speak to, and what we call ourselves. A plain name that says nothing about who runs the server. */
-export const ROBOT_NAME = "company-research-bot";
-export const USER_AGENT = `${ROBOT_NAME}/1.0`;
+/** The name a site's robots.txt can speak to, and what we call ourselves: the owner's choice, with where to read about it and whom to write to. */
+export const ROBOT_NAME = "PipefinchResearchBot";
+export const USER_AGENT = `${ROBOT_NAME}/1.0 (+https://pipefinch.vercel.app; contact@chinmaykashyap.com)`;
 
 export const MAX_PAGES = 5;
 export const MAX_PAGE_BYTES = 500_000;

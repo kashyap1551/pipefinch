@@ -3,7 +3,7 @@ import { companyHost, onSite } from "@/lib/research/address";
 import { linksOf, pageText } from "@/lib/research/html";
 import { getPublic, isPublicAddress, publicLookup } from "@/lib/research/net";
 import { allows, parseRobots } from "@/lib/research/robots";
-import { MAX_PAGE_CHARACTERS, MAX_PAGES, readSite, ROBOT_NAME, type Fetched, type Get } from "@/lib/research/site";
+import { MAX_PAGE_CHARACTERS, MAX_PAGES, readSite, ROBOT_NAME, USER_AGENT, type Fetched, type Get } from "@/lib/research/site";
 
 // PF-73: reading a company's own website. Nothing here reaches the network: pages are handed in, and the one test of the real
 // fetcher gives it a name that resolves to a private address, which it must refuse before connecting.
@@ -65,6 +65,13 @@ describe("the address of a company's website", () => {
 
 describe("robots.txt (RFC 9309)", () => {
   const rules = (text: string) => parseRobots(text, ROBOT_NAME);
+
+  // The owner's choice (PF-73 Phase B). The contact address in the header is not repeated here: tests hold example addresses only.
+  it("calls itself PipefinchResearchBot, and says where to read about it and whom to write to", () => {
+    expect(ROBOT_NAME).toBe("PipefinchResearchBot");
+    expect(ROBOT_NAME).toMatch(/^[A-Za-z_-]+$/); // RFC 9309's product token
+    expect(USER_AGENT).toMatch(/^PipefinchResearchBot\/1\.0 \(\+https:\/\/pipefinch\.vercel\.app; [^;()\s]+@[^;()\s]+\)$/);
+  });
 
   it("allows everything when it says nothing about us", () => {
     expect(allows(rules(""), "/about")).toBe(true);

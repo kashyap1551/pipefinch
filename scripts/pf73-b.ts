@@ -7,9 +7,10 @@ import { BUDGET_USD, PARTS, runDraftsPart, runProfilePart, runResearchPart, type
 
 // PF-73 Phase B. Real, paid calls; they stop before the spend passes $2, counted over every run.
 //   npm run pf73:b -- --dry                      the research part on the saved demo pages and answers; no call, no cost
-//   PF73_B_GO=yes npm run pf73:b -- profile      only after the owner's "go PF-73-B"
-//   PF73_B_GO=yes npm run pf73:b -- drafts
-//   PF73_B_GO=yes npm run pf73:b -- research     reads private/pf73-b/companies.json
+//   PF73_B_GO=yes npm run pf73:b -- research     only after the owner's "go PF-73-B"; reads private/pf73-b/companies.json
+// The profile and draft steps are eval runs, so they also need the owner's own switches, which the owner alone sets
+// (.claude/settings.json keeps Claude Code from setting them):
+//   PF73_B_GO=yes ICP_EVAL_GO=yes EMAIL_EVAL_GO=yes npm run pf73:b -- evals      (profile, then drafts)
 // Everything it writes goes to private/ (never committed): real companies' pages may name real people.
 
 const FOLDER = "private/pf73-b";
@@ -18,8 +19,8 @@ const COMPANIES = `${FOLDER}/companies.json`;
 
 async function main() {
   const argv = process.argv.slice(2);
-  // Read before any settings file is loaded, so a file can never give the go.
-  const go = process.env.PF73_B_GO;
+  // Read before any settings file is loaded, so a file can never give a go.
+  const { PF73_B_GO: go, ICP_EVAL_GO, EMAIL_EVAL_GO } = process.env;
   const log = (line: string) => console.log(line);
 
   if (argv.includes("--dry")) {
@@ -61,8 +62,10 @@ async function main() {
   // A damaged count must not read as nothing spent.
   const budget = createBudget(BUDGET_USD, Number.isFinite(before) ? before : BUDGET_USD, (spentUsd) => writeFileSync(SPEND, JSON.stringify({ spentUsd })));
 
-  if (part === "profile") await runProfilePart(process.env, budget, log);
-  if (part === "drafts") await runDraftsPart(process.env, budget, log);
+  // The evals' switches as they stood on the command line, whatever a file says.
+  const env = { ...process.env, ICP_EVAL_GO, EMAIL_EVAL_GO };
+  if (part === "profile" || part === "evals") await runProfilePart(env, budget, log);
+  if (part === "drafts" || part === "evals") await runDraftsPart(env, budget, log);
   if (part === "research") await runResearchPart({ env: process.env, budget, log, list: JSON.parse(readFileSync(COMPANIES, "utf8")) as ResearchList, folder: `${FOLDER}/briefs` });
   log(`\nSpent on PF-73 Phase B so far: $${budget.spentUsd().toFixed(4)} of $${BUDGET_USD.toFixed(2)} (list prices).`);
 }
