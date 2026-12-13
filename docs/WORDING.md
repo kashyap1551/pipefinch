@@ -1030,7 +1030,7 @@ The reviewer approved these sentences and the two AI instruction texts, [RESEARC
 
 ## PF-74: research you can trust (app/wording.ts)
 
-One new sentence on the site, and both AI instruction texts changed, [RESEARCH-INSTRUCTIONS.md](wording/RESEARCH-INSTRUCTIONS.md) and [BRIEF-INSTRUCTIONS.md](wording/BRIEF-INSTRUCTIONS.md). All three are DRAFT. "Also on their website" (PF-73) is no longer shown.
+One new sentence on the site, and both AI instruction texts changed, [RESEARCH-INSTRUCTIONS.md](wording/RESEARCH-INSTRUCTIONS.md) and [BRIEF-INSTRUCTIONS.md](wording/BRIEF-INSTRUCTIONS.md). All three are DRAFT. On 2026-12-13 the reviewer approved them, at the owner's request, **for the Phase B run only**. This is not the owner's approval; final approval comes after the results. "Also on their website" (PF-73) is no longer shown.
 
 | Status | Where | Sentence |
 | - | - | - |

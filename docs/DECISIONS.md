@@ -1002,4 +1002,5 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-13 — Builder: **a list of templates, categories or add-ons is not the product page:** skipped by its address, or by a title or heading that says "templates"; three candidates at most.
 - 2026-12-13 — Builder: **tests changed because the round changed the rule** (tests/research.test.ts): a reason whose words do not bear out its kind is now absent, not "other"; a sales job with no sales word is now "hiring"; the cap of six is tested with real reasons.
 - 2026-12-13 — Builder: **both AI instruction texts are changed to say the new rules, and are DRAFT again** (the owner's rule 10), as is the one new sentence on the site.
-
+- 2026-12-13 — **The owner gave "go PF-74-B"** (stop before $0.50, no merge). **The reviewer approved, at the owner's request, the new sentence and the two changed instruction texts for this Phase B run only.** This is the reviewer's approval, not the owner's; all three stay DRAFT until final approval after the results.
+- 2026-12-13 — **Phase B run:** TeamViewer, Pipedrive and Typeform again, $0.2473 of $0.50 at list prices; 0 shown without a source. TeamViewer lost its core description, because one sentence joined it to a year its quote did not hold. Comparison: docs/rounds/PF-74-report.md.

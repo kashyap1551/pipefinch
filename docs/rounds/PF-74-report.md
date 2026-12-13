@@ -2,7 +2,25 @@
 
 Branch `pf-74-research-fixes`, from `main` with PF-73 merged. Pushed, not merged, no pull request.
 
-**Phase A is done. No paid call was made.** Phase B waits for "go PF-74-B".
+**Phase A and Phase B are done.** Phase B cost **$0.25** (stop at $0.50).
+
+## Phase B: the new briefs against PF-73's
+
+| Company | Reasons to call | Sentences with a quote | Fit score | Anything important lost |
+| - | - | - | - | - |
+| TeamViewer | 4 → 2 | 6 → 5 | 5 → 5 | **Yes.** "Remote access and IT support", the core of what they do |
+| Pipedrive | 3 → 2 | 6 → 7 | 4 → 4 | No |
+| Typeform | 4 → 1 | 5 → 6 | 4 → 4 | **Some.** The new connection to Claude and ChatGPT, as a reason and as an opener |
+
+- **TeamViewer:** the sentence with the core description also said "started in 2005", which its quote did not hold, so the whole sentence went. What is left under "What they do" names only one product (DEX). The two lost reasons (an analyst award, a product description) were not reasons to call.
+- **Pipedrive:** "See open positions" is gone. Both reasons left are the same news (the Nova launch), from two pages.
+- **Typeform:** "Founded in 2012" is gone. The AI connection is arguably a real "why now"; it is no longer listed.
+- **The fixes held:** nothing shown without a source; German quotes are marked; the briefs are in English; TeamViewer's add-ons list and Typeform's templates page were not read as product pages (Typeform had no other one).
+- **Still weak:** a sentence can say more than its quote (Pipedrive and Typeform, "What they do"). One Typeform pain and one opener rest on a menu label, "Help center Find quick answers".
+
+The sites were read again, and Pipedrive's came in English this time, so not every difference comes from the fixes. The new briefs are **not rated yet** (`private/pf74-b/briefs/ratings.md`).
+
+**Suggested next fixes:** ask for one fact per sentence, so one bad number does not take a good fact with it; do not accept a menu label as a quote.
 
 ## The five fixes
 
@@ -28,7 +46,7 @@ Run on the saved briefs, with no AI and no cost:
 
 Each removed sentence had a number or name its quote did not hold. Fit scores stay the same: the removed reasons earned no points.
 
-**So briefs get shorter.** The AI is now told the rules, so it should pick better quotes. Only Phase B shows whether it does.
+**So briefs would get shorter** if the AI wrote as before. With the rules in its instructions it picked better quotes (see Phase B above).
 
 ## Limits
 
@@ -36,14 +54,9 @@ Each removed sentence had a number or name its quote did not hold. Fit scores st
 - A name that is the first word of a sentence is not caught, and numbers written as words ("two") are not checked.
 - The lists of job titles and reason words are ours and not complete, so a real reason in other words can be lost.
 
-## Waiting for Chinmay's approval (DRAFT)
+## Approval (still DRAFT)
 
-- One new sentence on the site: "In {language}, as they wrote it."
-- Both AI instruction texts, changed to state the new rules: [RESEARCH-INSTRUCTIONS.md](../wording/RESEARCH-INSTRUCTIONS.md) and [BRIEF-INSTRUCTIONS.md](../wording/BRIEF-INSTRUCTIONS.md).
-
-## Phase B plan
-
-After "go PF-74-B": research TeamViewer, Pipedrive and Typeform again with the same offer, on Claude Sonnet 5.5. **About $0.30** (what these three cost in PF-73); it stops before $0.50. New briefs go to `private/pf74-b/`, and PF-73's stay, so the two can be compared side by side. The websites may have changed since PF-73, so not every difference will come from these fixes.
+The new sentence, "In {language}, as they wrote it.", and the two AI instruction texts ([reasons](../wording/RESEARCH-INSTRUCTIONS.md), [brief](../wording/BRIEF-INSTRUCTIONS.md)) were approved **by the reviewer, at Chinmay's request, for the Phase B run only**. Chinmay's final approval is still to come, after these results.
 
 ## Also
 

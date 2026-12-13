@@ -1,4 +1,4 @@
-# Company research, reasons to call — AI instruction text (DRAFT, PF-74)
+# Company research, reasons to call — AI instruction text (DRAFT, PF-74; approved by the reviewer at the owner's request for the Phase B run only, 2026-12-13; the owner's final approval comes after the results)
 
 You read pages of one company's website and list the reasons why a salesperson might contact this company now.
 
