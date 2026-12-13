@@ -2,85 +2,80 @@
 
 Branch `pf-73-research-agent`. Pushed, not merged. GitHub: left to the reviewer.
 
-## Where it stands (13 December)
+**Phase A and Phase B are done.** No batches are running. Nothing about the live site's models or `AI_PROVIDER` was changed.
 
-- **Done:** Phase A (built and tested) and the research part of Phase B (real runs).
-- **Not done:** the profile and draft comparisons, your rating of the briefs, approval of the new words, the merge.
-- **Batches running:** none.
-
-## Phase B so far: research on your five companies
-
-Cost: **$0.30** of the $2 limit, 8 paid calls, all Claude Sonnet 5.5.
-
-| Company | Result | Score | Reasons to call | Sentences left out by the checks |
-| - | - | - | - | - |
-| TeamViewer | researched | 5 | 4 (partnership, new release, 2 more) | 1 |
-| Pipedrive | researched | 4 | 3 (new feature "Nova", 2 more) | 1, and 1 reason |
-| Typeform | researched | 4 | 4 (two new products, 3 more) | 1 |
-| Personio | **not read** | | | |
-| Contentful | **not read** | | | |
-
-- **Personio and Contentful turn automated readers away** (error 429 on the very first request). Pipefinch leaves them alone. No AI was asked, so they cost nothing. Name two other companies if you want five.
-- **The scores are low on purpose:** you gave name, website and job title, so industry, size and country count 0 ("the record does not say").
-
-The briefs, to read and rate: `private/pf73-b/briefs/` (one file per company, and `ratings.md`). They stay on your computer.
-
-### Pass bars
+## Results against the pass bars (written before any real run)
 
 | Bar | Result |
 | - | - |
-| 0 reasons or facts without a verified source | **0** (but read the first weakness below) |
-| Same inputs, same score | yes |
-| You rate 5 briefs | waiting; 3 briefs exist |
-| Profile builder 4 of 5 on Sonnet 5.5 | not run yet |
+| 1. No reason or fact without a verified source | **0** without one. But see the first fix below: a quote can prove only part of its sentence |
+| 2. Same inputs, same score | **Yes** |
+| 3. Five briefs rated useful or not | **3 of 3 rated useful, not 5.** Personio and Contentful refuse automated readers; no company was added. Rated by the reviewer at Chinmay's request |
+| 4. Profile builder on Sonnet 5.5: at least 4 of 5 | **4 of 5**, met |
 
-### Weaknesses seen in the real briefs
+## Profile builder
 
-1. **A quote can be real and still not prove its sentence.** "Started in 2005 and serves more than 620,000 customers" is shown with a quote that only says the 620,000. The quotes under the "may be hurting them" guesses are often only loosely related. Suggested fix: a fact's numbers and names must stand in its own quote.
-2. **"Also on their website" is mostly noise,** for example "Founded in 2012". Suggested fix: do not show that kind.
-3. Typeform's "product page" turned out to be a templates page.
-4. Two sites answered in German, so their quotes are German and the brief is English.
+| | Today (gpt-oss-120b on Groq) | Claude Sonnet 5.5 |
+| - | - | - |
+| T1 to T5 match | 4 of 5 | 4 of 5 |
+| 3 held out | 2 of 3 | 2 of 3 |
+| Checks passed, all 8 | **45 of 48** | 43 of 48 |
+| List price per profile | about $0.0013 (free plan) | about $0.0094 |
 
-### Fixed during the run
+Both miss T4. Each also misses one held-out business. One run each, so a gap of 2 checks is small.
 
-TeamViewer first gave only 2 pages: its home page was longer than the 500 KB read, which cut off the links to About and Careers. Now 1.5 MB is read (the AI still gets at most 12,000 characters a page), and sites are asked for English. Test added.
+## Drafts on Claude Haiku 5.5
 
-## Left for you: the two comparisons
+**4 of 5 accepted** by the claim checks, at under $0.002 a draft, 5 to 9 seconds each. The one rejected named the countries the seller targets, which is the check doing its job. One accepted German draft holds the English words "logistics and supply chain". No other model was run beside it, and there was no pass bar for drafts.
 
-Your settings let only you start an eval run (`ICP_EVAL_GO`, `EMAIL_EVAL_GO`), so I did not. My Phase A runner set one of those switches by itself; that was wrong and is fixed. In a Terminal, in the pipefinch folder (about 10 minutes, about $0.17, the $2 limit still holds):
+## Research on real companies
 
-```
-PF73_B_GO=yes ICP_EVAL_GO=yes EMAIL_EVAL_GO=yes npm run pf73:b -- evals 2>&1 | tee private/pf73-b/evals.txt
-```
+| Company | Score | Reasons to call |
+| - | - | - |
+| TeamViewer | 5 of 10 | 4 |
+| Pipedrive | 4 of 10 | 3 |
+| Typeform | 4 of 10 | 4 |
+| Personio, Contentful | not read (they refuse automated readers, error 429) | |
 
-Then say "done", and I report the profile scores (today's model against Sonnet 5.5), the drafts on Haiku 5.5, the total cost and a model for each step.
+Scores are low because only name, website and job title were given. About $0.10 a company, under 20 seconds of AI time. Briefs and ratings: `private/pf73-b/briefs/` (on Chinmay's computer only).
 
-## Model per step
+## Total cost
 
-| Step | Recommendation |
-| - | - |
-| Research, brief | Keep Sonnet 5.5: about $0.10 a company and under 20 seconds of AI time. No other model was tried |
-| Profile, drafts | Open until you run the command above |
+**$0.39 of $2** at list prices ($0.3854): research $0.30, profile on Sonnet $0.08, profile on Groq $0.01 (free plan), drafts under $0.01. 21 Anthropic calls, 8 Groq calls.
 
-Nothing about the live site's model or `AI_PROVIDER` was changed.
+## A model for each step
 
-## What is built (Phase A)
+| Step | Model | Why |
+| - | - | - |
+| Profile | **Stay on gpt-oss-120b (Groq)** | Sonnet 5.5 reaches the bar but does no better, and costs about 7 times as much |
+| Drafts | **Claude Haiku 5.5** | 4 of 5 through the checks, very cheap |
+| Research | **Claude Sonnet 5.5** | Briefs rated useful; no other model tried |
+| Brief | **Claude Sonnet 5.5** | The same |
 
-In a lead's panel: "Research this company" reads up to 5 pages of the company's own website (obeying robots.txt), shows reasons to call with quotes checked by code, a fit score 1 to 10 added up by code, a call prep brief, and "Report wrong research" (saved in the browser). `AI_PROVIDER=anthropic` switches to Anthropic directly; all models are in `lib/ai/models.ts`; every AI call has a token limit, a prompt limit, the daily cap and a log line with its cost. The demo shows a saved example for the five invented US companies. Plan and pass bars: [docs/RESEARCH.md](../RESEARCH.md).
+**What this means for the settings:** leave `AI_PROVIDER` unset for now. Setting it to `anthropic` would move the profile to Sonnet too, because one switch moves all four steps. Unset, research goes through OpenRouter, and **that route has had no real call yet** (all runs went to Anthropic directly).
 
-## For you to know or decide
+A correction: by docs/LAUNCH-CHECKLIST.md, the live site already has the OpenRouter setting on for drafts (7 December). Only the profile is on Groq. I did not check Vercel.
 
-1. **PF-72 is now merged.** Merging this branch will conflict in `docs/DECISIONS.md` only (both added lines at the end): keep both.
-2. **"The default stays OpenRouter":** in the code the profile runs on Groq, and the drafts too unless the OpenRouter setting is on. Both are unchanged. Only the new research uses OpenRouter until you switch to Anthropic.
-3. **60 new sentences and 2 AI instruction texts are DRAFT** (docs/WORDS-TO-APPROVE.md). Merging puts the research part on the live demo with those words.
-4. The robot now calls itself `PipefinchResearchBot` with your site and contact address, as you said.
+## Next round: fixes
 
-## Tests whose expectations changed in Phase A
+1. A fact's numbers and names must stand in its own quote (TeamViewer's "2005, Göppingen").
+2. Do not show "Also on their website" reasons (noise such as "Founded in 2012").
+3. A button label such as "See open positions" is not a hiring signal; a named job is.
+4. The German draft check should catch English industry names.
+5. Do not take a templates page as the product page (Typeform).
+6. Before research goes live: one real research through OpenRouter, or a provider choice for each step so research can go to Anthropic while the profile stays on Groq.
 
-The AI log line has three new fields; the privacy page must name Anthropic; the approval sheet is no longer empty. Reasons in DECISIONS.
+## Before merging
 
-## Left out on purpose
+- **60 new sentences and 2 AI instruction texts are DRAFT** (docs/WORDS-TO-APPROVE.md). Merging puts the research part on the live demo with those words.
+- `docs/DECISIONS.md` will conflict with PF-72, now on `main`: keep both sets of lines.
 
-Prompt caching, Message Batches, a backup model when Anthropic refuses a request, a German brief, saving a research after the page is closed.
+## What is built
+
+In a lead's panel: "Research this company" reads up to 5 pages of the company's own website (obeying robots.txt, as `PipefinchResearchBot`), shows reasons to call with quotes checked by code, a fit score 1 to 10 added up by code, a call prep brief, and "Report wrong research" (saved in the browser). `AI_PROVIDER=anthropic` asks Anthropic directly; all models are in `lib/ai/models.ts`; every AI call has a token limit, a prompt limit, the daily cap and a log line with its cost. The demo shows a saved example for the five invented US companies. Plan: [docs/RESEARCH.md](../RESEARCH.md).
+
+Checks: `npm run verify` green. The full browser suite passed in Phase A; the research panel's browser tests passed again after the Phase B changes. Three test expectations changed with the facts (DECISIONS).
+
+Left out on purpose: prompt caching, Message Batches, a backup model on a refusal, a German brief, saving research after the page is closed.
 
 Left uncommitted, not from this round: the changed pictures in `screenshots/pf-64/`, `docs/rounds/NEXT.md` and the GIF in `docs/n8n/`.

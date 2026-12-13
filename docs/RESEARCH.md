@@ -14,7 +14,7 @@ Written on 11 December 2026, **before any real run**. The pass bars and the cut 
 
 **What does it not do?** It reads only the company's own website, never LinkedIn or search results. It obeys the site's robots.txt. It does not run the page's scripts, so a site that shows its text only through scripts gives nothing, and it says so. The brief is in English. Research is not saved after the page is closed; your "this is wrong" notes are saved in your browser.
 
-**What does it cost?** About 15 US cents per company at the list price (an estimate until measured), inside the same daily limit as the other AI features.
+**What does it cost?** About 10 US cents per company at the list price (measured on three companies, 13 December), inside the same daily limit as the other AI features.
 
 ## Pass bars
 
