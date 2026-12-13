@@ -4,6 +4,8 @@ import { MockLanguageModelV4 } from "ai/test";
 import { OWNER_RUN } from "../ai/allowance";
 import { evalAiReport } from "../ai/failure";
 import { modelName } from "../ai/model";
+import { AI_STEPS } from "../ai/models";
+import { anthropicKeyInUse } from "../ai/provider";
 import { readInstructions } from "../icp/instructions";
 import { proposeIcp, serverProposeDeps, type ProposeDeps } from "../icp/propose";
 import { icpRequestHash } from "../icp/requestHash";
@@ -96,7 +98,9 @@ export async function runEval(argv: readonly string[], env: Record<string, strin
   }
   const examples = only.one ? [only.one] : EVAL_CASES;
   const descriptions = examples.map((e) => e.description);
-  log(`Request hash: ${icpRequestHash(descriptions, modelName(env))} (model ${modelName(env)}, ${descriptions.length} ${descriptions.length === 1 ? "description" : "descriptions"})`);
+  // PF-73: with AI_PROVIDER=anthropic the profile is asked of the model in lib/ai/models.ts.
+  const name = env.AI_PROVIDER?.trim().toLowerCase() === "anthropic" ? AI_STEPS.profile.model : modelName(env);
+  log(`Request hash: ${icpRequestHash(descriptions, name)} (model ${name}, ${descriptions.length} ${descriptions.length === 1 ? "description" : "descriptions"})`);
 
   if (argv.includes("--dry")) {
     log("Saved answers only (invented, fixtures/groq). No call was made. They say nothing about how good the model is.");
@@ -122,6 +126,6 @@ export async function runEval(argv: readonly string[], env: Record<string, strin
   log(only.one ? "One business: one request, not sent again if it fails." : "A real run takes about eight minutes: it waits a minute between two calls.");
   // The evals count what the model and the checks do alone: our own reading of buyers (PF-41) is not part of the count.
   const asked = { ...real, ownBuyers: false, ...(model ? { model } : {}), ...(only.one ? { maxRetries: 0 } : {}) };
-  await table(() => asked, { log, examples, showProfiles: true, key: env.GROQ_API_KEY, between: () => pause(PAUSE_MS) });
+  await table(() => asked, { log, examples, showProfiles: true, key: anthropicKeyInUse(env) ?? env.GROQ_API_KEY, between: () => pause(PAUSE_MS) });
   return 0;
 }

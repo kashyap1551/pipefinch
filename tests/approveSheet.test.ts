@@ -29,17 +29,20 @@ const listedRows = listRows(list);
 const sheet = buildSheet(list, wording, "");
 
 describe("the list as it is now", () => {
-  it("has nothing left to approve, so the sheet is empty and says 0 left", () => {
+  // PF-73: until this round nothing waited (PF-71), and this test said so. New words wait now; the empty sheet is still tested below
+  // ("says so when nothing waits").
+  it("puts every sentence that waits on the sheet, and counts them", () => {
     const now = buildSheet(listNow, wordingNow, "");
-    expect(now.rows).toEqual([]);
-    expect(now.html).toContain('<p id="count">0 left</p>');
-    expect(now.html).toContain("No sentence is waiting for approval.");
+    expect(now.rows.map((r) => r.text).sort()).toEqual(listRows(listNow).map((r) => r.text).sort());
+    expect(now.html).toContain(`<p id="count">${now.rows.length} left</p>`);
   });
 
   it("keeps the eleven rows of PF-71 to rebuild the sheet from", () => {
     expect(listRows(list)).toHaveLength(11);
     expect(wording).toContain("DRAFT (PF-68)");
-    expect(wordingNow).not.toMatch(/^\| DRAFT \(PF-/m);
+    // Nothing from before PF-71's approvals has become DRAFT again.
+    const waiting = [...wordingNow.matchAll(/^\| DRAFT \(PF-(\d+)\)/gm)].map(([, round]) => Number(round));
+    expect(waiting.filter((round) => round <= 71)).toEqual([]);
   });
 });
 

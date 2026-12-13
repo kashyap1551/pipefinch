@@ -238,6 +238,32 @@ function startNotListed(draft: Draft, { lead }: DraftInput): string[] {
   return used && !draft.factsUsed.some(({ fieldPath }) => fieldPath === "person.startedInRole") ? [DRAFT_REASONS.startNotListed] : [];
 }
 
+/**
+ * PF-73: the checks above that look for what nobody gave, for any ENGLISH sentence against any sources: the sentences of a call
+ * prep brief against the company's own pages, the seller's description and the lead record. A name, number, place, job title,
+ * industry or claim word that is in none of them is a reason; none means the sentence may be shown.
+ */
+export function unsourcedReasons(text: string, sources: string): string[] {
+  const corpus: Corpus = { text: words(sources), numbers: new Set(digits(sources).map(([n]) => plainNumber(n))) };
+  const joined = plainJoins(text);
+  const said = folded(text);
+  const given = folded(sources);
+  return [
+    ...new Set([
+      ...(LINK.test(text) ? [DRAFT_REASONS.link] : []),
+      ...matches(text, ADDRESS, corpus, DRAFT_REASONS.address),
+      ...companies(joined, corpus),
+      ...TITLE_PATTERNS.flatMap((pattern) => matches(joined, pattern, corpus, DRAFT_REASONS.title)),
+      ...places(text, corpus, CITIES, DRAFT_REASONS.city),
+      ...places(text, corpus, COUNTRY_NAMES, DRAFT_REASONS.country),
+      ...industries(text, corpus, null),
+      ...englishNames(text, corpus),
+      ...numbers(text, corpus),
+      ...CLAIMS.flatMap(({ patterns }) => (patterns.some((p) => given.search(p) >= 0) ? [] : patterns.flatMap((p) => [...said.matchAll(p)].map(([found]) => named(DRAFT_REASONS.claim, found))))),
+    ]),
+  ];
+}
+
 /** Every reason against a draft, in plain words; none means it may be shown. */
 export function checkDraft(draft: Draft, input: DraftInput): string[] {
   const subject = draft.subject.trim();

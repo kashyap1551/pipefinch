@@ -1,6 +1,7 @@
 import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import type { LanguageModel } from "ai";
 import { getModel, InvalidSettingError, MissingSettingError, modelName } from "./model";
+import { AI_STEPS } from "./models";
 import { OPENROUTER_PROVIDER_PREFERENCES, type DraftProviderName } from "./settings";
 
 // Which AI provider writes the email drafts (PF-38). The profile step stays on Groq (lib/ai/model.ts), whatever is set here.
@@ -12,7 +13,7 @@ import { OPENROUTER_PROVIDER_PREFERENCES, type DraftProviderName } from "./setti
 // With none of them set, nothing changes: Groq, GROQ_MODEL, GROQ_API_KEY.
 
 export type DraftProvider = DraftProviderName;
-export const DEFAULT_OPENROUTER_MODEL = "anthropic/claude-haiku-5.5";
+export const DEFAULT_OPENROUTER_MODEL: string = AI_STEPS.draft.openRouterModel;
 
 type Env = Record<string, string | undefined>;
 

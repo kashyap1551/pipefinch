@@ -18,7 +18,8 @@ There is one line for each call to an outside service:
 | `ms` | how long it took, in thousandths of a second |
 | `model`, `promptHash` | for AI: the model, and a short code that changes when our instruction text changes |
 | `tokensIn`, `tokensOut`, `costEstimateCents` | for AI: tokens used, and the cost in US cents at list price (on a free plan nothing is billed) |
-| `results` | for a data service: how many records came back; 0 means nobody matched |
+| `results` | for a data service: how many records came back; 0 means nobody matched. For `provider` "website" (company research): how many pages were read |
+| `step`, `promptVersion`, `costUsd` | for AI: which job asked (profile, draft, research, brief), the version of its instructions, and the cost in US dollars at list price |
 
 Good to know:
 
@@ -35,6 +36,7 @@ Good to know:
 | - | - | - |
 | Groq | console.groq.com → Dashboard → Usage | API calls, tokens, spend |
 | OpenRouter | openrouter.ai/activity | requests, tokens, spend |
+| Anthropic (only if `AI_PROVIDER=anthropic`) | platform.claude.com, the Usage page | tokens and spend |
 | People Data Labs | dashboard.peopledatalabs.com/usage | credits used and left; calls that found something, found nothing, or failed |
 | Hunter | hunter.io, your account's usage page or dashboard | credits used and left |
 

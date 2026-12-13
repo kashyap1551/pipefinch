@@ -1,6 +1,6 @@
 # Words to approve
 
-**Nothing waits for you.** On 9 December 2026 you asked the reviewer to approve every word that was still DRAFT, and he did (PF-71), so the list below is empty. **You have not read these yet.** Read them when you have time, and say in chat which to change: the sentences on the site are in the table near the end; the rest are named in "Not on the site". The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
+**Nothing waits for you.** On 13 December 2026 you asked the reviewer to approve the words of the company research (PF-73), and he did; on 9 December he did the same for every word that was DRAFT then (PF-71). **You have not read either set yet.** Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
 
 A new sentence lands here as **DRAFT**, with where it shows and the round that added it. To approve, say so in chat ("all", or the ones to change). `npm run approve-sheet` makes a page to read and tick them (private/approve.html). A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
 
@@ -47,3 +47,7 @@ Not DRAFT in the records, so not listed above. The project's rule says words are
 
 - **On the site:** the PF-35 set (the newer ranking reasons, the import page's help, "Add to outreach", the "Page not found" page and a few more), one line on "Find leads" (PF-36), and three sentences about real searches (PF-41). They are in [WORDING.md](WORDING.md) with "the reviewer" in the first column.
 - **On GitHub:** a few sentences of docs/CASE-STUDY.md and docs/CRM-WEBHOOK.md.
+
+## Company research: approved by the reviewer for you on 13 December 2026 (PF-73)
+
+You have not read these: 60 sentences (the table "PF-73: company research" in [WORDING.md](WORDING.md)) and the two AI instruction texts, [RESEARCH-INSTRUCTIONS.md](wording/RESEARCH-INSTRUCTIONS.md) and [BRIEF-INSTRUCTIONS.md](wording/BRIEF-INSTRUCTIONS.md). Change any of them by saying so in chat. The invented pages and briefs of the demo (lib/demo/) were not part of that approval.

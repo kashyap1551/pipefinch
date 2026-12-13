@@ -6,6 +6,9 @@ import { buildPayload } from "@/lib/crm/webhook";
 import { EXPORT_TARGETS, exportCsv, type ExportTarget } from "@/lib/csv/export";
 import { demoEmail } from "@/lib/demo/emails";
 import { draftOnPress, type PreparedDraft } from "@/lib/demo/prepared";
+import { demoResearch } from "@/lib/demo/research";
+import { leadForResearch } from "@/lib/research/request";
+import type { Research } from "@/lib/research/types";
 import { draftRequestBody } from "@/lib/email/draftRequest";
 import { readSignature, signDraft } from "@/lib/email/signature";
 import type { Language } from "@/lib/email/draftTypes";
@@ -37,6 +40,7 @@ import { LeadActions, type DraftState } from "./LeadActions";
 import { lookupAfter, type LookupState } from "./lookupState";
 import { LeadNumbers } from "./LeadNumbers";
 import { leadNumbers } from "./numbers";
+import { ResearchPanel, type ResearchState } from "./ResearchPanel";
 import { ThisIsWrong } from "./ThisIsWrong";
 import { listWords, whereInList } from "./wrongMail";
 
@@ -66,7 +70,7 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
   const saved = useWorkspace();
   const { key, ranked, excluded, icp, description, keepAs, slot } = list;
   const profileId = slot?.id ?? profileIdOf(icp, description);
-  const { picked, lookups, drafts } = workOf(key);
+  const { picked, lookups, drafts, researches } = workOf(key);
 
   useEffect(() => {
     if (keepAs) changeWorkspace((workspace) => saveRanking(workspace, { icp, description, source: keepAs, ranked, excluded, slot }, new Date()));
@@ -103,6 +107,8 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
       return { picked: next };
     });
 
+  const setResearch = (id: string, next: ResearchState) => set((work) => ({ researches: { ...work.researches, [id]: next } }));
+
   async function findEmail({ id, item: { lead } }: TableRow) {
     // A demo lead's result is invented here: nothing is sent, and no lookup is spent on people who do not exist.
     const invented = demoEmail(lead);
@@ -128,6 +134,15 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
       return next;
     });
     setDraft(id, { busy: false, open: { ...view, language }, saved: written && taken });
+  }
+
+  async function research({ id, item: { lead } }: TableRow) {
+    setResearch(id, { busy: true });
+    // An invented company's research is saved with the app: made here, nothing is sent.
+    const saved = await demoResearch(lead, description);
+    if (saved) return setResearch(id, { busy: false, research: saved, demo: true });
+    const result = await post<{ ok: true; research: Research }>("/api/research", { lead: leadForResearch(lead), sellerDescription: description }, accessCode);
+    setResearch(id, result.ok ? { busy: false, research: result.research } : { busy: false, message: result.error.message });
   }
 
   const draftOf = (item: RankedLead, language?: Language) =>
@@ -186,6 +201,7 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
             where={where}
           />
           <AddToOutreach onBoard={onBoardKeys.has(leadKey(item.lead))} onAdd={() => addToOutreach([item])} />
+          <ResearchPanel lead={item.lead} leadKey={leadKey(item.lead)} reasons={item.reasons} state={researches[id] ?? { busy: false }} onResearch={() => void research(row)} />
           <ThisIsWrong {...where} />
         </LeadCard>
       </div>
