@@ -67,8 +67,8 @@ A correction: by docs/LAUNCH-CHECKLIST.md, the live site already has the OpenRou
 
 ## Before merging
 
-- **60 new sentences and 2 AI instruction texts are DRAFT** (docs/WORDS-TO-APPROVE.md). Merging puts the research part on the live demo with those words.
-- `docs/DECISIONS.md` will conflict with PF-72, now on `main`: keep both sets of lines.
+- The 60 sentences and 2 AI instruction texts are **approved by the reviewer for Chinmay**, at Chinmay's request (13 December). Chinmay has not read them. The demo's invented pages and briefs were not part of it.
+- `main` (with PF-72) is merged into this branch; the one conflict, in `docs/DECISIONS.md`, kept both sets of lines.
 
 ## What is built
 

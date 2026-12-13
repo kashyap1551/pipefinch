@@ -1,4 +1,4 @@
-// DRAFT wording, see docs/WORDING.md. Pipefinch's own answers when a research cannot be given.
+// Approved (was DRAFT, PF-73), see docs/WORDING.md. Pipefinch's own answers when a research cannot be given.
 
 export const RESEARCH_MESSAGES = {
   ai_off: "Company research is switched off on this server. Nothing was sent to the AI.",

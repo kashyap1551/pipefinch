@@ -456,7 +456,7 @@ export const UI = {
   wrongBodyNone: "none",
   wrongBodyUnknown: "not known",
 
-  // PF-73: company research in a lead's panel. DRAFT until the owner approves.
+  // Approved (was DRAFT, PF-73): company research in a lead's panel.
   researchHeading: "Company research",
   researchButton: "Research this company",
   researching: "Reading their website…",
