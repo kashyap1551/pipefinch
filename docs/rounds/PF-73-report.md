@@ -1,78 +1,86 @@
-# PF-73 report: the research agent, Phase A
+# PF-73 report: the research agent
 
-Branch `pf-73-research-agent`, from `main` at 0ddb893. Pushed, not merged. **No paid AI call was made and no real company website was read.** GitHub: left to the reviewer.
+Branch `pf-73-research-agent`. Pushed, not merged. GitHub: left to the reviewer.
 
-## Where it stands (wrap-up, 11 December)
+## Where it stands (13 December)
 
-- **Done:** Phase A, all of it: built, tested, committed and pushed.
-- **Not done:** Phase B (no real run yet), the approval of the new words, the merge.
-- **Exact next step:** Chinmay adds `ANTHROPIC_API_KEY` to `.env.local`, names five companies (name, website, job title) and what he sells, and types **go PF-73-B**. The builder then writes `private/pf73-b/companies.json` and runs `PF73_B_GO=yes npm run pf73:b -- profile`, then `drafts`, then `research`.
-- **Batches running:** none, so there are no batch IDs. No background job is running either.
-- **Left uncommitted on purpose, not from this round:** the changed pictures in `screenshots/pf-64/`, `docs/rounds/NEXT.md` and the GIF in `docs/n8n/`.
+- **Done:** Phase A (built and tested) and the research part of Phase B (real runs).
+- **Not done:** the profile and draft comparisons, your rating of the briefs, approval of the new words, the merge.
+- **Batches running:** none.
 
-## What is built
+## Phase B so far: research on your five companies
 
-In a lead's panel there is a new part, "Company research", with one button.
+Cost: **$0.30** of the $2 limit, 8 paid calls, all Claude Sonnet 5.5.
 
-- **Reads the company's website:** up to 5 pages (home, about, product, careers, news), obeying robots.txt, with time and size limits, and only public web addresses.
-- **Why now:** reasons to call, each with the company's own words and the page. Code looks every quote up on the page; one that is not there word for word is not shown.
-- **Fit score 1 to 10:** added up by code, every point listed. No AI.
-- **Call prep brief:** what they do, likely pains, 5 questions, 2 openers. Every fact has a quote, and every sentence goes through the claim checker the email drafts use.
-- **"Report wrong research":** the note is saved in the browser.
-- **Anthropic directly:** `AI_PROVIDER=anthropic` switches it on. All models are in one file, `lib/ai/models.ts`. Every AI call has a token limit, a prompt under 100,000 tokens, at most 2 at once, retries when the service is busy, the daily cap, and a log line with its cost in dollars.
+| Company | Result | Score | Reasons to call | Sentences left out by the checks |
+| - | - | - | - | - |
+| TeamViewer | researched | 5 | 4 (partnership, new release, 2 more) | 1 |
+| Pipedrive | researched | 4 | 3 (new feature "Nova", 2 more) | 1, and 1 reason |
+| Typeform | researched | 4 | 4 (two new products, 3 more) | 1 |
+| Personio | **not read** | | | |
+| Contentful | **not read** | | | |
 
-In the demo, the five invented US companies show a saved example (invented pages, answers written by hand, run through the same checks). Nothing is sent for it.
+- **Personio and Contentful turn automated readers away** (error 429 on the very first request). Pipefinch leaves them alone. No AI was asked, so they cost nothing. Name two other companies if you want five.
+- **The scores are low on purpose:** you gave name, website and job title, so industry, size and country count 0 ("the record does not say").
 
-The PR/FAQ, pass bars and cut order are in [docs/RESEARCH.md](../RESEARCH.md), written before any real run. Nothing was cut.
+The briefs, to read and rate: `private/pf73-b/briefs/` (one file per company, and `ratings.md`). They stay on your computer.
 
-## Checks
+### Pass bars
 
-- `npm run verify`: green, 2,637 tests.
-- Browser tests: the full run passed (359 passed, 22 skipped, none failed), then one small change to the panel and the panel's tests again.
-- A dry run of Phase B on the saved pages: 5 of 5 researched, 0 statements without a source, the same score twice.
+| Bar | Result |
+| - | - |
+| 0 reasons or facts without a verified source | **0** (but read the first weakness below) |
+| Same inputs, same score | yes |
+| You rate 5 briefs | waiting; 3 briefs exist |
+| Profile builder 4 of 5 on Sonnet 5.5 | not run yet |
 
-## Phase B: the exact plan
+### Weaknesses seen in the real briefs
 
-**Before the go, from Chinmay:**
+1. **A quote can be real and still not prove its sentence.** "Started in 2005 and serves more than 620,000 customers" is shown with a quote that only says the 620,000. The quotes under the "may be hurting them" guesses are often only loosely related. Suggested fix: a fact's numbers and names must stand in its own quote.
+2. **"Also on their website" is mostly noise,** for example "Founded in 2012". Suggested fix: do not show that kind.
+3. Typeform's "product page" turned out to be a templates page.
+4. Two sites answered in German, so their quotes are German and the brief is English.
 
-1. An Anthropic API key in `.env.local`, named `ANTHROPIC_API_KEY` (never pasted in chat). The account needs prepaid credit; set a spend limit there too.
-2. Five real companies: name and website of each, and the job title you would call.
-3. Two or three sentences saying what you sell to them.
-4. Type **go PF-73-B**.
+### Fixed during the run
 
-**Then, in this order:**
+TeamViewer first gave only 2 pages: its home page was longer than the 500 KB read, which cut off the links to About and Careers. Now 1.5 MB is read (the AI still gets at most 12,000 characters a page), and sites are asked for English. Test added.
 
-| Step | What runs | Calls | Estimated cost |
-| - | - | - | - |
-| 1. `profile` | The profile builder on today's model (Groq) and on Claude Sonnet 5.5: T1 to T5 and the 3 held out. About 10 minutes | 8 + 8 | $0.17 (Groq is on its free plan) |
-| 2. `drafts` | The 5 draft cases on Claude Haiku 5.5, through the claim checks | 5 | under $0.01 |
-| 3. `research` | Research and brief for the 5 companies | 10 | $0.65 |
-| **Total** | | **31** | **about $0.85** |
+## Left for you: the two comparisons
 
-The estimate assumes about 18,000 tokens read and 3,000 written per research call. The run **stops by itself before $2**: before each call it works out the most that call could cost.
+Your settings let only you start an eval run (`ICP_EVAL_GO`, `EMAIL_EVAL_GO`), so I did not. My Phase A runner set one of those switches by itself; that was wrong and is fixed. In a Terminal, in the pipefinch folder (about 10 minutes, about $0.17, the $2 limit still holds):
 
-**After it:** the exact cost, the profile scores side by side, the drafts, five briefs for you to rate "useful" or "not useful", and a recommended model for each step. Nothing about the live site's model or `AI_PROVIDER` changes without your ok.
+```
+PF73_B_GO=yes ICP_EVAL_GO=yes EMAIL_EVAL_GO=yes npm run pf73:b -- evals 2>&1 | tee private/pf73-b/evals.txt
+```
+
+Then say "done", and I report the profile scores (today's model against Sonnet 5.5), the drafts on Haiku 5.5, the total cost and a model for each step.
+
+## Model per step
+
+| Step | Recommendation |
+| - | - |
+| Research, brief | Keep Sonnet 5.5: about $0.10 a company and under 20 seconds of AI time. No other model was tried |
+| Profile, drafts | Open until you run the command above |
+
+Nothing about the live site's model or `AI_PROVIDER` was changed.
+
+## What is built (Phase A)
+
+In a lead's panel: "Research this company" reads up to 5 pages of the company's own website (obeying robots.txt), shows reasons to call with quotes checked by code, a fit score 1 to 10 added up by code, a call prep brief, and "Report wrong research" (saved in the browser). `AI_PROVIDER=anthropic` switches to Anthropic directly; all models are in `lib/ai/models.ts`; every AI call has a token limit, a prompt limit, the daily cap and a log line with its cost. The demo shows a saved example for the five invented US companies. Plan and pass bars: [docs/RESEARCH.md](../RESEARCH.md).
 
 ## For you to know or decide
 
-1. **PF-72 is still not merged**, so the live home page still has the blank "Open the demo" button. This branch does not contain that fix; merge PF-72 as well.
-2. **"The default stays OpenRouter":** in the code, the profile actually runs on Groq, and the drafts too unless the OpenRouter setting is on. I left both exactly as they are. Only the new research uses OpenRouter until you switch to Anthropic.
-3. **60 new sentences are DRAFT** (docs/WORDS-TO-APPROVE.md), plus the two AI instruction texts. Merging puts the research part on the live demo with those words.
-4. **The research robot calls itself `company-research-bot`**, with no name or contact address. Websites like to have one. Should it name Pipefinch and your contact address?
-5. **The brief checker is strict.** On real websites it may drop some sentences or questions. Phase B will show how many.
+1. **PF-72 is now merged.** Merging this branch will conflict in `docs/DECISIONS.md` only (both added lines at the end): keep both.
+2. **"The default stays OpenRouter":** in the code the profile runs on Groq, and the drafts too unless the OpenRouter setting is on. Both are unchanged. Only the new research uses OpenRouter until you switch to Anthropic.
+3. **60 new sentences and 2 AI instruction texts are DRAFT** (docs/WORDS-TO-APPROVE.md). Merging puts the research part on the live demo with those words.
+4. The robot now calls itself `PipefinchResearchBot` with your site and contact address, as you said.
 
-## Tests whose expectations I changed
+## Tests whose expectations changed in Phase A
 
-Each because this round changed the fact, recorded in DECISIONS:
-
-- The AI log line has three new fields (step, prompt version, cost in dollars).
-- The privacy page must now name Anthropic.
-- The approval sheet is no longer empty, because new words are waiting.
-
-## Not checked
-
-No real call to Anthropic or OpenRouter: the request was built from today's documentation and tested against a stand-in. No real website. No real iPhone.
+The AI log line has three new fields; the privacy page must name Anthropic; the approval sheet is no longer empty. Reasons in DECISIONS.
 
 ## Left out on purpose
 
-Prompt caching, Message Batches, a backup model when Anthropic refuses a request, a German brief, saving a research after the page is closed. Reasons in DECISIONS.
+Prompt caching, Message Batches, a backup model when Anthropic refuses a request, a German brief, saving a research after the page is closed.
+
+Left uncommitted, not from this round: the changed pictures in `screenshots/pf-64/`, `docs/rounds/NEXT.md` and the GIF in `docs/n8n/`.

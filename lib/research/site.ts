@@ -11,7 +11,8 @@ export const ROBOT_NAME = "PipefinchResearchBot";
 export const USER_AGENT = `${ROBOT_NAME}/1.0 (+https://pipefinch.vercel.app; contact@chinmaykashyap.com)`;
 
 export const MAX_PAGES = 5;
-export const MAX_PAGE_BYTES = 500_000;
+/** 1.5 MB: many home pages are over half a megabyte, with the links to "About" and "Careers" at the bottom. What the AI reads is capped by MAX_PAGE_CHARACTERS. */
+export const MAX_PAGE_BYTES = 1_500_000;
 /** RFC 9309: at least 500 KiB of a robots.txt is read. */
 const MAX_ROBOTS_BYTES = 512_000;
 export const MAX_PAGE_CHARACTERS = 12_000;

@@ -239,6 +239,18 @@ describe("reading a website", () => {
     expect(await readSite(HOST, website({ "/": page("Coming soon.") }).get)).toEqual({ ok: false, why: "empty" });
   });
 
+  // Found on a real site (Phase B): a home page of more than half a megabyte, with its links to "About" and "Careers" at the bottom.
+  it("finds the links at the bottom of a long home page", async () => {
+    const site = website(full);
+    const long: Get = async (url, limits) => {
+      const answer = await site.get(url, limits);
+      const body = url.pathname === "/" ? page(LONG, `<!--${"x".repeat(900_000)}-->${LINKS}`) : answer.body;
+      return { ...answer, body: body.slice(0, limits.maxBytes) };
+    };
+    const read = await readSite(HOST, long);
+    expect(read.ok && read.pages.map((p) => p.kind)).toEqual(["home", "about", "product", "careers", "news"]);
+  });
+
   it("skips what is not a web page, and cuts a very long one", async () => {
     const site = website({ "/": page(LONG, LINKS), "/about": { contentType: "application/pdf", body: LONG }, "/services": page("word ".repeat(10_000)) });
     const read = await readSite(HOST, site.get);

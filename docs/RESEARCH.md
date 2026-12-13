@@ -34,7 +34,7 @@ If something does not hold up, it is cut in this order: **openers, then the brie
 ## How it works
 
 1. **Input gate.** The lead needs a web address of a public website. No address, no call.
-2. **Fetch.** Our code asks for robots.txt first, then the home page, then at most four pages linked from it (about, product, careers, news). Only https, only the company's own domain, only public network addresses, 6 seconds and 500 KB per page, 20 seconds in all.
+2. **Fetch.** Our code asks for robots.txt first, then the home page, then at most four pages linked from it (about, product, careers, news). Only https, only the company's own domain, only public network addresses, 6 seconds and 1.5 MB per page, 20 seconds in all (500 KB until the first real run, see DECISIONS).
 3. **Second gate.** Under 200 characters of text in all, no AI is asked.
 4. **Reasons to call.** Claude Sonnet 5.5 returns each with a type, a quote and the page. Code drops every one whose quote is not on that page.
 5. **Score.** Code only. See below.

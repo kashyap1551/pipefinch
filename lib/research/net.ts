@@ -69,7 +69,7 @@ export function getPublic(resolve?: Resolve): Get {
     new Promise<Fetched>((done, fail) => {
       // A number address skips the lookup, so it is refused here.
       if (url.protocol !== "https:" || url.port || url.username || url.password || isIP(url.hostname) || url.hostname.startsWith("[")) return fail(new Error("The address is refused"));
-      const sent = request(url, { lookup, agent: false, signal: AbortSignal.timeout(timeoutMs), headers: { "User-Agent": USER_AGENT, Accept: "text/html,text/plain;q=0.9", "Accept-Encoding": "gzip, br" } }, (response) => {
+      const sent = request(url, { lookup, agent: false, signal: AbortSignal.timeout(timeoutMs), headers: { "User-Agent": USER_AGENT, Accept: "text/html,text/plain;q=0.9", "Accept-Language": "en", "Accept-Encoding": "gzip, br" } }, (response) => {
         const status = response.statusCode ?? 0;
         const contentType = String(response.headers["content-type"] ?? "");
         const location = response.headers.location;
