@@ -222,6 +222,12 @@
   color: var(--on-navy);
 }
 
+/* PF-72: a white label that is itself a navy scope (the link on the home page's picture, for the colours' names) keeps navy words.
+   Without this the scope's white wins over the label's own colour, which sits in a layer, and the words are white on white. */
+.navy.home-white {
+  color: var(--navy-mid);
+}
+
 @layer base {
   html {
     /* The room for a scroll bar is kept, so that a page that grows does not shift sideways. */
