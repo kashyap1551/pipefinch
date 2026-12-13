@@ -1,6 +1,23 @@
-# PF-74 and PF-75 report: research you can trust
+# PF-74 to PF-76 report: research you can trust
 
-Branch `pf-74-research-fixes`, from `main` with PF-73 merged. Pushed, not merged, no pull request yet; PF-74 and PF-75 go in one.
+Branch `pf-74-research-fixes`, from `main` with PF-73 merged. Pushed, not merged, no pull request yet; PF-74, PF-75 and PF-76 go in one.
+
+## PF-76: fix the menu rule
+
+**Built. No paid call was made.** Phase B waits for "go PF-76-B".
+
+| Change | What happens now |
+| - | - |
+| Menu rule | Only menu text of 8 words or fewer is refused. TeamViewer's Bechtle headline counts again (also checked on the real pages, no AI); "Help center Find quick answers" is still refused |
+| Refused quotes | The run's file lists each one with the rule that refused it |
+| Joined facts | "…remote access and IT support, and it started in 2005" keeps the first half. It is cut only when both halves have their own subject and verb |
+| Pains | The AI is told a pain is the company's own, not its customers' (DRAFT) |
+
+`npm run verify` is green. Browser tests: 363 passed, 22 skipped.
+
+- **The "2005" test is not word for word from PF-75:** that run never wrote "remote access and IT support" in a sentence. The test joins PF-74's two real sentences.
+- **Still not caught:** "…and was founded in 2005" (no subject of its own) drops the whole sentence.
+- **Before the go:** $0.30 is very likely too tight. The safety stop counts the worst a call could cost, so it would probably refuse the last brief (Typeform). The last run cost $0.25; $0.35 would leave room.
 
 ## PF-75: one fact per sentence
 

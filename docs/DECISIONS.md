@@ -1015,3 +1015,13 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-13 — Builder: **both instruction texts are DRAFT again**; the reviewer's approval of 2026-12-13 covered the PF-74 texts for that run only.
 - 2026-12-13 — **The owner gave "go PF-75-B"** (stop before $0.40, no merge). Run: $0.2523, 0 shown without a source, with the DRAFT instruction texts.
 - 2026-12-13 — Builder: **found in that run: the menu rule refuses a real reason.** TeamViewer shows its Bechtle partnership headline inside its menu, so it was thrown away (checked by reading the pages again, no AI). Recommended, not yet done: refuse only menu text of 8 words or fewer.
+
+## Fix the menu rule (PF-76)
+
+- 2026-12-13 — **The round, from the owner** (docs/rounds/PF-76.md), on the same branch; one pull request for PF-74 to PF-76. Phase B only after "go PF-76-B", stopping before $0.30.
+- 2026-12-13 — **The owner's rule: only menu text of 8 words or fewer is refused.** A quote of 9 words or more is never a label. Checked on TeamViewer's real pages (no AI): the Bechtle headline is accepted again.
+- 2026-12-13 — Builder: **the run's file lists every refused quote with its rule** (private/, never committed). The app shows no more than before.
+- 2026-12-13 — Builder: **joined facts:** a "What they do" sentence that fails is cut at "and", "," or ";" only when both sides have a subject and a verb of their own; each side is then judged alone. "…and was founded in 2005" has no subject of its own, so it stays whole and is dropped. As everywhere, a side that passes is checked for numbers, names and claim words, not for what its quote says.
+- 2026-12-13 — Builder: **PF-75's run holds no sentence with "remote access and IT support"** (its lost one reads "TeamViewer began in 2005 as software for remote access to computers", refused for its quote). The test joins PF-74's two real sentences into one instead.
+- 2026-12-13 — Builder: **the brief's instructions now say a pain is the company's own** (DRAFT).
+

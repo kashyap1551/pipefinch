@@ -2,20 +2,21 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createBudget } from "../lib/ai/budget";
 import { runResearchPart, type ResearchList } from "../lib/eval/pf73";
 
-// The Phase B of PF-74 and PF-75. Real, paid calls: the research of PF-73 again, on the same three companies and the same offer,
+// The Phase B of PF-74, PF-75 and PF-76. Real, paid calls: the research of PF-73 again, on the same three companies and the same offer,
 // so the briefs can be compared. Each round stops before its own limit, counted over every run of that round.
 //   PF74_B_GO=yes npm run pf74:b     only after the owner's "go PF-74-B"
 //   PF75_B_GO=yes npm run pf75:b     only after the owner's "go PF-75-B"
+//   PF76_B_GO=yes npm run pf76:b     only after the owner's "go PF-76-B"
 // Reads private/pf73-b/companies.json; writes to private/<round>-b/ (never committed). Earlier rounds' briefs are left as they are.
 
-const ROUNDS = { pf74: { name: "PF-74", goName: "PF74_B_GO", limitUsd: 0.5 }, pf75: { name: "PF-75", goName: "PF75_B_GO", limitUsd: 0.4 } };
+const ROUNDS = { pf74: { name: "PF-74", goName: "PF74_B_GO", limitUsd: 0.5 }, pf75: { name: "PF-75", goName: "PF75_B_GO", limitUsd: 0.4 }, pf76: { name: "PF-76", goName: "PF76_B_GO", limitUsd: 0.3 } };
 const COMPANIES = "private/pf73-b/companies.json";
 const DOMAINS = ["teamviewer.com", "pipedrive.com", "typeform.com"];
 
 async function main() {
   const log = (line: string) => console.log(line);
   const round = process.argv[2];
-  if (round !== "pf74" && round !== "pf75") {
+  if (round !== "pf74" && round !== "pf75" && round !== "pf76") {
     log(`No call was made. Name the round: ${Object.keys(ROUNDS).join(" or ")}.`);
     process.exitCode = 1;
     return;

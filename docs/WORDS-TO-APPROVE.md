@@ -16,7 +16,7 @@ None.
 
 ## Not on the site
 
-**Waiting for you (PF-74, changed again in PF-75):** the two AI instruction texts, docs/wording/RESEARCH-INSTRUCTIONS.md and docs/wording/BRIEF-INSTRUCTIONS.md.
+**Waiting for you (PF-74, changed again in PF-75, the brief's also in PF-76):** the two AI instruction texts, docs/wording/RESEARCH-INSTRUCTIONS.md and docs/wording/BRIEF-INSTRUCTIONS.md.
 
 Approved on 9 December 2026 by the reviewer for you, at your request (PF-71), and still unread by you. No visitor of the app sees them. Their words are in the files named.
 

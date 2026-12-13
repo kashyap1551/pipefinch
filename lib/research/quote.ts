@@ -6,6 +6,11 @@ import type { Page } from "./site";
 export const MIN_QUOTE = 12;
 const MIN_WORDS = 3;
 export const MAX_QUOTE = 300;
+/** PF-76: menu text of more words than this is a headline or a sentence, and may be quoted. */
+export const MOST_LABEL_WORDS = 8;
+
+/** A quote a run refused, and the rule that refused it (PF-76): kept for the owner's own runs, so that a loss can be explained. */
+export type Refusal = { part: "reason to call" | "what they do" | "pain" | "opener"; quote: string; url: string; rule: string; /** The brief's sentence that rested on the quote. */ sentence?: string };
 
 export const flat = (text: string): string =>
   text
@@ -39,7 +44,9 @@ const sameAddress = (a: string, b: string) => a.replace(/\/$/, "") === b.replace
  * another. A sentence that merely holds a menu's words is not.
  */
 function onlyLabels(words: string, labels: readonly string[]): boolean {
-  const said = labels.map((label) => flat(label).replace(AROUND, "")).filter((label) => WORD.test(label));
+  const short = (text: string) => text.split(" ").length <= MOST_LABEL_WORDS;
+  if (!short(words)) return false;
+  const said = labels.map((label) => flat(label).replace(AROUND, "")).filter((label) => WORD.test(label) && short(label));
   if (said.some((label) => stands(words, label))) return true;
   let rest = ` ${words} `;
   for (const label of said.sort((a, b) => b.length - a.length)) {
@@ -56,10 +63,21 @@ function without(text: string, words: string): string {
   return text;
 }
 
-/** The page a quote stands on, when it is the one named; null otherwise, and for a quote that is only a menu label. */
-export function quoteOn(quote: string, url: string, pages: readonly Page[]): Page | null {
-  if (quote.length > MAX_QUOTE * 2) return null;
+export type Found = { page: Page; why?: undefined } | { page: null; why: string };
+
+/** The page a quote stands on, when it is the one named; else why it is refused. */
+export function findQuote(quote: string, url: string, pages: readonly Page[]): Found {
+  const no = (why: string): Found => ({ page: null, why });
   const words = flat(quote).replace(AROUND, "");
-  if (words.length < MIN_QUOTE || words.length > MAX_QUOTE || words.split(" ").length < MIN_WORDS) return null;
-  return pages.find((page) => sameAddress(page.url, url) && stands(words, flat(page.text)) && !onlyLabels(words, page.labels ?? [])) ?? null;
+  if (quote.length > MAX_QUOTE * 2 || words.length > MAX_QUOTE) return no("The quote is longer than a passage.");
+  if (words.length < MIN_QUOTE || words.split(" ").length < MIN_WORDS) return no("The quote is too short to show anything.");
+  const named = pages.filter((page) => sameAddress(page.url, url));
+  if (!named.length) return no("The page it names was not read.");
+  const holds = named.filter((page) => stands(words, flat(page.text)));
+  if (!holds.length) return no("The quote is not on the page it names.");
+  const page = holds.find((held) => !onlyLabels(words, held.labels ?? []));
+  return page ? { page } : no(`The quote is only a menu label (${MOST_LABEL_WORDS} words or fewer).`);
 }
+
+/** The page a quote stands on, when it is the one named; null otherwise, and for a quote that is only a menu label. */
+export const quoteOn = (quote: string, url: string, pages: readonly Page[]): Page | null => findQuote(quote, url, pages).page;

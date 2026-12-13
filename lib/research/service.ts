@@ -16,6 +16,7 @@ import { readResearchInstructions, type ResearchStep } from "./instructions";
 import { researchError, type ResearchError, type ResearchErrorKind } from "./messages";
 import { getPublic } from "./net";
 import { buildBriefPrompt, buildResearchPrompt } from "./prompts";
+import type { Refusal } from "./quote";
 import { checkSignals, signalsSchema } from "./signals";
 import { readSite, type Get, type Page, type SiteFailure } from "./site";
 import type { Research } from "./types";
@@ -35,8 +36,8 @@ export type ResearchDeps = AiAllowance & {
   /** With it, each call writes one log line. */
   callRoute?: CallRoute;
   maxRetries?: number;
-  /** Told what was read and what the checks left out. For the owner's own runs: the app does not set it. */
-  seen?: (found: { pages: Page[]; dropped: string[] }) => void;
+  /** Told what was read, what the checks left out and which quotes they refused. For the owner's own runs: the app does not set it. */
+  seen?: (found: { pages: Page[]; dropped: string[]; refused: Refusal[] }) => void;
 };
 
 export function serverResearchDeps(env: Record<string, string | undefined> = process.env, allowance: AiAllowance = NO_ALLOWANCE, callRoute: CallRoute = "/api/research"): ResearchDeps {
@@ -95,10 +96,12 @@ export async function researchCompany({ lead, sellerDescription }: ResearchInput
     const { pages } = site;
 
     if (!(await deps.takeCall())) return failed("daily_cap");
-    const found = checkSignals(await ask("research", research, buildResearchPrompt(lead.company.name, pages), signalsSchema), pages, lead.company.name);
+    const refused: Refusal[] = [];
+    const refuse = (refusal: Refusal) => void refused.push(refusal);
+    const found = checkSignals(await ask("research", research, buildResearchPrompt(lead.company.name, pages), signalsSchema), pages, lead.company.name, refuse);
     const base: Research = { pages: pages.map(({ url, kind }) => ({ url, kind })), signals: found.signals, droppedSignals: found.dropped, brief: null, droppedSentences: 0 };
     const without = (noBrief: Research["noBrief"]): ResearchResult => {
-      deps.seen?.({ pages, dropped: [] });
+      deps.seen?.({ pages, dropped: [], refused });
       return { ok: true, research: { ...base, noBrief } };
     };
     if (!writer) return without("needs_description");
@@ -107,8 +110,8 @@ export async function researchCompany({ lead, sellerDescription }: ResearchInput
     // The reasons are paid for: a brief that fails does not take them with it.
     try {
       const prompt = buildBriefPrompt({ companyName: lead.company.name, sellerDescription: description, jobTitle: lead.person.jobTitle, signals: found.signals, pages });
-      const checked = checkBrief(await ask("brief", writer, prompt, briefSchema), pages, { sellerDescription: description, lead });
-      deps.seen?.({ pages, dropped: checked.dropped });
+      const checked = checkBrief(await ask("brief", writer, prompt, briefSchema), pages, { sellerDescription: description, lead }, refuse);
+      deps.seen?.({ pages, dropped: checked.dropped, refused });
       return { ok: true, research: { ...base, brief: checked.brief, droppedSentences: checked.dropped.length, ...(checked.brief ? {} : { noBrief: "nothing_held" as const }) } };
     } catch (error) {
       deps.report?.(error, { sent, names });

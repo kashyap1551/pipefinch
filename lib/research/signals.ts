@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { quoteLanguage } from "./language";
-import { flat, quoteOn } from "./quote";
+import { findQuote, flat, type Refusal } from "./quote";
 import type { Page, PageKind } from "./site";
 
 // The reasons to call ("why now"), as the model gives them and as our code keeps them. The model only reads: what is shown is our
@@ -82,22 +82,34 @@ function borneOut(type: SignalType, quote: string, kind: PageKind, companyName: 
   return (type === "new_product" || type === "partnership") && newIntegration(quote, companyName) ? "new_product" : null;
 }
 
+/** Why words that are on the page are no reason to call now, in the owner's run's words. */
+function whyNoReason(type: SignalType, quote: string): string {
+  if (type === "other") return "It is not a reason to call now (kind \"other\").";
+  if (type === "hiring" || type === "hiring_sales") return ROLE_TITLE.test(flat(quote)) ? "Neither the careers page nor a word for hiring." : "A hiring reason needs a role's title.";
+  return `No word in the quote for its kind (${type}), so it is not a reason to call now.`;
+}
+
 /**
  * Only reasons to call now whose quote stands on the page they name, each passage once. `dropped` counts those whose quote did
  * not; one that is no reason to call now is left out without being counted, since its source is not what is wrong with it.
  */
-export function checkSignals(answer: SignalsAnswer, pages: readonly Page[], companyName = ""): { signals: Signal[]; dropped: number } {
+export function checkSignals(answer: SignalsAnswer, pages: readonly Page[], companyName = "", refused: (refusal: Refusal) => void = () => {}): { signals: Signal[]; dropped: number } {
   const signals: Signal[] = [];
   const seen = new Set<string>();
   let dropped = 0;
   for (const { type, quote, url } of answer.signals) {
-    const page = quoteOn(quote, url, pages);
+    const refuse = (rule: string) => refused({ part: "reason to call", quote, url, rule });
+    const { page, why } = findQuote(quote, url, pages);
     if (!page) {
       dropped++;
+      refuse(why);
       continue;
     }
     const reason = borneOut(type, quote, page.kind, companyName);
     const key = flat(quote);
+    if (!reason) refuse(whyNoReason(type, quote));
+    else if (seen.has(key)) refuse("The same passage is listed already.");
+    else if (signals.length >= MAX_SIGNALS) refuse(`More than ${MAX_SIGNALS} reasons.`);
     if (!reason || seen.has(key) || signals.length >= MAX_SIGNALS) continue;
     seen.add(key);
     const lang = quoteLanguage(quote, page.lang);

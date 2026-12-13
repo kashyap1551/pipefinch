@@ -13,6 +13,7 @@
     "pf73:b": "tsx scripts/pf73-b.ts",
     "pf74:b": "tsx scripts/rerun-b.ts pf74",
     "pf75:b": "tsx scripts/rerun-b.ts pf75",
+    "pf76:b": "tsx scripts/rerun-b.ts pf76",
     "test": "vitest run",
     "verify": "tsx scripts/verify.ts",
     "e2e": "playwright test",

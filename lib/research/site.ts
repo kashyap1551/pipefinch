@@ -1,5 +1,6 @@
 import { companyHost, onSite } from "./address";
 import { headingOf, labelsOf, linksOf, pageLanguage, pageText, type Labels, type Link } from "./html";
+import { MOST_LABEL_WORDS } from "./quote";
 import { allows, parseRobots, type Rules } from "./robots";
 
 // Reading up to five public pages of a company's OWN website: the home page, and from its links one page each about the company,
@@ -52,8 +53,6 @@ const LISTING_PART = /template|vorlage|^(category|categories|kategorien?|tags?|g
 const LISTING_HEADING = /\btemplates?\b|vorlage/i;
 /** A product page that turns out to be a list is passed over for the next best; no more than this many are opened. */
 const PRODUCT_TRIES = 3;
-/** A link or button this short that stands on two of the pages read is a menu's or a footer's entry, whatever it is built of. A longer one may be a headline. */
-const MOST_LABEL_WORDS = 8;
 
 function segments(url: URL): string[] {
   try {
@@ -96,7 +95,10 @@ const nextHop = (from: URL, location: string): URL | null => {
   }
 };
 
-/** Gives each page its labels: its menus', and the short links and buttons it shares with another page read. */
+/**
+ * Gives each page its labels: its menus', and the short links and buttons it shares with another page read, which are a menu's or
+ * a footer's entries whatever they are built of. The quote check refuses only the short ones (lib/research/quote.ts).
+ */
 function labelPages(pages: readonly Page[], found: ReadonlyMap<Page, Labels>): void {
   const short = (words: string) => words.split(" ").length <= MOST_LABEL_WORDS;
   const onPages = new Map<string, number>();
