@@ -1,6 +1,27 @@
-# PF-74 report: research you can trust
+# PF-74 and PF-75 report: research you can trust
 
-Branch `pf-74-research-fixes`, from `main` with PF-73 merged. Pushed, not merged, no pull request.
+Branch `pf-74-research-fixes`, from `main` with PF-73 merged. Pushed, not merged, no pull request yet; PF-74 and PF-75 go in one.
+
+## PF-75: one fact per sentence
+
+**Built. No paid call was made.** Phase B waits for "go PF-75-B".
+
+| # | Change | What happens now |
+| - | - | - |
+| 1 | One fact per sentence | The AI is asked for it, and code checks each "What they do" sentence alone. TeamViewer's "remote access and IT support" stays while "2005" goes |
+| 2 | No menu labels as quotes | Text in a menu, or a short link repeated across pages, is refused. "Help center Find quick answers" is a test |
+| 3 | Launches and integrations | "Connect Claude, ChatGPT… to your account" counts, as "They have something new". A list of 500 tools does not |
+
+`npm run verify` is green. Browser tests: 363 passed, 22 skipped.
+
+**Not proven until Phase B:**
+- The menu rule was not tried on the real Typeform page. It could also refuse a short announcement banner that repeats on every page.
+- Code now accepts an integration as a reason, but the AI still has to pick the line.
+- Pains and openers are still dropped whole, and two facts joined inside one sentence still go together.
+
+**Approval:** both instruction texts changed again and are DRAFT. The reviewer's earlier approval covered the PF-74 run only.
+
+**Phase B plan:** the same three companies and offer, about $0.25, stops before $0.40, compared with PF-73 and PF-74.
 
 **Phase A and Phase B are done.** Phase B cost **$0.25** (stop at $0.50).
 

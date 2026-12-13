@@ -97,6 +97,48 @@ export function headingOf(html: string): string {
   return oneSpace(entities(`${title}\n${heading}`));
 }
 
+export type Labels = { /** What stands in a menu or navigation: every piece of text, and every link and button. */ menu: string[]; /** The words of every link and button. */ links: string[] };
+
+const MENU_TAGS = new Set(["nav", "menu"]);
+const MENU_ROLE = /(?:^|\s)role\s*=\s*["']?(navigation|menu|menubar|menuitem)(?![a-z])/i;
+
+/** PF-75: the words of a page that are labels to press, not something the company says. */
+export function labelsOf(html: string): Labels {
+  const menu: string[] = [];
+  const links: string[] = [];
+  /** The menu we are inside, and how many of its own tag are open in it. */
+  let zone: { tag: string; depth: number } | null = null;
+  let label: string | null = null;
+  const keep = () => {
+    const said = label === null ? "" : oneSpace(entities(label));
+    label = null;
+    if (!said) return;
+    links.push(said);
+    if (zone) menu.push(said);
+  };
+  for (const part of parts(html)) {
+    if ("text" in part) {
+      if (label !== null && label.length < 200) label += part.text;
+      const said = zone ? oneSpace(entities(part.text)) : "";
+      if (said) menu.push(said);
+      continue;
+    }
+    const pressed = part.tag === "a" || part.tag === "button";
+    if (pressed) {
+      keep();
+      if (!part.closing) label = "";
+    } else if (label !== null) label += " ";
+    if (zone && part.tag === zone.tag) {
+      zone.depth += part.closing ? -1 : 1;
+      if (zone.depth === 0) zone = null;
+    } else if (!zone && !part.closing && !part.attributes.endsWith("/") && (MENU_TAGS.has(part.tag) || MENU_ROLE.test(part.attributes.slice(0, 2000)))) {
+      zone = { tag: part.tag, depth: 1 };
+    }
+  }
+  keep();
+  return { menu, links };
+}
+
 export type Link = { url: string; words: string };
 
 const HREF = /(?:^|\s)href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i;

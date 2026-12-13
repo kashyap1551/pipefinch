@@ -34,10 +34,32 @@ function stands(words: string, text: string): boolean {
 
 const sameAddress = (a: string, b: string) => a.replace(/\/$/, "") === b.replace(/\/$/, "");
 
-/** The page a quote stands on, when it is the one named; null otherwise. */
+/**
+ * PF-75: whether the words are only what a page's menus and buttons say: a part of one label, or several labels read one after
+ * another. A sentence that merely holds a menu's words is not.
+ */
+function onlyLabels(words: string, labels: readonly string[]): boolean {
+  const said = labels.map((label) => flat(label).replace(AROUND, "")).filter((label) => WORD.test(label));
+  if (said.some((label) => stands(words, label))) return true;
+  let rest = ` ${words} `;
+  for (const label of said.sort((a, b) => b.length - a.length)) {
+    while (stands(label, rest)) rest = without(rest, label);
+  }
+  return !WORD.test(rest);
+}
+
+/** The text with the first place the words stand as whole words blanked. */
+function without(text: string, words: string): string {
+  for (let at = text.indexOf(words); at >= 0; at = text.indexOf(words, at + 1)) {
+    if (!WORD.test(text[at - 1] ?? "") && !WORD.test(text[at + words.length] ?? "")) return `${text.slice(0, at)} ${text.slice(at + words.length)}`;
+  }
+  return text;
+}
+
+/** The page a quote stands on, when it is the one named; null otherwise, and for a quote that is only a menu label. */
 export function quoteOn(quote: string, url: string, pages: readonly Page[]): Page | null {
   if (quote.length > MAX_QUOTE * 2) return null;
   const words = flat(quote).replace(AROUND, "");
   if (words.length < MIN_QUOTE || words.length > MAX_QUOTE || words.split(" ").length < MIN_WORDS) return null;
-  return pages.find((page) => sameAddress(page.url, url) && stands(words, flat(page.text))) ?? null;
+  return pages.find((page) => sameAddress(page.url, url) && stands(words, flat(page.text)) && !onlyLabels(words, page.labels ?? [])) ?? null;
 }

@@ -49,25 +49,44 @@ const KIND_WORDS: Record<Exclude<ReasonType, "hiring" | "hiring_sales">, RegExp>
   partnership: /partner|team(s|ed|ing)? up|collaborat|joint|kooper|samarbet/,
 };
 
+/** A connection with another tool (PF-75): "integrates with", "connect X to your account", "now works with". English, German, Swedish. */
+const INTEGRATION = /(?<!\p{L})(integrat(es|ed|ion|ions)? (with|for|mit)|connects? .{1,80}? to (your|the|their|our)|now (works|connects|syncs) with|schnittstelle (zu|für)|anbindung an|integrerar? med)(?!\p{L})/u;
+/** A list of everything they work with is not news. */
+const CATALOGUE = /(\d[\d.,]*\+?|hundreds of|thousands of|dozens of|many) *(other |more )?(tools|apps|integrations|services|anwendungen)/;
+
+/** A new connection: the words say so, and name something that is neither the company nor the sentence's first word. */
+function newIntegration(quote: string, companyName: string): boolean {
+  const words = flat(quote);
+  if (!INTEGRATION.test(words) || CATALOGUE.test(words)) return false;
+  const own = new Set(flat(companyName).split(" "));
+  return quote
+    .split(/[^\p{L}\p{N}-]+/u)
+    .filter(Boolean)
+    .slice(1)
+    .some((word) => /^\p{Lu}/u.test(word) && !own.has(word.toLowerCase()));
+}
+
 /**
  * The kind the company's own words bear out; null when they are no reason to call now. A job needs a role's title, and the
  * careers page or a word for hiring. A job that is not in sales stays a reason under its own name.
  */
-function borneOut(type: SignalType, quote: string, kind: PageKind): ReasonType | null {
+function borneOut(type: SignalType, quote: string, kind: PageKind, companyName: string): ReasonType | null {
   const words = flat(quote);
   if (type === "other") return null;
   if (type === "hiring" || type === "hiring_sales") {
     if (!ROLE_TITLE.test(words) || !(kind === "careers" || HIRING.test(words))) return null;
     return type === "hiring_sales" && SALES.test(words) ? "hiring_sales" : "hiring";
   }
-  return KIND_WORDS[type].test(words) ? type : null;
+  if (KIND_WORDS[type].test(words)) return type;
+  // A launch or a new integration is something new, under whichever of the two names the model gave it (PF-75).
+  return (type === "new_product" || type === "partnership") && newIntegration(quote, companyName) ? "new_product" : null;
 }
 
 /**
  * Only reasons to call now whose quote stands on the page they name, each passage once. `dropped` counts those whose quote did
  * not; one that is no reason to call now is left out without being counted, since its source is not what is wrong with it.
  */
-export function checkSignals(answer: SignalsAnswer, pages: readonly Page[]): { signals: Signal[]; dropped: number } {
+export function checkSignals(answer: SignalsAnswer, pages: readonly Page[], companyName = ""): { signals: Signal[]; dropped: number } {
   const signals: Signal[] = [];
   const seen = new Set<string>();
   let dropped = 0;
@@ -77,7 +96,7 @@ export function checkSignals(answer: SignalsAnswer, pages: readonly Page[]): { s
       dropped++;
       continue;
     }
-    const reason = borneOut(type, quote, page.kind);
+    const reason = borneOut(type, quote, page.kind, companyName);
     const key = flat(quote);
     if (!reason || seen.has(key) || signals.length >= MAX_SIGNALS) continue;
     seen.add(key);

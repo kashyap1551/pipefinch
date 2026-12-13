@@ -29,7 +29,7 @@ export async function demoResearch(lead: Lead, sellerDescription: string): Promi
   if (!host) return null;
   const read = await readSite(host, savedPages(DEMO_SITES[host]));
   if (!read.ok) return null;
-  const { signals, dropped } = checkSignals(DEMO_ANSWERS[host].signals, read.pages);
+  const { signals, dropped } = checkSignals(DEMO_ANSWERS[host].signals, read.pages, lead.company.name);
   const base = { pages: read.pages.map(({ url, kind }) => ({ url, kind })), signals, droppedSignals: dropped };
   // A brief about route planning would mislead someone who sells something else.
   if (sellerDescription.trim() !== OFFER) return { ...base, brief: null, droppedSentences: 0, noBrief: "other_offer" };

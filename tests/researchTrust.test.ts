@@ -30,9 +30,10 @@ describe("1. a fact's numbers and names must stand in its own quote", () => {
   const about = page("SampleSoft began in 2005 in Göppingen.\nToday more than 620,000 customers around the world trust SampleSoft.");
   const QUOTE = "Today more than 620,000 customers around the world trust SampleSoft";
 
+  // PF-75 changed the rule for what the company does: each sentence stands or falls alone, so the first one now stays.
   it("drops a sentence with a year and a town its quote does not hold", () => {
     const { brief, dropped } = what([about], "SampleSoft makes remote access software. It started in 2005 in Göppingen and now serves more than 620,000 customers worldwide.", QUOTE);
-    expect(brief).toBeNull();
+    expect(brief?.whatTheyDo.map((f) => f.text)).toEqual(["SampleSoft makes remote access software."]);
     expect(dropped).toHaveLength(1);
     expect(dropped[0]).toContain("2005");
     expect(dropped[0]).toContain("Göppingen");

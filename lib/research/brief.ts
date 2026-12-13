@@ -27,6 +27,8 @@ export type Brief = { whatTheyDo: Fact[]; pains: Fact[]; questions: string[]; op
 
 export const MOST = { whatTheyDo: 3, pains: 3, questions: 5, openers: 2 } as const;
 const MAX_SENTENCE = 300;
+/** Where one sentence ends and the next begins; not after a short form such as "e.g." or "Inc.". */
+const SENTENCE_BREAK = /(?<=[.!?])(?<!\b(?:[Ee]\.g|[Ii]\.e|[Vv]s|[Ee]tc|[Ii]nc|[Ll]td|[Cc]o|[Cc]orp|[Dd]r|[Mm]r|[Mm]s|[Ss]t|[Aa]pprox|U\.S|U\.K)\.)\s+(?=[\p{Lu}\p{N}“"])/u;
 
 export type BriefSources = { sellerDescription: string; lead: Lead };
 
@@ -66,15 +68,19 @@ export function checkBrief(answer: BriefAnswer, pages: readonly Page[], sources:
   };
   const unique = <T>(items: T[], key: (item: T) => string, most: number): T[] => [...new Map(items.map((item) => [key(item), item])).values()].slice(0, most);
 
-  const facts = (given: BriefAnswer["pains"], most: number): Fact[] =>
+  /**
+   * `bySentence` (PF-75): each sentence stands or falls alone, so one bad number does not take a good fact with it. Only for what
+   * the company does: in a pain or an opener a later sentence leans on the one before it.
+   */
+  const facts = (given: BriefAnswer["pains"], most: number, bySentence = false): Fact[] =>
     unique(
       unique(given, (f) => flat(f.text), given.length).flatMap(({ text, quote, url }) => {
         const page = quoteOn(quote, url, pages);
         if (!page) {
-          dropped.push(`${text} — Its quote is not on the page it names.`);
+          dropped.push(`${text} — Its quote is not on the page it names, or is only a menu label.`);
           return [];
         }
-        const sentence = clean(text, quote);
+        const sentence = bySentence ? text.split(SENTENCE_BREAK).flatMap((part) => clean(part, quote) ?? []).join(" ") : clean(text, quote);
         const lang = quoteLanguage(quote, page.lang);
         return sentence ? [{ text: sentence, quote: quote.trim(), url: page.url, kind: page.kind, ...(lang ? { lang } : {}) }] : [];
       }),
@@ -83,7 +89,7 @@ export function checkBrief(answer: BriefAnswer, pages: readonly Page[], sources:
     );
 
   const brief: Brief = {
-    whatTheyDo: facts(answer.whatTheyDo, MOST.whatTheyDo),
+    whatTheyDo: facts(answer.whatTheyDo, MOST.whatTheyDo, true),
     pains: facts(answer.pains, MOST.pains),
     questions: unique(
       unique(answer.questions, flat, answer.questions.length).flatMap((q) => clean(q) ?? []),

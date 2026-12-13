@@ -1,5 +1,5 @@
 import { companyHost, onSite } from "./address";
-import { headingOf, linksOf, pageLanguage, pageText, type Link } from "./html";
+import { headingOf, labelsOf, linksOf, pageLanguage, pageText, type Labels, type Link } from "./html";
 import { allows, parseRobots, type Rules } from "./robots";
 
 // Reading up to five public pages of a company's OWN website: the home page, and from its links one page each about the company,
@@ -31,7 +31,7 @@ export type Get = (url: URL, limits: { timeoutMs: number; maxBytes: number }) =>
 export const PAGE_KINDS = ["home", "about", "product", "careers", "news"] as const;
 export type PageKind = (typeof PAGE_KINDS)[number];
 /** `lang`: the page's language, "de" and so on; absent when neither the page nor its words say (PF-74). */
-export type Page = { url: string; kind: PageKind; text: string; lang?: string };
+export type Page = { url: string; kind: PageKind; text: string; lang?: string; /** Words of menus and buttons: never a quote (PF-75). */ labels?: string[] };
 
 export type SiteFailure = "unreachable" | "forbidden" | "empty";
 export type SiteRead = { ok: true; pages: Page[] } | { ok: false; why: SiteFailure };
@@ -52,6 +52,8 @@ const LISTING_PART = /template|vorlage|^(category|categories|kategorien?|tags?|g
 const LISTING_HEADING = /\btemplates?\b|vorlage/i;
 /** A product page that turns out to be a list is passed over for the next best; no more than this many are opened. */
 const PRODUCT_TRIES = 3;
+/** A link or button this short that stands on two of the pages read is a menu's or a footer's entry, whatever it is built of. A longer one may be a headline. */
+const MOST_LABEL_WORDS = 8;
 
 function segments(url: URL): string[] {
   try {
@@ -93,6 +95,20 @@ const nextHop = (from: URL, location: string): URL | null => {
     return null;
   }
 };
+
+/** Gives each page its labels: its menus', and the short links and buttons it shares with another page read. */
+function labelPages(pages: readonly Page[], found: ReadonlyMap<Page, Labels>): void {
+  const short = (words: string) => words.split(" ").length <= MOST_LABEL_WORDS;
+  const onPages = new Map<string, number>();
+  for (const page of pages) {
+    for (const words of new Set(found.get(page)?.links.filter(short).map((w) => w.toLowerCase()))) onPages.set(words, (onPages.get(words) ?? 0) + 1);
+  }
+  for (const page of pages) {
+    const { menu = [], links = [] } = found.get(page) ?? {};
+    const labels = [...new Set([...menu, ...links.filter((words) => (onPages.get(words.toLowerCase()) ?? 0) > 1)])];
+    if (labels.length) page.labels = labels;
+  }
+}
 
 /** Thrown inside readSite only: the site's rules say no. */
 const FORBIDDEN = Symbol("forbidden");
@@ -163,10 +179,13 @@ export async function readSite(host: string, get: Get, now: () => number = Date.
   }
   if (!home) return { ok: false, why: "unreachable" };
 
+  const found = new Map<Page, Labels>();
   const read = (url: URL, kind: PageKind, html: string): Page => {
     const text = pageText(html).slice(0, MAX_PAGE_CHARACTERS);
     const lang = pageLanguage(html, text);
-    return { url: url.href, kind, text, ...(lang ? { lang } : {}) };
+    const page: Page = { url: url.href, kind, text, ...(lang ? { lang } : {}) };
+    found.set(page, labelsOf(html));
+    return page;
   };
   const pages = [read(home.url, "home", home.html)];
   for (const { urls, kind } of choose(linksOf(home.html, home.url), host, home.url.href).slice(0, MAX_PAGES - 1)) {
@@ -182,6 +201,7 @@ export async function readSite(host: string, get: Get, now: () => number = Date.
       break;
     }
   }
+  labelPages(pages, found);
   const useful = pages.filter((p) => p.text.length >= MIN_PAGE_TEXT);
   return useful.reduce((sum, p) => sum + p.text.length, 0) < MIN_TEXT ? { ok: false, why: "empty" } : { ok: true, pages: useful };
 }

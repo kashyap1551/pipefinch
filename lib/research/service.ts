@@ -95,7 +95,7 @@ export async function researchCompany({ lead, sellerDescription }: ResearchInput
     const { pages } = site;
 
     if (!(await deps.takeCall())) return failed("daily_cap");
-    const found = checkSignals(await ask("research", research, buildResearchPrompt(lead.company.name, pages), signalsSchema), pages);
+    const found = checkSignals(await ask("research", research, buildResearchPrompt(lead.company.name, pages), signalsSchema), pages, lead.company.name);
     const base: Research = { pages: pages.map(({ url, kind }) => ({ url, kind })), signals: found.signals, droppedSignals: found.dropped, brief: null, droppedSentences: 0 };
     const without = (noBrief: Research["noBrief"]): ResearchResult => {
       deps.seen?.({ pages, dropped: [] });

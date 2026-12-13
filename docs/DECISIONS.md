@@ -1004,3 +1004,13 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-13 — Builder: **both AI instruction texts are changed to say the new rules, and are DRAFT again** (the owner's rule 10), as is the one new sentence on the site.
 - 2026-12-13 — **The owner gave "go PF-74-B"** (stop before $0.50, no merge). **The reviewer approved, at the owner's request, the new sentence and the two changed instruction texts for this Phase B run only.** This is the reviewer's approval, not the owner's; all three stay DRAFT until final approval after the results.
 - 2026-12-13 — **Phase B run:** TeamViewer, Pipedrive and Typeform again, $0.2473 of $0.50 at list prices; 0 shown without a source. TeamViewer lost its core description, because one sentence joined it to a year its quote did not hold. Comparison: docs/rounds/PF-74-report.md.
+
+## One fact per sentence (PF-75)
+
+- 2026-12-13 — **The round, from the owner** (docs/rounds/PF-75.md), on the PF-74 branch, for one pull request. Phase B only after "go PF-75-B", at most $0.40.
+- 2026-12-13 — Builder: **one fact per sentence:** asked in the brief's instructions, and in code each sentence of "What they do" now stands or falls alone. Pains and openers are still dropped whole, since a later sentence leans on the one before. Two facts joined inside one sentence still go together.
+- 2026-12-13 — Builder: **a menu or navigation label is never a quote:** text in `<nav>`, `<menu>` or a menu role, and a link or button of 8 words or fewer that stands on two of the pages read. A short banner repeated on every page is lost with it; a label built otherwise slips through.
+- 2026-12-13 — Builder: **a launch or new integration is a reason to call** ("They have something new"): "integrates with", "connect … to your", "now works with", naming a tool; a count of many tools is not one. No new sentence on the site.
+- 2026-12-13 — Builder: **one PF-74 test expectation changed with the rule** (tests/researchTrust.test.ts): the good first sentence now stays when the one with "2005" goes.
+- 2026-12-13 — Builder: **both instruction texts are DRAFT again**; the reviewer's approval of 2026-12-13 covered the PF-74 texts for that run only.
+
