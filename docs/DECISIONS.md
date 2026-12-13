@@ -1013,4 +1013,5 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-13 — Builder: **a launch or new integration is a reason to call** ("They have something new"): "integrates with", "connect … to your", "now works with", naming a tool; a count of many tools is not one. No new sentence on the site.
 - 2026-12-13 — Builder: **one PF-74 test expectation changed with the rule** (tests/researchTrust.test.ts): the good first sentence now stays when the one with "2005" goes.
 - 2026-12-13 — Builder: **both instruction texts are DRAFT again**; the reviewer's approval of 2026-12-13 covered the PF-74 texts for that run only.
-
+- 2026-12-13 — **The owner gave "go PF-75-B"** (stop before $0.40, no merge). Run: $0.2523, 0 shown without a source, with the DRAFT instruction texts.
+- 2026-12-13 — Builder: **found in that run: the menu rule refuses a real reason.** TeamViewer shows its Bechtle partnership headline inside its menu, so it was thrown away (checked by reading the pages again, no AI). Recommended, not yet done: refuse only menu text of 8 words or fewer.

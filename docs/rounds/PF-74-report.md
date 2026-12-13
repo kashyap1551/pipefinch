@@ -4,7 +4,23 @@ Branch `pf-74-research-fixes`, from `main` with PF-73 merged. Pushed, not merged
 
 ## PF-75: one fact per sentence
 
-**Built. No paid call was made.** Phase B waits for "go PF-75-B".
+**Built, and Phase B is done:** $0.25 (stop at $0.40), nothing shown without a source.
+
+### Phase B: the three rounds side by side
+
+| | TeamViewer 73 → 74 → 75 | Pipedrive 73 → 74 → 75 | Typeform 73 → 74 → 75 |
+| - | - | - | - |
+| Reasons to call | 4 → 2 → **1** | 3 → 2 → 2 | 4 → 1 → **2** |
+| Sentences with a quote kept | 6 → 5 → 5 | 6 → 7 → 8 | 5 → 6 → 8 |
+| Fit score | 5 → 5 → **4** | 4 → 4 → 4 | 4 → 4 → 4 |
+
+- **TeamViewer does not keep "remote access and IT support".** The AI again put it in one sentence with "2005", against its new instruction, and the quote it gave was refused. The run does not keep refused quotes, so why is not known.
+- **TeamViewer lost the Bechtle partnership, a real reason to call, and a point of score with it. The new menu rule is at fault:** the site shows that headline inside its menu on every page. Confirmed by reading TeamViewer's pages once more (no AI, no cost): the headline is refused as a menu label. So is the menu's line "Schneller und sicherer Remote-Zugriff und IT-Support".
+- **One wrong inference:** a TeamViewer pain reads the page's "overloaded IT teams" (their customers') as TeamViewer's own support team.
+- **Typeform is clearly better:** the Claude and ChatGPT connection is back (reason, pain and opener), and the menu label "Help center Find quick answers" is gone.
+- **Pipedrive:** no important change. "What they do" is now one fact per sentence.
+
+**Verdict:** fix the menu rule before merging. Suggested: refuse only short menu text (8 words or fewer), so a headline shown in a menu counts again; and keep refused quotes in the run's file.
 
 | # | Change | What happens now |
 | - | - | - |
@@ -14,16 +30,13 @@ Branch `pf-74-research-fixes`, from `main` with PF-73 merged. Pushed, not merged
 
 `npm run verify` is green. Browser tests: 363 passed, 22 skipped.
 
-**Not proven until Phase B:**
-- The menu rule was not tried on the real Typeform page. It could also refuse a short announcement banner that repeats on every page.
-- Code now accepts an integration as a reason, but the AI still has to pick the line.
-- Pains and openers are still dropped whole, and two facts joined inside one sentence still go together.
+**Still true:** pains and openers are dropped whole, and two facts joined inside one sentence go together.
 
 **Approval:** both instruction texts changed again and are DRAFT. The reviewer's earlier approval covered the PF-74 run only.
 
-**Phase B plan:** the same three companies and offer, about $0.25, stops before $0.40, compared with PF-73 and PF-74.
+The new briefs are in `private/pf75-b/briefs/`, not rated yet.
 
-**Phase A and Phase B are done.** Phase B cost **$0.25** (stop at $0.50).
+## PF-74
 
 ## Phase B: the new briefs against PF-73's
 
