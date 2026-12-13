@@ -1,5 +1,12 @@
 # Handoff
 
+## Next session
+
+- Branch `pf-74-research-fixes`, pushed, not merged, no pull request yet. Last work commit `6cba2ac` (this note is committed after it).
+- Done: PF-74, PF-75, PF-76 Phase A, SHOWCASE-1 (README top; pictures in docs/pictures/showcase/).
+- Waits: PF-76-B after “go PF-76-B, stop before $0.35” (scripts/rerun-b.ts still says $0.30: raise it first).
+- Then: one pull request for all of it.
+
 ## START HERE
 
 - **Live:** `main` deploys https://pipefinch.vercel.app. The demo shows 29 of the 33 prepared drafts (Claude Haiku, each read by the reviewer) and the template for the rest. Real leads work for access-code holders, at most 5 a search.
