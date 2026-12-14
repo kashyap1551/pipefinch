@@ -9,7 +9,7 @@ import { runResearchPart, type ResearchList } from "../lib/eval/pf73";
 //   PF76_B_GO=yes npm run pf76:b     only after the owner's "go PF-76-B"
 // Reads private/pf73-b/companies.json; writes to private/<round>-b/ (never committed). Earlier rounds' briefs are left as they are.
 
-const ROUNDS = { pf74: { name: "PF-74", goName: "PF74_B_GO", limitUsd: 0.5 }, pf75: { name: "PF-75", goName: "PF75_B_GO", limitUsd: 0.4 }, pf76: { name: "PF-76", goName: "PF76_B_GO", limitUsd: 0.3 } };
+const ROUNDS = { pf74: { name: "PF-74", goName: "PF74_B_GO", limitUsd: 0.5 }, pf75: { name: "PF-75", goName: "PF75_B_GO", limitUsd: 0.4 }, pf76: { name: "PF-76", goName: "PF76_B_GO", limitUsd: 0.35 } };
 const COMPANIES = "private/pf73-b/companies.json";
 const DOMAINS = ["teamviewer.com", "pipedrive.com", "typeform.com"];
 
