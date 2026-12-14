@@ -2,6 +2,8 @@
 
 Say what you sell, and Pipefinch shows which companies to approach first and why, with proof you can check.
 
+![Pipefinch: the new version on a laptop and a phone (real screens, invented data)](docs/pictures/showcase/mockup.jpg)
+
 [Live site](https://pipefinch.vercel.app) · [Demo, no sign-up](https://pipefinch.vercel.app/start?example=US) · [Case study](docs/CASE-STUDY.md)
 
 ![The Leads page: eight invented leads ranked Strong, Medium or Low against a confirmed customer profile.](docs/pictures/showcase/desktop-hero.png)
