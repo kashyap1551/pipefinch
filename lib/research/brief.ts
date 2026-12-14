@@ -3,7 +3,7 @@ import { notInQuoteReasons, unsourcedReasons } from "../email/draftCheck";
 import { countryName, industryName } from "../leads/display";
 import type { Lead } from "../leads/types";
 import { guessLanguage, quoteLanguage } from "./language";
-import { findQuote, flat, type Refusal } from "./quote";
+import { findQuote, flat, MAX_QUOTE, onNamedPage, partsOf, TOO_LONG, type Found, type Refusal } from "./quote";
 import type { Page, PageKind } from "./site";
 
 // The call prep brief: what the company does, what may hurt them, five questions and two openers. Every fact carries a quote from
@@ -65,6 +65,44 @@ function joinedFacts(sentence: string, companyName: string): string[] {
   return parts.length ? [...parts, sentence.slice(start)].map(asSentence) : [];
 }
 
+/** Words too common to tell which part of a quote a sentence rests on (PF-77), English and German. */
+const COMMON = new Set("also been company does from have help helps into made make makes many more most only other over some such than that their them then there these they this those through used uses using what when where which will with work works your".split(" "));
+
+/**
+ * The words and numbers of a sentence that a passage holds too, told across languages by a shared beginning ("computers",
+ * "Computer"; "began", "begann"). The company's own name says nothing about which part is meant.
+ */
+function sharedWith(sentence: string, passage: string, companyName: string): string[] {
+  const words = (text: string) => flat(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const own = new Set(words(companyName).flatMap((word) => [word, `${word}s`]));
+  const there = words(passage);
+  return [...new Set(words(sentence))].filter((word) => {
+    if (own.has(word) || COMMON.has(word) || (word.length < 4 && !/\p{N}/u.test(word))) return false;
+    const stem = word.length > 4 ? word.replace(/s$/, "") : word;
+    return there.some((other) => other.startsWith(stem));
+  });
+}
+
+/**
+ * PF-77: the shortest part of a long quote that holds the fact, cut at a sentence or clause break; null when code cannot tell.
+ * The whole quote must stand on the page. The part must hold every word and number the sentence shares with the whole (at least
+ * two words, or one number), back no less of its names, numbers and claim words than the whole did, and pass the quote check.
+ * Its limit: it compares words, not meaning, so the quote is shown under its sentence for the reader to judge.
+ */
+function shortestPart(text: string, quote: string, url: string, pages: readonly Page[], against: (part: string) => string[], companyName: string): { quote: string; found: Found } | null {
+  if (!onNamedPage(quote, url, pages)) return null;
+  const shared = sharedWith(text, quote, companyName);
+  if (shared.length < 2 && !shared.some((word) => /\p{N}/u.test(word))) return null;
+  const missing = new Set(against(quote));
+  for (const part of partsOf(quote)) {
+    if (part.length > MAX_QUOTE) break; // shortest first: every part after this one is longer still
+    if (sharedWith(text, part, companyName).length < shared.length || against(part).some((reason) => !missing.has(reason))) continue;
+    const found = findQuote(part, url, pages);
+    if (found.page) return { quote: part, found };
+  }
+  return null;
+}
+
 export type BriefSources = { sellerDescription: string; lead: Lead };
 
 function sourceText(pages: readonly Page[], { sellerDescription, lead }: BriefSources): string {
@@ -94,8 +132,9 @@ export function checkBrief(answer: BriefAnswer, pages: readonly Page[], sources:
     if (sentence.length > MAX_SENTENCE) return ["It is too long."];
     const language = guessLanguage(sentence);
     if (language && language !== "en") return ["It is not in English."];
-    return [...unsourcedReasons(sentence, known), ...(quote === undefined ? [] : notInQuoteReasons(sentence, quote, sources.lead.company.name).map((reason) => `Against its own quote: ${reason}`))];
+    return [...unsourcedReasons(sentence, known, quote), ...(quote === undefined ? [] : againstQuote(sentence, quote))];
   };
+  const againstQuote = (sentence: string, quote: string) => notInQuoteReasons(sentence, quote, sources.lead.company.name).map((reason) => `Against its own quote: ${reason}`);
 
   /** A sentence that may be shown; null (and noted) otherwise. */
   const clean = (text: string, quote?: string, refuse?: (rule: string, sentence: string) => void): string | null => {
@@ -116,9 +155,17 @@ export function checkBrief(answer: BriefAnswer, pages: readonly Page[], sources:
    */
   const facts = (given: BriefAnswer["pains"], most: number, part: Refusal["part"], bySentence = false): Fact[] =>
     unique(
-      unique(given, (f) => flat(f.text), given.length).flatMap(({ text, quote, url }) => {
+      unique(given, (f) => flat(f.text), given.length).flatMap(({ text, quote: asGiven, url }) => {
+        let quote = asGiven;
+        let found = findQuote(quote, url, pages);
+        // PF-77: for what the company does, a quote that is only too long is cut to the part that holds the fact.
+        if (part === "what they do" && found.why === TOO_LONG) {
+          const held = (piece: string) => [...againstQuote(oneLine(text), piece), ...unsourcedReasons(oneLine(text), known, piece)];
+          const cut = shortestPart(oneLine(text), asGiven, url, pages, held, sources.lead.company.name);
+          if (cut) ({ quote, found } = cut);
+        }
         const refuse = (rule: string, sentence: string) => refused({ part, quote, url, rule, sentence });
-        const { page, why } = findQuote(quote, url, pages);
+        const { page, why } = found;
         if (!page) {
           dropped.push(`${text} — ${why}`);
           refuse(why, text);

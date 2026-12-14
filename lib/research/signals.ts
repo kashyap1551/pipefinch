@@ -42,7 +42,8 @@ const ROLE_TITLE = new RegExp(
 
 /** Words one of which a quote must hold to count as this kind (English, German, Swedish). Ours, and not complete. */
 const KIND_WORDS: Record<Exclude<ReasonType, "hiring" | "hiring_sales">, RegExp> = {
-  new_product: /\bnew\b|launch|introduc|announc|now available|releas|unveil|\bneu|vorgestellt|lanser|\bny[ta]?\b/,
+  // PF-77: "… ist da" ("is here") and "jetzt verfügbar"; "Neu:" counts through "neu". "Wir sind da für Sie", "da, wenn …" and "da, um …" are no launch.
+  new_product: /\bnew\b|launch|introduc|announc|now available|releas|unveil|\bneu|vorgestellt|lanser|\bny[ta]?\b|jetzt verfügbar|(?<!\p{L})(?:ist|sind) da(?!\p{L}|,? (?:für|um|wenn)(?!\p{L}))/u,
   expansion: /expan|open(ed|ing|s)?\b|new (office|warehouse|site|location|facility|depot|market|plant|terminal|branch|hub)|eröffn|standort|öppna/,
   funding: /\brais(ed|es|ing)\b|funding|\binvest|series [a-e]\b|financing|finanzierung|finansier/,
   new_leader: /appoint|joins (us )?as|joined (us )?as|\bnamed\b|\bnew (ceo|cfo|coo|cto|chief|head|vp|vice president|director|president|managing)|welcom|ernannt|neue[rn]? (geschäftsführer|leiter)|ny (vd|chef)/,

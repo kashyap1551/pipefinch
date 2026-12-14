@@ -1035,3 +1035,13 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-14 — Chinmay: PF-76-B stops before $0.35, not $0.30 (the budget check would probably refuse the last brief). It runs next session, after the typed go.
 - 2026-12-14 — **The owner gave "go PF-76-B"** (stop before $0.35, no merge). scripts/rerun-b.ts raised from $0.30 to $0.35 first. Run: $0.2535, 0 shown without a source, with the DRAFT instruction texts.
 - 2026-12-14 — Builder: **seen in PF-76's run, not changed:** the German launch words miss "ist da"; a brief sentence that says "automating" about a German page with "Automatisierung" is refused by the drafts' claim check; a quote over 300 characters is why TeamViewer's "remote access and IT support" is still missing. For the reviewer to decide.
+
+## Three check faults (PF-77)
+
+- 2026-12-14 — **The round, from the owner** (docs/rounds/PF-77.md), on the same branch; one pull request for PF-74 to PF-77. No paid call.
+- 2026-12-14 — **The reviewer's blind rating of PF-76-B's briefs, recorded as the reviewer's (an AI model), not the owner's:** useful 3 of 3; Pipedrive and Typeform strong; TeamViewer weakest ("what they do" misses the core business, remote access); no sentence claims more than its quote.
+- 2026-12-14 — **The reviewer opens and merges the pull request** once PF-77 is pushed.
+- 2026-12-14 — Builder: **"ist da für", "da, um" and "da, wenn" are left out** of the new launch words: "Unser Team ist da für Sie" is no launch.
+- 2026-12-14 — Builder: **how "holds the fact" is decided:** the cut part holds every word and number the sentence shares with the whole quote (at least two words, or one number) and brings no new problem with a name, number or claim word. Code cannot compare meaning across languages; in doubt the quote is refused.
+- 2026-12-14 — Builder: **PF-76 saved no pages or AI answers**, so the replay rebuilt the answers from the briefs and read the three public sites once more (no AI, no cost).
+- 2026-12-14 — **The reviewer's framed mockup (docs/pictures/showcase/mockup.jpg) is at the top of the README**, under the pitch. tests/readmeLinks.test.ts and tests/repoRules.test.ts now expect it there, above the links, and the second accepts a JPEG; the other two pictures stay.

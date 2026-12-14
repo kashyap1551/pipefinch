@@ -27,6 +27,25 @@ const AROUND = /^[\s"'.,;:!?…-]+|[\s"'.,;:!?…-]+$/g;
 
 const WORD = /[\p{L}\p{N}]/u;
 
+export const TOO_LONG = "The quote is longer than a passage.";
+
+/** PF-77: where a long quote may be cut: the end of a sentence (not after a short form) or of a clause. */
+const BREAK = /(?<=[.!?])(?<!(?<!\p{L})(?:z\.B|d\.h|u\.a|e\.g|i\.e|Nr|ca|Dr|St|Inc|Ltd|Co)\.)\s+(?=[\p{Lu}\p{N}“„"])|(?<=[,;:])\s+|\s+[-–—]\s+/gu;
+
+/** PF-77: every run of neighbouring sentences and clauses of a quote, as it is written there, shortest first. */
+export function partsOf(quote: string): string[] {
+  const starts = [0];
+  const ends: number[] = [];
+  for (const at of quote.matchAll(BREAK)) {
+    ends.push(at.index);
+    starts.push(at.index + at[0].length);
+  }
+  ends.push(quote.length);
+  return starts
+    .flatMap((start, from) => ends.slice(from).map((end) => quote.slice(start, end).replace(/[\s,;:–—-]+$/, "").trim()))
+    .sort((a, b) => a.length - b.length);
+}
+
 /** Whether the words stand in the text as whole words: not starting or ending inside one. */
 function stands(words: string, text: string): boolean {
   for (let at = text.indexOf(words); at >= 0; at = text.indexOf(words, at + 1)) {
@@ -69,7 +88,7 @@ export type Found = { page: Page; why?: undefined } | { page: null; why: string 
 export function findQuote(quote: string, url: string, pages: readonly Page[]): Found {
   const no = (why: string): Found => ({ page: null, why });
   const words = flat(quote).replace(AROUND, "");
-  if (quote.length > MAX_QUOTE * 2 || words.length > MAX_QUOTE) return no("The quote is longer than a passage.");
+  if (quote.length > MAX_QUOTE * 2 || words.length > MAX_QUOTE) return no(TOO_LONG);
   if (words.length < MIN_QUOTE || words.split(" ").length < MIN_WORDS) return no("The quote is too short to show anything.");
   const named = pages.filter((page) => sameAddress(page.url, url));
   if (!named.length) return no("The page it names was not read.");
@@ -77,6 +96,12 @@ export function findQuote(quote: string, url: string, pages: readonly Page[]): F
   if (!holds.length) return no("The quote is not on the page it names.");
   const page = holds.find((held) => !onlyLabels(words, held.labels ?? []));
   return page ? { page } : no(`The quote is only a menu label (${MOST_LABEL_WORDS} words or fewer).`);
+}
+
+/** PF-77: whether the words, however many, stand on the page they name. For a long quote, before a part of it is taken. */
+export function onNamedPage(quote: string, url: string, pages: readonly Page[]): boolean {
+  const words = flat(quote).replace(AROUND, "");
+  return pages.some((page) => sameAddress(page.url, url) && stands(words, flat(page.text)));
 }
 
 /** The page a quote stands on, when it is the one named; null otherwise, and for a quote that is only a menu label. */

@@ -239,15 +239,36 @@ function startNotListed(draft: Draft, { lead }: DraftInput): string[] {
 }
 
 /**
+ * PF-77: how a page in German or Swedish says an English claim word of a call brief: the word there, and what its own quote must
+ * hold for it. Ours, and not complete.
+ */
+const SAID_IN_OTHER_WORDS: readonly (readonly [claim: RegExp, quoted: RegExp])[] = [
+  [/^automat/i, /automat/i],
+  [/^integrat/i, /integr(?:at|ier|er)/i],
+  [/^real.?time/i, /echtzeit|realtid/i],
+  [/^seamless/i, /nahtlos|sömlös/i],
+  [/^AI.powered/i, /(?<!\p{L})KI.(?:gestützt|basiert)|AI.driven/iu],
+  [/^cloud.?based/i, /cloud/i],
+  [/^instant/i, /sofort/i],
+  [/^effortless/i, /mühelos/i],
+  [/^tailor/i, /maßgeschneidert/i],
+];
+
+/**
  * PF-73: the checks above that look for what nobody gave, for any ENGLISH sentence against any sources: the sentences of a call
  * prep brief against the company's own pages, the seller's description and the lead record. A name, number, place, job title,
  * industry or claim word that is in none of them is a reason; none means the sentence may be shown.
+ *
+ * `quote` (PF-77): the passage of the company's page the sentence rests on. A sentence about the company claims nothing about the
+ * seller's offer when its own quote says the word, in its own language ("automating" over "Automatisierung").
  */
-export function unsourcedReasons(text: string, sources: string): string[] {
+export function unsourcedReasons(text: string, sources: string, quote = ""): string[] {
   const corpus = translatedCorpus(sources);
   const joined = plainJoins(text);
   const said = folded(text);
   const given = folded(sources);
+  const own = folded(quote);
+  const quoted = (claim: string) => SAID_IN_OTHER_WORDS.some(([said, there]) => said.test(claim) && there.test(own));
   return [
     ...new Set([
       ...(LINK.test(text) ? [DRAFT_REASONS.link] : []),
@@ -259,7 +280,7 @@ export function unsourcedReasons(text: string, sources: string): string[] {
       ...industries(text, corpus, null),
       ...englishNames(text, corpus),
       ...numbers(text, corpus),
-      ...CLAIMS.flatMap(({ patterns }) => (patterns.some((p) => given.search(p) >= 0) ? [] : patterns.flatMap((p) => [...said.matchAll(p)].map(([found]) => named(DRAFT_REASONS.claim, found))))),
+      ...CLAIMS.flatMap(({ patterns }) => (patterns.some((p) => given.search(p) >= 0) ? [] : patterns.flatMap((p) => [...said.matchAll(p)].flatMap(([found]) => (quoted(found) ? [] : [named(DRAFT_REASONS.claim, found)]))))),
     ]),
   ];
 }
