@@ -2,11 +2,10 @@
 
 ## Next session
 
-- Branch `pf-74-research-fixes`, pushed, not merged, no pull request yet.
-- Done: PF-74, PF-75, PF-76 (both phases; 14 December, $0.25), PF-77 (the three check faults, no paid call), SHOWCASE-1 (README top; pictures in docs/pictures/showcase/).
-- The reviewer (an AI model) rated PF-76's briefs useful 3 of 3.
-- Next: **the reviewer opens and merges one pull request** for PF-74 to PF-77. A merge deploys. Then `npm run smoke:live` (read-only, no AI), the verdict reported and written here.
-- The two instruction texts and the one new sentence are approved by the reviewer (14 December), **not by the owner**.
+- Branch `pf-74-research-fixes`, pushed, not merged; last work commit `03b4e99` (this note is committed after it). No watcher is running.
+- Waiting: the reviewer opens and merges one pull request for PF-74 to PF-77 (a merge deploys).
+- After the merge: `npm run smoke:live` (read-only, no AI), report SHIP or DO NOT SHIP, write the verdict here. No paid call.
+- Research words: approved by the reviewer (14 December), not by the owner. The showcase README sentences are still DRAFT.
 
 ## START HERE
 
