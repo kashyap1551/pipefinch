@@ -1033,3 +1033,5 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-14 — Builder: **three README statements were no longer true and are changed:** the AI does more than two jobs; not every service is free (Claude is paid); the profile eval is 4 of 5, not 3 of 5 (PF-73's run). The new README sentences are DRAFT until the owner reads them.
 
 - 2026-12-14 — Chinmay: PF-76-B stops before $0.35, not $0.30 (the budget check would probably refuse the last brief). It runs next session, after the typed go.
+- 2026-12-14 — **The owner gave "go PF-76-B"** (stop before $0.35, no merge). scripts/rerun-b.ts raised from $0.30 to $0.35 first. Run: $0.2535, 0 shown without a source, with the DRAFT instruction texts.
+- 2026-12-14 — Builder: **seen in PF-76's run, not changed:** the German launch words miss "ist da"; a brief sentence that says "automating" about a German page with "Automatisierung" is refused by the drafts' claim check; a quote over 300 characters is why TeamViewer's "remote access and IT support" is still missing. For the reviewer to decide.

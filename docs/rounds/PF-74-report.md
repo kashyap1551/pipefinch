@@ -4,7 +4,7 @@ Branch `pf-74-research-fixes`, from `main` with PF-73 merged. Pushed, not merged
 
 ## PF-76: fix the menu rule
 
-**Built. No paid call was made.** Phase B waits for "go PF-76-B".
+**Built, and Phase B is done** (14 December): $0.25 (stop at $0.35), nothing shown without a source.
 
 | Change | What happens now |
 | - | - |
@@ -17,7 +17,50 @@ Branch `pf-74-research-fixes`, from `main` with PF-73 merged. Pushed, not merged
 
 - **The "2005" test is not word for word from PF-75:** that run never wrote "remote access and IT support" in a sentence. The test joins PF-74's two real sentences.
 - **Still not caught:** "…and was founded in 2005" (no subject of its own) drops the whole sentence.
-- **Before the go:** $0.30 is very likely too tight. The safety stop counts the worst a call could cost, so it would probably refuse the last brief (Typeform). The last run cost $0.25; $0.35 would leave room.
+
+### Phase B: the four rounds side by side
+
+**Reviewer: rate the three briefs first** (`private/pf76-b/briefs/`), then read on. No verdict is given here.
+
+| | TeamViewer 73 → 74 → 75 → 76 | Pipedrive 73 → 74 → 75 → 76 | Typeform 73 → 74 → 75 → 76 |
+| - | - | - | - |
+| Reasons to call | 4 → 2 → 1 → **2** | 3 → 2 → 2 → **2** | 4 → 1 → 2 → **2** |
+| Sentences with a quote kept | 6 → 5 → 5 → **4** | 6 → 7 → 8 → **8** | 5 → 6 → 8 → **8** |
+| Fit score | 5 → 5 → 4 → **5** | 4 → 4 → 4 → **4** | 4 → 4 → 4 → **4** |
+
+"Sentences with a quote kept" counts what they do, pains and openers.
+
+- **The Bechtle partnership is back** as a reason to call, and TeamViewer's point of score with it.
+- **TeamViewer still does not keep "remote access and IT support".** Now we know why: the AI quoted one long sentence, over the limit of 300 characters.
+- **The "overloaded IT teams" mistake did not come back.** All pains this time are about the company's own support.
+- **The sites were read again**, so not every difference comes from the changes.
+
+### Refused quotes
+
+Pipedrive: none. TeamViewer: five. Typeform: two.
+
+| # | Company, part | Quote | Rule that refused it |
+| - | - | - | - |
+| 1 | TeamViewer, reason | "Tia diagnostiziert , behebt und überprüft IT-Probleme während Support-Sessions, wobei Sie stets die volle Kontrolle behalten ." | No word in the quote for its kind (new product) |
+| 2 | TeamViewer, reason | "TeamViewer DEX Essentials ist da" | No word in the quote for its kind (new product) |
+| 3 | TeamViewer, what they do | "TeamViewers Digital-Workplace-Plattform ermöglicht effizientes, digitales Arbeiten durch die Optimierung und Automatisierung von Prozessen." | The sentence says "automating", which counts as a claim about your offer |
+| 4 | TeamViewer, what they do | "Was 2005 in Göppingen bei Stuttgart als Software für den Fernzugriff auf Computer begann, um Dienstreisen zu vermeiden und Produktivität zu steigern, entwickelte sich schnell zum branchenweiten Inbegriff von Fernwartung und IT-Support und wird von hunderten Millionen Menschen weltweit zur Unterstützung bei IT-Problemen genutzt." | The quote is longer than a passage |
+| 5 | TeamViewer, pain | "Lesen Sie unsere Support-Artikel oder wenden Sie sich an unser Team." | The sentence names "Remote", "Tensor", "DEX" and "Frontline"; the quote holds none of them |
+| 6 | Typeform, reason | "Set up automations that convert and keep customers for you." | No word in the quote for its kind (new product) |
+| 7 | Typeform, reason | "Make data-backed business decisions with Research Flow. It builds your research study, conducts 1000s of AI-moderated interviews at once, and analyzes the findings. Fast." | No word in the quote for its kind (new product) |
+
+**Two refusals look like faults in our checks, not in the AI's answer** (not changed in this round):
+
+- **Number 2:** "ist da" means "is here", a launch headline. Our German launch words do not include it.
+- **Number 3:** the page says "Automatisierung", so the sentence is true to it. Our list of claim words does not know that German word, and the claim check of the email drafts is applied to a sentence about the company.
+
+### Cost
+
+| TeamViewer | Pipedrive | Typeform | Total |
+| - | - | - | - |
+| $0.1187 | $0.0771 | $0.0577 | **$0.2535** of $0.35 (list prices) |
+
+The Phase B runs of PF-74, PF-75 and PF-76 cost $0.75 together. The run used the two instruction texts as they are now, still DRAFT.
 
 ## PF-75: one fact per sentence
 
