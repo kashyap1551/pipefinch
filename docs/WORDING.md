@@ -1030,8 +1030,10 @@ The reviewer approved these sentences and the two AI instruction texts, [RESEARC
 
 ## PF-74: research you can trust (app/wording.ts)
 
-One new sentence on the site, and both AI instruction texts changed, [RESEARCH-INSTRUCTIONS.md](wording/RESEARCH-INSTRUCTIONS.md) and [BRIEF-INSTRUCTIONS.md](wording/BRIEF-INSTRUCTIONS.md). All three are DRAFT. On 2026-12-13 the reviewer approved them, at the owner's request, **for the Phase B run only**. This is not the owner's approval; final approval comes after the results. **PF-75 then changed both instruction texts again**, so that approval does not cover what they say now, and PF-76 changed the brief's once more (a pain is the company's own). "Also on their website" (PF-73) is no longer shown.
+One new sentence on the site, and both AI instruction texts changed, [RESEARCH-INSTRUCTIONS.md](wording/RESEARCH-INSTRUCTIONS.md) and [BRIEF-INSTRUCTIONS.md](wording/BRIEF-INSTRUCTIONS.md). All three were DRAFT until 2026-12-14. On 2026-12-13 the reviewer approved them, at the owner's request, **for the Phase B run only**. This is not the owner's approval; final approval comes after the results. **PF-75 then changed both instruction texts again**, so that approval does not cover what they say now, and PF-76 changed the brief's once more (a pain is the company's own). "Also on their website" (PF-73) is no longer shown.
+
+**2026-12-14:** the reviewer, an AI model, approved the sentence below and both instruction texts as they are, at the owner's request. This is the reviewer's approval, **not the owner's**.
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-74) | a lead's panel, company research: under a quote that is not in English; {language} is its language, in English | In {language}, as they wrote it. |
+| APPROVED (2026-12-14, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-74) | a lead's panel, company research: under a quote that is not in English; {language} is its language, in English | In {language}, as they wrote it. |

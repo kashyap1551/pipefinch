@@ -150,6 +150,8 @@ Each removed sentence had a number or name its quote did not hold. Fit scores st
 
 ## Approval (still DRAFT)
 
+**Later, 14 December:** the reviewer, an AI model, approved the sentence and both instruction texts as they are, at the owner's request. Not the owner's approval. The text below is as it was written.
+
 The new sentence, "In {language}, as they wrote it.", and the two AI instruction texts ([reasons](../wording/RESEARCH-INSTRUCTIONS.md), [brief](../wording/BRIEF-INSTRUCTIONS.md)) were approved **by the reviewer, at Chinmay's request, for the Phase B run only**. Chinmay's final approval is still to come, after these results.
 
 ## Also

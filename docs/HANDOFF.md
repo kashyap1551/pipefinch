@@ -5,7 +5,8 @@
 - Branch `pf-74-research-fixes`, pushed, not merged, no pull request yet.
 - Done: PF-74, PF-75, PF-76 (both phases; 14 December, $0.25), PF-77 (the three check faults, no paid call), SHOWCASE-1 (README top; pictures in docs/pictures/showcase/).
 - The reviewer (an AI model) rated PF-76's briefs useful 3 of 3.
-- Next: **the reviewer opens and merges one pull request** for PF-74 to PF-77. A merge deploys, with the two instruction texts and one sentence still DRAFT.
+- Next: **the reviewer opens and merges one pull request** for PF-74 to PF-77. A merge deploys. Then `npm run smoke:live` (read-only, no AI), the verdict reported and written here.
+- The two instruction texts and the one new sentence are approved by the reviewer (14 December), **not by the owner**.
 
 ## START HERE
 
@@ -42,9 +43,9 @@
 - **Next suggested step:** 5 to 10 real people try Pipefinch, watching the "This is wrong" messages and the log lines (docs/MONITORING.md; /privacy says Vercel keeps the lines for 1 hour).
 - **PF-73, on `pf-73-research-agent` (holds PF-72, merged into the branch), not merged: company research, Phase A and B done.** In a lead's panel: reasons to call with quotes code has checked, a fit score by code, a call prep brief (lib/research/; plan and pass bars docs/RESEARCH.md). The demo shows a saved example for the five US companies. `AI_PROVIDER=anthropic` asks Anthropic directly (lib/ai/models.ts holds every model); unset, nothing existing changes. Its 60 sentences and two instruction texts were approved by the reviewer for the owner (13 December); the owner has not read them. **Phase B (13 December, $0.39):** three of five real companies researched and rated useful; profile on Sonnet 5.5 ties today's model, so it stays on Groq. Next: the six fixes in the report, and one real research through OpenRouter before it goes live. Report: docs/rounds/PF-73-report.md.
 - **PF-73 is merged** (PR #53).
-- **PF-74, on `pf-74-research-fixes`, not merged: research you can trust.** A fact's numbers and names stand in its own quote; only reasons to call now are shown; hiring needs a role title; quotes not in English are marked; a templates page is not the product page. Both AI instruction texts and one new sentence are DRAFT. Phase B is done ($0.25); the new briefs are not rated yet, and the words await the owner’s final approval. Report: docs/rounds/PF-74-report.md.
+- **PF-74, on `pf-74-research-fixes`, not merged: research you can trust.** A fact's numbers and names stand in its own quote; only reasons to call now are shown; hiring needs a role title; quotes not in English are marked; a templates page is not the product page. Phase B is done ($0.25). Its words: approved by the reviewer on 14 December, not by the owner. Report: docs/rounds/PF-74-report.md.
 - **PF-75, on the same branch (one pull request with PF-74), not merged: one fact per sentence;** a menu label is never a quote; a launch or new integration is a reason. Phase B is done ($0.25). The menu rule then refused a real headline; PF-76 fixes it.
-- **PF-76, same branch, not merged:** only menu text of 8 words or fewer is refused; the run’s file keeps refused quotes and their rule; joined facts are judged one by one; a pain is the company’s own. Phase B is done ($0.25, stop at $0.35); the new briefs are not rated yet, and both instruction texts are still DRAFT. Report: docs/rounds/PF-74-report.md.
+- **PF-76, same branch, not merged:** only menu text of 8 words or fewer is refused; the run’s file keeps refused quotes and their rule; joined facts are judged one by one; a pain is the company’s own. Phase B is done ($0.25, stop at $0.35); the reviewer rated the briefs useful 3 of 3. Report: docs/rounds/PF-74-report.md.
 - **PF-77, same branch, not merged:** "ist da" counts as a launch; a claim word its own German quote backs stays; a long "what they do" quote is cut to the part that holds the fact. Report: docs/rounds/PF-77-report.md.
 - Older state: docs/HANDOFF-HISTORY.md.
 
