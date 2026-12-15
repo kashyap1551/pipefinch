@@ -7,7 +7,7 @@ import type { Page } from "./site";
 const inside = (text: string) => text.replace(/[<>]/g, " ");
 const oneLine = (text: string) => inside(text).replace(/\s+/g, " ").trim();
 
-const pagesBlock = (pages: readonly Page[]) => pages.map((page) => `<page url="${oneLine(page.url).replace(/"/g, "%22")}" kind="${page.kind}">\n${inside(page.text)}\n</page>`).join("\n");
+export const pagesBlock = (pages: readonly Page[]) => pages.map((page) => `<page url="${oneLine(page.url).replace(/"/g, "%22")}" kind="${page.kind}">\n${inside(page.text)}\n</page>`).join("\n");
 
 export const buildResearchPrompt = (companyName: string, pages: readonly Page[]): string => `<company>${oneLine(companyName)}</company>\n${pagesBlock(pages)}`;
 

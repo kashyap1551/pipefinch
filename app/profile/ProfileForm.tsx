@@ -52,7 +52,7 @@ function BuyerRow({ buyer, onChange, onRemove }: { buyer: Buyer; onChange: (leve
 }
 
 /** `evidence` null: nothing is said under the field. */
-function Field({ legend, evidence, chosen, children }: { legend: string; evidence: string | null; chosen?: boolean; children: ReactNode }) {
+function Field({ legend, evidence, from, chosen, children }: { legend: string; evidence: string | null; /** PF-83: the page of the user's own website the quote is from. */ from?: string; chosen?: boolean; children: ReactNode }) {
   return (
     <fieldset className="card min-w-0">
       <legend className="float-left w-full font-semibold">{legend}</legend>
@@ -66,7 +66,8 @@ function Field({ legend, evidence, chosen, children }: { legend: string; evidenc
               <span className="italic">{UI.notEnough}</span>
             ) : (
               <>
-                {UI.fromText}: <q className="break-words">{evidence}</q>
+                {from ? UI.fromWebsite : UI.fromText}: <q className="break-words">{evidence}</q>
+                {from && <span className="break-all"> ({from})</span>}
               </>
             )}
           </p>
@@ -99,14 +100,14 @@ type FormProps = {
 };
 
 export function ProfileForm({ proposal, industriesPicked, form, onChange }: FormProps) {
-  const evidence = (field: ProposalField) => proposal?.[field].evidence ?? null;
+  const evidence = (field: ProposalField) => ({ evidence: proposal?.[field].evidence ?? null, from: proposal?.[field].from });
   const clash = clashingIndustries(form);
   const setLevels = (role: Buyer["role"], levels: Buyer["levels"]) => onChange({ buyers: form.buyers.map((b) => (b.role === role ? { ...b, levels } : b)) });
   const buyerPicker = useRef<HTMLSelectElement>(null);
 
   return (
     <div className="mt-2 flex flex-col gap-2">
-      <Field legend={UI.profileIndustries} evidence={evidence("industries")} chosen={industriesPicked}>
+      <Field legend={UI.profileIndustries} {...evidence("industries")} chosen={industriesPicked}>
         <label className="mt-1 flex min-h-9 items-center gap-2">
           <input type="checkbox" className="size-4 accent-accent" checked={form.anyIndustry} onChange={(e) => onChange({ anyIndustry: e.target.checked, ...(e.target.checked ? { industries: [] } : {}) })} />
           {UI.anyIndustry}
@@ -117,15 +118,15 @@ export function ProfileForm({ proposal, industriesPicked, form, onChange }: Form
         <Clash industries={clash} />
       </Field>
 
-      <Field legend={UI.profileSizes} evidence={evidence("sizeBands")}>
+      <Field legend={UI.profileSizes} {...evidence("sizeBands")}>
         <ChipField name={UI.profileSizes} options={SIZE_BANDS} chosen={form.sizeBands} onChange={(sizeBands) => onChange({ sizeBands })} addLabel={UI.addSize} show={sizeName} />
       </Field>
 
-      <Field legend={UI.profileCountries} evidence={evidence("hqCountries")}>
+      <Field legend={UI.profileCountries} {...evidence("hqCountries")}>
         <ChipField name={UI.profileCountries} options={COUNTRIES} chosen={form.hqCountries} onChange={(hqCountries) => onChange({ hqCountries })} addLabel={UI.addCountry} show={countryName} />
       </Field>
 
-      <Field legend={UI.profileBuyers} evidence={evidence("buyers")}>
+      <Field legend={UI.profileBuyers} {...evidence("buyers")}>
         <p className="mt-1 text-muted">{UI.buyersHelp}</p>
         {form.buyers.length === 0 && <p className="mt-1 text-muted">{UI.noneChosen}</p>}
         {form.buyers.map((buyer) => (
@@ -151,7 +152,7 @@ export function ProfileForm({ proposal, industriesPicked, form, onChange }: Form
         />
       </Field>
 
-      <Field legend={UI.excludedIndustries} evidence={evidence("exclusions")}>
+      <Field legend={UI.excludedIndustries} {...evidence("exclusions")}>
         <IndustryPicker label={UI.addExcluded} name={UI.excludedIndustries} chosen={form.excludedIndustries} onChange={(excludedIndustries) => onChange({ excludedIndustries })} show={industryName} max={MAX_EXCLUSIONS} empty={UI.noneChosen} />
         <Clash industries={clash} announced />
       </Field>

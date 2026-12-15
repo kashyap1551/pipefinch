@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   // The AI routes read their instruction texts from these files (lib/icp/instructions.ts, lib/email/instructions.ts,
   // lib/research/instructions.ts).
   outputFileTracingIncludes: {
-    "/api/profile": ["./docs/wording/ICP-INSTRUCTIONS.md"],
+    "/api/profile": ["./docs/wording/ICP-INSTRUCTIONS.md", "./docs/wording/ICP-SITE-NOTE.md"],
     "/api/draft": ["./docs/wording/EMAIL-INSTRUCTIONS.md"],
     "/api/research": ["./docs/wording/RESEARCH-INSTRUCTIONS.md", "./docs/wording/BRIEF-INSTRUCTIONS.md"],
   },

@@ -13,7 +13,7 @@ export function icpRequestHash(descriptions: readonly string[], model: string): 
     instructions: readInstructions(),
     schema: sentSchema(modelAnswerSchema),
     settings: GENERATION_SETTINGS,
-    prompts: descriptions.map(buildPrompt),
+    prompts: descriptions.map((description) => buildPrompt(description)),
   };
   return createHash("sha256").update(JSON.stringify(request), "utf8").digest("hex").slice(0, 10);
 }

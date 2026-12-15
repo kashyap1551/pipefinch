@@ -148,6 +148,8 @@ export const UI = {
   companyNameLabel: "Your company's name (optional)",
   companyWebsiteLabel: "Your company's website (optional)",
   companyNote: "Leads who work at your own company are left out of every list.",
+  companySiteNote: "With a website, Pipefinch reads up to 3 of its pages when it suggests a profile.",
+  fromWebsite: "From your website",
   leaveOutLabel: "Companies to leave out (optional)",
   leaveOutNote: "Existing customers, competitors or partners: names or web addresses, one per line. Their leads are left out of every list.",
   reasonOwn: "your own company",

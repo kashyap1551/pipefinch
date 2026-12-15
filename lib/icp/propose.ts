@@ -10,8 +10,12 @@ import { AI_TIMEOUT_MS, GENERATION_SETTINGS } from "../ai/settings";
 import { readSwitches, type Switches } from "../config/switches";
 import { loggedModel } from "../log/aiCall";
 import type { CallRoute } from "../log/call";
-import { readInstructions } from "./instructions";
-import { profileError, type ProfileError, type ProfileErrorKind } from "./messages";
+import { companyHost } from "../research/address";
+import { getPublic } from "../research/net";
+import { pagesBlock } from "../research/prompts";
+import { readSite, type Get, type Page } from "../research/site";
+import { readInstructions, readSiteInstructions } from "./instructions";
+import { profileError, type ProfileError, type ProfileErrorKind, type SiteState } from "./messages";
 import { checkProposal, DESCRIPTION_MAX, DESCRIPTION_MIN, modelAnswerSchema, type Checked } from "./proposal";
 
 // Description in, proposed customer profile out. The one AI call of this step; everything it returns is checked by our code.
@@ -25,6 +29,10 @@ export type ProposeDeps = AiAllowance & {
   /** How the model is asked, when it is not Groq (PF-73). */
   asked?: () => { maxOutputTokens: number; timeout: number };
   instructions: () => string;
+  /** PF-83: what is added to the instructions when pages of the user's own website are sent (docs/wording/ICP-SITE-NOTE.md). */
+  siteInstructions?: () => string;
+  /** PF-83: reads one page of the user's own website (lib/research/net.ts on the server). Without it, no website is read. */
+  get?: Get;
   /** Told about a call that failed. */
   report?: AiReport;
   /** Where the call is made from: with it, each request writes one log line (lib/log/call.ts). Unset for saved answers, which send nothing. */
@@ -44,37 +52,62 @@ export function serverProposeDeps(env: Record<string, string | undefined> = proc
     model: () => (direct(env) ? stepModel("profile", env) : getModel(env)),
     asked: () => (direct(env) ? { maxOutputTokens: maxTokens, timeout: timeoutMs } : { ...GENERATION_SETTINGS, timeout: AI_TIMEOUT_MS }),
     instructions: readInstructions,
+    siteInstructions: readSiteInstructions,
+    get: getPublic(),
     report: aiReport(console.error, anthropicKeyInUse(env) ?? env.GROQ_API_KEY),
     ownBuyers: true,
     callRoute,
   };
 }
 
-export type ProposeResult = ({ ok: true } & Checked) | { ok: false; error: ProfileError };
+export type ProposeResult = ({ ok: true; site?: SiteState } & Checked) | { ok: false; error: ProfileError };
 
 const descriptionSchema = z.string().trim().min(DESCRIPTION_MIN).max(DESCRIPTION_MAX);
 
-/** The description, marked off from the instructions. Nothing else is added. */
-export const buildPrompt = (description: string) => `<description>\n${description}\n</description>`;
+/** PF-83: how much of the user's own website is read: up to 3 pages, and no more than this much of each, so that a small plan's limits hold. */
+export const MAX_SITE_PAGES = 3;
+export const MAX_SITE_PAGE_CHARACTERS = 4000;
+
+/** The description, marked off from the instructions; then, when the user's own website was read, its pages. Nothing else is added. */
+export const buildPrompt = (description: string, pages: readonly Page[] = []) =>
+  `<description>\n${description}\n</description>${pages.length ? `\n<website>\n${pagesBlock(pages)}\n</website>` : ""}`;
+
+/** Reads up to 3 pages of the website the user gave, by the rules of company research. Nothing is stored. */
+async function readOwnSite(website: string, deps: ProposeDeps): Promise<{ state: "read"; pages: Page[] } | Extract<SiteState, { state: "unread" }>> {
+  const host = companyHost(website);
+  if (!host) return { state: "unread", why: "address" };
+  if (!deps.switches.dataEnabled || !deps.get) return { state: "unread", why: "off" };
+  try {
+    const site = await readSite(host, deps.get, Date.now, MAX_SITE_PAGES);
+    if (!site.ok) return { state: "unread", why: ({ unreachable: "unreadable", forbidden: "forbids", empty: "empty" } as const)[site.why] };
+    return { state: "read", pages: site.pages.map((page) => ({ ...page, text: page.text.slice(0, MAX_SITE_PAGE_CHARACTERS) })) };
+  } catch {
+    return { state: "unread", why: "unreadable" };
+  }
+}
 
 const failed = (kind: ProfileErrorKind): ProposeResult => ({ ok: false, error: profileError(kind) });
 
 /** What went wrong, as one of our own answers. The error's own text is dropped: it could repeat the description. */
 export const toProfileError = (raw: unknown): ProfileError => profileError(aiFailureKind(raw));
 
-export async function proposeIcp(description: string, deps: ProposeDeps = serverProposeDeps()): Promise<ProposeResult> {
+/** `website` (PF-83): the user's own, optional. Up to 3 of its pages are read and sent with the description; if they cannot be, the description alone is used and the answer says so. */
+export async function proposeIcp(description: string, deps: ProposeDeps = serverProposeDeps(), website?: string): Promise<ProposeResult> {
   if (!deps.switches.aiEnabled) return failed("ai_off");
   if (!deps.ownerAccess) return failed("access");
   const read = descriptionSchema.safeParse(description);
   if (!read.success) return failed("bad_request");
 
-  const prompt = buildPrompt(read.data);
+  const given = website?.trim();
+  const site = given ? await readOwnSite(given, deps) : null;
+  const pages = site?.state === "read" ? site.pages : [];
+  const prompt = buildPrompt(read.data, pages);
   const sent = [prompt];
   let finishReason: string | undefined;
   try {
     const model = deps.model(); // before the cap: a server without a key spends nothing
     if (!(await deps.takeCall())) return failed("daily_cap");
-    const instructions = deps.instructions();
+    const instructions = pages.length && deps.siteInstructions ? `${deps.instructions()}\n\n${deps.siteInstructions()}` : deps.instructions();
     sent.push(instructions);
     const result = await generateText({
       model: deps.callRoute ? loggedModel(model, deps.callRoute, instructions, "profile") : model,
@@ -86,7 +119,7 @@ export async function proposeIcp(description: string, deps: ProposeDeps = server
       ...(deps.asked?.() ?? { ...GENERATION_SETTINGS, timeout: AI_TIMEOUT_MS }),
     });
     finishReason = result.finishReason;
-    return { ok: true, ...checkProposal(result.output, read.data, { ownBuyers: deps.ownBuyers }) };
+    return { ok: true, ...checkProposal(result.output, read.data, { ownBuyers: deps.ownBuyers, pages }), ...(site ? { site: site.state === "read" ? { state: "read", pages: site.pages.map(({ url, kind }) => ({ url, kind })) } : site } : {}) };
   } catch (error) {
     deps.report?.(error, { finishReason, sent });
     return { ok: false, error: toProfileError(error) };

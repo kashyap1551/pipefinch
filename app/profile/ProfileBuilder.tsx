@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { EXAMPLES, type Example, type ExampleId } from "@/lib/demo/examples";
 import { emptyForm, formToIcp, proposalToForm, withPickedIndustries, type ProfileForm as Form, type RequiredField } from "@/lib/icp/form";
-import { profileError } from "@/lib/icp/messages";
+import { profileError, SITE_NOTES, type SiteState } from "@/lib/icp/messages";
 import { DESCRIPTION_MAX, DESCRIPTION_MIN, type Proposal } from "@/lib/icp/proposal";
 import { domainOf, withOwnCompany } from "@/lib/icp/ownCompany";
 import { MAX_INDUSTRIES } from "@/lib/icp/types";
@@ -40,7 +40,7 @@ const OWNER_SIZES = [1, 5] as const; // PF-41: a live search asks for at most 5 
  * `proposal` is null for a form the user fills in themselves; `picked` says the industries are the ones picked beforehand.
  * `set` is the example whose own invented leads a demo search ranks, when a proposal's description is one of the examples.
  */
-type Shown = { source: "ai" | "example" | "own"; proposal: Proposal | null; form: Form; picked?: boolean; set?: ExampleId };
+type Shown = { source: "ai" | "example" | "own"; proposal: Proposal | null; form: Form; picked?: boolean; set?: ExampleId; /** PF-83: what became of the website the user gave. */ site?: SiteState };
 /** The form as it was left, kept while the page stays open. */
 export type BuilderDraft = { description: string; picks: Industry[]; shown: Shown | null; company: Company };
 /** PF-83: what the user typed about their own company, as text; it is turned into the profile's own fields when they confirm. */
@@ -134,13 +134,15 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
     const ticket = current.current;
     backToSuggest();
     setBusy("suggest");
-    const result = await post<{ ok: true; proposal: Proposal }>("/api/profile", { description }, accessCode);
+    // PF-83: the user's own website, when given, is read by the server for the proposal.
+    const website = company.website.trim();
+    const result = await post<{ ok: true; proposal: Proposal; site?: SiteState }>("/api/profile", { description, ...(website ? { website } : {}) }, accessCode);
     if (ticket !== current.current) return;
     setBusy(null);
     if (!result.ok) return setProblem(result.error);
     const mine = picksNow.current;
     const form = withPickedIndustries(proposalToForm(result.proposal), mine);
-    setShown({ source: "ai", proposal: result.proposal, form, picked: mine.length > 0, set: EXAMPLES.find((e) => e.description === description)?.id });
+    setShown({ source: "ai", proposal: result.proposal, form, picked: mine.length > 0, set: EXAMPLES.find((e) => e.description === description)?.id, site: result.site });
   }
 
   function change(part: Partial<Form>) {
@@ -279,6 +281,7 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
               </div>
               <p id="company-note" className="-mt-2 text-xs text-muted">
                 {UI.companyNote}
+                {aiOn && ` ${UI.companySiteNote}`}
               </p>
               <div>
                 <label htmlFor="leave-out" className="block font-semibold">
@@ -345,6 +348,18 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
                 {UI.proposalHeading}
               </h2>
               <p className="text-muted">{{ ai: UI.sourceAi, example: UI.sourceExample, own: UI.sourceOwn }[shown.source]}</p>
+              {shown.site && (
+                <div data-testid="site-note" className="mt-1 text-muted">
+                  <p>{shown.site.state === "read" ? fill(SITE_NOTES.read, { n: shown.site.pages.length }) : SITE_NOTES[shown.site.why]}</p>
+                  {shown.site.state === "read" && (
+                    <ul className="break-all">
+                      {shown.site.pages.map((page) => (
+                        <li key={page.url}>{page.url}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
               {shown.proposal?.notes && (
                 <p className="mt-1 break-words whitespace-pre-line">
                   <span className="font-medium">{UI.aiNotes}: </span>

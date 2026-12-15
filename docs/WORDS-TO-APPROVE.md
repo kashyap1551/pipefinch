@@ -1,6 +1,6 @@
 # Words to approve
 
-**The eleven sentences of PF-83 (your own company) are DRAFT** (the table below). Everything else on the site is approved. On 15 December 2026 the reviewer (an AI model, not you) approved the 53 sentences of PF-79 and the words of the README diagram of PF-80: see the section "Approved by the reviewer on 15 December 2026" at the end. **You have not read them yet.** The same is true of the research words (PF-73) and the sentence and instruction texts of PF-74 to PF-76, which the reviewer approved for you on 13 and 14 December, and of every word that was DRAFT on 9 December (PF-71). Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
+**The 19 sentences of PF-83 (your own company) are DRAFT** (the table below), and so is one AI instruction text, docs/wording/ICP-SITE-NOTE.md (below the table). Everything else on the site is approved. On 15 December 2026 the reviewer (an AI model, not you) approved the 53 sentences of PF-79 and the words of the README diagram of PF-80: see the section "Approved by the reviewer on 15 December 2026" at the end. **You have not read them yet.** The same is true of the research words (PF-73) and the sentence and instruction texts of PF-74 to PF-76, which the reviewer approved for you on 13 and 14 December, and of every word that was DRAFT on 9 December (PF-71). Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
 
 A new sentence lands here as **DRAFT**, with where it shows and the round that added it. To approve, say so in chat ("all", or the ones to change). `npm run approve-sheet` makes a page to read and tick them (private/approve.html). A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
 
@@ -19,6 +19,16 @@ A new sentence lands here as **DRAFT**, with where it shows and the round that a
 | That does not look like a web address. Type one like example.com, or leave the field empty. | Find leads, when the website is not a web address | PF-83 |
 | Your company | the profile at a glance, name of a line | PF-83 |
 | Companies left out | the profile at a glance, name of a line | PF-83 |
+| With a website, Pipefinch reads up to 3 of its pages when it suggests a profile. | Find leads, under the two fields, only when AI is on | PF-83 |
+| From your website | under a field of a proposed profile whose quote is from a page of your website | PF-83 |
+| Pages of your website read, together with your description: {n}. | under a proposed profile | PF-83 |
+| Your website could not be read, so this profile comes from your description only. | under a proposed profile | PF-83 |
+| Your website asks robots not to read it, so this profile comes from your description only. | under a proposed profile | PF-83 |
+| Your website has too little text to read, so this profile comes from your description only. | under a proposed profile | PF-83 |
+| Reading websites is switched off here, so this profile comes from your description only. | under a proposed profile | PF-83 |
+| That does not look like a web address, so this profile comes from your description only. | under a proposed profile | PF-83 |
+
+**Also DRAFT, and not a sentence a visitor reads (PF-83):** the AI instruction text docs/wording/ICP-SITE-NOTE.md: four rules added after the profile instructions only when pages of the user's own website are sent (quote from the description or from one page; copy exactly; the description wins; say nothing the pages do not say). The approved profile instructions are not changed.
 
 ## Heard only by a screen reader
 

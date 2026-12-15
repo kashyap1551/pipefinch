@@ -1140,3 +1140,12 @@ DRAFT until the owner approves. Added in the round of 15 December 2026.
 | DRAFT (PF-83) | Find leads, when the website is not a web address | That does not look like a web address. Type one like example.com, or leave the field empty. |
 | DRAFT (PF-83) | the profile at a glance, name of a line | Your company |
 | DRAFT (PF-83) | the profile at a glance, name of a line | Companies left out |
+| DRAFT (PF-83) | Find leads, under the two fields, only when AI is on | With a website, Pipefinch reads up to 3 of its pages when it suggests a profile. |
+| DRAFT (PF-83) | under a field of a proposed profile whose quote is from a page of your website | From your website |
+| DRAFT (PF-83) | under a proposed profile: how many pages of your website were read; {n} is a number | Pages of your website read, together with your description: {n}. |
+| DRAFT (PF-83) | under a proposed profile: the website could not be reached | Your website could not be read, so this profile comes from your description only. |
+| DRAFT (PF-83) | under a proposed profile: the website's rules ask robots to stay away | Your website asks robots not to read it, so this profile comes from your description only. |
+| DRAFT (PF-83) | under a proposed profile: the website has almost no text | Your website has too little text to read, so this profile comes from your description only. |
+| DRAFT (PF-83) | under a proposed profile: the server has reading of websites switched off | Reading websites is switched off here, so this profile comes from your description only. |
+| DRAFT (PF-83) | under a proposed profile: what was typed is not a web address (the server's answer) | That does not look like a web address, so this profile comes from your description only. |
+| DRAFT (PF-83) | AI instruction text, added after the profile instructions only when pages of your website are sent | The whole of docs/wording/ICP-SITE-NOTE.md (four rules: quote from the description or from one page, copy exactly, the description wins, say nothing the pages do not say). The approved text in docs/wording/ICP-INSTRUCTIONS.md is not changed. |

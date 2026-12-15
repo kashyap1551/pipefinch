@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { COUNTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS, type Country, type Industry, type SizeBand } from "../leads/vocab";
 import { mapCountry, mapIndustry } from "../leads/vocabMap";
+import { findQuote } from "../research/quote";
+import type { Page } from "../research/site";
 import { PROFILE_NOTES } from "./messages";
 import { namedBuyers } from "./ownBuyers";
 import { namedIndustries } from "./ownWords";
@@ -41,7 +43,12 @@ export const PROPOSAL_FIELDS = ["industries", "sizeBands", "hqCountries", "buyer
 export type ProposalField = (typeof PROPOSAL_FIELDS)[number];
 
 /** The values of one field, and the words of the description they rest on (or NOT_ENOUGH, then without values). */
-export type Quoted<T> = { values: T[]; evidence: string };
+export type Quoted<T> = {
+  values: T[];
+  evidence: string;
+  /** PF-83: the address of the page of the user's own website the quote stands on. Absent when the quote is the description's. */
+  from?: string;
+};
 
 export type Proposal = {
   industries: Quoted<Industry>;
@@ -108,6 +115,18 @@ function asQuote(evidence: string, description: string): Found | null {
   return one !== null ? { quote: one, pieces: [one] } : asPieces(evidence, description);
 }
 
+/**
+ * PF-83: a quote that is not the description's but stands on one of the pages of the user's own website, by the rules of company
+ * research (lib/research/quote.ts): exact words, no menu label, not too short or too long. One quote, one page.
+ */
+function asPageQuote(evidence: string, pages: readonly Page[]): { quote: string; url: string } | null {
+  const bare = evidence.replace(BEFORE_QUOTE, "").replace(AFTER_QUOTE, "");
+  for (const piece of [evidence, bare]) {
+    for (const { url } of pages) if (findQuote(piece, url, pages).page) return { quote: piece, url };
+  }
+  return null;
+}
+
 const record = (value: unknown): Record<string, unknown> => (typeof value === "object" && value !== null ? (value as Record<string, unknown>) : {});
 const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 
@@ -156,9 +175,11 @@ export type CheckOptions = {
    * the page shows; off for the evals, which count what the model and the checks do alone.
    */
   ownBuyers?: boolean;
+  /** PF-83: the pages read of the user's own website. A quote may stand on one of them as well as in the description. */
+  pages?: readonly Page[];
 };
 
-export function checkProposal(answer: unknown, description: string, { ownBuyers = false }: CheckOptions = {}): Checked {
+export function checkProposal(answer: unknown, description: string, { ownBuyers = false, pages = [] }: CheckOptions = {}): Checked {
   const raw = record(answer);
   const unsupported: ProposalField[] = [];
   const refused: NonNullable<Checked["refused"]> = [];
@@ -179,6 +200,8 @@ export function checkProposal(answer: unknown, description: string, { ownBuyers 
     if (values.length === 0 && !claimsMore) return { values: [], evidence: NOT_ENOUGH };
     const found = asQuote(evidence, description);
     if (found) return { values, evidence: found.quote };
+    const onPage = pages.length ? asPageQuote(evidence, pages) : null;
+    if (onPage) return { values, evidence: onPage.quote, from: onPage.url };
     unsupported.push(field);
     const said = evidence.replace(/\s+/g, " ");
     refused.push({ field, quote: said.length > MAX_REFUSED ? `${said.slice(0, MAX_REFUSED)}…` : said || NOT_ENOUGH });
