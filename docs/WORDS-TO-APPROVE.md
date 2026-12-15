@@ -1,6 +1,6 @@
 # Words to approve
 
-**54 sentences on the site are DRAFT, added overnight on 15 December (PF-79):** error and empty messages that now say what to do next, and the page for a crash. Most keep the old sentence and add a second one. Two replace "Check the key in your settings", which pointed at a setting that does not exist. No instruction text is DRAFT. The last sentence and two instruction texts before these (PF-74 to PF-76) were approved by the reviewer, not by you, on 14 December 2026: see the end of this list. Earlier rounds: on 13 December 2026 you asked the reviewer to approve the words of the company research (PF-73), and he did; on 9 December he did the same for every word that was DRAFT then (PF-71). **You have not read either set yet.** Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
+**53 sentences on the site are DRAFT, added overnight on 15 December (PF-79):** error and empty messages that now say what to do next, and the page for a crash. Most keep the old sentence and add a second one. Two replace "Check the key in your settings", which pointed at a setting that does not exist. No instruction text is DRAFT. The last sentence and two instruction texts before these (PF-74 to PF-76) were approved by the reviewer, not by you, on 14 December 2026: see the end of this list. Earlier rounds: on 13 December 2026 you asked the reviewer to approve the words of the company research (PF-73), and he did; on 9 December he did the same for every word that was DRAFT then (PF-71). **You have not read either set yet.** Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
 
 A new sentence lands here as **DRAFT**, with where it shows and the round that added it. To approve, say so in chat ("all", or the ones to change). `npm run approve-sheet` makes a page to read and tick them (private/approve.html). A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
 
@@ -58,7 +58,6 @@ A new sentence lands here as **DRAFT**, with where it shows and the round that a
 | The file could not be read. Save it as CSV and choose it again. | the Import CSV page | PF-79 |
 | Fix these rows in your file and choose it again to include them. | the Import CSV page, above the skipped rows | PF-79 |
 | No leads could be read from this file. Check that each row has a name and a company, then choose it again. | the Import CSV page | PF-79 |
-| Pipefinch — something went wrong | when a page breaks: the tab's title | PF-79 |
 | Something went wrong | when a page breaks: the heading | PF-79 |
 | Press “Try again”. If it happens again, reload the page. | when a page breaks: under the heading | PF-79 |
 | Try again | when a page breaks: the button | PF-79 |

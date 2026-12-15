@@ -1094,7 +1094,6 @@ The page for a part of the app that breaks. The other sentences PF-79 changed or
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-79) | when a page breaks: tab title | Pipefinch — something went wrong |
 | DRAFT (PF-79) | when a page breaks: heading | Something went wrong |
 | DRAFT (PF-79) | when a page breaks: what to do | Press “Try again”. If it happens again, reload the page. |
 | DRAFT (PF-79) | when a page breaks: the button | Try again |

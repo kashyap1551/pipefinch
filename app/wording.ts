@@ -169,7 +169,6 @@ export const UI = {
   notFoundHome: "First page",
 
   // DRAFT (PF-79): when a page of the app breaks (app/error.tsx).
-  crashTitle: "Pipefinch — something went wrong",
   crashHeading: "Something went wrong",
   crashText: "Press “Try again”. If it happens again, reload the page.",
   crashRetry: "Try again",
