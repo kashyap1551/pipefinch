@@ -1046,3 +1046,9 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-14 — Builder: **PF-76 saved no pages or AI answers**, so the replay rebuilt the answers from the briefs and read the three public sites once more (no AI, no cost).
 - 2026-12-14 — **The reviewer's framed mockup (docs/pictures/showcase/mockup.jpg) is at the top of the README**, under the pitch. tests/readmeLinks.test.ts and tests/repoRules.test.ts now expect it there, above the links, and the second accepts a JPEG; the other two pictures stay.
 - 2026-12-14 — **The reviewer, an AI model, approved at the owner's request, as they are:** the two research instruction texts and the sentence "In {language}, as they wrote it.". Recorded as the reviewer's approval, **not the owner's**. The README sentences of SHOWCASE-1 were not named and stay DRAFT.
+
+## Case study for the new version (PF-78)
+
+- 2026-12-15 — **The round, from the owner:** update `private/CASE-STUDY-SITE.md` for PF-73 to PF-77, at most 600 words; it stays in `private/`. A live check once pull request #54 is merged. No paid call, no merge.
+- 2026-12-15 — Builder: **to fit 600 words, parts of the earlier case study are out:** the three decisions that changed (the drafts a person read, the lost credits, the click test), the test counts, and the cuts of Apollo and of a shared cap counter. A copy of the earlier text is in `private/CASE-STUDY-SITE-before-PF-78.md`.
+- 2026-12-15 — Builder: **PF-78 is on its own branch, `pf-78-case-study`,** because #54 was still open and a push to its branch would have changed what the reviewer was about to merge.
