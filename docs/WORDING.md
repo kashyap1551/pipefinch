@@ -1171,3 +1171,12 @@ All approved by the reviewer on 15 December 2026 (an AI model, not the owner). T
 | APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-84) | /privacy, "With an access code: live features" | After a live search, job titles that Pipefinch's own word list cannot read are sent to the AI service in one list, without names or companies, with Pipefinch's instructions. The AI only names a role and a level from fixed lists, or says it cannot tell; the reasons say when a reading was made by AI. |
 | APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-84) | /privacy, "What is kept" | The job titles that AI read, with the role and level it gave each, are kept in this browser, so that you can download them from Settings. |
 | APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-84) | AI instruction text, sent with the job titles of a search | The whole of docs/wording/TITLE-INSTRUCTIONS.md (six rules: one answer per title; the role and the level only from the fixed lists, or "cannot tell"; say "cannot tell" whenever the title does not say it; use only the words of the title). |
+
+## PF-85: reasons that were thrown away (docs/wording/RESEARCH-INSTRUCTIONS.md)
+
+No sentence on the site changed. One AI instruction text changed.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-85) | AI instruction text, sent with the pages of a company | docs/wording/RESEARCH-INSTRUCTIONS.md, two changes. Rule 3 now ends: "The one exception is an open job: in a list of open jobs, the job's title (or its line, such as "Lead Security Engineer Apply") is the quote." Rule 4 now names a release: "a release (a line of release notes or of a changelog, such as "v7.0 Events, Discover & more")". |
+

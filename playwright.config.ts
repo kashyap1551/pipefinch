@@ -4,7 +4,8 @@ import { defineConfig, firefox, webkit } from "@playwright/test";
 // The page in a real browser. The PRODUCTION build is served on port 3200 (3000 is for `npm run dev`; 3100 is Career Co-pilot's browser test),
 // with data and AI switched off in the server. Specs are e2e/*.e2e.ts: vitest only looks in tests/.
 
-const PORT = 3200;
+// PF-85: `PF_E2E_PORT=3201 npm run e2e` runs on another port, when 3200 is held by a server from an earlier run.
+const PORT = Number(process.env.PF_E2E_PORT ?? 3200);
 /** An invented code for this server only, so that the browser test can try a right and a wrong one. It opens nothing: data and AI are off. */
 export const E2E_ACCESS_CODE = "invented-e2e-access-code-000000";
 
