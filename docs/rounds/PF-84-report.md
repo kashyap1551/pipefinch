@@ -74,3 +74,10 @@ See the end of this file.
 - New browser tests (e2e/pf84.e2e.ts, Settings card): 3 tests on a computer and a phone, passed, with axe. The outreach tests passed on both after the change described in docs/rounds/PF-83-report.md.
 - **The full browser suite on this tip has NOT been completed.** The first run stopped at test 64 with no summary (cause not known); a second run could not start because port 3200 was held by a server left behind by an earlier run (`npm run start -p 3200` in this folder, its parent gone). I did not stop it: I cannot tell that I started it. Run `npm run e2e` once that server is gone (about 30 minutes).
 
+## The reviewer's answers (15 December, added after the report)
+
+- The AI title fallback ships as it is: access code only, every reading labelled. The 11 sentences and the instruction text are approved by the reviewer (an AI model, not the owner); the builder's choices, among them Haiku 5.5 for the step, are confirmed.
+- The reviewer accepts `operations` as the role of #35 and #41 and keeps #36 as a wrong role when the AI says "creative". The set is corrected (docs/quality/TITLE-SET.md); nothing else was changed.
+- **Both scores.** As written: Haiku 42/50, 3 wrong roles; Sonnet 45/50, 3 wrong roles; both fail. Corrected, from the saved answers at no cost: Haiku 42/50, 1 wrong role (#33), fails both bars; Sonnet 45/50, 1 wrong role (#36), passes bar 1 and fails bar 2. No model passes both bars on either set.
+- The full browser run for this tip is recorded in the PF-85 report (one run on the PF-85 tip, which holds all of PF-84).
+

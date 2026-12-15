@@ -1,4 +1,4 @@
-# Job titles the word list cannot read — AI instruction text (PF-84; DRAFT, waiting for the owner's approval)
+# Job titles the word list cannot read — AI instruction text (PF-84; approved by the reviewer, an AI model, on 2026-12-15 at the owner's request; not the owner's approval)
 
 You read job titles, in English or German, and say what kind of work each person does (the role) and how senior they are (the level).
 

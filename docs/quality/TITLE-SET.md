@@ -2,6 +2,8 @@
 
 50 messy, real-looking job titles, English and German, with the expected answer for each, **written on 15 December 2026 before any code that reads titles by AI, and before any run.** The expected answers are one AI model's reading (the builder's), not the owner's: read them, and say which to change. A change after a run rescored on the new set is said so in the report.
 
+**Corrected on 15 December 2026, after the paid run, by the reviewer:** the role of #35 and #41 is `operations` (it was `cannot tell`); #36 stays `cannot tell`. The level of both stays `director`. The scores as the set was written are in docs/rounds/PF-84-report.md and docs/DECISIONS.md; the scores on the corrected set come from `npm run pf84 -- --rescore sonnet` (and `haiku`), which reads the saved answers and calls nothing.
+
 How the answers are scored is fixed in docs/rounds/PF-84.md ("Pass bars"). The roles and levels are the values of the lists the ranking already uses (lib/leads/vocab.ts, People Data Labs' own lists). `cannot tell` is a correct answer where the title does not say.
 
 Rules for the set: no title is a phrase of the code's word list (lib/ranking/titleRules.ts); for every title the word list reads nothing for the role or for the level (tests/titleSet.test.ts keeps both true). A few titles are traps: "Executive Assistant to the CEO" is not a CEO, and "Chief of Staff" is not a chief.
@@ -42,13 +44,13 @@ Rules for the set: no title is a phrase of the code's word list (lib/ranking/tit
 | 32 | DE | Referent Unternehmenskommunikation | marketing | cannot tell |
 | 33 | DE | Praktikum Personalmarketing | human_resources | training |
 | 34 | DE | Mitinhaber | cannot tell | owner |
-| 35 | DE | Leiterin Strategischer Einkauf | cannot tell | director |
+| 35 | DE | Leiterin Strategischer Einkauf | operations | director |
 | 36 | DE | Technischer Redakteur | cannot tell | cannot tell |
 | 37 | DE | Softwarearchitekt | engineering | cannot tell |
 | 38 | DE | Fachinformatiker Anwendungsentwicklung | engineering | cannot tell |
 | 39 | DE | Vertriebsinnendienstmitarbeiterin | sales | cannot tell |
 | 40 | DE | Referentin der Geschäftsleitung | cannot tell | cannot tell |
-| 41 | DE | Leiter Qualitätsmanagement | cannot tell | director |
+| 41 | DE | Leiter Qualitätsmanagement | operations | director |
 | 42 | DE | Personalentwicklerin | human_resources | cannot tell |
 | 43 | DE | Key Account Manager Süd | sales | manager |
 | 44 | DE | Auszubildender Bürokaufmann | cannot tell | training |

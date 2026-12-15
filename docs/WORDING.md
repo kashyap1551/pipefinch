@@ -1155,19 +1155,19 @@ DRAFT until the owner approves. Added in the round of 15 December 2026.
 
 ## PF-84: job titles the word list cannot read (app/wording.ts, app/privacy/text.ts)
 
-All DRAFT. The reason says it when the AI read the role or the level from the job title; the download of a CSV says it too (in English, as the other reason notes: "role read by AI from job title").
+All approved by the reviewer on 15 December 2026 (an AI model, not the owner). The reason says it when the AI read the role or the level from the job title; the download of a CSV says it too (in English, as the other reason notes: "role read by AI from job title").
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-84) | the reason of a role that the AI read from the job title | role read by AI from the job title |
-| DRAFT (PF-84) | the reason of a level that the AI read from the job title | level read by AI from the job title |
-| DRAFT (PF-84) | Settings, heading of the card | Job titles read by AI |
-| DRAFT (PF-84) | Settings, under that heading | When a job title is not in our word list, the AI reads it once per search. The readings are kept in this browser only, so that you can download them and mark the ones that are right. |
-| DRAFT (PF-84) | Settings, how many are kept; {n} is a number | {n} job titles read by AI are kept in this browser. |
-| DRAFT (PF-84) | Settings, when none is kept | No job title has been read by AI yet. |
-| DRAFT (PF-84) | Settings, button | Download the job titles |
-| DRAFT (PF-84) | Settings, button | Clear the job titles |
-| DRAFT (PF-84) | Settings, after that button | The job titles are cleared. |
-| DRAFT (PF-84) | /privacy, "With an access code: live features" | After a live search, job titles that Pipefinch's own word list cannot read are sent to the AI service in one list, without names or companies, with Pipefinch's instructions. The AI only names a role and a level from fixed lists, or says it cannot tell; the reasons say when a reading was made by AI. |
-| DRAFT (PF-84) | /privacy, "What is kept" | The job titles that AI read, with the role and level it gave each, are kept in this browser, so that you can download them from Settings. |
-| DRAFT (PF-84) | AI instruction text, sent with the job titles of a search | The whole of docs/wording/TITLE-INSTRUCTIONS.md (six rules: one answer per title; the role and the level only from the fixed lists, or "cannot tell"; say "cannot tell" whenever the title does not say it; use only the words of the title). |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-84) | the reason of a role that the AI read from the job title | role read by AI from the job title |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-84) | the reason of a level that the AI read from the job title | level read by AI from the job title |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-84) | Settings, heading of the card | Job titles read by AI |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-84) | Settings, under that heading | When a job title is not in our word list, the AI reads it once per search. The readings are kept in this browser only, so that you can download them and mark the ones that are right. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-84) | Settings, how many are kept; {n} is a number | {n} job titles read by AI are kept in this browser. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-84) | Settings, when none is kept | No job title has been read by AI yet. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-84) | Settings, button | Download the job titles |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-84) | Settings, button | Clear the job titles |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-84) | Settings, after that button | The job titles are cleared. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-84) | /privacy, "With an access code: live features" | After a live search, job titles that Pipefinch's own word list cannot read are sent to the AI service in one list, without names or companies, with Pipefinch's instructions. The AI only names a role and a level from fixed lists, or says it cannot tell; the reasons say when a reading was made by AI. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-84) | /privacy, "What is kept" | The job titles that AI read, with the role and level it gave each, are kept in this browser, so that you can download them from Settings. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-84) | AI instruction text, sent with the job titles of a search | The whole of docs/wording/TITLE-INSTRUCTIONS.md (six rules: one answer per title; the role and the level only from the fixed lists, or "cannot tell"; say "cannot tell" whenever the title does not say it; use only the words of the title). |
