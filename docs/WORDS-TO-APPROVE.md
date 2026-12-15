@@ -1,40 +1,12 @@
 # Words to approve
 
-**The 22 sentences of PF-83 (your own company) are DRAFT** (the table below), and so are two AI instruction texts: docs/wording/ICP-SITE-NOTE.md (PF-83) and the two changed rules of docs/wording/RESEARCH-INSTRUCTIONS.md (PF-85), both below the table. The 11 sentences of PF-84 and its instruction text were approved by the reviewer on 15 December 2026 (see the last section). Everything else on the site is approved. On 15 December 2026 the reviewer (an AI model, not you) approved the 53 sentences of PF-79 and the words of the README diagram of PF-80: see the section "Approved by the reviewer on 15 December 2026" at the end. **You have not read them yet.** The same is true of the research words (PF-73) and the sentence and instruction texts of PF-74 to PF-76, which the reviewer approved for you on 13 and 14 December, and of every word that was DRAFT on 9 December (PF-71). Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
+**Nothing is DRAFT now.** The 22 sentences of PF-83 (your own company) and its instruction text docs/wording/ICP-SITE-NOTE.md, and the two changed rules of docs/wording/RESEARCH-INSTRUCTIONS.md (PF-85), were approved by the reviewer on 15 December 2026 (see the last section), as were the 11 sentences of PF-84 and its instruction text. Everything else on the site is approved. On 15 December 2026 the reviewer (an AI model, not you) approved the 53 sentences of PF-79 and the words of the README diagram of PF-80: see the section "Approved by the reviewer on 15 December 2026" at the end. **You have not read them yet.** The same is true of the research words (PF-73) and the sentence and instruction texts of PF-74 to PF-76, which the reviewer approved for you on 13 and 14 December, and of every word that was DRAFT on 9 December (PF-71). Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
 
 A new sentence lands here as **DRAFT**, with where it shows and the round that added it. To approve, say so in chat ("all", or the ones to change). `npm run approve-sheet` makes a page to read and tick them (private/approve.html). A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
 
 ## On the site
 
-| Words | Where it shows | Added by |
-| - | - | - |
-| Your company's name (optional) | Find leads, label of a field | PF-83 |
-| Your company's website (optional) | Find leads, label of a field | PF-83 |
-| Leads who work at your own company are left out of every list. | Find leads, under the two fields | PF-83 |
-| Companies to leave out (optional) | Find leads, label of a box | PF-83 |
-| Existing customers, competitors or partners: names or web addresses, one per line. Their leads are left out of every list. | Find leads, under that label | PF-83 |
-| your own company | under "Left out by your profile", and before a left-out lead's company | PF-83 |
-| on your leave-out list | under "Left out by your profile", and before a left-out lead's company | PF-83 |
-| {n} left out: {reason}. | under "Left out by your profile": the count | PF-83 |
-| That does not look like a web address. Type one like example.com, or leave the field empty. | Find leads, when the website is not a web address | PF-83 |
-| Your company | the profile at a glance, name of a line | PF-83 |
-| Companies left out | the profile at a glance, name of a line | PF-83 |
-| With a website, Pipefinch reads up to 3 of its pages when it suggests a profile. | Find leads, under the two fields, only when AI is on | PF-83 |
-| From your website | under a field of a proposed profile whose quote is from a page of your website | PF-83 |
-| Pages of your website read, together with your description: {n}. | under a proposed profile | PF-83 |
-| Your website could not be read, so this profile comes from your description only. | under a proposed profile | PF-83 |
-| Your website asks robots not to read it, so this profile comes from your description only. | under a proposed profile | PF-83 |
-| Your website has too little text to read, so this profile comes from your description only. | under a proposed profile | PF-83 |
-| Reading websites is switched off here, so this profile comes from your description only. | under a proposed profile | PF-83 |
-| That does not look like a web address, so this profile comes from your description only. | under a proposed profile | PF-83 |
-| If you give your company's website, the server reads up to 3 public pages of it when you press 'Suggest a profile', as far as the site's rules for robots allow, and the AI service receives their text, which may name people, together with your description. If the site cannot be read, only your description is sent. The profile is still yours to change and confirm. | /privacy, "With an access code: live features" | PF-83 |
-| Your company's name and website and your list of companies to leave out are not sent to the lead database. Pipefinch's own code uses them to leave those companies' leads out of every list. | /privacy, "With an access code: live features" | PF-83 |
-| Your company's name, website and list of companies to leave out are kept in the same place, inside each confirmed profile, and nowhere else. | /privacy, "What is kept" | PF-83 |
-
-**Also DRAFT, and not a sentence a visitor reads (PF-83):** the AI instruction text docs/wording/ICP-SITE-NOTE.md: four rules added after the profile instructions only when pages of the user's own website are sent (quote from the description or from one page; copy exactly; the description wins; say nothing the pages do not say). The approved profile instructions are not changed.
-
-
-**Also DRAFT (PF-85):** the AI instruction text docs/wording/RESEARCH-INSTRUCTIONS.md, two changed rules: an open job's title (or its line, such as "Lead Security Engineer Apply") in a list of open jobs may be quoted although it is a list entry (rule 3); a release (a line of release notes or of a changelog) is a new product (rule 4). No sentence on the site changed.
+None: every sentence on the site is approved.
 
 ## Heard only by a screen reader
 
@@ -51,6 +23,9 @@ Approved on 9 December 2026 by the reviewer for you, at your request (PF-71), an
 - **The words of the diagram in README.md (PF-80):** approved by the reviewer on 15 December 2026, see the end of this list.
 - **11 sentences on the site (PF-84):** the two reasons "role read by AI from the job title" and "level read by AI from the job title", the Settings card for the job titles read by AI (heading, note, count, empty sentence, two buttons, the cleared sentence), and two lines of the privacy page. They are the rows of the section "PF-84" in WORDING.md.
 - **The AI instruction text docs/wording/TITLE-INSTRUCTIONS.md (PF-84):** six rules for reading job titles.
+- **22 sentences on the site (PF-83):** the fields for your company's name and website and the leave-out list, the lines that say who was left out and why, the lines about reading your website (including the four that say why it could not be read), "From your website", the profile's two new lines, and three lines of the privacy page. They are the rows of the section "PF-83" in WORDING.md.
+- **The AI instruction text docs/wording/ICP-SITE-NOTE.md (PF-83):** four rules added after the profile instructions when pages of your own website are sent.
+- **Two changed rules of docs/wording/RESEARCH-INSTRUCTIONS.md (PF-85):** an open job's title (or its line) in a list of open jobs may be quoted; a release (release notes, changelog) is a new product. No sentence on the site changed.
 - **Ranking rules, not sentences:** the lists of job-title words and industry families, the order of the three levels and the "new in role" window (docs/RANKING.md). A family's name never appears on screen.
 - **Words of a feature that was not built:** docs/PLAN-REAL-COMPANIES.md, sections 8 and 12.
 
@@ -92,7 +67,7 @@ You have not read these: 60 sentences (the table "PF-73: company research" in [W
 
 Change any of them by saying so in chat.
 
-## Approved by the reviewer on 15 December 2026 (PF-79, PF-80 and PF-84)
+## Approved by the reviewer on 15 December 2026 (PF-79, PF-80, PF-83, PF-84 and PF-85)
 
 **This is the reviewer's approval (an AI model), given at your request. It is not yours.** Approved as they are, and marked APPROVED in [WORDING.md](WORDING.md) with that date:
 

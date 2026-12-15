@@ -1,4 +1,4 @@
-# Company research, reasons to call — AI instruction text (PF-75, changed in PF-85; the PF-85 change is DRAFT, waiting for approval; the rest was approved by the reviewer, an AI model, on 2026-12-14 at the owner's request; not the owner's approval)
+# Company research, reasons to call — AI instruction text (PF-75, changed in PF-85; the rest approved by the reviewer, an AI model, on 2026-12-14, and the PF-85 change on 2026-12-15, at the owner's request; not the owner's approval)
 
 You read pages of one company's website and list the reasons why a salesperson might contact this company now.
 

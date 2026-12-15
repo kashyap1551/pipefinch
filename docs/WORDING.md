@@ -1125,33 +1125,33 @@ The words of the diagram under "How it works". They are on GitHub only, not in t
 
 ## PF-83: your own company (app/wording.ts)
 
-DRAFT until the owner approves. Added in the round of 15 December 2026.
+All approved by the reviewer on 15 December 2026 (an AI model, not the owner). Added in the round of 15 December 2026.
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-83) | Find leads, label of a field | Your company's name (optional) |
-| DRAFT (PF-83) | Find leads, label of a field | Your company's website (optional) |
-| DRAFT (PF-83) | Find leads, under the two fields | Leads who work at your own company are left out of every list. |
-| DRAFT (PF-83) | Find leads, label of a box | Companies to leave out (optional) |
-| DRAFT (PF-83) | Find leads, under that label | Existing customers, competitors or partners: names or web addresses, one per line. Their leads are left out of every list. |
-| DRAFT (PF-83) | under "Left out by your profile", and before a left-out lead's company | your own company |
-| DRAFT (PF-83) | under "Left out by your profile", and before a left-out lead's company | on your leave-out list |
-| DRAFT (PF-83) | under "Left out by your profile": the count; {n} is a number, {reason} one of the two lines above | {n} left out: {reason}. |
-| DRAFT (PF-83) | Find leads, when the website is not a web address | That does not look like a web address. Type one like example.com, or leave the field empty. |
-| DRAFT (PF-83) | the profile at a glance, name of a line | Your company |
-| DRAFT (PF-83) | the profile at a glance, name of a line | Companies left out |
-| DRAFT (PF-83) | Find leads, under the two fields, only when AI is on | With a website, Pipefinch reads up to 3 of its pages when it suggests a profile. |
-| DRAFT (PF-83) | under a field of a proposed profile whose quote is from a page of your website | From your website |
-| DRAFT (PF-83) | under a proposed profile: how many pages of your website were read; {n} is a number | Pages of your website read, together with your description: {n}. |
-| DRAFT (PF-83) | under a proposed profile: the website could not be reached | Your website could not be read, so this profile comes from your description only. |
-| DRAFT (PF-83) | under a proposed profile: the website's rules ask robots to stay away | Your website asks robots not to read it, so this profile comes from your description only. |
-| DRAFT (PF-83) | under a proposed profile: the website has almost no text | Your website has too little text to read, so this profile comes from your description only. |
-| DRAFT (PF-83) | under a proposed profile: the server has reading of websites switched off | Reading websites is switched off here, so this profile comes from your description only. |
-| DRAFT (PF-83) | under a proposed profile: what was typed is not a web address (the server's answer) | That does not look like a web address, so this profile comes from your description only. |
-| DRAFT (PF-83) | AI instruction text, added after the profile instructions only when pages of your website are sent | The whole of docs/wording/ICP-SITE-NOTE.md (four rules: quote from the description or from one page, copy exactly, the description wins, say nothing the pages do not say). The approved text in docs/wording/ICP-INSTRUCTIONS.md is not changed. |
-| DRAFT (PF-83) | /privacy, "With an access code: live features" | If you give your company's website, the server reads up to 3 public pages of it when you press 'Suggest a profile', as far as the site's rules for robots allow, and the AI service receives their text, which may name people, together with your description. If the site cannot be read, only your description is sent. The profile is still yours to change and confirm. |
-| DRAFT (PF-83) | /privacy, "With an access code: live features" | Your company's name and website and your list of companies to leave out are not sent to the lead database. Pipefinch's own code uses them to leave those companies' leads out of every list. |
-| DRAFT (PF-83) | /privacy, "What is kept" | Your company's name, website and list of companies to leave out are kept in the same place, inside each confirmed profile, and nowhere else. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | Find leads, label of a field | Your company's name (optional) |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | Find leads, label of a field | Your company's website (optional) |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | Find leads, under the two fields | Leads who work at your own company are left out of every list. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | Find leads, label of a box | Companies to leave out (optional) |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | Find leads, under that label | Existing customers, competitors or partners: names or web addresses, one per line. Their leads are left out of every list. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | under "Left out by your profile", and before a left-out lead's company | your own company |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | under "Left out by your profile", and before a left-out lead's company | on your leave-out list |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | under "Left out by your profile": the count; {n} is a number, {reason} one of the two lines above | {n} left out: {reason}. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | Find leads, when the website is not a web address | That does not look like a web address. Type one like example.com, or leave the field empty. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | the profile at a glance, name of a line | Your company |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | the profile at a glance, name of a line | Companies left out |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | Find leads, under the two fields, only when AI is on | With a website, Pipefinch reads up to 3 of its pages when it suggests a profile. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | under a field of a proposed profile whose quote is from a page of your website | From your website |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | under a proposed profile: how many pages of your website were read; {n} is a number | Pages of your website read, together with your description: {n}. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | under a proposed profile: the website could not be reached | Your website could not be read, so this profile comes from your description only. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | under a proposed profile: the website's rules ask robots to stay away | Your website asks robots not to read it, so this profile comes from your description only. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | under a proposed profile: the website has almost no text | Your website has too little text to read, so this profile comes from your description only. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | under a proposed profile: the server has reading of websites switched off | Reading websites is switched off here, so this profile comes from your description only. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | under a proposed profile: what was typed is not a web address (the server's answer) | That does not look like a web address, so this profile comes from your description only. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | AI instruction text, added after the profile instructions only when pages of your website are sent | The whole of docs/wording/ICP-SITE-NOTE.md (four rules: quote from the description or from one page, copy exactly, the description wins, say nothing the pages do not say). The approved text in docs/wording/ICP-INSTRUCTIONS.md is not changed. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | /privacy, "With an access code: live features" | If you give your company's website, the server reads up to 3 public pages of it when you press 'Suggest a profile', as far as the site's rules for robots allow, and the AI service receives their text, which may name people, together with your description. If the site cannot be read, only your description is sent. The profile is still yours to change and confirm. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | /privacy, "With an access code: live features" | Your company's name and website and your list of companies to leave out are not sent to the lead database. Pipefinch's own code uses them to leave those companies' leads out of every list. |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | /privacy, "What is kept" | Your company's name, website and list of companies to leave out are kept in the same place, inside each confirmed profile, and nowhere else. |
 
 ## PF-84: job titles the word list cannot read (app/wording.ts, app/privacy/text.ts)
 
@@ -1178,5 +1178,5 @@ No sentence on the site changed. One AI instruction text changed.
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-85) | AI instruction text, sent with the pages of a company | docs/wording/RESEARCH-INSTRUCTIONS.md, two changes. Rule 3 now ends: "The one exception is an open job: in a list of open jobs, the job's title (or its line, such as "Lead Security Engineer Apply") is the quote." Rule 4 now names a release: "a release (a line of release notes or of a changelog, such as "v7.0 Events, Discover & more")". |
+| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-85) | AI instruction text, sent with the pages of a company | docs/wording/RESEARCH-INSTRUCTIONS.md, two changes. Rule 3 now ends: "The one exception is an open job: in a list of open jobs, the job's title (or its line, such as "Lead Security Engineer Apply") is the quote." Rule 4 now names a release: "a release (a line of release notes or of a changelog, such as "v7.0 Events, Discover & more")". |
 
