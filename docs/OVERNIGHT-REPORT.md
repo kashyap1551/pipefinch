@@ -30,7 +30,7 @@ The branches are stacked: **`pf-81-tests` holds all of PF-79, PF-80 and PF-81, a
 - **Dropped:** a custom tab title for the crash page. It did not take effect in the browser, so the tab keeps the broken page's name.
 
 **Decide:**
-1. Read the 53 DRAFT sentences in docs/WORDS-TO-APPROVE.md. Say "all", or which to change.
+1. ~~Read the 53 DRAFT sentences.~~ Update, 15 December (PF-82): the reviewer approved these 53 and the PF-80 diagram words at the owner's request. That is the reviewer's approval, an AI model's, not the owner's; docs/WORDS-TO-APPROVE.md says so.
 2. Confirm the overnight choices (docs/DECISIONS.md, marked "for Chinmay to confirm"): a second sentence added to old messages rather than new messages; the rejected draft's next step is added by the panel; the crash page; two sentences that said "check the key in your settings" (there is no such setting) now say something else.
 
 ## 3. PF-80: how it works, drawn (docs/rounds/PF-80-report.md)
@@ -51,7 +51,7 @@ The branches are stacked: **`pf-81-tests` holds all of PF-79, PF-80 and PF-81, a
 ## Checks
 
 - `npm run verify` on the last branch: tsc OK, lint 0 errors and 0 warnings, 122 files, 2,925 tests passed, 1 todo, build OK.
-- Browser tests: the full suite is running on this branch as this is written (about 30 minutes); its result is added in the next commit. Earlier, on the PF-79 branch, the full suite gave 399 passed, 23 skipped and 1 failed (the fault above, since fixed; the panel tests pass again).
+- Browser tests: the full suite on the head of `pf-81-tests` finished with **400 passed, 23 skipped, 0 failed** (32.7 minutes). Earlier, on the PF-79 branch, the full suite gave 399 passed, 23 skipped and 1 failed (the fault above, since fixed; the panel tests pass again).
 
 ## Left as it was
 
