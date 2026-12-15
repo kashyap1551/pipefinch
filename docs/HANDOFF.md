@@ -4,6 +4,7 @@
 
 - **Pull request #54 (PF-74 to PF-77) is merged** (`d734b30`, 15 December 01:25) and checked live: **SHIP, 104 of 104** (`npm run smoke:live`, about 02:10). The live check does not press "Research this company".
 - **PF-78, on `pf-78-case-study`** (from the head of #54, pushed separately so that #54 stays as checked; not merged): the case study is rewritten in `private/CASE-STUDY-SITE.md` and waits for the owner's approval. Report: docs/rounds/PF-78-report.md.
+- **PF-79, on `pf-79-quality` (PF-78's notes cherry-picked in; not merged): every page checked.** axe found nothing in 172 scans (43 screens and states, light and dark, computer and phone: e2e/pf79.e2e.ts); every error and empty sentence now says what to do next (tests/nextStep.test.ts; 53 DRAFT sentences in docs/WORDS-TO-APPROVE.md); a page for a crash (app/error.tsx). Report: docs/rounds/PF-79-report.md.
 - Research words: approved by the reviewer (14 December), not by the owner. The showcase README sentences are still DRAFT.
 
 ## START HERE
