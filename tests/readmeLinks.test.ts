@@ -50,16 +50,19 @@ describe("the README, checked inside the repository", () => {
     expect(new Set(paths).size).toBe(paths.length);
   });
 
-  it("starts, in this order, with the name, a sentence, the links, and one picture, all above the first heading", () => {
+  // SHOWCASE-1 (the owner): the main screen above the first heading, and a second picture for what is new.
+  // Then (the reviewer): a framed mockup right under the one-line pitch, above the links.
+  it("starts, in this order, with the name, a sentence, the mockup, the links, and the main screen, all above the first heading", () => {
     const at = (text: string) => {
       const index = readme.indexOf(text);
       expect(index, text).toBeGreaterThan(-1);
       return index;
     };
-    const order = [at("# Pipefinch"), at("[Live site](https://pipefinch.vercel.app)"), at("[Demo, no sign-up](https://pipefinch.vercel.app/start?example=US)"), at("![")];
+    const order = [at("# Pipefinch"), at("docs/pictures/showcase/mockup.jpg"), at("[Live site](https://pipefinch.vercel.app)"), at("[Demo, no sign-up](https://pipefinch.vercel.app/start?example=US)"), at("docs/pictures/showcase/desktop-hero.png")];
     expect(order).toEqual([...order].sort((a, b) => a - b));
-    expect(order[3]).toBeLessThan(readme.indexOf("\n## "));
-    expect(pictures, "one picture, as the round asks").toHaveLength(1);
+    expect(order[4]).toBeLessThan(readme.indexOf("\n## "));
+    expect(pictures.map((p) => p.path)).toEqual(["docs/pictures/showcase/mockup.jpg", "docs/pictures/showcase/desktop-hero.png", "docs/pictures/showcase/desktop-new.png"]);
+    expect(readme.indexOf("desktop-new.png")).toBeGreaterThan(at("## What is new in this version"));
   });
 
   it("is short: 120 lines or fewer, and what was cut lives in docs/DETAILS.md", () => {

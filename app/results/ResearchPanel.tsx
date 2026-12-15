@@ -8,7 +8,7 @@ import { companyHost } from "@/lib/research/address";
 import type { Brief, Fact } from "@/lib/research/brief";
 import { noteFor, RESEARCH_NOTE_MAX, saveNote } from "@/lib/research/notes";
 import { fitScore, type ScorePoint } from "@/lib/research/score";
-import type { SignalType } from "@/lib/research/signals";
+import type { ReasonType } from "@/lib/research/signals";
 import type { PageKind } from "@/lib/research/site";
 import type { Research } from "@/lib/research/types";
 import { browserStorage } from "@/lib/workspace/store";
@@ -24,7 +24,7 @@ export type ResearchState = { busy: boolean; research?: Research; message?: stri
 
 const CRITERION: Record<Criterion, string> = { industry: UI.criterionIndustry, size: UI.criterionSize, hqCountry: UI.criterionHqCountry, role: UI.criterionRole, level: UI.criterionLevel };
 const OUTCOME = { met: UI.researchMet, "not met": UI.researchNotMet, "no evidence": UI.researchNoEvidence, "any level": UI.researchAnyLevel } as const;
-const SIGNAL: Record<SignalType, string> = {
+const SIGNAL: Record<ReasonType, string> = {
   hiring_sales: UI.signalHiringSales,
   hiring: UI.signalHiring,
   new_product: UI.signalNewProduct,
@@ -32,7 +32,6 @@ const SIGNAL: Record<SignalType, string> = {
   funding: UI.signalFunding,
   new_leader: UI.signalNewLeader,
   partnership: UI.signalPartnership,
-  other: UI.signalOther,
 };
 const SOURCE: Record<PageKind, string> = { home: UI.sourceHome, about: UI.sourceAbout, product: UI.sourceProduct, careers: UI.sourceCareers, news: UI.sourceNews };
 const NO_BRIEF: Record<NonNullable<Research["noBrief"]>, string> = {
@@ -48,11 +47,14 @@ const pointLine = (p: ScorePoint): string =>
     ? fill(UI.researchScoreProfile, { points: p.points, max: p.max, point: CRITERION[p.criterion], outcome: OUTCOME[p.outcome] })
     : fill(UI.researchScoreSignal, { points: p.points, reason: SIGNAL[p.type] });
 
-/** The words of the company and the page they are on. An invented page has no address to open. */
-function Quote({ quote, url, kind, demo }: { quote: string; url: string; kind: PageKind; demo?: boolean }) {
+const LANGUAGE_NAMES = new Intl.DisplayNames(["en"], { type: "language" });
+
+/** The words of the company, their language when it is not English, and the page they are on. An invented page has no address to open. */
+function Quote({ quote, url, kind, lang, demo }: { quote: string; url: string; kind: PageKind; lang?: string; demo?: boolean }) {
   return (
     <>
-      <blockquote className="mt-1 border-l-2 border-line pl-2 break-words text-muted">“{quote}”</blockquote>
+      <blockquote lang={lang} className="mt-1 border-l-2 border-line pl-2 break-words text-muted">“{quote}”</blockquote>
+      {lang && <p className="text-xs text-muted">{fill(UI.researchQuoteLanguage, { language: LANGUAGE_NAMES.of(lang) ?? lang })}</p>}
       {demo ? (
         <p className="text-xs text-muted">{SOURCE[kind]}</p>
       ) : (

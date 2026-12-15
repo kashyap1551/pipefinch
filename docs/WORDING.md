@@ -989,7 +989,7 @@ The reviewer approved these sentences and the two AI instruction texts, [RESEARC
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: kind of a reason to call | They raised money |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: kind of a reason to call | They have a new leader |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: kind of a reason to call | They have a new partner |
-| APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: kind of a reason to call | Also on their website |
+| REPLACED (PF-74: no longer shown; was APPROVED, 2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: kind of a reason to call | Also on their website |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: under a quote, the page it is from | Their home page |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: under a quote, the page it is from | Their about page |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: under a quote, the page it is from | Their product page |
@@ -1027,3 +1027,13 @@ The reviewer approved these sentences and the two AI instruction texts, [RESEARC
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | Privacy page, under "With an access code: live features" | The AI service then receives the text of those pages, which may name people, with the company's name, your business description and your lead's job title. It does not receive your lead's name. For research the AI service is OpenRouter, with no data collection and Zero Data Retention asked for, unless the server is set to Anthropic. |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | Privacy page, under "With an access code: live features" | If the server is set to Anthropic, then Anthropic receives what is described here for Groq and OpenRouter: the profile suggestion, the email drafts and the research. |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | Privacy page, under "What is kept" | A note you save about wrong research stays in this browser and is never sent. |
+
+## PF-74: research you can trust (app/wording.ts)
+
+One new sentence on the site, and both AI instruction texts changed, [RESEARCH-INSTRUCTIONS.md](wording/RESEARCH-INSTRUCTIONS.md) and [BRIEF-INSTRUCTIONS.md](wording/BRIEF-INSTRUCTIONS.md). All three were DRAFT until 2026-12-14. On 2026-12-13 the reviewer approved them, at the owner's request, **for the Phase B run only**. This is not the owner's approval; final approval comes after the results. **PF-75 then changed both instruction texts again**, so that approval does not cover what they say now, and PF-76 changed the brief's once more (a pain is the company's own). "Also on their website" (PF-73) is no longer shown.
+
+**2026-12-14:** the reviewer, an AI model, approved the sentence below and both instruction texts as they are, at the owner's request. This is the reviewer's approval, **not the owner's**.
+
+| Status | Where | Sentence |
+| - | - | - |
+| APPROVED (2026-12-14, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-74) | a lead's panel, company research: under a quote that is not in English; {language} is its language, in English | In {language}, as they wrote it. |

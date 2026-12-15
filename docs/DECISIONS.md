@@ -991,3 +991,58 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-13 — **The comparisons, run by the owner.** Profile: gpt-oss-120b 4 of 5 and 2 of 3 held out (45 of 48 checks); Sonnet 5.5 4 of 5 and 2 of 3 (43 of 48), at about 7 times the list price. Drafts on Haiku 5.5: 4 of 5 accepted by the claim checks. Phase B spent $0.3854 of $2 at list prices.
 - 2026-12-13 — Builder: **recommended, not yet decided by the owner:** profile stays on Groq; drafts on Haiku 5.5; research and brief on Sonnet 5.5; `AI_PROVIDER` stays unset. Research through OpenRouter has had no real call and needs one before it goes live. The fixes for the weak spots are the next round's list (docs/rounds/PF-73-report.md).
 - 2026-12-13 — **PF-73's words are approved by the reviewer for the owner, at his request:** the 60 sentences on the site and the two instruction texts (research and brief). The owner has not read them. The demo's invented pages and briefs were not named in the approval and stay DRAFT.
+
+## Research you can trust (PF-74)
+
+- 2026-12-13 — **The round, from the owner** (docs/rounds/PF-74.md): five fixes for the weak spots of PF-73's briefs. Phase B (the same three companies again, at most $0.50) only after "go PF-74-B".
+- 2026-12-13 — Builder: **a fact's numbers and names must stand in its own quote** (the things they do, the pains and the openers), with the company's own name the one exception; questions carry no quote and are unchanged. A place counts in its other spellings ("München" for "Munich"). "AI", "CRM", "API", "SaaS", "IT", "HR", "B2B" and "FAQ" are not treated as names. **Its limit:** a sentence's first word is not taken for a name, and numbers written as words are not checked. It still does not prove that the quote says what the sentence says.
+- 2026-12-13 — Builder: **only reasons to call now are shown.** Kind "other" ("Also on their website") is thrown away, and so is a reason whose quote has no word for its kind (until now it was shown as "other"). The word lists are ours and not complete, so a real reason said in other words is lost. A job outside sales that the model called a sales job is shown as "They are hiring".
+- 2026-12-13 — Builder: **a hiring reason needs a role's title in the quote** (English, German, Swedish, or the "(m/w/d)" of a German advert).
+- 2026-12-13 — Builder: **the language of a quote is told by code** from its everyday words, else from what the page declares; the screen names it when it is not English. A sentence of a brief that reads as another language is dropped. Against all sources, "Munich" now counts for a page that says "München", and "AI" for one that says "KI".
+- 2026-12-13 — Builder: **a list of templates, categories or add-ons is not the product page:** skipped by its address, or by a title or heading that says "templates"; three candidates at most.
+- 2026-12-13 — Builder: **tests changed because the round changed the rule** (tests/research.test.ts): a reason whose words do not bear out its kind is now absent, not "other"; a sales job with no sales word is now "hiring"; the cap of six is tested with real reasons.
+- 2026-12-13 — Builder: **both AI instruction texts are changed to say the new rules, and are DRAFT again** (the owner's rule 10), as is the one new sentence on the site.
+- 2026-12-13 — **The owner gave "go PF-74-B"** (stop before $0.50, no merge). **The reviewer approved, at the owner's request, the new sentence and the two changed instruction texts for this Phase B run only.** This is the reviewer's approval, not the owner's; all three stay DRAFT until final approval after the results.
+- 2026-12-13 — **Phase B run:** TeamViewer, Pipedrive and Typeform again, $0.2473 of $0.50 at list prices; 0 shown without a source. TeamViewer lost its core description, because one sentence joined it to a year its quote did not hold. Comparison: docs/rounds/PF-74-report.md.
+
+## One fact per sentence (PF-75)
+
+- 2026-12-13 — **The round, from the owner** (docs/rounds/PF-75.md), on the PF-74 branch, for one pull request. Phase B only after "go PF-75-B", at most $0.40.
+- 2026-12-13 — Builder: **one fact per sentence:** asked in the brief's instructions, and in code each sentence of "What they do" now stands or falls alone. Pains and openers are still dropped whole, since a later sentence leans on the one before. Two facts joined inside one sentence still go together.
+- 2026-12-13 — Builder: **a menu or navigation label is never a quote:** text in `<nav>`, `<menu>` or a menu role, and a link or button of 8 words or fewer that stands on two of the pages read. A short banner repeated on every page is lost with it; a label built otherwise slips through.
+- 2026-12-13 — Builder: **a launch or new integration is a reason to call** ("They have something new"): "integrates with", "connect … to your", "now works with", naming a tool; a count of many tools is not one. No new sentence on the site.
+- 2026-12-13 — Builder: **one PF-74 test expectation changed with the rule** (tests/researchTrust.test.ts): the good first sentence now stays when the one with "2005" goes.
+- 2026-12-13 — Builder: **both instruction texts are DRAFT again**; the reviewer's approval of 2026-12-13 covered the PF-74 texts for that run only.
+- 2026-12-13 — **The owner gave "go PF-75-B"** (stop before $0.40, no merge). Run: $0.2523, 0 shown without a source, with the DRAFT instruction texts.
+- 2026-12-13 — Builder: **found in that run: the menu rule refuses a real reason.** TeamViewer shows its Bechtle partnership headline inside its menu, so it was thrown away (checked by reading the pages again, no AI). Recommended, not yet done: refuse only menu text of 8 words or fewer.
+
+## Fix the menu rule (PF-76)
+
+- 2026-12-13 — **The round, from the owner** (docs/rounds/PF-76.md), on the same branch; one pull request for PF-74 to PF-76. Phase B only after "go PF-76-B", stopping before $0.30.
+- 2026-12-13 — **The owner's rule: only menu text of 8 words or fewer is refused.** A quote of 9 words or more is never a label. Checked on TeamViewer's real pages (no AI): the Bechtle headline is accepted again.
+- 2026-12-13 — Builder: **the run's file lists every refused quote with its rule** (private/, never committed). The app shows no more than before.
+- 2026-12-13 — Builder: **joined facts:** a "What they do" sentence that fails is cut at "and", "," or ";" only when both sides have a subject and a verb of their own; each side is then judged alone. "…and was founded in 2005" has no subject of its own, so it stays whole and is dropped. As everywhere, a side that passes is checked for numbers, names and claim words, not for what its quote says.
+- 2026-12-13 — Builder: **PF-75's run holds no sentence with "remote access and IT support"** (its lost one reads "TeamViewer began in 2005 as software for remote access to computers", refused for its quote). The test joins PF-74's two real sentences into one instead.
+- 2026-12-13 — Builder: **the brief's instructions now say a pain is the company's own** (DRAFT).
+
+## Showcase pictures and README (SHOWCASE-1)
+
+- 2026-12-14 — **The round, from the owner** (docs/rounds/SHOWCASE-1.md): three pictures of the new version and a new README top, on the PF-74 branch.
+- 2026-12-14 — Builder: **the README now holds two pictures** (it held one, PF-65): the Leads page at the top and company research under "What is new". The test was changed with the rule.
+- 2026-12-14 — Builder: **the pictures are stored with 256 colours** to stay under the 300 KB limit for README pictures. They are taken by e2e/showcase.e2e.ts from a local build with AI and live data off.
+- 2026-12-14 — Builder: **three README statements were no longer true and are changed:** the AI does more than two jobs; not every service is free (Claude is paid); the profile eval is 4 of 5, not 3 of 5 (PF-73's run). The new README sentences are DRAFT until the owner reads them.
+
+- 2026-12-14 — Chinmay: PF-76-B stops before $0.35, not $0.30 (the budget check would probably refuse the last brief). It runs next session, after the typed go.
+- 2026-12-14 — **The owner gave "go PF-76-B"** (stop before $0.35, no merge). scripts/rerun-b.ts raised from $0.30 to $0.35 first. Run: $0.2535, 0 shown without a source, with the DRAFT instruction texts.
+- 2026-12-14 — Builder: **seen in PF-76's run, not changed:** the German launch words miss "ist da"; a brief sentence that says "automating" about a German page with "Automatisierung" is refused by the drafts' claim check; a quote over 300 characters is why TeamViewer's "remote access and IT support" is still missing. For the reviewer to decide.
+
+## Three check faults (PF-77)
+
+- 2026-12-14 — **The round, from the owner** (docs/rounds/PF-77.md), on the same branch; one pull request for PF-74 to PF-77. No paid call.
+- 2026-12-14 — **The reviewer's blind rating of PF-76-B's briefs, recorded as the reviewer's (an AI model), not the owner's:** useful 3 of 3; Pipedrive and Typeform strong; TeamViewer weakest ("what they do" misses the core business, remote access); no sentence claims more than its quote.
+- 2026-12-14 — **The reviewer opens and merges the pull request** once PF-77 is pushed.
+- 2026-12-14 — Builder: **"ist da für", "da, um" and "da, wenn" are left out** of the new launch words: "Unser Team ist da für Sie" is no launch.
+- 2026-12-14 — Builder: **how "holds the fact" is decided:** the cut part holds every word and number the sentence shares with the whole quote (at least two words, or one number) and brings no new problem with a name, number or claim word. Code cannot compare meaning across languages; in doubt the quote is refused.
+- 2026-12-14 — Builder: **PF-76 saved no pages or AI answers**, so the replay rebuilt the answers from the briefs and read the three public sites once more (no AI, no cost).
+- 2026-12-14 — **The reviewer's framed mockup (docs/pictures/showcase/mockup.jpg) is at the top of the README**, under the pitch. tests/readmeLinks.test.ts and tests/repoRules.test.ts now expect it there, above the links, and the second accepts a JPEG; the other two pictures stay.
+- 2026-12-14 — **The reviewer, an AI model, approved at the owner's request, as they are:** the two research instruction texts and the sentence "In {language}, as they wrote it.". Recorded as the reviewer's approval, **not the owner's**. The README sentences of SHOWCASE-1 were not named and stay DRAFT.

@@ -1,5 +1,6 @@
 import { companyHost, onSite } from "./address";
-import { linksOf, pageText, type Link } from "./html";
+import { headingOf, labelsOf, linksOf, pageLanguage, pageText, type Labels, type Link } from "./html";
+import { MOST_LABEL_WORDS } from "./quote";
 import { allows, parseRobots, type Rules } from "./robots";
 
 // Reading up to five public pages of a company's OWN website: the home page, and from its links one page each about the company,
@@ -30,7 +31,8 @@ export type Get = (url: URL, limits: { timeoutMs: number; maxBytes: number }) =>
 
 export const PAGE_KINDS = ["home", "about", "product", "careers", "news"] as const;
 export type PageKind = (typeof PAGE_KINDS)[number];
-export type Page = { url: string; kind: PageKind; text: string };
+/** `lang`: the page's language, "de" and so on; absent when neither the page nor its words say (PF-74). */
+export type Page = { url: string; kind: PageKind; text: string; lang?: string; /** Words of menus and buttons: never a quote (PF-75). */ labels?: string[] };
 
 export type SiteFailure = "unreachable" | "forbidden" | "empty";
 export type SiteRead = { ok: true; pages: Page[] } | { ok: false; why: SiteFailure };
@@ -45,6 +47,13 @@ const KIND_WORDS: Record<Exclude<PageKind, "home">, readonly string[]> = {
 
 const NOT_A_PAGE = /\.(pdf|jpe?g|png|gif|webp|svg|zip|docx?|xlsx?|pptx?|mp4|ics|xml|json)$/i;
 
+/** A part of an address that names a list of things, not the product: PF-73 read Typeform's page of templates as its product page. */
+const LISTING_PART = /template|vorlage|^(category|categories|kategorien?|tags?|gallery|marketplace|integrations|add-?ons)$/;
+/** A title or main heading that says the same. */
+const LISTING_HEADING = /\btemplates?\b|vorlage/i;
+/** A product page that turns out to be a list is passed over for the next best; no more than this many are opened. */
+const PRODUCT_TRIES = 3;
+
 function segments(url: URL): string[] {
   try {
     return decodeURIComponent(url.pathname).toLowerCase().split("/").filter(Boolean).map((part) => part.replace(/\.(html?|php|aspx?)$/, ""));
@@ -53,8 +62,11 @@ function segments(url: URL): string[] {
   }
 }
 
-/** For each kind, the link that looks most like it: the shortest path, then the word that stands earlier in its list ("news" before "blog"). */
-function choose(links: readonly Link[], host: string, home: string): { url: URL; kind: PageKind }[] {
+/**
+ * For each kind, the links that look most like it, best first: the shortest path, then the word that stands earlier in its list
+ * ("news" before "blog"). No link is one kind's first choice twice. A list of templates and the like is no product page.
+ */
+function choose(links: readonly Link[], host: string, home: string): { urls: URL[]; kind: PageKind }[] {
   const candidates = links.flatMap(({ url, words }) => {
     const parsed = new URL(url);
     return onSite(parsed, host) && parsed.href !== home && parsed.pathname !== "/" && !NOT_A_PAGE.test(parsed.pathname) ? [{ url: parsed, said: words.toLowerCase().replace(/\s+/g, "-") }] : [];
@@ -64,11 +76,12 @@ function choose(links: readonly Link[], host: string, home: string): { url: URL;
     /** Where the link's best word stands in the list of its kind; Infinity when it has none. */
     const rank = ({ url, said }: (typeof candidates)[number]) => Math.min(Infinity, ...[said, ...segments(url)].map((word) => KIND_WORDS[kind].indexOf(word)).filter((at) => at >= 0));
     const found = candidates
-      .filter((c) => !taken.has(c.url.href) && rank(c) < Infinity)
-      .sort((a, b) => segments(a.url).length - segments(b.url).length || rank(a) - rank(b) || a.url.href.localeCompare(b.url.href))[0];
-    if (!found) return [];
-    taken.add(found.url.href);
-    return [{ url: found.url, kind }];
+      .filter((c) => !taken.has(c.url.href) && rank(c) < Infinity && !(kind === "product" && segments(c.url).some((part) => LISTING_PART.test(part))))
+      .sort((a, b) => segments(a.url).length - segments(b.url).length || rank(a) - rank(b) || a.url.href.localeCompare(b.url.href))
+      .slice(0, kind === "product" ? PRODUCT_TRIES : 1);
+    if (!found.length) return [];
+    taken.add(found[0].url.href);
+    return [{ urls: found.map((c) => c.url), kind }];
   });
 }
 
@@ -81,6 +94,23 @@ const nextHop = (from: URL, location: string): URL | null => {
     return null;
   }
 };
+
+/**
+ * Gives each page its labels: its menus', and the short links and buttons it shares with another page read, which are a menu's or
+ * a footer's entries whatever they are built of. The quote check refuses only the short ones (lib/research/quote.ts).
+ */
+function labelPages(pages: readonly Page[], found: ReadonlyMap<Page, Labels>): void {
+  const short = (words: string) => words.split(" ").length <= MOST_LABEL_WORDS;
+  const onPages = new Map<string, number>();
+  for (const page of pages) {
+    for (const words of new Set(found.get(page)?.links.filter(short).map((w) => w.toLowerCase()))) onPages.set(words, (onPages.get(words) ?? 0) + 1);
+  }
+  for (const page of pages) {
+    const { menu = [], links = [] } = found.get(page) ?? {};
+    const labels = [...new Set([...menu, ...links.filter((words) => (onPages.get(words.toLowerCase()) ?? 0) > 1)])];
+    if (labels.length) page.labels = labels;
+  }
+}
 
 /** Thrown inside readSite only: the site's rules say no. */
 const FORBIDDEN = Symbol("forbidden");
@@ -151,16 +181,29 @@ export async function readSite(host: string, get: Get, now: () => number = Date.
   }
   if (!home) return { ok: false, why: "unreachable" };
 
-  const read = (url: URL, kind: PageKind, html: string): Page => ({ url: url.href, kind, text: pageText(html).slice(0, MAX_PAGE_CHARACTERS) });
+  const found = new Map<Page, Labels>();
+  const read = (url: URL, kind: PageKind, html: string): Page => {
+    const text = pageText(html).slice(0, MAX_PAGE_CHARACTERS);
+    const lang = pageLanguage(html, text);
+    const page: Page = { url: url.href, kind, text, ...(lang ? { lang } : {}) };
+    found.set(page, labelsOf(html));
+    return page;
+  };
   const pages = [read(home.url, "home", home.html)];
-  for (const { url, kind } of choose(linksOf(home.html, home.url), host, home.url.href).slice(0, MAX_PAGES - 1)) {
-    try {
-      const page = await open(url);
-      if (page && !pages.some((p) => p.url === page.url.href)) pages.push(read(page.url, kind, page.html));
-    } catch {
-      // A page that fails or is forbidden is left out; the others still count.
+  for (const { urls, kind } of choose(linksOf(home.html, home.url), host, home.url.href).slice(0, MAX_PAGES - 1)) {
+    for (const url of urls) {
+      try {
+        const page = await open(url);
+        // Only a page that turns out to be a list sends us to the next candidate (where it was redirected to counts too).
+        if (page && kind === "product" && (segments(page.url).some((part) => LISTING_PART.test(part)) || LISTING_HEADING.test(headingOf(page.html)))) continue;
+        if (page && !pages.some((p) => p.url === page.url.href)) pages.push(read(page.url, kind, page.html));
+      } catch {
+        // A page that fails or is forbidden is left out; the others still count.
+      }
+      break;
     }
   }
+  labelPages(pages, found);
   const useful = pages.filter((p) => p.text.length >= MIN_PAGE_TEXT);
   return useful.reduce((sum, p) => sum + p.text.length, 0) < MIN_TEXT ? { ok: false, why: "empty" } : { ok: true, pages: useful };
 }
