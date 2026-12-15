@@ -12,6 +12,7 @@
     "demo:drafts": "tsx scripts/demo-drafts.ts",
     "pf73:b": "tsx scripts/pf73-b.ts",
     "pf82": "tsx scripts/pf82-research.ts",
+    "pf85": "tsx scripts/pf85-research.ts",
     "pf84": "tsx scripts/pf84-titles.ts",
     "titles:approve": "tsx scripts/titles-approve.ts",
     "pf74:b": "tsx scripts/rerun-b.ts pf74",

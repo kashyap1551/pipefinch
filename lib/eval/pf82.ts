@@ -105,16 +105,18 @@ export type Run = {
   folder: string;
   /** For the tests only: the real run leaves these as they are (the real website reader, the real model through OpenRouter). */
   override?: Partial<ResearchDeps>;
+  /** PF-85: how many companies of the list are run; PF-82 ran three. */
+  max?: number;
   /** Only to stop at once if a key is missing: when there is none, the model builder fails closed and spends nothing. */
   limitUsd?: number;
 };
 
 /** Never forced from here: the default route is the one with AI_PROVIDER unset; it is set to "openrouter" to say so out loud. */
-export async function runResearches({ env, budget, log, list, folder, override, limitUsd = LIMIT_USD }: Run): Promise<CompanyResult[]> {
+export async function runResearches({ env, budget, log, list, folder, override, limitUsd = LIMIT_USD, max = 3 }: Run): Promise<CompanyResult[]> {
   const route: Env = { ...env, AI_ENABLED: "true", DATA_ENABLED: "true", AI_PROVIDER: "openrouter" };
   mkdirSync(folder, { recursive: true });
   const results: CompanyResult[] = [];
-  for (const company of list.companies.slice(0, 3)) {
+  for (const company of list.companies.slice(0, max)) {
     const host = companyHost(company.domain) ?? company.domain;
     const file = join(folder, "pages", `${host}.json`);
     const before = budget.spentUsd();

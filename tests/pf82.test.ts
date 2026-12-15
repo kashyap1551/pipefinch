@@ -139,6 +139,21 @@ describe("PF-82 runner, on the invented demo sites and saved answers", () => {
     }
   });
 
+  it("runs only as many companies as `max` allows (PF-85 runs six; the default is PF-82's three)", async () => {
+    const folder = mkdtempSync(join(tmpdir(), "pf85-max-"));
+    let asked = 0;
+    const results = await runResearches({
+      env: {},
+      budget: createBudget(0.3),
+      log: () => {},
+      list,
+      folder,
+      max: 2,
+      override: { get, model: (step) => answerFor(hosts[Math.floor(asked++ / 2)], step), instructions: readResearchInstructions },
+    });
+    expect(results.map((r) => r.host)).toEqual(hosts.slice(0, 2));
+  });
+
   it("calls a company 'not run', not 'failed', when the budget refuses a call before it is made", async () => {
     const folder = mkdtempSync(join(tmpdir(), "pf82-stop-"));
     const lines: string[] = [];
