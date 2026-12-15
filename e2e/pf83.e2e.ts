@@ -72,7 +72,7 @@ test("a website that is not a web address is refused before anything is searched
   await page.waitForURL("**/results");
 });
 
-test("the words are kept with the saved list, in this browser, and the profile at a glance shows them", async ({ page }) => {
+test("the words are kept with the saved list, in this browser, and the fields still hold them on the way back", async ({ page }) => {
   await page.goto("/start", { waitUntil: "networkidle" });
   await page.getByLabel(UI.companyNameLabel).fill(OWN.name);
   await page.getByLabel(UI.leaveOutLabel).fill(LEAVE_OUT);
