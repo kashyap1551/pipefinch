@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { DRAFT_MESSAGES, DRAFT_NEXT } from "@/lib/email/draftMessages";
 import type { Language } from "@/lib/email/draftTypes";
 import type { DraftView } from "@/lib/email/draftView";
 import { factShown } from "@/lib/leads/display";
@@ -52,6 +53,7 @@ export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, lead
       {shown.source === "template" && shown.problem && (
         <p role="alert" className="mt-1 font-medium break-words">
           {shown.problem}
+          {shown.problem.startsWith(DRAFT_MESSAGES.rejected) && ` ${DRAFT_NEXT.rejected}`}
         </p>
       )}
       <p className="mt-1 text-muted">

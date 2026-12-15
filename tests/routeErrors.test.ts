@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import { draftError } from "@/lib/email/draftMessages";
 import { profileError } from "@/lib/icp/messages";
+import { researchError } from "@/lib/research/messages";
 import { exampleIcp, exampleLead } from "./helpers";
 
 // PF-61 (SILENT-1): when a route fails for a reason of our own, the visitor gets an honest sentence and the server log gets one
@@ -27,6 +28,7 @@ afterEach(() => {
   vi.doUnmock("@/lib/email/unlock");
   vi.doUnmock("@/lib/email/draft");
   vi.doUnmock("@/lib/icp/propose");
+  vi.doUnmock("@/lib/research/service");
 });
 
 const post = (path: string, body: unknown) => new Request(`http://localhost${path}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -59,6 +61,14 @@ const ROUTES = [
     load: () => import("@/app/api/profile/route"),
     body: () => ({ description: "We sell invented things to invented firms." }),
     message: profileError("unknown").message,
+  },
+  // PF-81: the route of company research (PF-73) came after this test and was not in the table.
+  {
+    route: "/api/research",
+    mock: () => vi.doMock("@/lib/research/service", () => ({ researchCompany: boom, serverResearchDeps: () => ({}) })),
+    load: () => import("@/app/api/research/route"),
+    body: () => ({ lead: exampleLead(), sellerDescription: "We sell invented things to invented firms." }),
+    message: researchError("unknown").message,
   },
 ];
 

@@ -202,7 +202,8 @@ describe("an email lookup with the shared key", () => {
 
   it("refuses under 2 left, before any lookup and without taking from the daily cap", async () => {
     const d = unlockDeps({ fetcher: hunterFetcher(account("hunter/account-200-searches-only.json")) }); // 1 left
-    expect(await unlockEmail({ pick: lookup }, d)).toEqual({ ok: false, error: { kind: "out_of_credits", message: "This month's free email lookups are used up." } });
+    // PF-79: the sentence now also says what to do next.
+    expect(await unlockEmail({ pick: lookup }, d)).toEqual({ ok: false, error: { kind: "out_of_credits", message: "This month's free email lookups are used up. You can still draft and export without an address." } });
     expect(vi.mocked(d.fetcher).mock.calls.filter(([request]) => !isAccount(request.url))).toHaveLength(0);
     expect((await d.usage.load("2026-12-07")).used.hunter).toBe(0);
   });

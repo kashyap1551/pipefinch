@@ -32,13 +32,18 @@ export const DRAFT_REASONS = {
 export const DRAFT_MESSAGES = {
   rejected: "The AI's draft was rejected and is not shown.",
   bad_request: "The draft request was not understood. Confirm a profile and try again.",
-  needs_description: "A draft by AI needs your business description of 20 to 2,000 characters.",
+  needs_description: "A draft by AI needs your business description of 20 to 2,000 characters. Add it on Find leads, or use the template below.",
   daily_cap: "Today's AI calls with the shared key are used up. Use the template, or try again tomorrow.",
-  not_set_up: "The AI service is not set up on this server.",
+  not_set_up: "The AI service is not set up on this server. Use the template below.",
   rate_limited: "The AI service is busy. Wait a minute, then try again.",
   bad_response: "The AI sent an answer we could not use. Try again.",
   unreachable: "The AI service could not be reached. Try again later.",
   unknown: "The email draft failed. Try again later.",
+} as const;
+
+/** What to do next, said by the draft panel after a rejection's reasons (PF-79). The scripts read the reasons out of the message, so it is not part of it. */
+export const DRAFT_NEXT = {
+  rejected: "Use the template below, or draft again.",
 } as const;
 
 export type DraftErrorKind = keyof typeof DRAFT_MESSAGES;
