@@ -54,4 +54,4 @@ Found by reading the refused quotes after the run; **not fixed**, because each c
 
 ## Browser run (PF-84 and PF-85)
 
-(Added when it ended; see the next section.)
+One full run of `npm run e2e` on the PF-85 tip (commit 9f97667, which holds all of PF-84), on port 3201 (`PF_E2E_PORT=3201`; the server from an earlier run on 3200 was left alone): **422 passed, 23 skipped, 0 failed, 25.0 minutes** (desktop, phone, webkit, firefox; the skips are the ones the suite always has). This is the result for **both PF-84 and PF-85**; it also clears the PF-84 report's open item (the earlier run that stopped at test 64 and the one that could not start). The outreach test that PF-83's run failed on (Next's own prefetch) passed. `npm run verify` before it: tsc, lint 0 errors, 130 files, 3,079 tests, build, all green.

@@ -80,4 +80,4 @@ See the end of this file.
 - The reviewer accepts `operations` as the role of #35 and #41 and keeps #36 as a wrong role when the AI says "creative". The set is corrected (docs/quality/TITLE-SET.md); nothing else was changed.
 - **Both scores.** As written: Haiku 42/50, 3 wrong roles; Sonnet 45/50, 3 wrong roles; both fail. Corrected, from the saved answers at no cost: Haiku 42/50, 1 wrong role (#33), fails both bars; Sonnet 45/50, 1 wrong role (#36), passes bar 1 and fails bar 2. No model passes both bars on either set.
 - The full browser run for this tip is recorded in the PF-85 report (one run on the PF-85 tip, which holds all of PF-84).
-
+- **Update:** the full browser run is done: 422 passed, 23 skipped, 0 failed (on the PF-85 tip, which holds PF-84): see docs/rounds/PF-85-report.md.
