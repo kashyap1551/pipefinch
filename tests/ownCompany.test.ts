@@ -3,6 +3,7 @@ import { exclusionFor } from "@/lib/icp/exclusions";
 import { icpSchema } from "@/lib/icp/types";
 import { companyKey, domainOf, MAX_LEAVE_OUT, parseLeaveOut, withOwnCompany } from "@/lib/icp/ownCompany";
 import { rankLeads } from "@/lib/ranking/rank";
+import { emptyWorkspace, profileIdOf, readWorkspace, saveRanking, writeWorkspace, WORKSPACE_KEY, type KeyStore } from "@/lib/workspace/store";
 import { exampleIcp, exampleLead } from "./helpers";
 
 // PF-83: a lead of the user's own company, or of a company on their leave-out list, is left out by code. Invented names only.
@@ -154,5 +155,42 @@ describe("in a confirmed profile", () => {
   it("leaves an old profile exactly as it was", () => {
     expect(icpSchema.parse(exampleIcp())).toEqual(exampleIcp());
     expect(withOwnCompany(exampleIcp(), {})).toEqual(exampleIcp());
+  });
+});
+
+describe("in the saved lists (PF-83: nowhere else)", () => {
+  const icp = withOwnCompany(exampleIcp(), { name: "Harbor Works", website: "https://harbor.example.org", leaveOut: "Lumen Sample\nquarz.example.com" });
+  const leads = [exampleLead(), at("Quarz Logistik", "quarz.example.com"), at("Harbor Works Inc", "harbor.example.org")];
+  const { ranked, excluded } = rankLeads(leads, icp);
+
+  function keep(): KeyStore & { held: Map<string, string> } {
+    const held = new Map<string, string>();
+    return { held, getItem: (k) => held.get(k) ?? null, setItem: (k, v) => void held.set(k, v), removeItem: (k) => void held.delete(k), key: (i) => [...held.keys()][i] ?? null, get length() { return held.size; } };
+  }
+
+  it("keeps the company, the list and each left-out lead's reason in the browser's own storage, and reads them back", () => {
+    const storage = keep();
+    const saved = saveRanking(emptyWorkspace(), { icp, description: "We sell sample route software to carriers in Germany.", source: "demo", ranked, excluded }, new Date("2026-12-15T10:00:00Z"));
+    expect(writeWorkspace(storage, saved)).toBe(true);
+    const back = readWorkspace(storage);
+    expect(back.profiles[0].icp.own).toEqual({ name: "Harbor Works", website: "https://harbor.example.org" });
+    expect(back.profiles[0].icp.leaveOut).toEqual(["Lumen Sample", "quarz.example.com"]);
+    const list = Object.values(back.lists)[0];
+    expect(list.excluded.map((e) => [e.lead.company.name, e.why]).sort()).toEqual([
+      ["Harbor Works Inc", "own"],
+      ["Quarz Logistik", "list"],
+    ]);
+  });
+
+  it("writes nothing to the browser but the one workspace entry", () => {
+    const storage = keep();
+    writeWorkspace(storage, saveRanking(emptyWorkspace(), { icp, description: "We sell sample route software to carriers in Germany.", source: "demo", ranked, excluded }, new Date()));
+    expect([...storage.held.keys()]).toEqual([WORKSPACE_KEY]);
+  });
+
+  it("is the same saved entry for the same words, and another for another company", () => {
+    const description = "We sell sample route software to carriers in Germany.";
+    expect(profileIdOf(icp, description)).toBe(profileIdOf({ ...icp }, description));
+    expect(profileIdOf(icp, description)).not.toBe(profileIdOf(exampleIcp(), description));
   });
 });
