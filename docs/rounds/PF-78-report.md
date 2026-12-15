@@ -32,6 +32,6 @@ The picture is now `docs/pictures/showcase/desktop-new.png` (the research panel,
 
 ## Checks
 
-`npm run verify` is green: 2,741 tests. The browser tests were not run; no code changed.
+`npm run verify` is green: 2,741 tests. Browser tests (`npm run e2e`): 364 passed, 23 skipped.
 
 Left uncommitted, not from this round: the pictures and `verdict.txt` in `screenshots/pf-64/`, and the GIF in `docs/n8n/`.
