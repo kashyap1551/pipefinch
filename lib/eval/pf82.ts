@@ -8,7 +8,8 @@ import { notInQuoteReasons } from "../email/draftCheck";
 import { leadSchema, type Lead } from "../leads/types";
 import { companyHost } from "../research/address";
 import { readResearchInstructions } from "../research/instructions";
-import { quoteOn, type Refusal } from "../research/quote";
+import { findQuote, type Refusal } from "../research/quote";
+import { jobLine } from "../research/signals";
 import { researchCompany, serverResearchDeps, type ResearchDeps } from "../research/service";
 import type { Page } from "../research/site";
 import type { Research } from "../research/types";
@@ -41,10 +42,10 @@ export type Verdict = {
 };
 
 /** Every quote that was shown, with the sentence that rests on it (reasons to call have none). */
-function shownQuotes(research: Research): { quote: string; url: string; sentence?: string }[] {
+function shownQuotes(research: Research): { quote: string; url: string; sentence?: string; hiring?: true }[] {
   const { brief } = research;
   return [
-    ...research.signals.map(({ quote, url }) => ({ quote, url })),
+    ...research.signals.map(({ quote, url, type }) => ({ quote, url, ...(type === "hiring" || type === "hiring_sales" ? { hiring: true as const } : {}) })),
     ...(brief ? [...brief.whatTheyDo, ...brief.pains, ...brief.openers].map(({ text, quote, url }) => ({ quote, url, sentence: text })) : []),
   ];
 }
@@ -56,7 +57,8 @@ function shownQuotes(research: Research): { quote: string; url: string; sentence
  */
 export function judgeResearch(research: Research, saved: readonly Page[], companyName: string): Verdict {
   const shown = shownQuotes(research);
-  const missingQuotes = shown.filter(({ quote, url }) => !quoteOn(quote, url, saved)).map(({ quote }) => quote);
+  // PF-85: a hiring reason is found again by the rule the product applies to it (an open job's line may be a list entry); every other quote by the plain rule.
+  const missingQuotes = shown.filter(({ quote, url, hiring }) => !findQuote(quote, url, saved, hiring ? jobLine : undefined).page).map(({ quote }) => quote);
   const sentences = shown.filter((s): s is { quote: string; url: string; sentence: string } => s.sentence !== undefined);
   const missingInQuote = sentences.flatMap(({ sentence, quote }) => notInQuoteReasons(sentence, quote, companyName).map((reason) => `${reason} — ${sentence}`));
   const bars = {
@@ -150,6 +152,7 @@ export async function runResearches({ env, budget, log, list, folder, override, 
     }
     const saved = readSavedPages(file);
     const verdict = judgeResearch(result.research, saved, company.name);
+    writeFileSync(join(folder, `${host}.research.json`), JSON.stringify(result.research));
     const notRun = stopped;
     writeFileSync(join(folder, `${host}.md`), reportOf(company, result.research, verdict, dropped, refused, costUsd, notRun));
     log(

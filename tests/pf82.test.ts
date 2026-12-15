@@ -64,6 +64,16 @@ describe("PF-82 judge", () => {
     expect(verdict.missingQuotes).toEqual(["We are hiring forty engineers."]);
   });
 
+  it("finds an open job's line again by the rule the product applies to a hiring reason (PF-85), and no other quote by it", () => {
+    const jobPage: Page = { ...pages[0], text: `${pages[0].text}\nLead Logistics Planner Apply\nCareers`, labels: ["Lead Logistics Planner Apply", "Careers"] };
+    const line = "Lead Logistics Planner Apply";
+    const hiring = research({ signals: [...research().signals.slice(0, 2), { ...signal(line, URL_ABOUT), type: "hiring" }] });
+    expect(judgeResearch(hiring, [jobPage, pages[1]], "Sample Co").bars.quotes).toBe(true);
+    // The same words as a launch, or as a fact of the brief, are only a menu entry.
+    const launch = research({ signals: [...research().signals.slice(0, 2), { ...signal(line, URL_ABOUT), type: "new_product" }] });
+    expect(judgeResearch(launch, [jobPage, pages[1]], "Sample Co").missingQuotes).toEqual([line]);
+  });
+
   it("fails when a quote is found on a different page than the one named", () => {
     const bad = research({ signals: [...research().signals.slice(0, 2), signal("We are hiring two account executives.", URL_ABOUT)] });
     expect(judgeResearch(bad, pages, "Sample Co").bars.quotes).toBe(false);
