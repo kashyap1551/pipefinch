@@ -1,4 +1,5 @@
 import { exclusionFor } from "../icp/exclusions";
+import type { OwnReason } from "../icp/ownCompany";
 import { ANY_INDUSTRY, type Icp } from "../icp/types";
 import { familyOf, knownIndustry } from "../leads/industryFamilies";
 import { leadField, type Lead, type LeadFieldPath, type LeadFieldValue } from "../leads/types";
@@ -58,6 +59,8 @@ export type ExcludedLead = {
   field: LeadFieldPath;
   value: LeadFieldValue;
   matched: string;
+  /** PF-83: "own" for the user's own company, "list" for their leave-out list. Absent for every other exclusion of the profile. */
+  why?: OwnReason;
 };
 
 export type Ranking = { ranked: RankedLead[]; excluded: ExcludedLead[] };
@@ -243,7 +246,7 @@ export function rankLeads(leads: readonly Lead[], icp: Icp, { now = new Date() }
   for (const lead of leads) {
     const hit = exclusionFor(lead, icp);
     if (hit) {
-      excluded.push({ lead, field: hit.field, value: leadField(lead, hit.field).value, matched: hit.matched });
+      excluded.push({ lead, field: hit.field, value: leadField(lead, hit.field).value, matched: hit.matched, ...(hit.why ? { why: hit.why } : {}) });
       continue;
     }
     const { reasons, notes } = judgeLead(lead, icp, now);

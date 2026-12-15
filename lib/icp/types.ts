@@ -42,6 +42,10 @@ const profile = z.strictObject({
   hqCountries: z.array(z.enum(COUNTRIES)).min(1),
   buyers: z.array(buyerSchema).min(1).max(MAX_BUYERS),
   exclusions: exclusionsSchema.default({ companyDomains: [], industries: [], titleKeywords: [] }),
+  /** PF-83: the user's own company, as typed. Its leads are left out by our own code (lib/icp/ownCompany.ts); it is not sent to the provider. */
+  own: z.strictObject({ name: word.optional(), website: word.optional() }).optional(),
+  /** PF-83: companies to leave out (customers, competitors, partners): names or domains, as typed. Applied by our own code. */
+  leaveOut: z.array(word).max(MAX_EXCLUSIONS).optional(),
 });
 
 /** Either one to five industries, or none and the note "any industry": never both, never neither. */

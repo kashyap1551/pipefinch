@@ -184,6 +184,11 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
   );
 }
 
+const OWN_REASONS = [
+  ["own", UI.reasonOwn],
+  ["list", UI.reasonList],
+] as const;
+
 export function ExcludedList({ excluded, name }: { excluded: readonly ExcludedLead[]; name: string }) {
   if (excluded.length === 0) return null;
   return (
@@ -191,11 +196,21 @@ export function ExcludedList({ excluded, name }: { excluded: readonly ExcludedLe
       <h2 id="excluded-heading" className="section-heading">
         {name}
       </h2>
+      {/* PF-83: how many, for each of the two reasons the user gave; the other exclusions of the profile have their own words per lead. */}
+      {OWN_REASONS.map(([why, words]) => {
+        const n = excluded.filter((e) => e.why === why).length;
+        return n > 0 ? (
+          <p key={why} data-testid={`left-out-${why}`} className="mt-1">
+            {fill(UI.leftOutCount, { n, reason: words })}
+          </p>
+        ) : null;
+      })}
       <ul aria-labelledby="excluded-heading" className="card mt-2">
         {excluded.map((e, index) => (
           <li key={`${index}|${e.lead.person.fullName}|${e.lead.company.name}`} className="py-0.5">
             <span className="font-medium">{e.lead.person.fullName}</span>
             {" — "}
+            {e.why && <span>{e.why === "own" ? UI.reasonOwn : UI.reasonList}: </span>}
             <span className="text-muted">
               <Field path={e.field} value={e.value} />
             </span>

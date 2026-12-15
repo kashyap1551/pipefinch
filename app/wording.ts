@@ -144,6 +144,18 @@ export const UI = {
   noDemoFit: "None of the 40 invented demo leads fit this profile. Rank your own list instead, or try an example.",
   showAnyway: "Show them anyway",
   excludedByYours: "Left out by your profile",
+  // DRAFT (PF-83): your own company, and the companies to leave out.
+  companyNameLabel: "Your company's name (optional)",
+  companyWebsiteLabel: "Your company's website (optional)",
+  companyNote: "Leads who work at your own company are left out of every list.",
+  leaveOutLabel: "Companies to leave out (optional)",
+  leaveOutNote: "Existing customers, competitors or partners: names or web addresses, one per line. Their leads are left out of every list.",
+  reasonOwn: "your own company",
+  reasonList: "on your leave-out list",
+  leftOutCount: "{n} left out: {reason}.",
+  websiteBad: "That does not look like a web address. Type one like example.com, or leave the field empty.",
+  profileOwn: "Your company",
+  profileLeaveOut: "Companies left out",
 
   // Choosing industries oneself.
   fillMyself: "Fill it in myself",

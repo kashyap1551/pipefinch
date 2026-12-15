@@ -24,6 +24,8 @@ export function ProfileFacts({ icp, className }: { icp: Icp; className: string }
     [UI.profileCountries, icp.hqCountries.map(countryName).join(", ")],
     [UI.profileBuyers, icp.buyers.map(buyerLine).join(" · ")],
     ...(icp.exclusions.industries.length ? [[UI.excludedIndustries, icp.exclusions.industries.map(industryName).join(", ")] as [string, string]] : []),
+    ...(icp.own ? [[UI.profileOwn, [icp.own.name, icp.own.website].filter(Boolean).join(" · ")] as [string, string]] : []),
+    ...(icp.leaveOut?.length ? [[UI.profileLeaveOut, icp.leaveOut.join(", ")] as [string, string]] : []),
     ...(icp.exclusions.titleKeywords.length ? [[UI.profileLeftOut, icp.exclusions.titleKeywords.join(", ")] as [string, string]] : []),
   ];
   return (

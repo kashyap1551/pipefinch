@@ -1,6 +1,6 @@
 # Words to approve
 
-**Nothing on the site is DRAFT.** On 15 December 2026 the reviewer (an AI model, not you) approved the 53 sentences of PF-79 and the words of the README diagram of PF-80: see the section "Approved by the reviewer on 15 December 2026" at the end. **You have not read them yet.** The same is true of the research words (PF-73) and the sentence and instruction texts of PF-74 to PF-76, which the reviewer approved for you on 13 and 14 December, and of every word that was DRAFT on 9 December (PF-71). Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
+**The eleven sentences of PF-83 (your own company) are DRAFT** (the table below). Everything else on the site is approved. On 15 December 2026 the reviewer (an AI model, not you) approved the 53 sentences of PF-79 and the words of the README diagram of PF-80: see the section "Approved by the reviewer on 15 December 2026" at the end. **You have not read them yet.** The same is true of the research words (PF-73) and the sentence and instruction texts of PF-74 to PF-76, which the reviewer approved for you on 13 and 14 December, and of every word that was DRAFT on 9 December (PF-71). Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
 
 A new sentence lands here as **DRAFT**, with where it shows and the round that added it. To approve, say so in chat ("all", or the ones to change). `npm run approve-sheet` makes a page to read and tick them (private/approve.html). A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
 
@@ -8,7 +8,17 @@ A new sentence lands here as **DRAFT**, with where it shows and the round that a
 
 | Words | Where it shows | Added by |
 | - | - | - |
-None. Nothing on the site is DRAFT.
+| Your company's name (optional) | Find leads, label of a field | PF-83 |
+| Your company's website (optional) | Find leads, label of a field | PF-83 |
+| Leads who work at your own company are left out of every list. | Find leads, under the two fields | PF-83 |
+| Companies to leave out (optional) | Find leads, label of a box | PF-83 |
+| Existing customers, competitors or partners: names or web addresses, one per line. Their leads are left out of every list. | Find leads, under that label | PF-83 |
+| your own company | under "Left out by your profile", and before a left-out lead's company | PF-83 |
+| on your leave-out list | under "Left out by your profile", and before a left-out lead's company | PF-83 |
+| {n} left out: {reason}. | under "Left out by your profile": the count | PF-83 |
+| That does not look like a web address. Type one like example.com, or leave the field empty. | Find leads, when the website is not a web address | PF-83 |
+| Your company | the profile at a glance, name of a line | PF-83 |
+| Companies left out | the profile at a glance, name of a line | PF-83 |
 
 ## Heard only by a screen reader
 

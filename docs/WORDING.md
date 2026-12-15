@@ -1122,3 +1122,21 @@ The words of the diagram under "How it works". They are on GitHub only, not in t
 | APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-80) | README, diagram | Code: a template instead |
 | APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-80) | README, diagram | You read, copy and send it yourself |
 | APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-80) | README, diagram (the two arrows) | passes · fails |
+
+## PF-83: your own company (app/wording.ts)
+
+DRAFT until the owner approves. Added in the round of 15 December 2026.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-83) | Find leads, label of a field | Your company's name (optional) |
+| DRAFT (PF-83) | Find leads, label of a field | Your company's website (optional) |
+| DRAFT (PF-83) | Find leads, under the two fields | Leads who work at your own company are left out of every list. |
+| DRAFT (PF-83) | Find leads, label of a box | Companies to leave out (optional) |
+| DRAFT (PF-83) | Find leads, under that label | Existing customers, competitors or partners: names or web addresses, one per line. Their leads are left out of every list. |
+| DRAFT (PF-83) | under "Left out by your profile", and before a left-out lead's company | your own company |
+| DRAFT (PF-83) | under "Left out by your profile", and before a left-out lead's company | on your leave-out list |
+| DRAFT (PF-83) | under "Left out by your profile": the count; {n} is a number, {reason} one of the two lines above | {n} left out: {reason}. |
+| DRAFT (PF-83) | Find leads, when the website is not a web address | That does not look like a web address. Type one like example.com, or leave the field empty. |
+| DRAFT (PF-83) | the profile at a glance, name of a line | Your company |
+| DRAFT (PF-83) | the profile at a glance, name of a line | Companies left out |
