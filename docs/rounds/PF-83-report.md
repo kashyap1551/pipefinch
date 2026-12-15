@@ -28,3 +28,10 @@
 ## For the owner
 
 Approve or change the **22 DRAFT sentences** and the **DRAFT AI instruction text** (docs/WORDS-TO-APPROVE.md). Confirm the four builder's choices in docs/DECISIONS.md (where the words live, how names match, how the list is read, 3 pages cut to 4,000 characters).
+
+## Full browser suite (added when it ended)
+
+On the PF-83 tip: **415 passed, 23 skipped, 1 failed** (25.6 minutes). The one failure was `e2e/outreach.e2e.ts`, "a saved list's leads appear … nothing is sent", on the phone only. It asserts that using the board makes no request at all; two requests were seen, both Next's own prefetch of the footer's page `/plans` (header `next-router-prefetch: 1`, nothing of ours in it). It repeated 3 of 3 on its own. Cause (found with a debug run): on the phone the footer comes into view only when the list gets short, and the prefetch happens then; before PF-83 the Find leads page was shorter, so the page had already been prefetched earlier in the same test. It is a test that was too strict about a request the router makes, not a request that carries data.
+
+**Test change, disclosed:** in the PF-84 commit the test no longer counts that one kind of request (a GET of `/plans` with the prefetch header). Every other request, including any other prefetch, still fails it. After the change: outreach tests 24 passed on both projects, twice over.
+
