@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFocusNext } from "../useFocusNext";
 import { UI } from "../wording";
 
@@ -11,6 +11,11 @@ export function AddToOutreach({ onBoard, onAdd }: { onBoard: boolean; onAdd: () 
   // The button goes once the lead is on the board: the keyboard goes to the link that takes its place.
   const link = useRef<HTMLAnchorElement>(null);
   const focusNext = useFocusNext();
+  // PF-79: the sentence now has a second half and can wrap under the button, past the edge of the panel: it is brought into view.
+  const problem = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (refused) problem.current?.scrollIntoView({ block: "nearest" });
+  }, [refused]);
   return (
     <section aria-label={UI.navOutreach} className="flex flex-wrap items-center gap-x-3 gap-y-2">
       {onBoard ? (
@@ -33,7 +38,7 @@ export function AddToOutreach({ onBoard, onAdd }: { onBoard: boolean; onAdd: () 
             {UI.addToOutreach}
           </button>
           {refused && (
-            <p role="alert" className="font-medium">
+            <p ref={problem} role="alert" className="font-medium">
               {UI.saveFailed}
             </p>
           )}
