@@ -111,7 +111,7 @@ export type Run = {
 
 /** Never forced from here: the default route is the one with AI_PROVIDER unset; it is set to "openrouter" to say so out loud. */
 export async function runResearches({ env, budget, log, list, folder, override, limitUsd = LIMIT_USD }: Run): Promise<CompanyResult[]> {
-  const route = { ...env, AI_ENABLED: "true", DATA_ENABLED: "true", AI_PROVIDER: "openrouter" };
+  const route: Env = { ...env, AI_ENABLED: "true", DATA_ENABLED: "true", AI_PROVIDER: "openrouter" };
   mkdirSync(folder, { recursive: true });
   const results: CompanyResult[] = [];
   for (const company of list.companies.slice(0, 3)) {
