@@ -5,14 +5,17 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { EXAMPLES, type Example, type ExampleId } from "@/lib/demo/examples";
 import { emptyForm, formToIcp, proposalToForm, withPickedIndustries, type ProfileForm as Form, type RequiredField } from "@/lib/icp/form";
-import { profileError } from "@/lib/icp/messages";
+import { profileError, SITE_NOTES, type SiteState } from "@/lib/icp/messages";
 import { DESCRIPTION_MAX, DESCRIPTION_MIN, type Proposal } from "@/lib/icp/proposal";
+import { domainOf, withOwnCompany } from "@/lib/icp/ownCompany";
 import { MAX_INDUSTRIES } from "@/lib/icp/types";
 import { industryName } from "@/lib/leads/display";
 import type { LeadList } from "@/lib/leads/source";
 import type { Industry } from "@/lib/leads/vocab";
 import type { Ranking } from "@/lib/ranking/rank";
-import { saveRanking } from "@/lib/workspace/store";
+import type { TitleRead } from "@/lib/ranking/titleService";
+import { logTitles } from "@/lib/ranking/titleLog";
+import { browserStorage, saveRanking } from "@/lib/workspace/store";
 import { Consent } from "../Consent";
 import { useFlags } from "../flags";
 import { fill } from "../fill";
@@ -39,9 +42,11 @@ const OWNER_SIZES = [1, 5] as const; // PF-41: a live search asks for at most 5 
  * `proposal` is null for a form the user fills in themselves; `picked` says the industries are the ones picked beforehand.
  * `set` is the example whose own invented leads a demo search ranks, when a proposal's description is one of the examples.
  */
-type Shown = { source: "ai" | "example" | "own"; proposal: Proposal | null; form: Form; picked?: boolean; set?: ExampleId };
+type Shown = { source: "ai" | "example" | "own"; proposal: Proposal | null; form: Form; picked?: boolean; set?: ExampleId; /** PF-83: what became of the website the user gave. */ site?: SiteState };
 /** The form as it was left, kept while the page stays open. */
-export type BuilderDraft = { description: string; picks: Industry[]; shown: Shown | null };
+export type BuilderDraft = { description: string; picks: Industry[]; shown: Shown | null; company: Company };
+/** PF-83: what the user typed about their own company, as text; it is turned into the profile's own fields when they confirm. */
+type Company = { name: string; website: string; leaveOut: string };
 
 const FIELD_NAME: Record<RequiredField, string> = { industries: UI.profileIndustries, sizeBands: UI.profileSizes, hqCountries: UI.profileCountries, buyers: UI.profileBuyers, openBuyerLevels: UI.openBuyerNeeds };
 
@@ -63,6 +68,9 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
   const left = start ? null : builder;
   const [description, setDescription] = useState(start?.description ?? left?.description ?? confirmed?.description ?? "");
   const [ownerSize, setOwnerSize] = useState<number>(5);
+  const [company, setCompany] = useState<Company>(
+    () => left?.company ?? { name: confirmed?.icp.own?.name ?? "", website: confirmed?.icp.own?.website ?? "", leaveOut: (confirmed?.icp.leaveOut ?? []).join("\n") },
+  );
   const [picks, setPicks] = useState<Industry[]>(left?.picks ?? []);
   // The picks as they are when an answer arrives, not as they were when it was asked for.
   const picksNow = useRef<Industry[]>(picks);
@@ -78,13 +86,16 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
     return () => void ticket.current++;
   }, []);
 
-  useEffect(() => setBuilder({ description, picks, shown }), [description, picks, shown, setBuilder]);
+  useEffect(() => setBuilder({ description, picks, shown, company }), [description, picks, shown, company, setBuilder]);
 
   // Both buttons are off while their work runs; when it ends without leaving the page, the keyboard goes back to the one pressed.
   const suggestButton = useRef<HTMLButtonElement>(null);
   const confirmButton = useRef<HTMLButtonElement>(null);
   const backToSuggest = useFocusAfterWork(busy === "suggest", () => suggestButton.current);
   const backToConfirm = useFocusAfterWork(busy === "search", () => confirmButton.current);
+
+  /** An empty website is fine; one that is typed must be a web address. */
+  const websiteOk = !company.website.trim() || domainOf(company.website) !== null;
 
   function clearSearch() {
     setSearchProblem(null);
@@ -121,16 +132,19 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
   async function suggest() {
     show(null);
     if (description.trim().length < DESCRIPTION_MIN) return setProblem(profileError("bad_request"));
+    if (!websiteOk) return setProblem({ kind: "bad_request", message: UI.websiteBad });
     const ticket = current.current;
     backToSuggest();
     setBusy("suggest");
-    const result = await post<{ ok: true; proposal: Proposal }>("/api/profile", { description }, accessCode);
+    // PF-83: the user's own website, when given, is read by the server for the proposal.
+    const website = company.website.trim();
+    const result = await post<{ ok: true; proposal: Proposal; site?: SiteState }>("/api/profile", { description, ...(website ? { website } : {}) }, accessCode);
     if (ticket !== current.current) return;
     setBusy(null);
     if (!result.ok) return setProblem(result.error);
     const mine = picksNow.current;
     const form = withPickedIndustries(proposalToForm(result.proposal), mine);
-    setShown({ source: "ai", proposal: result.proposal, form, picked: mine.length > 0, set: EXAMPLES.find((e) => e.description === description)?.id });
+    setShown({ source: "ai", proposal: result.proposal, form, picked: mine.length > 0, set: EXAMPLES.find((e) => e.description === description)?.id, site: result.site });
   }
 
   function change(part: Partial<Form>) {
@@ -144,27 +158,32 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
   async function confirm() {
     if (!shown) return;
     clearSearch();
+    if (!websiteOk) return setSearchProblem({ kind: "bad_request", message: UI.websiteBad });
     const read = formToIcp(shown.form);
     if (!read.ok) return setMissing(read.missing);
-    setConfirmed({ icp: read.icp, description });
+    // PF-83: the company's own words go into the confirmed profile, so a saved list keeps them with the rest.
+    const icp = withOwnCompany(read.icp, company);
+    setConfirmed({ icp, description });
     const ticket = ++current.current;
     backToConfirm();
     say("");
     setBusy("search");
     const size = accessCode.trim() ? ownerSize : DEMO_SIZE;
-    const result = await post<Ranking & { ok: true; mode: LeadList["mode"]; realLeadsLeft?: number | null }>("/api/search", { icp: read.icp, size, demoSet: shown.set }, accessCode);
+    const result = await post<Ranking & { ok: true; mode: LeadList["mode"]; realLeadsLeft?: number | null; titlesRead?: TitleRead[] }>("/api/search", { icp, size, demoSet: shown.set }, accessCode);
     if (ticket !== current.current) return;
     setBusy(null);
     if (!result.ok) return setSearchProblem(result.error);
     const demo = result.mode === "demo";
+    // PF-84: the job titles the AI read are kept in this browser, for the owner to review (Settings). Never in a request, never fails the search.
+    if (result.titlesRead) logTitles(browserStorage(), result.titlesRead);
     // A real search costs credits, so its list is saved in the browser NOW, before the move to the Leads page: a reload there must not lose it (PF-41).
-    changeWorkspace((workspace) => saveRanking(workspace, { icp: read.icp, description, source: result.mode, ranked: result.ranked, excluded: result.excluded }, new Date()));
+    changeWorkspace((workspace) => saveRanking(workspace, { icp, description, source: result.mode, ranked: result.ranked, excluded: result.excluded }, new Date()));
     setList({
       key: `search-${nextSerial()}`,
       from: "search",
       ranked: result.ranked,
       excluded: result.excluded,
-      icp: read.icp,
+      icp,
       description,
       listName: demo ? UI.listName : UI.liveListName,
       excludedName: UI.excludedByYours,
@@ -237,11 +256,53 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
               {aiOn && <Consent id="send-notice">{UI.sendNotice}</Consent>}
             </div>
 
-            <div className="order-3 mt-2">
+            {/* PF-83: your own company and the companies to leave out. They add to the description; nothing here is required. */}
+            <div className="order-3 mt-3 flex flex-col gap-3">
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="company-name" className="block font-semibold">
+                    {UI.companyNameLabel}
+                  </label>
+                  <input id="company-name" className="input mt-1 w-full" type="text" maxLength={100} autoComplete="organization" aria-describedby="company-note" value={company.name} onChange={(e) => setCompany({ ...company, name: e.target.value })} />
+                </div>
+                <div>
+                  <label htmlFor="company-website" className="block font-semibold">
+                    {UI.companyWebsiteLabel}
+                  </label>
+                  <input
+                    id="company-website"
+                    className="input mt-1 w-full"
+                    type="text"
+                    inputMode="url"
+                    maxLength={100}
+                    autoComplete="off"
+                    aria-describedby="company-note"
+                    aria-invalid={!websiteOk}
+                    value={company.website}
+                    onChange={(e) => setCompany({ ...company, website: e.target.value })}
+                  />
+                </div>
+              </div>
+              <p id="company-note" className="-mt-2 text-xs text-muted">
+                {UI.companyNote}
+                {aiOn && ` ${UI.companySiteNote}`}
+              </p>
+              <div>
+                <label htmlFor="leave-out" className="block font-semibold">
+                  {UI.leaveOutLabel}
+                </label>
+                <p id="leave-out-note" className="text-xs text-muted">
+                  {UI.leaveOutNote}
+                </p>
+                <textarea id="leave-out" className="input mt-1 w-full py-2" rows={3} aria-describedby="leave-out-note" value={company.leaveOut} onChange={(e) => setCompany({ ...company, leaveOut: e.target.value })} />
+              </div>
+            </div>
+
+            <div className="order-4 mt-2">
               <IndustryPicker label={UI.knownIndustries} name={UI.knownIndustries} hint={UI.knownIndustriesNote} chosen={picks} onChange={choosePicks} show={industryName} max={MAX_INDUSTRIES} labelIsHeading />
             </div>
 
-            <div className="order-4 mt-3 flex flex-wrap items-center gap-2">
+            <div className="order-5 mt-3 flex flex-wrap items-center gap-2">
               {aiOn ? (
                 <button ref={suggestButton} type="submit" aria-describedby="send-notice" disabled={busy === "suggest"} className={shown ? "btn" : "btn-primary"}>
                   {busy === "suggest" ? UI.suggesting : UI.suggest}
@@ -291,6 +352,18 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
                 {UI.proposalHeading}
               </h2>
               <p className="text-muted">{{ ai: UI.sourceAi, example: UI.sourceExample, own: UI.sourceOwn }[shown.source]}</p>
+              {shown.site && (
+                <div data-testid="site-note" className="mt-1 text-muted">
+                  <p>{shown.site.state === "read" ? fill(SITE_NOTES.read, { n: shown.site.pages.length }) : SITE_NOTES[shown.site.why]}</p>
+                  {shown.site.state === "read" && (
+                    <ul className="break-all">
+                      {shown.site.pages.map((page) => (
+                        <li key={page.url}>{page.url}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
               {shown.proposal?.notes && (
                 <p className="mt-1 break-words whitespace-pre-line">
                   <span className="font-medium">{UI.aiNotes}: </span>

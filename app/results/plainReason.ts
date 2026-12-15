@@ -62,7 +62,9 @@ export function plainReason(reason: Reason): string {
   if (reason.anyRole) return `${UI.reasonAnyRole}: ${said(reason)}`;
   if (reason.outcome === "no evidence") return empty ? fill(UI.reasonNotSaid, { point }) : fill(UI.reasonCannotJudge, { point, value: shownValue(reason.fieldPath, reason.value) });
   const sentence = fill(reason.outcome === "met" ? UI.reasonMatches : UI.reasonNoMatch, { point, value: said(reason) });
-  return reason.inferred ? `${sentence} (${UI.fromJobTitle})` : sentence;
+  if (!reason.inferred) return sentence;
+  if (reason.byAi) return `${sentence} (${reason.criterion === "level" ? UI.levelByAi : UI.roleByAi})`;
+  return `${sentence} (${UI.fromJobTitle})`;
 }
 
 const POINT: Record<Criterion, string> = {

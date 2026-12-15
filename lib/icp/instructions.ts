@@ -19,4 +19,8 @@ export function withIndustryList(text: string): string {
   return parts.join(INDUSTRIES.join("; "));
 }
 
+/** PF-83: added after the instructions, only when pages of the user's own website are sent. Its own file, so the pinned text above is untouched. */
+export const SITE_NOTE_FILE = "docs/wording/ICP-SITE-NOTE.md";
+export const readSiteInstructions = (): string => withoutTitle(readFileSync(join(process.cwd(), "docs", "wording", "ICP-SITE-NOTE.md"), "utf8")).trim();
+
 export const readInstructions = (): string => withIndustryList(withoutTitle(readFileSync(join(process.cwd(), "docs", "wording", "ICP-INSTRUCTIONS.md"), "utf8")));

@@ -1,66 +1,12 @@
 # Words to approve
 
-**53 sentences on the site are DRAFT, added overnight on 15 December (PF-79):** error and empty messages that now say what to do next, and the page for a crash. Most keep the old sentence and add a second one. Two replace "Check the key in your settings", which pointed at a setting that does not exist. No instruction text is DRAFT. The last sentence and two instruction texts before these (PF-74 to PF-76) were approved by the reviewer, not by you, on 14 December 2026: see the end of this list. Earlier rounds: on 13 December 2026 you asked the reviewer to approve the words of the company research (PF-73), and he did; on 9 December he did the same for every word that was DRAFT then (PF-71). **You have not read either set yet.** Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
+**Nothing is DRAFT now.** The 22 sentences of PF-83 (your own company) and its instruction text docs/wording/ICP-SITE-NOTE.md, and the two changed rules of docs/wording/RESEARCH-INSTRUCTIONS.md (PF-85), were approved by the reviewer on 15 December 2026 (see the last section), as were the 11 sentences of PF-84 and its instruction text. Everything else on the site is approved. On 15 December 2026 the reviewer (an AI model, not you) approved the 53 sentences of PF-79 and the words of the README diagram of PF-80: see the section "Approved by the reviewer on 15 December 2026" at the end. **You have not read them yet.** The same is true of the research words (PF-73) and the sentence and instruction texts of PF-74 to PF-76, which the reviewer approved for you on 13 and 14 December, and of every word that was DRAFT on 9 December (PF-71). Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
 
 A new sentence lands here as **DRAFT**, with where it shows and the round that added it. To approve, say so in chat ("all", or the ones to change). `npm run approve-sheet` makes a page to read and tick them (private/approve.html). A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
 
 ## On the site
 
-| Words | Where it shows | Added by |
-| - | - | - |
-| The AI service is not set up on this server. Try one of the examples. | Find leads, when a profile cannot be suggested | PF-79 |
-| No industry matches your search. Try another word. | Find leads, the industry picker | PF-79 |
-| That access code is not right. Check it and type it again. | Find leads and the Leads page, after a wrong access code | PF-79 |
-| The lead database did not accept the key. Try an example, or rank your own list. | Find leads, when a real search fails | PF-79 |
-| The lead database account has no credits left. Try an example, or rank your own list. | Find leads, when a real search fails | PF-79 |
-| The lead database sent an answer we could not read. Try again later. | Find leads, when a real search fails | PF-79 |
-| The search failed for a reason we do not recognise. Try again later. | Find leads, when a real search fails | PF-79 |
-| The shared lead database key is not set up. Try an example, or rank your own list. | Find leads, when a real search fails | PF-79 |
-| No lead passes these filters. Set a filter back to “All”. | the Leads page, when the filters hide every lead | PF-79 |
-| The email service did not accept the key. You can still draft and export without an address. | a lead's panel, after "Find email" | PF-79 |
-| The email service account has reached its usage limit. You can still draft and export without an address. | a lead's panel, after "Find email" | PF-79 |
-| No work email was found for this person. Check the company's website, or pick another lead. | a lead's panel, after "Find email" | PF-79 |
-| The email service sent an answer we could not read. Try again later. | a lead's panel, after "Find email" | PF-79 |
-| The email lookup failed for a reason we do not recognise. Try again later. | a lead's panel, after "Find email" | PF-79 |
-| This month's free email lookups are used up. You can still draft and export without an address. | a lead's panel, after "Find email" | PF-79 |
-| The shared email service key is not set up. You can still draft and export without an address. | a lead's panel, after "Find email" | PF-79 |
-| Email lookup is switched off in this demo. You can still draft and export without an address. | a lead's panel, after "Find email" | PF-79 |
-| Email lookup needs the access code. Type it in the “Access code” box. | a lead's panel, after "Find email" | PF-79 |
-| No email lookup for this lead: it needs a first and a last name. A full name is split only when it is exactly two words. Pick another lead, or add the address yourself after export. | a lead's panel, where "Find email" would be | PF-79 |
-| No email lookup for this lead: the company's web address is missing. Pick another lead, or add the address yourself after export. | a lead's panel, where "Find email" would be | PF-79 |
-| A draft by AI needs your business description of 20 to 2,000 characters. Add it on Find leads, or use the template below. | a lead's panel, above a template | PF-79 |
-| The AI service is not set up on this server. Use the template below. | a lead's panel, above a template | PF-79 |
-| Use the template below, or draft again. | a lead's panel, after the reasons an AI draft was rejected | PF-79 |
-| A draft by AI needs the access code. Type it in the “Access code” box. | a lead's panel, above a template | PF-79 |
-| No reason to call now was found on their website. Check their news yourself before you call. | a lead's panel, company research | PF-79 |
-| No call brief: it needs your business description of 20 to 2,000 characters. Add it on Find leads, then research again. | a lead's panel, company research | PF-79 |
-| No call brief: today's AI calls are used up. Try again tomorrow. | a lead's panel, company research | PF-79 |
-| No call brief: the AI's answer could not be used. Read their website yourself before you call. | a lead's panel, company research | PF-79 |
-| No call brief: nothing the AI wrote could be traced to a source. Read their website yourself before you call. | a lead's panel, company research | PF-79 |
-| The saved call brief was written for the example “Sample Dispatch”, so it is not shown for your own offer. Choose that example on Find leads to see it. | a lead's panel, company research of an invented lead | PF-79 |
-| Company research is switched off on this server. Nothing was sent to the AI. Read their website yourself before you call. | a lead's panel, when research cannot be done | PF-79 |
-| Company research needs the access code. Nothing was sent to the AI. Type the code in the “Access code” box. | a lead's panel, when research cannot be done | PF-79 |
-| This lead has no company website, so there is nothing to read. Nothing was sent to the AI. Look the company up yourself before you call. | a lead's panel, when research cannot be done | PF-79 |
-| The company's website could not be read. Nothing was sent to the AI. Try again later, or read it yourself. | a lead's panel, when research cannot be done | PF-79 |
-| The company's website asks programs not to read it, so Pipefinch did not. Nothing was sent to the AI. Read it yourself before you call. | a lead's panel, when research cannot be done | PF-79 |
-| The website holds too little text to work with. Nothing was sent to the AI. Read it yourself before you call. | a lead's panel, when research cannot be done | PF-79 |
-| The AI service is not set up on this server, so nothing was sent to it. Read their website yourself for now. | a lead's panel, when research cannot be done | PF-79 |
-| No draft is saved yet. Open a lead on the Leads page and press “Draft first email”. | Saved lists, under an opened profile | PF-79 |
-| Nothing has been downloaded or sent yet. Export leads from the Leads page and it is noted here. | Saved lists, the list of downloads and sends | PF-79 |
-| This browser does not allow saving, so nothing is kept. Export your list before you close this page. | Saved lists and Settings, when the browser blocks saving | PF-79 |
-| This could not be saved in this browser. Check that this site may store data. | Saved lists, Settings and a lead's panel, after a failed save | PF-79 |
-| Only addresses that start with https:// are accepted. Paste one that does. | "Send to my CRM" and Settings, under the address | PF-79 |
-| An address with a user name or password in it is not accepted. Remove them and try again. | "Send to my CRM" and Settings, under the address | PF-79 |
-| The file is empty. Choose a file with a header row and one lead per row. | the Import CSV page | PF-79 |
-| The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. | the Import CSV page | PF-79 |
-| The file has no column with a company name. Add a Company column, then choose the file again. | the Import CSV page | PF-79 |
-| That file is too large. The limit is 2 MB. Remove columns or split it, then choose it again. | the Import CSV page | PF-79 |
-| The file could not be read. Save it as CSV and choose it again. | the Import CSV page | PF-79 |
-| Fix these rows in your file and choose it again to include them. | the Import CSV page, above the skipped rows | PF-79 |
-| No leads could be read from this file. Check that each row has a name and a company, then choose it again. | the Import CSV page | PF-79 |
-| Something went wrong | when a page breaks: the heading | PF-79 |
-| Press “Try again”. If it happens again, reload the page. | when a page breaks: under the heading | PF-79 |
-| Try again | when a page breaks: the button | PF-79 |
+None: every sentence on the site is approved.
 
 ## Heard only by a screen reader
 
@@ -74,7 +20,12 @@ Approved on 9 December 2026 by the reviewer for you, at your request (PF-71), an
 - **One section read on GitHub (PF-10):** "Try it with n8n on your own computer" in docs/CRM-WEBHOOK.md.
 - **Lines only you read in the Terminal (PF-42, PF-43):** the messages of the script that prepares the demo's email drafts.
 - **README and the docs read on GitHub (PF-51, PF-61 to PF-65):** the sentences of README.md, docs/DETAILS.md, docs/CRM-WEBHOOK.md, docs/MONITORING.md and docs/RANKING.md that were DRAFT; each is a row in [WORDING.md](WORDING.md) marked with the 9 December date.
-- **DRAFT, written overnight on 15 December (PF-80), nobody has read them:** the words of the diagram in README.md ("How it works": the 16 boxes, "passes" and "fails", and the sentence above it that says what the colours mean). Each is a row in [WORDING.md](WORDING.md), section "PF-80".
+- **The words of the diagram in README.md (PF-80):** approved by the reviewer on 15 December 2026, see the end of this list.
+- **11 sentences on the site (PF-84):** the two reasons "role read by AI from the job title" and "level read by AI from the job title", the Settings card for the job titles read by AI (heading, note, count, empty sentence, two buttons, the cleared sentence), and two lines of the privacy page. They are the rows of the section "PF-84" in WORDING.md.
+- **The AI instruction text docs/wording/TITLE-INSTRUCTIONS.md (PF-84):** six rules for reading job titles.
+- **22 sentences on the site (PF-83):** the fields for your company's name and website and the leave-out list, the lines that say who was left out and why, the lines about reading your website (including the four that say why it could not be read), "From your website", the profile's two new lines, and three lines of the privacy page. They are the rows of the section "PF-83" in WORDING.md.
+- **The AI instruction text docs/wording/ICP-SITE-NOTE.md (PF-83):** four rules added after the profile instructions when pages of your own website are sent.
+- **Two changed rules of docs/wording/RESEARCH-INSTRUCTIONS.md (PF-85):** an open job's title (or its line) in a list of open jobs may be quoted; a release (release notes, changelog) is a new product. No sentence on the site changed.
 - **Ranking rules, not sentences:** the lists of job-title words and industry families, the order of the three levels and the "new in role" window (docs/RANKING.md). A family's name never appears on screen.
 - **Words of a feature that was not built:** docs/PLAN-REAL-COMPANIES.md, sections 8 and 12.
 
@@ -113,5 +64,14 @@ You have not read these: 60 sentences (the table "PF-73: company research" in [W
 
 - The sentence "In {language}, as they wrote it.", under a quote that is not in English, in a lead's company research.
 - The two AI instruction texts, [RESEARCH-INSTRUCTIONS.md](wording/RESEARCH-INSTRUCTIONS.md) and [BRIEF-INSTRUCTIONS.md](wording/BRIEF-INSTRUCTIONS.md).
+
+Change any of them by saying so in chat.
+
+## Approved by the reviewer on 15 December 2026 (PF-79, PF-80, PF-83, PF-84 and PF-85)
+
+**This is the reviewer's approval (an AI model), given at your request. It is not yours.** Approved as they are, and marked APPROVED in [WORDING.md](WORDING.md) with that date:
+
+- **53 sentences on the site (PF-79):** the error and empty messages that now say what to do next (a second sentence on most), and the page for a crash ("Something went wrong", "Press “Try again”. If it happens again, reload the page.", "Try again"). Two replace "Check the key in your settings", which pointed at a setting that does not exist. They are the rows marked "was DRAFT, PF-79" in WORDING.md.
+- **The words of the diagram in README.md (PF-80):** the 16 boxes, "passes" and "fails", and the sentence above the diagram. They are the rows of the section "PF-80" in WORDING.md.
 
 Change any of them by saying so in chat.

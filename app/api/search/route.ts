@@ -7,6 +7,8 @@ import { PDL_MAX_SIZE } from "@/lib/providers/pdl";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import { APP_MESSAGES } from "@/lib/search/messages";
 import { findLeads } from "@/lib/search/service";
+import { serverAllowance } from "@/lib/ai/allowance";
+import { readTitlesWithAi, serverTitleDeps } from "@/lib/ranking/titleService";
 
 // POST /api/search: { icp, size, demoSet? } → ranked leads. `demoSet` only picks which invented leads a demo answer ranks.
 // The shared key is only used with the owner's access code; a user's own key comes in a header, is accepted only with OWN_KEYS_ENABLED, and is never kept.
@@ -22,9 +24,11 @@ export async function POST(request: Request) {
   if (!body) return refusal({ kind: "bad_request", message: APP_MESSAGES.search_bad_request });
 
   try {
+    // PF-84: job titles the word list cannot read go to the AI, in one call, only with the owner's access code and only for a live search.
+    const titleDeps = serverTitleDeps(process.env, serverAllowance(access === "granted", deps.caps, deps.usage, deps.now));
     const result = await findLeads(
       { ...body, ownKey: request.headers.get(PDL_KEY_HEADER) ?? undefined },
-      { ...deps, ownerAccess: access === "granted", ourKey: process.env.PDL_API_KEY },
+      { ...deps, ownerAccess: access === "granted", ourKey: process.env.PDL_API_KEY, readTitles: (titles) => readTitlesWithAi(titles, titleDeps) },
     );
     return result.ok ? answer(result) : refusal(result.error);
   } catch (error) {

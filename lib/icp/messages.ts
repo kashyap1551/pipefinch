@@ -23,6 +23,19 @@ export const PROFILE_MESSAGES = {
   unknown: "The profile suggestion failed. Try again later.",
 } as const;
 
+/** DRAFT (PF-83): said under a proposed profile when the user gave a website. {n} is how many pages were read. */
+export const SITE_NOTES = {
+  read: "Pages of your website read, together with your description: {n}.",
+  unreadable: "Your website could not be read, so this profile comes from your description only.",
+  forbids: "Your website asks robots not to read it, so this profile comes from your description only.",
+  empty: "Your website has too little text to read, so this profile comes from your description only.",
+  off: "Reading websites is switched off here, so this profile comes from your description only.",
+  address: "That does not look like a web address, so this profile comes from your description only.",
+} as const;
+
+/** What became of the website the user gave. Absent from an answer when none was given. */
+export type SiteState = { state: "read"; pages: { url: string; kind: string }[] } | { state: "unread"; why: keyof Omit<typeof SITE_NOTES, "read"> };
+
 export type ProfileErrorKind = keyof typeof PROFILE_MESSAGES;
 export type ProfileError = { kind: ProfileErrorKind; message: string };
 

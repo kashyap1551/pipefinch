@@ -88,6 +88,32 @@ describe("POST /api/profile", () => {
   });
 });
 
+describe("POST /api/profile: the user's own website (PF-83)", () => {
+  it.each([
+    ["a website that is not text", { description, website: 5 }],
+    ["a website that is far too long", { description, website: `https://${"a".repeat(300)}.example.com` }],
+  ])("refuses %s", async (_, body) => {
+    expect((await POST(request(body, withCode))).status).toBe(400);
+  });
+
+  it("reads nothing while data is switched off, says so, and still proposes from the description", async () => {
+    aiOn();
+    mockAi();
+    // DATA_ENABLED is not set: no page is asked for, so nothing can leave this test.
+    const response = await POST(request({ description, website: "https://www.example.com" }, withCode));
+    expect(response.status).toBe(200);
+    const body = await response.json();
+    expect(body.site).toEqual({ state: "unread", why: "off" });
+    expect(body.proposal.hqCountries.values).toEqual(["germany", "austria"]);
+  });
+
+  it("answers as before, with no website note, when none is given", async () => {
+    aiOn();
+    mockAi();
+    expect(await (await POST(request({ description }, withCode))).json()).not.toHaveProperty("site");
+  });
+});
+
 describe("POST /api/profile: our AI key", () => {
   it("is not used without the access code", async () => {
     aiOn();

@@ -115,7 +115,8 @@ function labelPages(pages: readonly Page[], found: ReadonlyMap<Page, Labels>): v
 /** Thrown inside readSite only: the site's rules say no. */
 const FORBIDDEN = Symbol("forbidden");
 
-export async function readSite(host: string, get: Get, now: () => number = Date.now): Promise<SiteRead> {
+/** `limit`: how many pages in all, the home page included (PF-83: the user's own website is read for 3). */
+export async function readSite(host: string, get: Get, now: () => number = Date.now, limit: number = MAX_PAGES): Promise<SiteRead> {
   const until = now() + DEADLINE_MS;
   const ask = (url: URL, maxBytes: number) => {
     const left = until - now();
@@ -190,7 +191,7 @@ export async function readSite(host: string, get: Get, now: () => number = Date.
     return page;
   };
   const pages = [read(home.url, "home", home.html)];
-  for (const { urls, kind } of choose(linksOf(home.html, home.url), host, home.url.href).slice(0, MAX_PAGES - 1)) {
+  for (const { urls, kind } of choose(linksOf(home.html, home.url), host, home.url.href).slice(0, Math.min(limit, MAX_PAGES) - 1)) {
     for (const url of urls) {
       try {
         const page = await open(url);

@@ -84,18 +84,27 @@ function without(text: string, words: string): string {
 
 export type Found = { page: Page; why?: undefined } | { page: null; why: string };
 
-/** The page a quote stands on, when it is the one named; else why it is refused. */
-export function findQuote(quote: string, url: string, pages: readonly Page[]): Found {
+/**
+ * PF-85: whether the words are an open job's line on the page (a job's title is its quote, and the line is a list entry, so
+ * it is also a "label"). Given only for a hiring reason; any other quote keeps the menu rule. The words are flattened, as `flat` does.
+ */
+export type JobLine = (words: string, page: Page) => boolean;
+
+/** The page a quote stands on, when it is the one named; else why it is refused. `jobLine`: PF-85, see above; a job's title may be two words. */
+export function findQuote(quote: string, url: string, pages: readonly Page[], jobLine?: JobLine): Found {
   const no = (why: string): Found => ({ page: null, why });
   const words = flat(quote).replace(AROUND, "");
   if (quote.length > MAX_QUOTE * 2 || words.length > MAX_QUOTE) return no(TOO_LONG);
-  if (words.length < MIN_QUOTE || words.split(" ").length < MIN_WORDS) return no("The quote is too short to show anything.");
+  const tooShort = "The quote is too short to show anything.";
+  const fewWords = words.split(" ").length < MIN_WORDS;
+  if (words.length < MIN_QUOTE || (fewWords && !jobLine)) return no(tooShort);
   const named = pages.filter((page) => sameAddress(page.url, url));
   if (!named.length) return no("The page it names was not read.");
   const holds = named.filter((page) => stands(words, flat(page.text)));
   if (!holds.length) return no("The quote is not on the page it names.");
-  const page = holds.find((held) => !onlyLabels(words, held.labels ?? []));
-  return page ? { page } : no(`The quote is only a menu label (${MOST_LABEL_WORDS} words or fewer).`);
+  const page = holds.find((held) => (jobLine?.(words, held) ?? false) || (!fewWords && !onlyLabels(words, held.labels ?? [])));
+  if (page) return { page };
+  return no(fewWords ? tooShort : `The quote is only a menu label (${MOST_LABEL_WORDS} words or fewer).`);
 }
 
 /** PF-77: whether the words, however many, stand on the page they name. For a long quote, before a part of it is taken. */

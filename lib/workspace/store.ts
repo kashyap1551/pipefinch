@@ -41,6 +41,7 @@ const reasonSchema = z.object({
   fieldPath: z.enum(LEAD_FIELD_PATHS),
   value,
   inferred: z.literal(true).optional(),
+  byAi: z.literal(true).optional(),
   anyIndustry: z.literal(true).optional(),
   anyRole: z.literal(true).optional(),
 });
@@ -54,7 +55,7 @@ const noteSchema = z.object({
   asOf: z.iso.date().optional(),
 });
 const rankedSchema = z.object({ lead: leadSchema, fit: z.enum(FITS), metCount: z.number().int().min(0), reasons: z.array(reasonSchema), notes: z.array(noteSchema).optional() });
-const excludedSchema = z.object({ lead: leadSchema, field: z.enum(LEAD_FIELD_PATHS), value, matched: z.string() });
+const excludedSchema = z.object({ lead: leadSchema, field: z.enum(LEAD_FIELD_PATHS), value, matched: z.string(), why: z.enum(["own", "list"]).optional() });
 
 const profileSchema = z.object({ id: z.string().min(1), name: z.string().min(1).max(MAX_NAME), description: z.string(), icp: icpSchema, savedAt: when });
 const listShape = { source: z.enum(LIST_SOURCES), savedAt: when, total: z.number().int().min(0) };

@@ -1,10 +1,17 @@
 import { sameIndustry } from "../leads/industryFamilies";
 import { normalizeDomain } from "../leads/normalize";
 import type { Lead, LeadFieldPath } from "../leads/types";
+import { ownExclusionFor, type OwnReason } from "./ownCompany";
 import type { Icp } from "./types";
 
-/** Why a lead is excluded, naming the field of the record; null when nothing excludes it. */
-export function exclusionFor(lead: Lead, icp: Icp): { field: LeadFieldPath; matched: string } | null {
+/**
+ * Why a lead is excluded, naming the field of the record; null when nothing excludes it. `why` is set only for the user's own
+ * company and their leave-out list (PF-83), which come first.
+ */
+export function exclusionFor(lead: Lead, icp: Icp): { field: LeadFieldPath; matched: string; why?: OwnReason } | null {
+  const own = ownExclusionFor(lead, icp);
+  if (own) return own;
+
   const domain = lead.company.domain;
   if (domain && icp.exclusions.companyDomains.some((d) => normalizeDomain(d) === domain)) return { field: "company.domain", matched: domain };
 

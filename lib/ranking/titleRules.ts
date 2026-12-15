@@ -1,4 +1,5 @@
 import type { JobLevel, JobRole } from "../leads/vocab";
+import approved from "./approvedTitles.json";
 
 // Reads a role and a level from a job title, for records that state neither. Pipefinch's own rule, not a provider's; approved by
 // the owner on 2026-12-05. This file is the one place for the table, and docs/RANKING.md prints it (tests/titleRules.test.ts).
@@ -60,7 +61,12 @@ export const LEVEL_RULES: readonly LevelRule[] = [
   { levels: ["entry"], phrases: ["sdr", "bdr", "sales development representative", "business development representative"] },
 ];
 
-export type TitleReading = { role: JobRole | null; levels: JobLevel[] };
+/** `byAi` (PF-84): which part came from the AI's reading of a title the list could not read. Absent from what the word list reads. */
+export type TitleReading = { role: JobRole | null; levels: JobLevel[]; byAi?: { role?: true; level?: true } };
+
+/** PF-84: a whole title the owner approved after the AI read it (scripts/titles-approve.ts adds them to lib/ranking/approvedTitles.json). */
+export type ApprovedTitle = { title: string; role: JobRole | null; level: JobLevel | null };
+export const APPROVED_TITLES: readonly ApprovedTitle[] = approved as ApprovedTitle[];
 
 /** The text as lowercase words without accents ("opérations" is "operations"), with one space around each, so a phrase can only match whole words. */
 const words = (text: string) => ` ${text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean).join(" ")} `;
@@ -75,10 +81,27 @@ const phrasesOf = (rule: { phrases: readonly string[] }) => {
   return made;
 };
 
-export function readTitle(jobTitle: string | null): TitleReading {
+/** A title as it is compared: lowercase words, no accents, no punctuation, one space between. */
+export const titleKey = (title: string): string => words(title).trim();
+
+/** What the word list reads, and for each part whether any rule matched at all ("matched, and gives nothing" is a reading: an assistant is nobody's level). */
+export type ListReading = { role: JobRole | null; levels: JobLevel[]; roleRead: boolean; levelRead: boolean };
+
+export function listReading(jobTitle: string | null, approvedTitles: readonly ApprovedTitle[] = APPROVED_TITLES): ListReading {
   const title = words(jobTitle ?? "");
   const first = <R extends { phrases: readonly string[] }>(rules: readonly R[]) => rules.find((rule) => phrasesOf(rule).some((p) => title.includes(p)));
-  return { role: first(ROLE_RULES)?.role ?? null, levels: [...(first(LEVEL_RULES)?.levels ?? [])] };
+  const roleRule = first(ROLE_RULES);
+  const levelRule = first(LEVEL_RULES);
+  // The owner's approved titles come after the hand-written rules, and only for a part they read nothing for. A whole title, never a part of one.
+  const same = approvedTitles.find((entry) => titleKey(entry.title) === title.trim() && title.trim() !== "");
+  const role = roleRule ? (roleRule.role ?? null) : (same?.role ?? null);
+  const levels = levelRule ? [...levelRule.levels] : same?.level ? [same.level] : [];
+  return { role, levels, roleRead: Boolean(roleRule) || Boolean(same?.role), levelRead: Boolean(levelRule) || Boolean(same?.level) };
+}
+
+export function readTitle(jobTitle: string | null): TitleReading {
+  const { role, levels } = listReading(jobTitle);
+  return { role, levels };
 }
 
 /** Both lists as the Markdown that docs/RANKING.md holds. */

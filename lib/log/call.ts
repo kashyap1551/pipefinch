@@ -5,7 +5,7 @@
 
 import { AI_STEPS, type AiStep } from "../ai/models";
 
-const ROUTES = ["/api/search", "/api/email", "/api/profile", "/api/draft", "/api/research", "eval:icp", "eval:email", "demo:drafts", "osm:day0", "pf73:b"] as const;
+const ROUTES = ["/api/search", "/api/email", "/api/profile", "/api/draft", "/api/research", "eval:icp", "eval:email", "demo:drafts", "osm:day0", "pf73:b", "pf84:titles"] as const;
 /** "website": the public pages of a company, read for its research (PF-73). */
 const PROVIDERS = ["groq", "openrouter", "anthropic", "peopledatalabs", "hunter", "openstreetmap", "website"] as const;
 const STEPS = Object.keys(AI_STEPS) as AiStep[];
