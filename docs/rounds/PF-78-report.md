@@ -2,9 +2,15 @@
 
 Branch `pf-78-case-study`. Pushed, not merged. No paid call and no AI call by the app.
 
-## Live check: not run
+## Live check: SHIP
 
-Pull request #54 was **not merged** when the round ended. It was watched for 45 minutes; at 01:10 on 15 December it was open, mergeable, with all checks green, head `1d555cd`. So there is **no SHIP or DO NOT SHIP** for PF-74 to PF-77. To do after the merge: wait 3 minutes, `npm run smoke:live`.
+Pull request #54 was merged at 01:25 on 15 December (`d734b30`), after a first 45 minutes of waiting. `npm run smoke:live` ran at about 02:10: **SHIP, 104 of 104 checks**, on a computer and a phone.
+
+- 9 pages load with status 200, no console error, no third-party request, and axe found no violation at all.
+- The core flow works (demo, leads, a lead's panel, address, prepared draft), with no request to the server for the last two.
+- Two clicks to the first lead; live median 1.4 s on a computer, 1.3 s on a phone.
+- The live words match this code's build on the home page, the demo, the leads, privacy and plans.
+- **It does not press "Research this company".** The new research panel is covered by the browser tests on this computer, not by the live check.
 
 ## Case study
 
