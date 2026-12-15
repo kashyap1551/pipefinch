@@ -13,7 +13,9 @@ import { industryName } from "@/lib/leads/display";
 import type { LeadList } from "@/lib/leads/source";
 import type { Industry } from "@/lib/leads/vocab";
 import type { Ranking } from "@/lib/ranking/rank";
-import { saveRanking } from "@/lib/workspace/store";
+import type { TitleRead } from "@/lib/ranking/titleService";
+import { logTitles } from "@/lib/ranking/titleLog";
+import { browserStorage, saveRanking } from "@/lib/workspace/store";
 import { Consent } from "../Consent";
 import { useFlags } from "../flags";
 import { fill } from "../fill";
@@ -167,11 +169,13 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
     say("");
     setBusy("search");
     const size = accessCode.trim() ? ownerSize : DEMO_SIZE;
-    const result = await post<Ranking & { ok: true; mode: LeadList["mode"]; realLeadsLeft?: number | null }>("/api/search", { icp, size, demoSet: shown.set }, accessCode);
+    const result = await post<Ranking & { ok: true; mode: LeadList["mode"]; realLeadsLeft?: number | null; titlesRead?: TitleRead[] }>("/api/search", { icp, size, demoSet: shown.set }, accessCode);
     if (ticket !== current.current) return;
     setBusy(null);
     if (!result.ok) return setSearchProblem(result.error);
     const demo = result.mode === "demo";
+    // PF-84: the job titles the AI read are kept in this browser, for the owner to review (Settings). Never in a request, never fails the search.
+    if (result.titlesRead) logTitles(browserStorage(), result.titlesRead);
     // A real search costs credits, so its list is saved in the browser NOW, before the move to the Leads page: a reload there must not lose it (PF-41).
     changeWorkspace((workspace) => saveRanking(workspace, { icp, description, source: result.mode, ranked: result.ranked, excluded: result.excluded }, new Date()));
     setList({

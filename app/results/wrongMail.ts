@@ -17,7 +17,7 @@ export const NOTE_MAX = 500;
 
 export function reasonCodes({ reasons, notes }: RankedLead): string[] {
   const codes = reasons.map((reason) => {
-    const how = reason.inferred ? "(from-job-title)" : reason.anyIndustry ? "(any-industry)" : reason.anyRole ? "(any-role)" : "";
+    const how = reason.inferred ? (reason.byAi ? "(read-by-ai)" : "(from-job-title)") : reason.anyIndustry ? "(any-industry)" : reason.anyRole ? "(any-role)" : "";
     return `${reason.criterion}=${reason.outcome.replaceAll(" ", "-")}${how}`;
   });
   return [...codes, ...(notes ?? []).map((note) => `note=${note.kind}`)];

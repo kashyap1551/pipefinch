@@ -41,6 +41,7 @@ const reasonSchema = z.object({
   fieldPath: z.enum(LEAD_FIELD_PATHS),
   value,
   inferred: z.literal(true).optional(),
+  byAi: z.literal(true).optional(),
   anyIndustry: z.literal(true).optional(),
   anyRole: z.literal(true).optional(),
 });

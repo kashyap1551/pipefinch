@@ -12,6 +12,8 @@ import type { Fetcher } from "../net/send";
 import { failure, type ProviderError } from "../providers/errors";
 import { buildPdlSearchRequest, parsePdlSearchResponse, PDL_MAX_SIZE, readPdlCreditsLeft } from "../providers/pdl";
 import { rankLeads, type Ranking } from "../ranking/rank";
+import { unreadTitles } from "../ranking/titleAi";
+import type { TitleRead, TitlesResult } from "../ranking/titleService";
 import { APP_MESSAGES } from "./messages";
 
 // The one way to get a ranked list of leads. No environment and no network of its own: everything is handed in.
@@ -41,6 +43,11 @@ export type SearchDeps = {
   now: () => Date;
   /** Writes the line about a request to a provider (lib/log/call.ts). The server hands it in. */
   log?: (call: Call) => void;
+  /**
+   * PF-84: asks the AI about job titles the word list cannot read (lib/ranking/titleService.ts). Only a live search uses it, and only when
+   * there are such titles. Without it, or when it fails, those titles stay "no evidence" and the search goes on.
+   */
+  readTitles?: (titles: string[]) => Promise<TitlesResult>;
 };
 
 export type SearchError = { kind: ProviderError["kind"] | "daily_cap" | "not_set_up" | "own_keys_off"; message: string };
@@ -53,6 +60,8 @@ export type SearchResult =
       total: number | null;
       /** Real leads left this month, as the last search's own answer said; null for demo leads and while it is not known. */
       realLeadsLeft: number | null;
+      /** PF-84: every job title the AI was asked about, with the role and level our code kept; absent when none was asked. */
+      titlesRead?: TitleRead[];
     } & Ranking)
   | { ok: false; error: SearchError };
 
@@ -121,8 +130,11 @@ export async function findLeads({ icp, size, ownKey, demoSet }: SearchInput, dep
 
   try {
     const list = await loadLeads(deps.switches, own || deps.ownerAccess ? liveSearch : undefined, demoSet);
-    const { ranked, excluded } = rankLeads(list.leads, icp);
     const live = list.mode === "live";
+    // A failed call is not a failed search: the titles then stay "no evidence", as before PF-84.
+    const unread = live && deps.readTitles ? unreadTitles(list.leads) : [];
+    const titles = unread.length ? await deps.readTitles?.(unread).catch((): TitlesResult => ({ ok: false, why: "failed" })) : undefined;
+    const { ranked, excluded } = rankLeads(list.leads, icp, titles?.ok ? { titles: titles.readings } : {});
     return {
       ok: true,
       mode: list.mode,
@@ -130,6 +142,7 @@ export async function findLeads({ icp, size, ownKey, demoSet }: SearchInput, dep
       realLeadsLeft: live && !own ? (deps.monthly?.pdl?.left ?? null) : null,
       ranked: ranked.slice(0, wanted),
       excluded,
+      ...(titles?.ok && titles.read.length ? { titlesRead: titles.read } : {}),
     };
   } catch (error) {
     if (error instanceof Stopped) return { ok: false, error: error.reason };

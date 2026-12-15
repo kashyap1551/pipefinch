@@ -30,10 +30,10 @@ function noteText(note: RankNote): string {
 }
 
 /** One reason as a line of text, in a download and in what is sent to a webhook. A note on the same point adds how it was met. */
-export function reasonText({ criterion, fieldPath, outcome, value, inferred, anyIndustry, anyRole }: Reason, note?: RankNote): string {
+export function reasonText({ criterion, fieldPath, outcome, value, inferred, byAi, anyIndustry, anyRole }: Reason, note?: RankNote): string {
   const stated = Array.isArray(value) ? value.join(", ") : (value ?? "");
-  // Role and level read from a title both name person.jobTitle, so the note says which of the two it is.
-  const notes = [inferred && `${criterion} from job title`, anyIndustry && "any industry accepted", anyRole && "any role accepted at this level", note && noteText(note)];
+  // Role and level read from a title both name person.jobTitle, so the note says which of the two it is (and whether the AI read it: PF-84).
+  const notes = [inferred && `${criterion} ${byAi ? "read by AI from" : "from"} job title`, anyIndustry && "any industry accepted", anyRole && "any role accepted at this level", note && noteText(note)];
   const shown = [stated, ...notes].filter(Boolean).join(", ");
   return `${fieldPath}: ${outcome}${shown ? ` (${shown})` : ""}`;
 }

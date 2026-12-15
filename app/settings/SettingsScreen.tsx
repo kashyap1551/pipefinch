@@ -3,8 +3,11 @@
 import { useRef, useState, useSyncExternalStore } from "react";
 import { checkWebhookUrl, forgetWebhook, readWebhook, saveWebhook } from "@/lib/crm/webhook";
 import { cleanSignature, MAX_SIGNATURE, readSignature, saveSignature } from "@/lib/email/signature";
+import { readTitleLog, saveTitleLog, titleLogFile, TITLE_LOG_FILE } from "@/lib/ranking/titleLog";
 import { browserStorage } from "@/lib/workspace/store";
 import { Consent } from "../Consent";
+import { downloadText } from "../download";
+import { fill } from "../fill";
 import { ADDRESS_PROBLEM } from "../results/CrmSend";
 import { useSession } from "../session";
 import { useFocusNext } from "../useFocusNext";
@@ -23,11 +26,14 @@ function subscribe(listener: () => void) {
 
 const savedAddress = () => readWebhook(browserStorage()) ?? "";
 const savedName = () => readSignature(browserStorage());
+const savedTitles = () => String(readTitleLog(browserStorage()).length);
 
 export function SettingsScreen() {
   const { reset } = useSession();
   const saved = useSyncExternalStore(subscribe, savedAddress, () => "");
   const ownComputer = useOwnComputer();
+  const titleCount = Number(useSyncExternalStore(subscribe, savedTitles, () => "0"));
+  const [titlesNote, setTitlesNote] = useState("");
   const name = useSyncExternalStore(subscribe, savedName, () => "");
   // Null: the box shows what is saved.
   const [typedName, setTypedName] = useState<string | null>(null);
@@ -196,6 +202,36 @@ export function SettingsScreen() {
             {nameNote}
           </p>
         </form>
+      </section>
+
+      <section aria-labelledby="titles-heading" className="card">
+        <h2 id="titles-heading" className="card-heading">
+          {UI.titlesHeading}
+        </h2>
+        <p className="mt-1 text-muted">{UI.titlesNote}</p>
+        <p className="mt-2" data-testid="titles-count">
+          {titleCount ? fill(UI.titlesCount, { n: titleCount }) : UI.titlesNone}
+        </p>
+        {titleCount > 0 && (
+          <div className="mt-2 flex flex-wrap gap-2">
+            <button type="button" className="btn" onClick={() => downloadText(titleLogFile(readTitleLog(browserStorage())), TITLE_LOG_FILE)}>
+              {UI.titlesDownload}
+            </button>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                saveTitleLog(browserStorage(), []);
+                setTitlesNote(UI.titlesCleared);
+              }}
+            >
+              {UI.titlesClear}
+            </button>
+          </div>
+        )}
+        <p role="status" className="mt-1 font-medium">
+          {titlesNote}
+        </p>
       </section>
 
       <section aria-labelledby="appearance-heading" className="card">

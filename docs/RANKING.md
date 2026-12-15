@@ -66,6 +66,12 @@ The table lives in `lib/ranking/titleRules.ts`; the copy here is checked by a te
 | 11 | senior | senior |
 | 12 | entry | sdr, bdr, sales development representative, business development representative |
 
+### Job titles the list cannot read (PF-84)
+
+The two tables above come first and are the only hand-written rules. When a **live** search returns a job title they read nothing for (and the record itself states no role, or no level), one AI call per search is asked about all such titles together. It may name one role and one level from the lists of the lead database, or say "cannot tell". Our code throws away any answer that is not on those lists, then the rule below judges the reading exactly as it judges one made by the table. A reading made by the AI is marked: the reason says "role read by AI from the job title" (or "level …"), and the CSV and the "wrong match" mail say so too. A value the record states itself always wins. A search never fails because this call failed: the title is then "no evidence", as before.
+
+Every title the AI read is kept in the browser (Settings, "Job titles read by AI") so that it can be downloaded, reviewed, and added to the word list: mark the right ones `"approved": true`, then run `npm run titles:approve -- path/to/ai-read-job-titles.json`. Approved whole titles are kept in `lib/ranking/approvedTitles.json` and are looked up after the two tables, only for a part they read nothing for. The test set of 50 titles and its expected answers: docs/quality/TITLE-SET.md.
+
 ## Fit
 
 The screens and the downloaded file call the three levels **Strong**, **Medium** and **Low** (the owner, 2026-12-08). In the code and in what a browser keeps, a Strong fit is still `high`.

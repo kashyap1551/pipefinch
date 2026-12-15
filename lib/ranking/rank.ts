@@ -5,7 +5,8 @@ import { familyOf, knownIndustry } from "../leads/industryFamilies";
 import { leadField, type Lead, type LeadFieldPath, type LeadFieldValue } from "../leads/types";
 import { COUNTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS, type JobLevel } from "../leads/vocab";
 import { newInRole } from "./newInRole";
-import { readTitle, type TitleReading } from "./titleRules";
+import { readingFor, type TitleReadings } from "./titleAi";
+import type { TitleReading } from "./titleRules";
 
 // The ranking rule, in code. The same rule in plain words: docs/RANKING.md. Pure, and no AI.
 // A reason holds nothing but the name of a criterion, an outcome, and a field of the lead record with its value: there is no free text.
@@ -28,6 +29,8 @@ export type Reason = {
   value: LeadFieldValue;
   /** The outcome was read from the job title, because the record states no role (or level) of its own. */
   inferred?: true;
+  /** PF-84: with `inferred`, the reading of the title was made by the AI (the word list read nothing), and checked by our code. */
+  byAi?: true;
   /** Industry is met because the profile accepts any industry, whatever the record says (or does not say). */
   anyIndustry?: true;
   /** Role is met because a buyer without a role asks for this level: the field shown is where the level comes from. */
@@ -68,6 +71,8 @@ export type Ranking = { ranked: RankedLead[]; excluded: ExcludedLead[] };
 export type RankOptions = {
   /** The day "new in role" is measured from. Default: today. An invented demo lead is always measured from DEMO_DAY. */
   now?: Date;
+  /** PF-84: what the AI read from job titles the word list could not read (a search makes it; lib/search/service.ts). */
+  titles?: TitleReadings;
 };
 
 const FIELD: Record<Criterion, LeadFieldPath> = {
@@ -81,7 +86,7 @@ const FIELD: Record<Criterion, LeadFieldPath> = {
 const listed = (value: LeadFieldValue) => (Array.isArray(value) ? value : value === null ? [] : [value]);
 
 /** A value we do not know (missing, or not on our lists) proves nothing: it is neither met nor not met. */
-function judge(lead: Lead, criterion: Criterion, known: readonly string[], wanted: readonly string[], fromTitle: readonly string[] = []): Reason {
+function judge(lead: Lead, criterion: Criterion, known: readonly string[], wanted: readonly string[], fromTitle: readonly string[] = [], byAi = false): Reason {
   const fieldPath = FIELD[criterion];
   const { value } = leadField(lead, fieldPath);
   const stated = listed(value);
@@ -90,7 +95,7 @@ function judge(lead: Lead, criterion: Criterion, known: readonly string[], wante
   const read = (inferred ? fromTitle : stated).filter((v) => known.includes(v));
   const outcome: Outcome = read.length === 0 ? "no evidence" : read.some((v) => wanted.includes(v)) ? "met" : "not met";
   if (!inferred) return { criterion, outcome, fieldPath, value };
-  return { criterion, outcome, fieldPath: "person.jobTitle", value: lead.person.jobTitle, inferred: true };
+  return { criterion, outcome, fieldPath: "person.jobTitle", value: lead.person.jobTitle, inferred: true, ...(byAi ? { byAi: true as const } : {}) };
 }
 
 /**
@@ -125,8 +130,8 @@ const isLevel = (level: string): level is JobLevel => (JOB_LEVELS as readonly st
  * The level point. A level asked is met as before. A known level at or above the lowest level asked is met too, up to two steps above
  * the highest one asked; further above, it is not met but is not the wrong person either (a note says so). Below the lowest: not met.
  */
-function judgeLevel(lead: Lead, asked: readonly string[], fromTitle: readonly string[]): { reason: Reason; note?: RankNote } {
-  const reason = judge(lead, "level", JOB_LEVELS, asked, fromTitle);
+function judgeLevel(lead: Lead, asked: readonly string[], { levels: fromTitle, byAi }: TitleReading): { reason: Reason; note?: RankNote } {
+  const reason = judge(lead, "level", JOB_LEVELS, asked, fromTitle, Boolean(byAi?.level));
   if (reason.outcome !== "not met") return { reason };
   const { criterion, fieldPath, value } = reason;
   const stated = listed(leadField(lead, FIELD.level).value);
@@ -169,10 +174,10 @@ function levelsAsked(lead: Lead, icp: Icp, title: TitleReading, openHit: boolean
  * where such a buyer exists and the level is unknown, nothing shows that the person is not one: no evidence.
  */
 function judgeRole(lead: Lead, icp: Icp, title: TitleReading): { reason: Reason; openHit: boolean } {
-  const named = judge(lead, "role", JOB_ROLES, namedRoles(icp.buyers), title.role ? [title.role] : []);
+  const named = judge(lead, "role", JOB_ROLES, namedRoles(icp.buyers), title.role ? [title.role] : [], Boolean(title.byAi?.role));
   const open = openBuyers(icp.buyers);
   if (open.length === 0) return { reason: named, openHit: false };
-  const level = judgeLevel(lead, open.flatMap((b) => b.levels), title.levels).reason;
+  const level = judgeLevel(lead, open.flatMap((b) => b.levels), title).reason;
   const openHit = level.outcome === "met";
   if (named.outcome === "met") return { reason: named, openHit };
   if (openHit) return { reason: { ...level, criterion: "role", anyRole: true }, openHit };
@@ -184,12 +189,13 @@ function judgeRole(lead: Lead, icp: Icp, title: TitleReading): { reason: Reason;
 export const DEMO_DAY = "2026-12-06";
 
 /** The reasons, one for each criterion that is asked, and the notes on how some were met. */
-export function judgeLead(lead: Lead, icp: Icp, now: Date = new Date()): { reasons: Reason[]; notes: RankNote[] } {
-  const title = readTitle(lead.person.jobTitle);
+export function judgeLead(lead: Lead, icp: Icp, now: Date = new Date(), titles?: TitleReadings): { reasons: Reason[]; notes: RankNote[] } {
+  // The word list first; the AI's reading (PF-84) only fills a part the list reads nothing for. The rule below is the same either way.
+  const title = readingFor(lead, titles);
   const role = judgeRole(lead, icp, title);
   const levels = levelsAsked(lead, icp, title, role.openHit);
   const industry = judgeIndustry(lead, icp);
-  const level = levels ? judgeLevel(lead, levels, title.levels) : null;
+  const level = levels ? judgeLevel(lead, levels, title) : null;
   const demo = lead.source === "demo";
   const fresh = newInRole(lead.jobStartDate, demo ? new Date(`${DEMO_DAY}T12:00:00Z`) : now);
   const notes: RankNote[] = [
@@ -203,7 +209,7 @@ export function judgeLead(lead: Lead, icp: Icp, now: Date = new Date()): { reaso
   };
 }
 
-export const reasonsFor = (lead: Lead, icp: Icp, now?: Date): Reason[] => judgeLead(lead, icp, now).reasons;
+export const reasonsFor = (lead: Lead, icp: Icp, now?: Date, titles?: TitleReadings): Reason[] => judgeLead(lead, icp, now, titles).reasons;
 
 export function fitFor(reasons: Reason[], notes: readonly RankNote[] = []): Fit {
   const missed = reasons.filter((r) => r.outcome !== "met");
@@ -240,7 +246,7 @@ function compareRanked(a: RankedLead, b: RankedLead): number {
   );
 }
 
-export function rankLeads(leads: readonly Lead[], icp: Icp, { now = new Date() }: RankOptions = {}): Ranking {
+export function rankLeads(leads: readonly Lead[], icp: Icp, { now = new Date(), titles }: RankOptions = {}): Ranking {
   const ranked: RankedLead[] = [];
   const excluded: ExcludedLead[] = [];
   for (const lead of leads) {
@@ -249,7 +255,7 @@ export function rankLeads(leads: readonly Lead[], icp: Icp, { now = new Date() }
       excluded.push({ lead, field: hit.field, value: leadField(lead, hit.field).value, matched: hit.matched, ...(hit.why ? { why: hit.why } : {}) });
       continue;
     }
-    const { reasons, notes } = judgeLead(lead, icp, now);
+    const { reasons, notes } = judgeLead(lead, icp, now, titles);
     ranked.push({ lead, reasons, fit: fitFor(reasons, notes), metCount: reasons.filter((r) => r.outcome === "met").length, ...(notes.length ? { notes } : {}) });
   }
   return { ranked: ranked.sort(compareRanked), excluded: excluded.sort((a, b) => compareIdentity(a.lead, b.lead)) };
