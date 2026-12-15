@@ -52,7 +52,7 @@ Sonnet (5 misses):
 
 ## Checks
 
-See the end of this file for the final numbers of `npm run verify` and the browser suite.
+See the end of this file.
 
 ## What I did not do, and what is weak
 
@@ -67,3 +67,10 @@ See the end of this file for the final numbers of `npm run verify` and the brows
 1. Read the expected answers in docs/quality/TITLE-SET.md, especially #35, #36, #41 (and the "Leiter" level), and say which to correct. Then `npm run pf84 -- --rescore sonnet` (free) scores the saved answers on the corrected set. If an answer set is changed, a new real run costs about US$0.02.
 2. Decide whether the feature stays as it is (only the owner's access code uses it, every AI reading is labelled), or waits for a better model or prompt.
 3. Approve or change the **11 DRAFT sentences** and the **DRAFT AI instruction text** (docs/WORDS-TO-APPROVE.md), the privacy page among them. Confirm the builder's choices in docs/DECISIONS.md (per-part asking, live search only, the review file in the browser).
+
+## Checks (final)
+
+- `npm run verify`: tsc OK, lint 0 errors and 0 warnings, 129 files, 3,046 tests passed, build OK.
+- New browser tests (e2e/pf84.e2e.ts, Settings card): 3 tests on a computer and a phone, passed, with axe. The outreach tests passed on both after the change described in docs/rounds/PF-83-report.md.
+- **The full browser suite on this tip has NOT been completed.** The first run stopped at test 64 with no summary (cause not known); a second run could not start because port 3200 was held by a server left behind by an earlier run (`npm run start -p 3200` in this folder, its parent gone). I did not stop it: I cannot tell that I started it. Run `npm run e2e` once that server is gone (about 30 minutes).
+
