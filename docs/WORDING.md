@@ -52,7 +52,8 @@ On every screen but the first page: a sidebar (a drawer on a phone), a top bar w
 | APPROVED (2026-12-04) | name of the filters, for screen readers, and the filters | "Filters", "Fit", "Country", "Industry" |
 | APPROVED (2026-12-04) | a filter that shows everything | All |
 | APPROVED (2026-12-04) | how many the filters show | {shown} of {total} leads |
-| APPROVED (2026-12-04) | nothing passes | No lead passes these filters. |
+| REPLACED (PF-79: a next step added) | nothing passes | No lead passes these filters. |
+| DRAFT (PF-79) | nothing passes | No lead passes these filters. Set a filter back to “All”. |
 | APPROVED (2026-12-04) | columns | "Select", "Name", "Company", "Industry", "Size", "Country", "Fit" |
 | APPROVED (2026-12-04) | tick box over the column (screen readers) | Select all shown leads |
 | APPROVED (2026-12-04) | tick box of a row, followed by the person's name (screen readers) | Select |
@@ -125,7 +126,8 @@ Role, level and industry values are shown as our lists write them (an underscore
 | APPROVED (2026-12-04) | label of the picker on the description step, and name of its chosen list | Industries you already know |
 | APPROVED (2026-12-04) | under that label | Optional, up to 5. They replace the AI's industries and are not sent to the AI. |
 | APPROVED (2026-12-04) | industry picker: placeholder | Type to search industries |
-| APPROVED (2026-12-04) | industry picker: nothing matches | No industry matches your search. |
+| REPLACED (PF-79: a next step added) | industry picker: nothing matches | No industry matches your search. |
+| DRAFT (PF-79) | industry picker: nothing matches | No industry matches your search. Try another word. |
 | APPROVED (2026-12-04) | industry picker: the most are chosen | That is the most you can choose. Remove one to add another. |
 | APPROVED (2026-12-04) | under the industries the user picked before the AI, in place of a quote | "chosen by you" |
 | APPROVED (2026-12-04) | warning under both industry fields, once for each industry that is in both | You chose {industry} and also 'never sell to' {industry}. Leads in {industry} will be left out. |
@@ -195,7 +197,8 @@ Pipefinch's own headings over the lead database's 147 industry names, shown in t
 | APPROVED (2026-12-04) | after that label: the second sentence of "above an AI draft", word for word | The checks can miss things: read it before you use it. |
 | APPROVED (2026-12-04) | above a template | Template made by code from the record's fields. No AI was used. |
 | APPROVED (2026-12-04) | why a template | AI is switched off. |
-| APPROVED (2026-12-04) | why a template | A draft by AI needs the access code. |
+| REPLACED (PF-79: a next step added) | why a template | A draft by AI needs the access code. |
+| DRAFT (PF-79) | why a template | A draft by AI needs the access code. Type it in the “Access code” box. |
 | APPROVED (2026-12-04) | field name | Subject |
 | APPROVED (2026-12-04) | screen readers only | Email text |
 | APPROVED (2026-12-04) | list name | Facts from the record used in this draft |
@@ -230,8 +233,11 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-04) | **notice: what is sent where** | Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. |
 | APPROVED (2026-12-04) | link to "Find leads" without a confirmed profile | Set up a customer profile |
 | APPROVED (2026-12-04) | field name | CSV file |
-| APPROVED (2026-12-04) | file over the limit | That file is too large. The limit is 2 MB. |
-| APPROVED (2026-12-04) | file that cannot be opened | The file could not be read. |
+| REPLACED (PF-79: a next step added) | file over the limit | That file is too large. The limit is 2 MB. |
+| DRAFT (PF-79) | file over the limit | That file is too large. The limit is 2 MB. Remove columns or split it, then choose it again. |
+| REPLACED (PF-79: a next step added) | file that cannot be opened | The file could not be read. |
+| DRAFT (PF-79) | file that cannot be opened | The file could not be read. Save it as CSV and choose it again. |
+| DRAFT (PF-79) | above the table of skipped rows | Fix these rows in your file and choose it again to include them. |
 | APPROVED (2026-12-04) | before the number | Leads read |
 | APPROVED (2026-12-04) | before the number | Rows skipped |
 | APPROVED (2026-12-04) | table name | Skipped rows |
@@ -239,7 +245,8 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-04) | column | Why |
 | APPROVED (2026-12-04) | before the column names | Columns not used |
 | APPROVED (2026-12-04) | without a confirmed profile | Confirm a customer profile first. Your imported leads are then ranked against it. |
-| APPROVED (2026-12-04) | when no row could be used | No leads could be read from this file. |
+| REPLACED (PF-79: a next step added) | when no row could be used | No leads could be read from this file. |
+| DRAFT (PF-79) | when no row could be used | No leads could be read from this file. Check that each row has a name and a company, then choose it again. |
 | APPROVED (2026-12-04) | heading | Ranked against your confirmed profile |
 | APPROVED (2026-12-04) | table name | Imported leads |
 | APPROVED (2026-12-04) | screen readers only | The file has been read. |
@@ -356,11 +363,13 @@ A saved profile's first name is made by code from its first industry and first h
 | APPROVED (2026-12-04) | tab title | Pipefinch — saved lists |
 | APPROVED (2026-12-04) | top of the page, and in Settings | Saved in this browser only. Anyone who can use this browser can see it. |
 | APPROVED (2026-12-04) | for a moment, before the browser has read | Reading what this browser has saved… |
-| APPROVED (2026-12-04) | storage blocked | This browser does not allow saving, so nothing is kept. |
+| REPLACED (PF-79: a next step added) | storage blocked | This browser does not allow saving, so nothing is kept. |
+| DRAFT (PF-79) | storage blocked | This browser does not allow saving, so nothing is kept. Export your list before you close this page. |
 | APPROVED (2026-12-04) | nothing saved | Nothing is saved yet. Confirm a customer profile and it appears here. |
 | APPROVED (2026-12-04) | link under that | Find leads |
 | APPROVED (2026-12-04) | quiet note by a list or a draft | Saved in this browser. |
-| APPROVED (2026-12-04) | a save that failed | This could not be saved in this browser. |
+| REPLACED (PF-79: a next step added) | a save that failed | This could not be saved in this browser. |
+| DRAFT (PF-79) | a save that failed | This could not be saved in this browser. Check that this site may store data. |
 | APPROVED (2026-12-04) | section heading | Saved profiles and lists |
 | APPROVED (2026-12-04) | columns | "Name", "Leads", "Saved on (UTC)", "Actions" |
 | APPROVED (2026-12-04) | buttons | "Open", "Rename", "Delete", "Cancel" |
@@ -372,12 +381,14 @@ A saved profile's first name is made by code from its first industry and first h
 | APPROVED (2026-12-04) | above an opened profile | This is now your confirmed profile: your own CSV list is ranked against it too. |
 | APPROVED (2026-12-04) | section heading | Saved drafts |
 | APPROVED (2026-12-04) | before a lead's name | Saved draft for |
-| APPROVED (2026-12-04) | no draft saved | No draft is saved yet. |
+| REPLACED (PF-79: a next step added) | no draft saved | No draft is saved yet. |
+| DRAFT (PF-79) | no draft saved | No draft is saved yet. Open a lead on the Leads page and press “Draft first email”. |
 | APPROVED (2026-12-04) | above a saved demo list | These leads are invented. |
 | APPROVED (2026-12-04) | table name of an opened list | Saved leads |
 | APPROVED (2026-12-04) | above a list that was cut | Only the first 200 leads of this list were saved. |
 | APPROVED (2026-12-04) | section heading | Downloads and sends |
-| APPROVED (2026-12-04) | nothing logged | Nothing has been downloaded or sent yet. |
+| REPLACED (PF-79: a next step added) | nothing logged | Nothing has been downloaded or sent yet. |
+| DRAFT (PF-79) | nothing logged | Nothing has been downloaded or sent yet. Export leads from the Leads page and it is noted here. |
 | APPROVED (2026-12-04) | columns | "Date (UTC)", "To", "Leads" |
 
 ## Outreach board (/outreach, app/outreach/, app/wording.ts) (PF-26)
@@ -444,8 +455,10 @@ The other sentences:
 | APPROVED (2026-12-05) | added under the field, only on a page that runs on your own computer (localhost) (PF-10) | On your own computer, an address starting with http://localhost works too. |
 | APPROVED (2026-12-04) | button | Continue |
 | APPROVED (2026-12-04) | not an address | That is not a web address. Paste the whole address, starting with https://. |
-| APPROVED (2026-12-04) | not https | Only addresses that start with https:// are accepted. |
-| APPROVED (2026-12-04) | user name or password in the address | An address with a user name or password in it is not accepted. |
+| REPLACED (PF-79: a next step added) | not https | Only addresses that start with https:// are accepted. |
+| DRAFT (PF-79) | not https | Only addresses that start with https:// are accepted. Paste one that does. |
+| REPLACED (PF-79: a next step added) | user name or password in the address | An address with a user name or password in it is not accepted. |
+| DRAFT (PF-79) | user name or password in the address | An address with a user name or password in it is not accepted. Remove them and try again. |
 | APPROVED (2026-12-04) | **the question before sending** | Send to {host}? Leads: {count}, with an email draft: {drafts}. |
 | APPROVED (2026-12-04) | **by the button: what is sent** | Sends names, company details, reasons and drafts from your browser. No email addresses. |
 | APPROVED (2026-12-04) | buttons | "Yes, send", "Change address" |
@@ -462,7 +475,8 @@ The other sentences:
 | APPROVED (2026-12-04) | access | Suggesting a profile from your own text needs the access code. Try one of the examples. |
 | APPROVED (2026-12-04) | daily_cap | Today's AI calls with the shared key are used up. Try one of the examples, or try again tomorrow. |
 | APPROVED (2026-12-04) | bad_request | Describe your business in 20 to 2,000 characters. |
-| APPROVED (2026-12-04) | not_set_up | The AI service is not set up on this server. |
+| REPLACED (PF-79: a next step added) | not_set_up | The AI service is not set up on this server. |
+| DRAFT (PF-79) | not_set_up | The AI service is not set up on this server. Try one of the examples. |
 | APPROVED (2026-12-04) | rate_limited | The AI service is busy. Wait a minute, then try again. |
 | APPROVED (2026-12-04) | bad_response | The AI sent an answer we could not use. Try again. |
 | APPROVED (2026-12-04) | unreachable | The AI service could not be reached. Try again later. |
@@ -491,14 +505,18 @@ Shown on "Find leads" when a live search fails (owner mode only).
 | Status | Kind | Sentence |
 | - | - | - |
 | APPROVED (2026-12-04) | bad_request | The lead database did not accept this search. Change the profile and try again. |
-| APPROVED (2026-12-04) | auth | The lead database did not accept the key. Check the key in your settings. |
-| APPROVED (2026-12-04) | out_of_credits | The lead database account has no credits left. |
+| REPLACED (PF-79: Settings holds no key) | auth | The lead database did not accept the key. Check the key in your settings. |
+| DRAFT (PF-79) | auth | The lead database did not accept the key. Try an example, or rank your own list. |
+| REPLACED (PF-79: a next step added) | out_of_credits | The lead database account has no credits left. |
+| DRAFT (PF-79) | out_of_credits | The lead database account has no credits left. Try an example, or rank your own list. |
 | APPROVED (2026-12-04) | no_match | No people matched this profile. Try wider filters. |
 | APPROVED (2026-12-04) | rate_limited | Too many searches in a short time. Wait a minute, then try again. |
 | APPROVED (2026-12-04) | server | The lead database has a problem on its side. Try again later. |
 | APPROVED (2026-12-04) | unreachable | The lead database could not be reached. Try again later. |
-| APPROVED (2026-12-04) | bad_response | The lead database sent an answer we could not read. |
-| APPROVED (2026-12-04) | unknown | The search failed for a reason we do not recognise. |
+| REPLACED (PF-79: a next step added) | bad_response | The lead database sent an answer we could not read. |
+| DRAFT (PF-79) | bad_response | The lead database sent an answer we could not read. Try again later. |
+| REPLACED (PF-79: a next step added) | unknown | The search failed for a reason we do not recognise. |
+| DRAFT (PF-79) | unknown | The search failed for a reason we do not recognise. Try again later. |
 
 ## Email service errors (lib/providers/messages.ts, `hunter`)
 
@@ -507,17 +525,22 @@ Shown in a lead's panel after "Find email". For a demo lead only "no_match" appe
 | Status | Kind | Sentence |
 | - | - | - |
 | APPROVED (2026-12-04) | bad_request | The email service did not accept these details. Check the name and company domain. |
-| APPROVED (2026-12-04) | auth | The email service did not accept the key. Check the key in your settings. |
-| APPROVED (2026-12-04) | out_of_credits | The email service account has reached its usage limit. |
-| APPROVED (2026-12-04) | no_match | No work email was found for this person. |
+| REPLACED (PF-79: Settings holds no key) | auth | The email service did not accept the key. Check the key in your settings. |
+| DRAFT (PF-79) | auth | The email service did not accept the key. You can still draft and export without an address. |
+| REPLACED (PF-79: a next step added) | out_of_credits | The email service account has reached its usage limit. |
+| DRAFT (PF-79) | out_of_credits | The email service account has reached its usage limit. You can still draft and export without an address. |
+| REPLACED (PF-79: a next step added) | no_match | No work email was found for this person. |
+| DRAFT (PF-79) | no_match | No work email was found for this person. Check the company's website, or pick another lead. |
 | APPROVED (2026-12-04) | rate_limited | Too many email lookups in a short time. Wait a moment, then try again. |
 | APPROVED (2026-12-04) | legal_block | This person has asked the email service not to process their data. Do not contact them using this tool. |
 | APPROVED (2026-12-04) | pending | The email check is still running. Try again shortly. |
 | APPROVED (2026-12-04) | try_later | The email could not be checked just now. Try again later. |
 | APPROVED (2026-12-04) | server | The email service has a problem on its side. Try again later. |
 | APPROVED (2026-12-04) | unreachable | The email service could not be reached. Try again later. |
-| APPROVED (2026-12-04) | bad_response | The email service sent an answer we could not read. |
-| APPROVED (2026-12-04) | unknown | The email lookup failed for a reason we do not recognise. |
+| REPLACED (PF-79: a next step added) | bad_response | The email service sent an answer we could not read. |
+| DRAFT (PF-79) | bad_response | The email service sent an answer we could not read. Try again later. |
+| REPLACED (PF-79: a next step added) | unknown | The email lookup failed for a reason we do not recognise. |
+| DRAFT (PF-79) | unknown | The email lookup failed for a reason we do not recognise. Try again later. |
 
 ## Pipefinch's own answers: search and email lookup (lib/search/messages.ts)
 
@@ -527,16 +550,23 @@ Sent by the API and shown by the working screens. The two "lookup_needs_…" sen
 | - | - | - |
 | APPROVED (2026-12-04) | search_bad_request | The search request was not understood. Check the profile and try again. |
 | APPROVED (2026-12-04) | search_cap | The daily search limit of the shared key does not cover this search. Ask for fewer leads or try again tomorrow. |
-| APPROVED (2026-12-04) | search_not_set_up | The shared lead database key is not set up. |
-| APPROVED (2026-12-04) | wrong_access_code | That access code is not right. |
+| REPLACED (PF-79: a next step added) | search_not_set_up | The shared lead database key is not set up. |
+| DRAFT (PF-79) | search_not_set_up | The shared lead database key is not set up. Try an example, or rank your own list. |
+| REPLACED (PF-79: a next step added) | wrong_access_code | That access code is not right. |
+| DRAFT (PF-79) | wrong_access_code | That access code is not right. Check it and type it again. |
 | APPROVED (2026-12-04) | own_keys_off | Using your own key is switched off here. |
 | APPROVED (2026-12-04) | email_bad_request | The email request was not understood. Pick one lead and try again. |
 | APPROVED (2026-12-04) | email_cap | Today's email lookups with the shared key are used up. Try again tomorrow. |
-| APPROVED (2026-12-04) | email_not_set_up | The shared email service key is not set up. |
-| APPROVED (2026-12-04) | email_data_off | Email lookup is switched off in this demo. |
-| APPROVED (2026-12-04) | email_needs_access | Email lookup needs the access code. |
-| APPROVED (2026-12-04) | lookup_needs_two_names | No email lookup for this lead: it needs a first and a last name. A full name is split only when it is exactly two words. |
-| APPROVED (2026-12-04) | lookup_needs_domain | No email lookup for this lead: the company's web address is missing. |
+| REPLACED (PF-79: a next step added) | email_not_set_up | The shared email service key is not set up. |
+| DRAFT (PF-79) | email_not_set_up | The shared email service key is not set up. You can still draft and export without an address. |
+| REPLACED (PF-79: a next step added) | email_data_off | Email lookup is switched off in this demo. |
+| DRAFT (PF-79) | email_data_off | Email lookup is switched off in this demo. You can still draft and export without an address. |
+| REPLACED (PF-79: a next step added) | email_needs_access | Email lookup needs the access code. |
+| DRAFT (PF-79) | email_needs_access | Email lookup needs the access code. Type it in the “Access code” box. |
+| REPLACED (PF-79: a next step added) | lookup_needs_two_names | No email lookup for this lead: it needs a first and a last name. A full name is split only when it is exactly two words. |
+| DRAFT (PF-79) | lookup_needs_two_names | No email lookup for this lead: it needs a first and a last name. A full name is split only when it is exactly two words. Pick another lead, or add the address yourself after export. |
+| REPLACED (PF-79: a next step added) | lookup_needs_domain | No email lookup for this lead: the company's web address is missing. |
+| DRAFT (PF-79) | lookup_needs_domain | No email lookup for this lead: the company's web address is missing. Pick another lead, or add the address yourself after export. |
 
 ## Email draft: answers (lib/email/draftMessages.ts)
 
@@ -546,9 +576,12 @@ Sent by `POST /api/draft`, shown above the template that takes the draft's place
 | - | - | - |
 | APPROVED (2026-12-04) | rejected | The AI's draft was rejected and is not shown. |
 | APPROVED (2026-12-04) | bad_request | The draft request was not understood. Confirm a profile and try again. |
-| APPROVED (2026-12-04) | needs_description | A draft by AI needs your business description of 20 to 2,000 characters. |
+| REPLACED (PF-79: a next step added) | needs_description | A draft by AI needs your business description of 20 to 2,000 characters. |
+| DRAFT (PF-79) | needs_description | A draft by AI needs your business description of 20 to 2,000 characters. Add it on Find leads, or use the template below. |
 | APPROVED (2026-12-04) | daily_cap | Today's AI calls with the shared key are used up. Use the template, or try again tomorrow. |
-| APPROVED (2026-12-04) | not_set_up | The AI service is not set up on this server. |
+| REPLACED (PF-79: a next step added) | not_set_up | The AI service is not set up on this server. |
+| DRAFT (PF-79) | not_set_up | The AI service is not set up on this server. Use the template below. |
+| DRAFT (PF-79) | rejected, said after the reasons (DRAFT_NEXT) | Use the template below, or draft again. |
 | APPROVED (2026-12-04) | rate_limited | The AI service is busy. Wait a minute, then try again. |
 | APPROVED (2026-12-04) | bad_response | The AI sent an answer we could not use. Try again. |
 | APPROVED (2026-12-04) | unreachable | The AI service could not be reached. Try again later. |
@@ -652,9 +685,12 @@ Shown on the import page.
 
 | Status | Kind | Sentence |
 | - | - | - |
-| APPROVED (2026-12-04) | empty_file | The file is empty. |
-| APPROVED (2026-12-04) | no_name_column | The file has no column with a person's name. |
-| APPROVED (2026-12-04) | no_company_column | The file has no column with a company name. |
+| REPLACED (PF-79: a next step added) | empty_file | The file is empty. |
+| DRAFT (PF-79) | empty_file | The file is empty. Choose a file with a header row and one lead per row. |
+| REPLACED (PF-79: a next step added) | no_name_column | The file has no column with a person's name. |
+| DRAFT (PF-79) | no_name_column | The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. |
+| REPLACED (PF-79: a next step added) | no_company_column | The file has no column with a company name. |
+| DRAFT (PF-79) | no_company_column | The file has no column with a company name. Add a Company column, then choose the file again. |
 | APPROVED (2026-12-04) | no_name | No name in this row. |
 | APPROVED (2026-12-04) | no_company | No company name in this row. |
 | APPROVED (2026-12-04) | too_many_cells | This row has more cells than the header row. |
@@ -819,7 +855,8 @@ The sentences of the round file are approved as written (2026-12-07, the owner, 
 | Status | Where | Sentence |
 | - | - | - |
 | APPROVED (2026-12-07, PF-40 round file) | APP_MESSAGES.search_used_up: a search is refused because the last answer of People Data Labs said fewer than 10 credits are left, or a 402 came back (shared key) | This month's free real leads are used up. Try an example, or rank your own list. |
-| APPROVED (2026-12-07, PF-40 round file) | APP_MESSAGES.email_used_up: an email lookup is refused because Hunter's account call said fewer than 2 are left, or a 429 came back (shared key) | This month's free email lookups are used up. |
+| REPLACED (PF-79: a next step added) | APP_MESSAGES.email_used_up: an email lookup is refused because Hunter's account call said fewer than 2 are left, or a 429 came back (shared key) | This month's free email lookups are used up. |
+| DRAFT (PF-79) | APP_MESSAGES.email_used_up: an email lookup is refused because Hunter's account call said fewer than 2 are left, or a 429 came back (shared key) | This month's free email lookups are used up. You can still draft and export without an address. |
 | APPROVED (2026-12-07, PF-40 round file; plan sentence 5) | on the leads page, above the list of a live search, only when a number is known; {n} is filled in by code | Real leads left this month: about {n} |
 | APPROVED (2026-12-09, the owner; was DRAFT, PF-40) | APP_MESSAGES.too_many_tries: ten wrong access codes from one network address within 15 minutes; a code from it is not looked at until the 15 minutes are over | Too many wrong codes. Try again in 15 minutes. |
 | APPROVED (2026-12-09, the owner; was DRAFT, PF-40) | Privacy page, "What is kept", after the line about today's count | It also keeps in its memory the last number of free monthly credits the lead database and the email service reported, and the number of wrong access codes sent from each network address in the last 15 minutes. |
@@ -981,7 +1018,8 @@ The reviewer approved these sentences and the two AI instruction texts, [RESEARC
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: in a point of the score | the record does not say |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: in a point of the score | any level will do |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: heading of the reasons to call | Why now |
-| APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: when there is no reason to call | No reason to call now was found on their website. |
+| REPLACED (PF-79: a next step added; was approved by the reviewer, 2026-12-13) | a lead's panel, company research: when there is no reason to call | No reason to call now was found on their website. |
+| DRAFT (PF-79) | a lead's panel, company research: when there is no reason to call | No reason to call now was found on their website. Check their news yourself before you call. |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: kind of a reason to call | They are hiring for sales |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: kind of a reason to call | They are hiring |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: kind of a reason to call | They have something new |
@@ -1003,24 +1041,36 @@ The reviewer approved these sentences and the two AI instruction texts, [RESEARC
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: heading in the brief | Questions to ask |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: heading in the brief | Ways to open |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: opens the quote behind a sentence | Where this comes from |
-| APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: why there is no brief | No call brief: it needs your business description of 20 to 2,000 characters. |
-| APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: why there is no brief | No call brief: today's AI calls are used up. |
-| APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: why there is no brief | No call brief: the AI's answer could not be used. |
-| APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: why there is no brief | No call brief: nothing the AI wrote could be traced to a source. |
-| APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: why there is no brief, for an invented lead | The saved call brief was written for the example “Sample Dispatch”, so it is not shown for your own offer. |
+| REPLACED (PF-79: a next step added; was approved by the reviewer, 2026-12-13) | a lead's panel, company research: why there is no brief | No call brief: it needs your business description of 20 to 2,000 characters. |
+| DRAFT (PF-79) | a lead's panel, company research: why there is no brief | No call brief: it needs your business description of 20 to 2,000 characters. Add it on Find leads, then research again. |
+| REPLACED (PF-79: a next step added; was approved by the reviewer, 2026-12-13) | a lead's panel, company research: why there is no brief | No call brief: today's AI calls are used up. |
+| DRAFT (PF-79) | a lead's panel, company research: why there is no brief | No call brief: today's AI calls are used up. Try again tomorrow. |
+| REPLACED (PF-79: a next step added; was approved by the reviewer, 2026-12-13) | a lead's panel, company research: why there is no brief | No call brief: the AI's answer could not be used. |
+| DRAFT (PF-79) | a lead's panel, company research: why there is no brief | No call brief: the AI's answer could not be used. Read their website yourself before you call. |
+| REPLACED (PF-79: a next step added; was approved by the reviewer, 2026-12-13) | a lead's panel, company research: why there is no brief | No call brief: nothing the AI wrote could be traced to a source. |
+| DRAFT (PF-79) | a lead's panel, company research: why there is no brief | No call brief: nothing the AI wrote could be traced to a source. Read their website yourself before you call. |
+| REPLACED (PF-79: a next step added; was approved by the reviewer, 2026-12-13) | a lead's panel, company research: why there is no brief, for an invented lead | The saved call brief was written for the example “Sample Dispatch”, so it is not shown for your own offer. |
+| DRAFT (PF-79) | a lead's panel, company research: why there is no brief, for an invented lead | The saved call brief was written for the example “Sample Dispatch”, so it is not shown for your own offer. Choose that example on Find leads to see it. |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: the small link at its end | Report wrong research |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: over the box for the note | What is wrong? |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: the button under the box | Save note |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: after the note is saved | Saved in this browser. It is not sent. |
-| APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: when it cannot be done (ai_off) | Company research is switched off on this server. Nothing was sent to the AI. |
-| APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: when it cannot be done (access) | Company research needs the access code. Nothing was sent to the AI. |
+| REPLACED (PF-79: a next step added; was approved by the reviewer, 2026-12-13) | a lead's panel, company research: when it cannot be done (ai_off) | Company research is switched off on this server. Nothing was sent to the AI. |
+| DRAFT (PF-79) | a lead's panel, company research: when it cannot be done (ai_off) | Company research is switched off on this server. Nothing was sent to the AI. Read their website yourself before you call. |
+| REPLACED (PF-79: a next step added; was approved by the reviewer, 2026-12-13) | a lead's panel, company research: when it cannot be done (access) | Company research needs the access code. Nothing was sent to the AI. |
+| DRAFT (PF-79) | a lead's panel, company research: when it cannot be done (access) | Company research needs the access code. Nothing was sent to the AI. Type the code in the “Access code” box. |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: when it cannot be done (bad_request) | The research request was not understood. Open the lead again and try once more. |
-| APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: when it cannot be done (no_website) | This lead has no company website, so there is nothing to read. Nothing was sent to the AI. |
-| APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: when it cannot be done (site_unreadable) | The company's website could not be read. Nothing was sent to the AI. |
-| APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: when it cannot be done (site_forbids) | The company's website asks programs not to read it, so Pipefinch did not. Nothing was sent to the AI. |
-| APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: when it cannot be done (site_empty) | The website holds too little text to work with. Nothing was sent to the AI. |
+| REPLACED (PF-79: a next step added; was approved by the reviewer, 2026-12-13) | a lead's panel, company research: when it cannot be done (no_website) | This lead has no company website, so there is nothing to read. Nothing was sent to the AI. |
+| DRAFT (PF-79) | a lead's panel, company research: when it cannot be done (no_website) | This lead has no company website, so there is nothing to read. Nothing was sent to the AI. Look the company up yourself before you call. |
+| REPLACED (PF-79: a next step added; was approved by the reviewer, 2026-12-13) | a lead's panel, company research: when it cannot be done (site_unreadable) | The company's website could not be read. Nothing was sent to the AI. |
+| DRAFT (PF-79) | a lead's panel, company research: when it cannot be done (site_unreadable) | The company's website could not be read. Nothing was sent to the AI. Try again later, or read it yourself. |
+| REPLACED (PF-79: a next step added; was approved by the reviewer, 2026-12-13) | a lead's panel, company research: when it cannot be done (site_forbids) | The company's website asks programs not to read it, so Pipefinch did not. Nothing was sent to the AI. |
+| DRAFT (PF-79) | a lead's panel, company research: when it cannot be done (site_forbids) | The company's website asks programs not to read it, so Pipefinch did not. Nothing was sent to the AI. Read it yourself before you call. |
+| REPLACED (PF-79: a next step added; was approved by the reviewer, 2026-12-13) | a lead's panel, company research: when it cannot be done (site_empty) | The website holds too little text to work with. Nothing was sent to the AI. |
+| DRAFT (PF-79) | a lead's panel, company research: when it cannot be done (site_empty) | The website holds too little text to work with. Nothing was sent to the AI. Read it yourself before you call. |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: when it cannot be done (daily_cap) | Today's AI calls with the shared key are used up. Try again tomorrow. |
-| APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: when it cannot be done (not_set_up) | The AI service is not set up on this server, so nothing was sent to it. |
+| REPLACED (PF-79: a next step added; was approved by the reviewer, 2026-12-13) | a lead's panel, company research: when it cannot be done (not_set_up) | The AI service is not set up on this server, so nothing was sent to it. |
+| DRAFT (PF-79) | a lead's panel, company research: when it cannot be done (not_set_up) | The AI service is not set up on this server, so nothing was sent to it. Read their website yourself for now. |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: when it cannot be done (unknown) | The research did not work. Try again later. |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | Privacy page, under "The public demo" | 'Research this company' on a demo lead shows a saved example made in your browser, and nothing is sent for it. |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | Privacy page, under "With an access code: live features" | When you press 'Research this company', that lead's details go to Pipefinch's server, which reads up to five public pages of the company's own website, as far as the site's rules for robots allow. |
@@ -1037,3 +1087,14 @@ One new sentence on the site, and both AI instruction texts changed, [RESEARCH-I
 | Status | Where | Sentence |
 | - | - | - |
 | APPROVED (2026-12-14, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-74) | a lead's panel, company research: under a quote that is not in English; {language} is its language, in English | In {language}, as they wrote it. |
+
+## PF-79: every page checked (app/error.tsx, app/wording.ts)
+
+The page for a part of the app that breaks. The other sentences PF-79 changed or added are in their own tables above.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-79) | when a page breaks: tab title | Pipefinch — something went wrong |
+| DRAFT (PF-79) | when a page breaks: heading | Something went wrong |
+| DRAFT (PF-79) | when a page breaks: what to do | Press “Try again”. If it happens again, reload the page. |
+| DRAFT (PF-79) | when a page breaks: the button | Try again |

@@ -140,6 +140,7 @@ export function ImportScreen() {
               {UI.importIgnored}: {imported.ignored.join(", ")}
             </p>
           )}
+          {imported.skipped.length > 0 && <p className="mt-2">{UI.importSkippedNext}</p>}
           {imported.skipped.length > 0 && (
             <table className="mt-2 w-full text-left">
               <caption className="text-left font-semibold">{UI.importSkippedHeading}</caption>

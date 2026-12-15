@@ -1052,3 +1052,12 @@ No AI call, no provider call and no paid service in this round; nothing was depl
 - 2026-12-15 — **The round, from the owner:** update `private/CASE-STUDY-SITE.md` for PF-73 to PF-77, at most 600 words; it stays in `private/`. A live check once pull request #54 is merged. No paid call, no merge.
 - 2026-12-15 — Builder: **to fit 600 words, parts of the earlier case study are out:** the three decisions that changed (the drafts a person read, the lost credits, the click test), the test counts, and the cuts of Apollo and of a shared cap counter. A copy of the earlier text is in `private/CASE-STUDY-SITE-before-PF-78.md`.
 - 2026-12-15 — Builder: **PF-78 is on its own branch, `pf-78-case-study`,** because #54 was still open and a push to its branch would have changed what the reviewer was about to merge.
+
+## The overnight run: PF-79 to PF-81
+
+- 2026-12-15 — **From the owner, before sleeping:** PF-78 (finish), PF-79, PF-80, PF-81 and an overnight report, all pre-approved. No `.env*`, no merge, no force-push, no deleted branch, no paid AI call, never the access code. Added during the night: commit and push after every finished step.
+- 2026-12-15 — builder's overnight choice, for Chinmay to confirm: **`pf-79-quality` starts from `main` and takes PF-78's three notes by cherry-pick,** so that one pull request holds everything and the two branches do not collide in HANDOFF and DECISIONS. Each later round is stacked on the one before.
+- 2026-12-15 — builder's overnight choice, for Chinmay to confirm: **an error or empty message keeps its approved words and gets a second sentence** that says what to do. The new full sentences are DRAFT. Two sentences changed in the middle: "Check the key in your settings" (search and email lookup) is gone, because Settings holds no key.
+- 2026-12-15 — builder's overnight choice, for Chinmay to confirm: **a rejected draft's next step is added by the panel,** not put into the server's message, which the Terminal scripts take apart. "Using your own key is switched off here" stays as it is: no screen sends a key of one's own.
+- 2026-12-15 — Builder: **one test expectation changed with the requirement** (tests/liveForCode.test.ts): the used-up email sentence now has its second half. tests/nextStep.test.ts is new and holds each error and empty sentence to have a next step.
+- 2026-12-15 — builder's overnight choice, for Chinmay to confirm: **a page for a crash** (app/error.tsx): there was none, so a broken page showed Next's own English line. A failure of the outer frame itself still shows Next's default.

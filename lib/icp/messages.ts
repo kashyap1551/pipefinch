@@ -16,7 +16,7 @@ export const PROFILE_MESSAGES = {
   access: "Suggesting a profile from your own text needs the access code. Try one of the examples.",
   daily_cap: "Today's AI calls with the shared key are used up. Try one of the examples, or try again tomorrow.",
   bad_request: "Describe your business in 20 to 2,000 characters.",
-  not_set_up: "The AI service is not set up on this server.",
+  not_set_up: "The AI service is not set up on this server. Try one of the examples.",
   rate_limited: "The AI service is busy. Wait a minute, then try again.",
   bad_response: "The AI sent an answer we could not use. Try again.",
   unreachable: "The AI service could not be reached. Try again later.",
