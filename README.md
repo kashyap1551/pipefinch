@@ -21,10 +21,36 @@ In the demo this is a saved example for invented companies, written by hand, and
 
 ## How it works
 
-- You describe your business in two sentences. An AI proposes a customer profile, you correct it and confirm it. Nothing is searched before that.
-- A rule written in code ranks the leads. Each reason names the field of the lead record it rests on, so you can check it.
-- You pick leads, research their companies, look up a work email, and get a first email drafted in English or German.
-- You export a CSV (a spreadsheet file) with the column names of HubSpot or Pipedrive, two tools sales teams keep contacts in, or send the leads to your own webhook (an address where another tool waits for them). Pipefinch never sends an email itself.
+A lead's way through the app. Yellow boxes are the only places an AI works, green boxes are code that checks it, and the other boxes are plain code or you.
+
+```mermaid
+flowchart TD
+    A(["You describe your business in two sentences"]) --> B["AI: proposes a customer profile (Groq)"]
+    B --> C["Code check: a field that does not quote your words stays empty"]
+    C --> D(["You correct and confirm it. Nothing is searched before that"])
+    D --> E["Code: ranks the leads. Each reason names a field of the lead record"]
+    E --> F(["You pick a lead"])
+
+    F --> G["Code: reads up to 5 public pages of the company's website"]
+    G --> H["AI: finds reasons to call now (Claude Sonnet)"]
+    H --> I["Code check: each quote stands word for word on the page it names"]
+    I --> J["AI: writes a call brief (Claude Sonnet)"]
+    J --> K["Code check: quotes, names and numbers match. What fails is not shown"]
+    I --> L["Code: fit score 1 to 10 from the profile matches and the checked reasons"]
+
+    F --> M["AI: drafts a first email (Groq, or Claude Haiku)"]
+    M --> N["Code check: length, names and numbers against the record and your words"]
+    N -->|passes| O(["You read, copy and send it yourself"])
+    N -->|fails| P["Code: a template instead"]
+    P --> O
+
+    classDef ai fill:#fde68a,stroke:#92400e,color:#1f2937
+    classDef check fill:#bbf7d0,stroke:#166534,color:#14532d
+    class B,H,J,M ai
+    class C,I,K,N check
+```
+
+You can also look up a work email, and export a CSV (a spreadsheet file) with the column names of HubSpot or Pipedrive, two tools sales teams keep contacts in, or send the leads to your own webhook (an address where another tool waits for them). Pipefinch never sends an email itself.
 
 The demo needs no sign-up and ranks invented people and companies. Real search, email lookup, company research and AI drafts need an access code, which I give to people I choose.
 

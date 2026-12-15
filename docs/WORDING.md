@@ -1097,3 +1097,28 @@ The page for a part of the app that breaks. The other sentences PF-79 changed or
 | DRAFT (PF-79) | when a page breaks: heading | Something went wrong |
 | DRAFT (PF-79) | when a page breaks: what to do | Press “Try again”. If it happens again, reload the page. |
 | DRAFT (PF-79) | when a page breaks: the button | Try again |
+
+## PF-80: how it works, drawn (README.md)
+
+The words of the diagram under "How it works". They are on GitHub only, not in the app, and nobody has read them.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-80) | README, above the diagram | A lead's way through the app. Yellow boxes are the only places an AI works, green boxes are code that checks it, and the other boxes are plain code or you. |
+| DRAFT (PF-80) | README, diagram | You describe your business in two sentences |
+| DRAFT (PF-80) | README, diagram | AI: proposes a customer profile (Groq) |
+| DRAFT (PF-80) | README, diagram | Code check: a field that does not quote your words stays empty |
+| DRAFT (PF-80) | README, diagram | You correct and confirm it. Nothing is searched before that |
+| DRAFT (PF-80) | README, diagram | Code: ranks the leads. Each reason names a field of the lead record |
+| DRAFT (PF-80) | README, diagram | You pick a lead |
+| DRAFT (PF-80) | README, diagram | Code: reads up to 5 public pages of the company's website |
+| DRAFT (PF-80) | README, diagram | AI: finds reasons to call now (Claude Sonnet) |
+| DRAFT (PF-80) | README, diagram | Code check: each quote stands word for word on the page it names |
+| DRAFT (PF-80) | README, diagram | AI: writes a call brief (Claude Sonnet) |
+| DRAFT (PF-80) | README, diagram | Code check: quotes, names and numbers match. What fails is not shown |
+| DRAFT (PF-80) | README, diagram | Code: fit score 1 to 10 from the profile matches and the checked reasons |
+| DRAFT (PF-80) | README, diagram | AI: drafts a first email (Groq, or Claude Haiku) |
+| DRAFT (PF-80) | README, diagram | Code check: length, names and numbers against the record and your words |
+| DRAFT (PF-80) | README, diagram | Code: a template instead |
+| DRAFT (PF-80) | README, diagram | You read, copy and send it yourself |
+| DRAFT (PF-80) | README, diagram (the two arrows) | passes · fails |

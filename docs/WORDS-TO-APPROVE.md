@@ -74,6 +74,7 @@ Approved on 9 December 2026 by the reviewer for you, at your request (PF-71), an
 - **One section read on GitHub (PF-10):** "Try it with n8n on your own computer" in docs/CRM-WEBHOOK.md.
 - **Lines only you read in the Terminal (PF-42, PF-43):** the messages of the script that prepares the demo's email drafts.
 - **README and the docs read on GitHub (PF-51, PF-61 to PF-65):** the sentences of README.md, docs/DETAILS.md, docs/CRM-WEBHOOK.md, docs/MONITORING.md and docs/RANKING.md that were DRAFT; each is a row in [WORDING.md](WORDING.md) marked with the 9 December date.
+- **DRAFT, written overnight on 15 December (PF-80), nobody has read them:** the words of the diagram in README.md ("How it works": the 16 boxes, "passes" and "fails", and the sentence above it that says what the colours mean). Each is a row in [WORDING.md](WORDING.md), section "PF-80".
 - **Ranking rules, not sentences:** the lists of job-title words and industry families, the order of the three levels and the "new in role" window (docs/RANKING.md). A family's name never appears on screen.
 - **Words of a feature that was not built:** docs/PLAN-REAL-COMPANIES.md, sections 8 and 12.
 
