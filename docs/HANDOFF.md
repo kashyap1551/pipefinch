@@ -2,8 +2,7 @@
 
 ## Next session
 
-- **Pull request #54 (PF-74 to PF-77) is not merged.** At 01:10 on 15 December it was open, mergeable, all checks green, head `1d555cd`. **No SHIP verdict yet for it.**
-- After the merge: wait 3 minutes for Vercel, run `npm run smoke:live` (read-only, no AI) from a checkout with the merged code, report SHIP or DO NOT SHIP, write the verdict here. No paid call.
+- **Pull request #54 (PF-74 to PF-77) is merged** (`d734b30`, 15 December 01:25) and checked live: **SHIP, 104 of 104** (`npm run smoke:live`, about 02:10). The live check does not press "Research this company".
 - **PF-78, on `pf-78-case-study`** (from the head of #54, pushed separately so that #54 stays as checked; not merged): the case study is rewritten in `private/CASE-STUDY-SITE.md` and waits for the owner's approval. Report: docs/rounds/PF-78-report.md.
 - Research words: approved by the reviewer (14 December), not by the owner. The showcase README sentences are still DRAFT.
 
