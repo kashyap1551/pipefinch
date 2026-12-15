@@ -5,6 +5,9 @@
 - **Pull request #54 (PF-74 to PF-77) is merged** (`d734b30`, 15 December 01:25) and checked live: **SHIP, 104 of 104** (`npm run smoke:live`, about 02:10). The live check does not press "Research this company".
 - **PF-78, on `pf-78-case-study`** (from the head of #54, pushed separately so that #54 stays as checked; not merged): the case study is rewritten in `private/CASE-STUDY-SITE.md` and waits for the owner's approval. Report: docs/rounds/PF-78-report.md.
 - **PF-79, on `pf-79-quality` (PF-78's notes cherry-picked in; not merged): every page checked.** axe found nothing in 172 scans (43 screens and states, light and dark, computer and phone: e2e/pf79.e2e.ts); every error and empty sentence now says what to do next (tests/nextStep.test.ts; 53 DRAFT sentences in docs/WORDS-TO-APPROVE.md); a page for a crash (app/error.tsx). Report: docs/rounds/PF-79-report.md.
+- **PF-80, on `pf-80-diagram` (holds PF-79; not merged): the README has a diagram** (Mermaid) of a lead's way from profile to email, AI steps and code checks named. Drawn once in a browser; GitHub's own rendering not seen. The email draft does not use the research, so the two are separate branches. Report: docs/rounds/PF-80-report.md.
+- **PF-81, on `pf-81-tests` (holds PF-79 and PF-80; not merged): 78 new tests** for ten paths without any (the AI cap, error statuses, request reading, `clientOf`, `post()`, key shape, the monthly reserve, unreadable saved lists, the research route's crash line). No app code changed. One todo: a copy of unreadable saved lists before the next save (PF-61 SILENT-3). Report: docs/rounds/PF-81-report.md.
+- **The night of 15 December: docs/OVERNIGHT-REPORT.md.** Merge `pf-81-tests` (it holds PF-79 and PF-80 and PF-78's notes); `pf-78-case-study` is then redundant. The reviewer's order of reading: PF-79, PF-80, PF-81.
 - Research words: approved by the reviewer (14 December), not by the owner. The showcase README sentences are still DRAFT.
 
 ## START HERE
