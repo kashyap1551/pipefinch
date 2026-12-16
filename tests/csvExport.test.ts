@@ -195,6 +195,19 @@ describe("the company's LinkedIn page", () => {
   });
 });
 
+describe("the person's job title and LinkedIn address in a Pipedrive file (PF-96: their headers changed)", () => {
+  const person = { jobTitle: "Head of Sales", linkedinUrl: "https://linkedin.example.com/in/jane-sample" };
+
+  it.each([
+    ["written now", "Pipefinch job title", "Pipefinch LinkedIn URL"],
+    ["downloaded before PF-96", "Person - Job title", "Person - LinkedIn URL"],
+  ])("are read from a file %s", (_when, titleHeader, linkedinHeader) => {
+    const back = importCsv(`Person - Name,Organization - Name,${titleHeader},${linkedinHeader}\nJane Sample,Kestrel Sample Robotics,${person.jobTitle},${person.linkedinUrl}\n`);
+    expect(back.ok && back.leads[0].person).toMatchObject(person);
+    expect(back.ok && back.columns.ignored).toEqual([]);
+  });
+});
+
 describe("spreadsheet formulas", () => {
   const attacks = ['=HYPERLINK("https://example.com","click")', "+1+1", "-2+3", "@SUM(A1)", "\t=1+1", "\r=1+1", "'=already quoted", "harmless;=1+1", "line\n@SUM(A1)"];
 

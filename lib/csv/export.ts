@@ -90,8 +90,9 @@ const COLUMNS = {
     ["Person - First name", ({ lead }) => namesForExport(lead.person).firstName],
     ["Person - Last name", ({ lead }) => namesForExport(lead.person).lastName],
     ["Person - Email", ({ lead }) => lead.email?.address],
-    ["Person - Job title", ({ lead }) => lead.person.jobTitle],
-    ["Person - LinkedIn URL", ({ lead }) => lead.person.linkedinUrl],
+    // Not "Person - ": Pipedrive has no default field for these two, and with that prefix its import put them into Email (Work) and Person label (PF-96).
+    ["Pipefinch job title", ({ lead }) => lead.person.jobTitle],
+    ["Pipefinch LinkedIn URL", ({ lead }) => lead.person.linkedinUrl],
     ["Organization - Name", ({ lead }) => lead.company.name],
     ["Organization - Website", ({ lead }) => normalizeDomain(lead.company.domain)],
     ["Organization - Industry", ({ lead }) => lead.company.industry],

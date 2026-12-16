@@ -41,7 +41,7 @@ export const RULES = [
 export const NOT_STATED = [
   ["a byte order mark", "kept: Excel needs it to read umlauts; the manual import test in docs/MORNING.md shows each CRM's reading"],
   ["the delimiter, quoting and line breaks inside a value", "RFC 4180: comma, CRLF, a quoted cell for a comma, quote, line break or a space at either end, quotes doubled"],
-  ["the header strings Pipedrive maps by itself, and the 'Person - ' / 'Organization - ' prefixes", "kept: Pipedrive maps the rest by hand; the manual test shows which it maps"],
+  ["the header strings Pipedrive maps by itself, and the 'Person - ' / 'Organization - ' prefixes", "the prefix only on fields Pipedrive has: in the import of 16 December 2026 it put two other 'Person - ' columns into Email (Work) and Person label (PF-96)"],
   ["Pipedrive's date and phone formats", "no phone column is written, and our dates are ISO (YYYY-MM or YYYY-MM-DD)"],
   ["a cell that starts with = + - @", "an apostrophe is put before it (lib/csv/formulas.ts) so a spreadsheet does not run it as a formula"],
 ] as const;
@@ -141,7 +141,7 @@ describe.each(EXPORT_TARGETS)("%s file: how it is written", (target) => {
     const last = table.at(-1)!;
     const nameAt = EXPORT_HEADERS[target].indexOf(target === "hubspot" ? "Company name" : "Organization - Name");
     expect(last[nameAt]).toBe(' Café "Beispiel", Hof & Söhne ');
-    const titleAt = EXPORT_HEADERS[target].indexOf(target === "hubspot" ? "Job title" : "Person - Job title");
+    const titleAt = EXPORT_HEADERS[target].indexOf(target === "hubspot" ? "Job title" : "Pipefinch job title");
     expect(last[titleAt]).toBe("Head of Sales, DACH\r\nand Benelux");
     const fullAt = EXPORT_HEADERS[target].indexOf(target === "hubspot" ? "Pipefinch full name" : "Person - Name");
     expect(last[fullAt]).toBe(awkwardName);
@@ -211,6 +211,35 @@ describe("Pipedrive file: its own rules", () => {
     column("Person - Name").forEach((name, i) => expect(name, `person, row ${i + 1}`).not.toBe(""));
     column("Organization - Name").forEach((name, i) => expect(name, `organization, row ${i + 1}`).not.toBe(""));
   });
+
+  // PF-96. Pipedrive maps columns by their names, and has no default job title or LinkedIn field for a person
+  // (https://support.pipedrive.com/en/article/data-fields-in-pipedrive, https://support.pipedrive.com/en/article/import-fields).
+  // In the real import of 16 December 2026, "Person - LinkedIn URL" went to Email (Work) and "Person - Job title" to Person label.
+  it("puts 'Person - ' only on the four columns that are person fields in Pipedrive", () => {
+    expect(headers.filter((h) => h.startsWith("Person - "))).toEqual(["Person - Name", "Person - First name", "Person - Last name", "Person - Email"]);
+  });
+
+  it("has these headers before Pipefinch's other columns, in this order", () => {
+    expect(headers.slice(0, 10)).toEqual([
+      "Person - Name",
+      "Person - First name",
+      "Person - Last name",
+      "Person - Email",
+      "Pipefinch job title",
+      "Pipefinch LinkedIn URL",
+      "Organization - Name",
+      "Organization - Website",
+      "Organization - Industry",
+      "Organization - LinkedIn profile",
+    ]);
+  });
+
+  it("writes the job title and the LinkedIn address under those two headers", () => {
+    const lead = exampleLead({ person: { ...exampleLead().person, jobTitle: "Head of Sales", linkedinUrl: "https://linkedin.example.com/in/jane-sample" } });
+    const [head, row] = readRfc4180(text(exportCsv([asRow(lead)], "pipedrive")))!;
+    expect(row[head.indexOf("Pipefinch job title")]).toBe("Head of Sales");
+    expect(row[head.indexOf("Pipefinch LinkedIn URL")]).toBe("https://linkedin.example.com/in/jane-sample");
+  });
 });
 
 describe("the largest file the app can make stays inside the CRMs' limits", () => {
@@ -239,7 +268,8 @@ describe("the outreach board's file", () => {
   });
 });
 
-describe("a contact without an email address (HubSpot: Contacts need an Email)", () => {
+// HubSpot's set-up page lists Email for contacts, but the real import of 16 December 2026 created all 8 contacts without one (PF-96).
+describe("a contact without an email address", () => {
   const withEmail = exampleLead({ email: { address: "jane.sample@example.com", status: "verified", source: "demo" } });
   const without = exampleLead({ email: undefined });
 
@@ -249,13 +279,10 @@ describe("a contact without an email address (HubSpot: Contacts need an Email)",
     expect(withoutEmail([])).toBe(0);
   });
 
-  it("is told to the seller after a HubSpot download, with the reason", () => {
-    const said = exportSaid("hubspot", 3, 2);
-    expect(said).toContain("Downloaded pipefinch-hubspot.csv. Leads in it: 3.");
-    expect(said).toContain("Leads without an email address: 2.");
-    expect(said).toMatch(/HubSpot/);
-    expect(said).toMatch(/needs an email/);
-    expect(said).not.toMatch(/[{}]/);
+  it("is told to the seller after a HubSpot download: they are imported, and importing twice makes duplicates", () => {
+    expect(exportSaid("hubspot", 3, 2)).toBe(
+      "Downloaded pipefinch-hubspot.csv. Leads in it: 3. Leads without an email address: 2. HubSpot still imports them, but can't match them to contacts you already have, so importing the same file twice makes duplicates.",
+    );
   });
 
   it("is told after a Pipedrive download as a recommendation, not a rule", () => {
@@ -270,12 +297,12 @@ describe("a contact without an email address (HubSpot: Contacts need an Email)",
     expect(exportSaid("pipedrive", 1)).toBe("Downloaded pipefinch-pipedrive.csv. Leads in it: 1.");
   });
 
-  it("uses sentences that are in docs/WORDING.md, approved by the reviewer on 2026-12-16 (was DRAFT, PF-87; PF-93)", async () => {
+  it.each([
+    ["HubSpot", UI.exportNoEmailHubspot, "PF-96"],
+    ["Pipedrive", UI.exportNoEmailPipedrive, "was DRAFT, PF-87"],
+  ])("the %s sentence is in docs/WORDING.md, approved by the reviewer on 2026-12-16", async (_crm, sentence, round) => {
     const { readFileSync } = await import("node:fs");
-    const list = readFileSync("docs/WORDING.md", "utf8");
-    for (const sentence of [UI.exportNoEmailHubspot, UI.exportNoEmailPipedrive]) {
-      const row = list.split("\n").find((line) => line.startsWith("|") && line.includes(`| ${sentence} |`));
-      expect(row, sentence).toMatch(/^\|\s*APPROVED \(2026-12-16, by the reviewer, an AI model, at the owner.s request; not the owner.s approval; was DRAFT, PF-87\)/);
-    }
+    const row = readFileSync("docs/WORDING.md", "utf8").split("\n").find((line) => line.startsWith("|") && line.includes(`| ${sentence} |`));
+    expect(row, sentence).toMatch(new RegExp(`^\\|\\s*APPROVED \\(2026-12-16, by the reviewer, an AI model, at the owner.s request; not the owner.s approval; ${round}\\)`));
   });
 });
