@@ -296,8 +296,11 @@ export const UI = {
   // PF-86: said on the Leads page after a file is downloaded.
   exported: "Downloaded {file}. Leads in it: {count}.",
   // PF-87: added to that line when some leads have no email address (the CRMs' import rules).
-  exportNoEmailHubspot: "Leads without an email address: {count}. HubSpot's contact import needs an email for each contact.",
+  exportNoEmailHubspot: "Leads without an email address: {count}. HubSpot still imports them, but can't match them to contacts you already have, so importing the same file twice makes duplicates.",
   exportNoEmailPipedrive: "Leads without an email address: {count}. Pipedrive suggests an email or phone number for each person.",
+  // DRAFT (PF-96): in the Export menu, under the two buttons (from the real import of 16 December 2026).
+  exportHelpHubspot: "HubSpot: choose “Contacts and Companies”, in one file. The contacts-only quick import leaves out the company columns.",
+  exportHelpPipedrive: "Pipedrive: map Industry, job title and LinkedIn by hand, to text fields of your own. Pipedrive has no field that takes them as they are.",
   exportTarget: "File for",
   hubspot: "HubSpot",
   pipedrive: "Pipedrive",

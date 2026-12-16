@@ -11,10 +11,11 @@ export const COLUMN_ALIASES = {
   fullName: ["pipefinch full name", "full name", "person - name", "name", "contact name"],
   firstName: ["person - first name", "first name", "firstname", "first_name", "vorname"],
   lastName: ["person - last name", "last name", "lastname", "last_name", "surname", "nachname"],
-  jobTitle: ["job title", "person - job title", "title", "position"],
+  // The two "person - " names here are what a Pipedrive file of ours said before PF-96.
+  jobTitle: ["pipefinch job title", "job title", "person - job title", "title", "position"],
   role: ["pipefinch role", "role"],
   levels: ["pipefinch levels", "levels"],
-  linkedinUrl: ["person - linkedin url", "person linkedin url", "linkedin url", "linkedin profile url", "profile url", "linkedin"],
+  linkedinUrl: ["pipefinch linkedin url", "person - linkedin url", "person linkedin url", "linkedin url", "linkedin profile url", "profile url", "linkedin"],
   email: ["email", "person - email", "work email", "email address", "e-mail"],
   companyName: ["company name", "organization - name", "organization name", "company", "organization", "account name", "firma", "unternehmen"],
   domain: ["company domain name", "company domain", "organization - website", "company website", "website", "website url", "domain"],

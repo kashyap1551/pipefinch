@@ -8,7 +8,7 @@ import { confirmExample } from "./helpers";
 // The count is checked against the file that was really saved.
 
 for (const [target, name, sentence] of [
-  ["hubspot", UI.hubspot, /Leads without an email address: \d+\. HubSpot's contact import needs an email for each contact\./],
+  ["hubspot", UI.hubspot, /Leads without an email address: \d+\. HubSpot still imports them, but can't match them to contacts you already have, so importing the same file twice makes duplicates\./],
   ["pipedrive", UI.pipedrive, /Leads without an email address: \d+\. Pipedrive suggests an email or phone number for each person\./],
 ] as const) {
   test(`a ${name} download says how many leads have no email address`, async ({ page }) => {
