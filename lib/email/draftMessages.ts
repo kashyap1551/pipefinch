@@ -7,6 +7,7 @@ export const DRAFT_REASONS = {
   subject: "Its subject is longer than 100 characters.",
   subjectCase: "Its subject has no capital letter.",
   noGreeting: "It does not start with a greeting.",
+  reasonUnused: "It does not use the reason found on the company’s website.",
   partMissing: "It leaves out a part of the email",
   noClosing:"It does not end with a closing phrase such as “Kind regards” or “Mit freundlichen Grüßen”.",
   fact: "It lists a fact that is not what the record says",

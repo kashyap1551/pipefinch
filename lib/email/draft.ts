@@ -14,7 +14,7 @@ import type { CallRoute } from "../log/call";
 import { checkDraft } from "./draftCheck";
 import { draftError, type DraftError, type DraftErrorKind } from "./draftMessages";
 import { buildDraft, draftReader, draftSchema, missingParts } from "./draftParts";
-import { DRAFT_FIELDS, factValue, type Draft, type DraftInput } from "./draftTypes";
+import { DRAFT_FIELDS, factValue, REASON_KIND_TEXT, type Draft, type DraftInput } from "./draftTypes";
 import { readEmailInstructions } from "./instructions";
 import { templateDraft } from "./template";
 
@@ -72,12 +72,14 @@ const block = (name: string, lines: string[]) => `<${name}>\n${lines.join("\n")}
 const buyers = (icp: Icp) => icp.buyers.map((b) => `${b.role ?? "any role"}: ${b.levels.join(", ") || "any level"}`);
 
 /** Everything that is sent besides the instructions: the facts of the record, the description, the buyers, the language. */
-export function buildDraftPrompt({ lead, icp, sellerDescription, language }: DraftInput): string {
+export function buildDraftPrompt({ lead, icp, sellerDescription, language, reason }: DraftInput): string {
   const facts = DRAFT_FIELDS.flatMap((field) => {
     const value = factValue(lead, field);
     return value ? [`${field}: ${oneLine(value)}`] : [];
   });
-  return [block("facts", facts), block("seller", [sellerDescription.trim().replace(/<\/?(facts|seller|buyers|language)>/gi, " ")]), block("buyers", buyers(icp)), `<language>${LANGUAGE_NAMES[language]}</language>`].join("\n");
+  // PF-97: a reason found on the company's own website, in its own words. A block only when there is one.
+  const found = reason ? [block("reason", [`kind: ${REASON_KIND_TEXT[reason.type]}`, `quote: ${oneLine(reason.quote)}`])] : [];
+  return [block("facts", facts), ...found, block("seller", [sellerDescription.trim().replace(/<\/?(facts|seller|buyers|language|reason)>/gi, " ")]), block("buyers", buyers(icp)), `<language>${LANGUAGE_NAMES[language]}</language>`].join("\n");
 }
 
 const failed = (kind: DraftErrorKind): DraftResult => ({ ok: false, error: draftError(kind) });
@@ -92,7 +94,7 @@ function rejected(reasons: string[]): DraftResult {
 }
 
 export async function draftEmail(input: DraftInput, deps: DraftDeps = serverDraftDeps()): Promise<DraftResult> {
-  const template = (why: "ai_off" | "no_access"): DraftResult => ({ ok: true, source: "template", why, draft: templateDraft(input.lead, input.language) });
+  const template = (why: "ai_off" | "no_access"): DraftResult => ({ ok: true, source: "template", why, draft: templateDraft(input.lead, input.language, undefined, input.reason) });
   if (!deps.switches.aiEnabled) return template("ai_off");
   if (!deps.ownerAccess) return template("no_access");
   const description = input.sellerDescription.trim();

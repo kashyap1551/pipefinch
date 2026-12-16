@@ -286,9 +286,10 @@ describe("the template draft, made by code", () => {
     expect(templateDraft(en.lead, "en")).toEqual({
       subject: "A question for Kestrel Sample Logistics",
       // PF-36: the first line gives the job, not "I am writing to you because …".
-      body: "Hello Jane Sample,\n\nYou work as Head of Operations at Kestrel Sample Logistics.\n\n[Add one sentence about what you offer and why it matters for this job.]\n\nWould a 15-minute call next week be useful?\n\nKind regards\n[Your name]",
+      // PF-97: an English template greets by the first name (the German one keeps the full name).
+      body: "Hello Jane,\n\nYou work as Head of Operations at Kestrel Sample Logistics.\n\n[Add one sentence about what you offer and why it matters for this job.]\n\nWould a 15-minute call next week be useful?\n\nKind regards\n[Your name]",
       factsUsed: [
-        { fieldPath: "person.fullName", value: "Jane Sample" },
+        { fieldPath: "person.firstName", value: "Jane" },
         { fieldPath: "person.jobTitle", value: "Head of Operations" },
         { fieldPath: "company.name", value: "Kestrel Sample Logistics" },
       ],
@@ -300,7 +301,7 @@ describe("the template draft, made by code", () => {
     const untitled = { ...en.lead, person: { ...en.lead.person, jobTitle: null } };
     const made = templateDraft(untitled, "en");
     expect(made.body).toContain("You work at Kestrel Sample Logistics.");
-    expect(made.factsUsed.map((f) => f.fieldPath)).toEqual(["person.fullName", "company.name"]);
+    expect(made.factsUsed.map((f) => f.fieldPath)).toEqual(["person.firstName", "company.name"]);
   });
 
   // PF-36: a lead that is new in role gets the start as the first line, by code, in the language of the draft.
@@ -310,7 +311,7 @@ describe("the template draft, made by code", () => {
 
     it("opens with the start as a plain fact, in English", () => {
       const made = templateDraft(started, "en");
-      expect(made.body).toContain("Hello Jane Sample,\n\nYou started as Head of Operations at Kestrel Sample Logistics in October 2026.\n\n[Add");
+      expect(made.body).toContain("Hello Jane,\n\nYou started as Head of Operations at Kestrel Sample Logistics in October 2026.\n\n[Add");
       expect(made.factsUsed).toContainEqual({ fieldPath: "person.startedInRole", value: "October 2026" });
       expect(templateDraft(untitled, "en").body).toContain("You started at Kestrel Sample Logistics in October 2026.");
     });

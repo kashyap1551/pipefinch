@@ -15,6 +15,8 @@ import { AUDIENCE_CLAIMS, BANNED_PHRASES, CITIES, CLOSING_PHRASES, EMPLOYEE_WORD
 // draftWords.ts (cities, countries, industries, job titles). docs/DECISIONS.md says what gets through.
 
 export const MAX_WORDS = 120;
+/** PF-97: what the instruction text asks for ("under 90 words"). Not a ground for refusal: the paid check of PF-97 counts it (lib/eval/pf97.ts); MAX_WORDS stays the ceiling. */
+export const ASKED_WORDS = 90;
 export const MAX_SUBJECT = 100;
 /** The longest call a draft may ask for without that number standing in the record or the description. */
 const MAX_MINUTES = 60;
@@ -35,7 +37,7 @@ const plainNumber = (text: string) => text.replace(/[.,\p{Zs}]/gu, "");
 
 type Corpus = { text: string; numbers: Set<string> };
 
-function corpusOf({ lead, sellerDescription }: DraftInput): Corpus {
+function corpusOf({ lead, sellerDescription, reason }: DraftInput): Corpus {
   const raw = [
     ...DRAFT_FIELDS.map((field) => factValue(lead, field) ?? ""),
     lead.company.hqCountry ? countryName(lead.company.hqCountry) : "",
@@ -43,6 +45,8 @@ function corpusOf({ lead, sellerDescription }: DraftInput): Corpus {
     // PF-36: the month of a start in role is a fact in the language of the draft too ("Oktober 2026").
     lead.person.startedInRole ? startedInRoleIn(lead.person.startedInRole, "de") : "",
     sellerDescription,
+    // PF-97: the company's own words of the reason found on its website are a source too: a name or number in them is not invented.
+    reason?.quote ?? "",
   ].join("\n");
   return { text: words(raw), numbers: new Set(digits(raw).map(([n]) => plainNumber(n))) };
 }
@@ -187,7 +191,9 @@ function isEnglish(word: string): boolean {
  * description is often in English. The record's company name and job title are taken out first, as in `claims`.
  */
 function englishInGerman(text: string, input: DraftInput): string[] {
-  return [...withoutOwnNames(text, input).matchAll(COMPOUND)].flatMap(([word]) => (isEnglish(word) ? [named(DRAFT_REASONS.english, word)] : []));
+  // PF-97: a word the company's own quote uses is the company's word, not ours ("Tracking" quoted from a German page).
+  const quoted = new Set([...(input.reason?.quote ?? "").matchAll(COMPOUND)].map(([word]) => word.toLowerCase()));
+  return [...withoutOwnNames(text, input).matchAll(COMPOUND)].flatMap(([word]) => (isEnglish(word) && !quoted.has(word.toLowerCase()) ? [named(DRAFT_REASONS.english, word)] : []));
 }
 
 /** Is any phrase of the list in the text, as whole words (a plural "s" allowed)? Gives each one found. */
@@ -318,6 +324,39 @@ export function notInQuoteReasons(text: string, quote: string, companyName: stri
   ];
 }
 
+/**
+ * PF-97: does an English greeting use the first name ("Hi Taylor,"), where the record has one and a last name besides? German keeps
+ * the full name: the formal "Sie" goes with the surname, and the gender is never guessed (no "Herr", no "Frau"). Asked for in the
+ * instruction text and counted by the paid check; it is not a ground for refusing a draft.
+ */
+export function greetsByFirstName(body: string, { lead, language }: DraftInput): boolean {
+  const { firstName, lastName } = lead.person;
+  if (language !== "en" || !firstName || !lastName) return true;
+  const first = body.trimStart().split("\n")[0] ?? "";
+  return !words(first).includes(words(lastName));
+}
+
+/** Words that tell nothing about what a quote is about. Short words (under 4 letters) are never counted. */
+const LITTLE_WORDS = new Set(["that", "this", "with", "your", "from", "have", "were", "been", "they", "their", "them", "will", "would", "about", "which", "also", "into", "more", "than", "then", "when", "what", "where", "here", "there", "just", "only", "over", "such", "some", "each", "other", "für", "und", "der", "die", "das", "mit", "von", "wir", "sie", "ihre", "ihr", "ist", "sind", "nicht", "auch", "eine", "einen", "einem", "einer", "oder", "aber", "wird", "werden", "bei", "auf", "dem", "den", "des", "ein", "zum", "zur", "jetzt"]);
+const stem = (word: string) => word.slice(0, 5);
+const contentWords = (text: string) => new Set(words(text).split(" ").filter((word) => word.length >= 4 && !LITTLE_WORDS.has(word)).map(stem));
+
+/**
+ * PF-97: a draft that was given a reason found on the company's website must use it: at least two content words of the quote
+ * (or all of them, where it has fewer) stand in the reason part of the text. It is a floor, not proof: the words are the company's own, and
+ * a name or number that is in neither the record, the description nor the quote is refused by the checks above.
+ */
+export function reasonUsedReasons(draft: Draft, { reason }: DraftInput): string[] {
+  if (!reason) return [];
+  const wanted = contentWords(reason.quote);
+  if (wanted.size === 0) return [];
+  // The reason is the second paragraph of a draft of five parts (lib/email/draftParts.ts); of another shape, the whole text is looked at.
+  const paragraphs = draft.body.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+  const said = contentWords(paragraphs.length >= 5 ? paragraphs[1] : draft.body);
+  const shared = [...wanted].filter((word) => said.has(word)).length;
+  return shared >= Math.min(2, wanted.size) ? [] : [DRAFT_REASONS.reasonUnused];
+}
+
 /** Every reason against a draft, in plain words; none means it may be shown. */
 export function checkDraft(draft: Draft, input: DraftInput): string[] {
   const subject = draft.subject.trim();
@@ -336,6 +375,7 @@ export function checkDraft(draft: Draft, input: DraftInput): string[] {
     ...(noCapital(subject) ? [DRAFT_REASONS.subjectCase] : []),
     ...(startsWithGreeting(body, input.language) ? [] : [DRAFT_REASONS.noGreeting]),
     ...closingReasons(body),
+    ...reasonUsedReasons(draft, input),
     ...draft.factsUsed.flatMap(({ fieldPath, value }) => (factValue(input.lead, fieldPath) === value ? [] : [`${DRAFT_REASONS.fact}: ${fieldPath}.`])),
     ...(LINK.test(text) ? [DRAFT_REASONS.link] : []),
     ...BANNED_PHRASES.filter((phrase) => said.includes(words(phrase)) || said.includes(`${words(phrase).trimEnd()}s `)).map((phrase) => named(DRAFT_REASONS.banned, phrase)),

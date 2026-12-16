@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { checkDraft } from "../email/draftCheck";
 import { leadForDraft } from "../email/draftRequest";
-import { DRAFT_FIELDS, LANGUAGES, type Draft, type DraftInput, type Language } from "../email/draftTypes";
+import { DRAFT_FIELDS, draftReasonSchema, LANGUAGES, type Draft, type DraftInput, type DraftReason, type Language } from "../email/draftTypes";
 import { draftView, type DraftAnswer, type DraftView } from "../email/draftView";
 import { formToIcp, proposalToForm } from "../icp/form";
 import type { Lead } from "../leads/types";
@@ -31,6 +31,10 @@ export const preparedSchema = z.array(
     reviewed: z.boolean().optional(),
     /** PF-42: the request hash a `--redo-all` run has already asked for this job; the same run started again does not ask (or pay) twice. */
     redone: z.string().regex(/^[0-9a-f]{10}$/).optional(),
+    /** PF-97: the reason found by the research that the draft was written from (the company's own words); absent where it was written from the record alone. */
+    reason: draftReasonSchema.optional(),
+    /** PF-97: "email-6" for a draft written with the instructions of PF-97 (first name, the reason first, under 90 words); absent for the older ones. */
+    promptVersion: z.string().min(1).optional(),
     /** PF-43: the request hash a `--redo-refused` run has already asked for this job; set where the new draft was refused too, so that the same run started again does not pay twice. */
     redoneRefused: z.string().regex(/^[0-9a-f]{10}$/).optional(),
   }),
@@ -78,15 +82,17 @@ export function preparedDraft(lead: Lead, language: Language, sellerDescription:
   const entry = prepared.find((p) => p.leadId === key && p.language === language);
   if (!entry || entry.reviewed === false) return null; // PF-42: a new draft nobody has read is not shown
   const draft: Draft = { subject: entry.subject, body: entry.body, factsUsed: entry.factsUsed };
-  return checkDraft(draft, demoDraftInput(example, lead, language)).length ? null : draft;
+  // PF-97: the reason it was written from is part of what it is checked against.
+  const input: DraftInput = { ...demoDraftInput(example, lead, language), ...(entry.reason ? { reason: entry.reason } : {}) };
+  return checkDraft(draft, input).length ? null : draft;
 }
 
-export type DraftAsked = { lead: Lead; language: Language; sellerDescription: string; prepared: readonly PreparedDraft[] };
+export type DraftAsked = { lead: Lead; language: Language; sellerDescription: string; prepared: readonly PreparedDraft[]; /** PF-97: the reason the research found, for the template that stands in after an error. */ reason?: DraftReason | null };
 
 /** What a press on "Draft first email" shows: the prepared draft with no request at all, or else the answer of `ask`. */
-export async function draftOnPress({ lead, language, sellerDescription, prepared }: DraftAsked, ask: () => Promise<DraftAnswer>): Promise<{ view: DraftView; afterError: boolean }> {
+export async function draftOnPress({ lead, language, sellerDescription, prepared, reason }: DraftAsked, ask: () => Promise<DraftAnswer>): Promise<{ view: DraftView; afterError: boolean }> {
   const ready = preparedDraft(lead, language, sellerDescription, prepared);
   if (ready) return { view: { source: "prepared", draft: ready }, afterError: false };
   const answer = await ask();
-  return { view: draftView(answer, lead, language), afterError: !answer.ok };
+  return { view: draftView(answer, lead, language, reason), afterError: !answer.ok };
 }
