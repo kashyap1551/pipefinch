@@ -38,3 +38,44 @@
 - The pages were read by a helper that opens pages; the quotes above are its, and the pages may change.
 - Nothing was imported into a real HubSpot or Pipedrive: the owner's manual test settles the byte order mark, Pipedrive's header names and the apostrophe guard.
 - The test of file size uses invented rows with short values; real values are longer, but the import takes at most 2 MB of input, so the ceiling holds by a wide margin (the test passes with a factor of several to spare).
+
+## The real import, 16 December 2026 (added by PF-96)
+
+After this report was written, the reviewer imported the demo's export of 16 December (8 invented leads, none with an email address) into a free HubSpot and a free Pipedrive account. The results are as the reviewer reported them; the builder has not seen the two accounts.
+
+### HubSpot (Contacts + Companies, one file)
+
+- 8 rows, 13 new records (8 contacts, 5 companies), 8 associations, **0 errors**.
+- Mapped by itself: First name, Last name, Email, Job title, LinkedIn URL, Company name, Company domain name, Industry, LinkedIn company page. The "Pipefinch …" columns stay unmapped. The byte order mark is fine.
+- The contacts-only quick import does not map the company columns.
+- HubSpot needs one of Email, First name or Last name to create a contact. An email is needed only to update an existing one. **So finding 2 above was wrong,** and so was the sentence it led to.
+
+### Pipedrive
+
+- 13 added, 3 organisations merged, 0 skipped. The byte order mark is fine.
+- **Two columns mapped wrongly:** "Person - LinkedIn URL" went to Email (Work), and "Person - Job title" went to Person label.
+- Industry stayed empty: our values are not in Pipedrive's industry list.
+- HQ country and city mapped to the organisation address.
+
+### What PF-96 changed
+
+1. The line after a HubSpot download now reads: "Leads without an email address: {count}. HubSpot still imports them, but can't match them to contacts you already have, so importing the same file twice makes duplicates." (approved by the reviewer, an AI, at the owner's request, 16 December 2026).
+2. In the Pipedrive file, "Person - Job title" is now "Pipefinch job title" and "Person - LinkedIn URL" is now "Pipefinch LinkedIn URL". "Person - " stays only on Name, First name, Last name and Email, and a test holds that. Pipefinch's own import reads both the new and the old names.
+3. The Export menu says, under its two buttons, how to import each file: HubSpot as "Contacts and Companies" in one file; Pipedrive with Industry, job title and LinkedIn mapped by hand. (There was no export help before. Both sentences are DRAFT.)
+4. README "Not tried yet" says that the two imports were tried, with date and counts (DRAFT).
+
+### What the help pages say about it (read 16 December 2026, by a helper that opens pages)
+
+| CRM | The page says | Page |
+| - | - | - |
+| Pipedrive | "Pipedrive automatically maps your spreadsheet columns to fields based on column names." | https://support.pipedrive.com/en/article/importing-data-into-pipedrive-with-spreadsheets |
+| Pipedrive | Common import fields of a person: "Name, phone, email, label, marketing status". "LinkedIn profile" is listed for organizations, not for people | https://support.pipedrive.com/en/article/import-fields |
+| Pipedrive | "Fields like instant messenger, postal address, notes, birthday and job title don't exist by default in Pipedrive." | https://support.pipedrive.com/en/article/data-fields-in-pipedrive |
+| Pipedrive | "If you're missing a field during mapping, you can create a new custom field directly from this screen without restarting the import." | https://support.pipedrive.com/en/article/import-fields |
+| Pipedrive | What happens to a value that is not one of a field's options (our industries): **not stated** on the pages read | |
+| HubSpot | Required for contacts: "Contacts: Email. You can also include First name and Last name for basic identifying information." **The import did not behave like that:** it created all 8 contacts without an email. We go by the import | https://knowledge.hubspot.com/import-and-export/set-up-your-import-file |
+
+### Still open
+
+- **One more Pipedrive import.** The pages do not say how Pipedrive decides that a column name fits a field, so that the two new names stay out of Email and Person label is expected, not seen.
+- What either CRM does with the apostrophe we put before a value that starts with `=`, `+`, `-` or `@` was not part of this test.
