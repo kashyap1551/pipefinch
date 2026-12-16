@@ -10,7 +10,7 @@ import { readTitle } from "@/lib/ranking/titleRules";
 import { levelName } from "./profile/buyerNames";
 import { noteFor, plainNote, plainReason, whySummary } from "./results/plainReason";
 import { RecordFold } from "./results/RecordFold";
-import { UI } from "./wording";
+import { fieldLabel, UI } from "./wording";
 
 // One ranked lead in full, as the panel beside the table shows it: the person, the company, and why this fit.
 
@@ -25,11 +25,20 @@ export function FitBadge({ fit, long }: { fit: Fit; long?: boolean }) {
   return <span className={`badge badge-${fit}`}>{FIT[fit][long ? "long" : "short"]}</span>;
 }
 
-/** The field of the record a statement rests on, and what it says. */
-export function Field({ path, value }: { path: LeadFieldPath; value: LeadFieldValue }) {
+/**
+ * The field of the record a statement rests on, and what it says, in plain words ("Job title: Director of Operations"). `code`
+ * (PF-97): inside "Show the record" only, the field's path in small type after it, so that the statement can be checked.
+ */
+export function Field({ path, value, code }: { path: LeadFieldPath; value: LeadFieldValue; code?: boolean }) {
   return (
     <span className="break-words">
-      <code className="font-mono">{path}</code> = {shownValue(path, value)}
+      {fieldLabel(path)}: {shownValue(path, value)}
+      {code && (
+        <>
+          {" "}
+          <code className="font-mono text-xs">({path})</code>
+        </>
+      )}
     </span>
   );
 }
@@ -125,7 +134,7 @@ export function LeadCard({ ranked: { lead, fit, reasons, notes }, children }: { 
         <RecordFold summary={UI.showRecord}>
           {recordFields(reasons, fresh).map(({ fieldPath, value }) => (
             <li key={`${fieldPath}|${String(value)}`}>
-              <Field path={fieldPath} value={value} />
+              <Field path={fieldPath} value={value} code />
             </li>
           ))}
         </RecordFold>

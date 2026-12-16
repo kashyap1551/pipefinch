@@ -25,6 +25,16 @@ export function boardRows(workspace: Workspace): BoardRow[] {
   return [...rows.values()];
 }
 
+/**
+ * PF-97: the one count of the leads on the board. `total`: every lead of every saved list that has a mark, once each: the sidebar's
+ * number and the rows of the Outreach page. `inList`: how many of the leads of the open list are among them: the Leads page's card.
+ * They differ whenever the board holds leads of another list, and then the card says so (app/results/numbers.ts).
+ */
+export function boardCounts(workspace: Workspace | undefined, leads: readonly Lead[]): { total: number; inList: number; keys: ReadonlySet<string> } {
+  const keys = new Set(workspace ? boardRows(workspace).map((row) => row.key) : []);
+  return { total: keys.size, inList: leads.filter((lead) => keys.has(leadKey(lead))).length, keys };
+}
+
 /** The keys of the leads that stand in some saved list. */
 const savedKeys = (workspace: Workspace): Set<string> => new Set(Object.values(workspace.lists).flatMap((list) => list.ranked.map((r) => leadKey(r.lead))));
 

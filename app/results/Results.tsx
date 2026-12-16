@@ -10,6 +10,7 @@ import { demoResearch } from "@/lib/demo/research";
 import { leadForResearch } from "@/lib/research/request";
 import type { Research } from "@/lib/research/types";
 import { draftRequestBody } from "@/lib/email/draftRequest";
+import { pickReason } from "@/lib/email/draftReason";
 import { readSignature, signDraft } from "@/lib/email/signature";
 import type { Language } from "@/lib/email/draftTypes";
 import type { DraftAnswer } from "@/lib/email/draftView";
@@ -19,7 +20,7 @@ import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import type { RankedLead } from "@/lib/ranking/rank";
 import { exportRows, withoutEmail } from "@/lib/results/rows";
 import { ALL_FILTER, DEFAULT_SORT, filterChoices, filterRows, sortRows, tableRows, type Filters, type Sort, type TableRow } from "@/lib/results/table";
-import { addToBoard, boardRows } from "@/lib/workspace/board";
+import { addToBoard, boardCounts } from "@/lib/workspace/board";
 import { browserStorage, leadKey, logExport, profileIdOf, saveDraft, saveRanking } from "@/lib/workspace/store";
 import { downloadCsv } from "../download";
 import { exportFileName, exportSaid } from "./exportSaid";
@@ -91,7 +92,7 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
   // The bar says itself when the browser did not keep the picks (PF-61).
   const [bulkRefused, setBulkRefused] = useState(false);
   const focusNext = useFocusNext();
-  const onBoardKeys = new Set(saved ? boardRows(saved.workspace).map((row) => row.key) : []);
+  const { keys: onBoardKeys, total: onBoardTotal } = boardCounts(saved?.workspace, ranked.map((r) => r.lead));
 
   const fileLineText = fileSaid && fileSaid.picks === picked ? fileSaid.said : "";
   // The file goes to the downloads folder without a word: the line that says so is brought into sight (it may be far above the bar).
@@ -132,8 +133,11 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
 
   async function draft({ id, item: { lead } }: TableRow, language: Language) {
     setDraft(id, { busy: true });
-    const ask = () => post<DraftAnswer>("/api/draft", draftRequestBody(lead, icp, description, language), accessCode);
-    const answered = await draftOnPress({ lead, language, sellerDescription: description, prepared }, ask);
+    // PF-97: the first reason the research found for this company goes into the draft. An invented company's research is saved with the
+    // app and made here for nothing; a real company's only when the seller has pressed "Research this company". With none, the draft is made as before.
+    const reason = pickReason((researches[id]?.research ?? (await demoResearch(lead, description)))?.signals);
+    const ask = () => post<DraftAnswer>("/api/draft", draftRequestBody(lead, icp, description, language, new Date(), reason), accessCode);
+    const answered = await draftOnPress({ lead, language, sellerDescription: description, prepared, reason }, ask);
     const { afterError } = answered;
     // The user's sign-off name goes on after the answer, in this browser (PF-36); it was never part of the request.
     const view = { ...answered.view, draft: signDraft(answered.view.draft, language, readSignature(browserStorage())) };
@@ -183,7 +187,7 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
   const crmPayload = () => buildPayload(all.filter((r) => picked.has(r.id)).map(({ id, item }) => ({ item, draft: drafts[id]?.open?.draft ?? draftOf(item)?.draft })));
 
   // The number cards belong to the whole screen only. On a phone they stand under the list, so that the leads still start high.
-  const numbers = title && !lowHidden ? leadNumbers(ranked, onBoardKeys) : null;
+  const numbers = title && !lowHidden ? leadNumbers(ranked, onBoardKeys, onBoardTotal) : null;
   const exportMenu = <ExportMenu primary={!lowHidden} picked={picked.size > 0} count={picked.size || rows.length} onExport={(to) => download(to, picked.size ? picked : new Set(rows.map((r) => r.id)))} />;
   const notKept = saved && (saved.failed || !saved.available);
   const listKept = Boolean(saved?.workspace.lists[profileId]);
