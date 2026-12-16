@@ -1,12 +1,32 @@
 # Words to approve
 
-**Nothing is DRAFT.** On 16 December 2026 the reviewer (an AI model, not you) approved, at your request, the eight sentences of PF-86 and PF-87, the two README bullets of PF-89 and the instruction text of PF-88: see the section "Approved by the reviewer on 16 December 2026" at the end. Approved earlier: the 22 sentences of PF-83 (your own company) and its instruction text docs/wording/ICP-SITE-NOTE.md, and the two changed rules of docs/wording/RESEARCH-INSTRUCTIONS.md (PF-85), were approved by the reviewer on 15 December 2026 (see the last section), as were the 11 sentences of PF-84 and its instruction text. Everything else on the site is approved. On 15 December 2026 the reviewer (an AI model, not you) approved the 53 sentences of PF-79 and the words of the README diagram of PF-80: see the section "Approved by the reviewer on 15 December 2026" at the end. **You have not read them yet.** The same is true of the research words (PF-73) and the sentence and instruction texts of PF-74 to PF-76, which the reviewer approved for you on 13 and 14 December, and of every word that was DRAFT on 9 December (PF-71). Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
+**DRAFT (PF-97, 16 December 2026): the 19 sentences of the first table below, the AI instruction text docs/wording/EMAIL-INSTRUCTIONS.md (reworded) and the template's new line (see the last section).** On 16 December 2026 the reviewer (an AI model, not you) approved, at your request, the eight sentences of PF-86 and PF-87, the two README bullets of PF-89 and the instruction text of PF-88: see the section "Approved by the reviewer on 16 December 2026" at the end. Approved earlier: the 22 sentences of PF-83 (your own company) and its instruction text docs/wording/ICP-SITE-NOTE.md, and the two changed rules of docs/wording/RESEARCH-INSTRUCTIONS.md (PF-85), were approved by the reviewer on 15 December 2026 (see the last section), as were the 11 sentences of PF-84 and its instruction text. Everything else on the site is approved. On 15 December 2026 the reviewer (an AI model, not you) approved the 53 sentences of PF-79 and the words of the README diagram of PF-80: see the section "Approved by the reviewer on 15 December 2026" at the end. **You have not read them yet.** The same is true of the research words (PF-73) and the sentence and instruction texts of PF-74 to PF-76, which the reviewer approved for you on 13 and 14 December, and of every word that was DRAFT on 9 December (PF-71). Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
 
 A new sentence lands here as **DRAFT**, with where it shows and the round that added it. To approve, say so in chat ("all", or the ones to change). `npm run approve-sheet` makes a page to read and tick them (private/approve.html). A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
 
 ## On the site
 
-None.
+| Words | Where | Round |
+| - | - | - |
+| If you have pressed 'Research this company' for that lead, the first reason to call that it found, in the company's own words from its website, goes with the draft request too. | /privacy, "With an access code: live features" | PF-97 |
+| On the outreach board ({total} in all lists) | Leads page, fourth number card, where the board holds leads of other lists | PF-97 |
+| It does not use the reason found on the company’s website. | the reason a draft is refused when it ignores the reason found on the company's website | PF-97 |
+| First name | the plain name of the record's field `person.firstName` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Last name | the plain name of the record's field `person.lastName` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Job title | the plain name of the record's field `person.jobTitle` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Role | the plain name of the record's field `person.role` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Level | the plain name of the record's field `person.levels` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Person on LinkedIn | the plain name of the record's field `person.linkedinUrl` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Started in this role | the plain name of the record's field `person.startedInRole` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Company website | the plain name of the record's field `company.domain` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Company HQ city | the plain name of the record's field `company.hqCity` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Company on LinkedIn | the plain name of the record's field `company.linkedinUrl` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Job start date | the plain name of the record's field `jobStartDate` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Last verified | the plain name of the record's field `lastVerified` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Email address | the plain name of the record's field `email.address` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Email status | the plain name of the record's field `email.status` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Email source | the plain name of the record's field `email.source` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Where the record comes from | the plain name of the record's field `source` (lead's panel, a draft's facts, "Show the record") | PF-97 |
 
 ## Heard only by a screen reader
 
@@ -88,3 +108,11 @@ Change any of them by saying so in chat.
 - **The AI instruction text docs/wording/MEANING-INSTRUCTIONS.md (PF-88),** as written. The setting MEANING_CHECK_ENABLED stays off until the PF-88 run passes: 18 of 20 or better, and no false "supports".
 
 Change any of them by saying so in chat.
+
+## Waiting for approval (PF-97, 16 December 2026)
+
+- **The AI instruction text docs/wording/EMAIL-INSTRUCTIONS.md (DRAFT).** Eight rules are new or reworded: greet by first name in English; open with the reason the research found on the company's website, say it comes from there and add nothing to it; one sentence that links it to the offer; under 90 words. The other rules are as you approved them on 7 December 2026. It changes what a code holder's AI draft says; the demo's AI is off.
+- **The template's new first line (DRAFT):** with a reason, a draft made by code opens "Your website says: “…”" (German: "Auf Ihrer Website steht: „…“"), the company's own words; an English template greets by first name.
+- **The 19 sentences** of the table "On the site": the plain names of the record's fields, the outreach card's "in all lists" and the refusal when a draft ignores the reason.
+- **Approved by the reviewer, not by you:** the footer line "Built by Chinmay Kashyap · Read the case study" and the access-code line "The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com." (both 16 December 2026, at your request).
+
