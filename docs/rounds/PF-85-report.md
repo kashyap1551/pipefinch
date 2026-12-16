@@ -2,7 +2,9 @@
 
 15 December 2026. Branch `pf-85-recall`, from `pf-84-title-fallback`. Real quotes stay in `private/pf85/` (git ignores it); this file names the companies and the result only.
 
-## Result: the round does not pass (5 of 6 companies pass, Buffer does not)
+## Result: the round passes, 6 of 6 companies (after the reviewer's ruling on Buffer)
+
+**Update, 15 December 2026, the reviewer (an AI model, not the owner):** "Connect Buffer to Claude or ChatGPT…" on Buffer's own site is a supported launch reason, so Buffer passes bar 5 and PF-85 passes 6 of 6. The text below is the report as first written, with the builder's reading kept visible; where it says Buffer fails, the ruling above replaces it.
 
 The bars were written in docs/rounds/PF-85.md before any code or run. Each company was run once through the default route (OpenRouter, Claude Sonnet 5.5), with the app's own research code and website reader. **Cost US$0.4035 of the US$0.60 cap** (list prices, counted by the run's own budget). No call was refused by the budget.
 
@@ -11,7 +13,7 @@ Bars 1 to 4 are checked by code. **Bar 5 (no reason a reviewer would call unsupp
 | Company | Reasons | Quotes found again | Numbers and names in quote | Unsupported (builder's reading) | Result | Cost |
 | - | - | - | - | - | - | - |
 | PostHog | 6 | yes (13 of 13) | yes | 0 | **Pass** | $0.0376 |
-| Buffer | 3 | yes (11 of 11) | yes | **1** | **Fail** (bar 5) | $0.0657 |
+| Buffer | 3 | yes (11 of 11) | yes | 1 on the builder's reading; 0 by the reviewer's ruling | **Pass** (reviewer's ruling; the builder had it as Fail on bar 5) | $0.0657 |
 | Cal.com | 3 | yes (7 of 7) | yes | 0 (one release is about nine months old) | **Pass** | $0.0747 |
 | Supabase | 4 | yes (9 of 9) | yes | 0 | **Pass** | $0.0771 |
 | Sentry | 5 | yes (11 of 11) | yes | 0 | **Pass** | $0.0852 |
@@ -23,9 +25,9 @@ Bars 1 to 4 are checked by code. **Bar 5 (no reason a reviewer would call unsupp
 
 The script's own first judging said **PostHog and Buffer failed bar 3** (quotes found again), and four others passed. That was **my fault, not the product's**: the judge looked the quotes up again with the old menu rule, so the open jobs that this round makes a reason were found "too short" or "only a menu label". I fixed the judge (it now uses the product's own rule for a hiring reason, and the plain rule for every other quote; tested in tests/pf82.test.ts), then looked the three quotes up again on the saved pages (free): all found. No paid call was repeated, no bar was changed. If you want the strict reading, it is: first judging 4 of 6; after the judge fix, bar 3 holds for all six, and Buffer fails on bar 5 alone.
 
-## Why Buffer fails
+## Why the builder had Buffer failing (and the reviewer's ruling)
 
-Its three reasons are two open roles (supported: listed under "Open roles … We post all open roles here"; one says "Express interest", which may mean the role is not yet an opening) and **"Connect Buffer to Claude or ChatGPT and manage your whole workflow from a conversation."** That line is a feature the home page puts forward, but nothing on the page says it is new or gives a date. I called it unsupported as a "reason to call now". Our approved instruction text (rule 4) says such a connection counts, so **the reviewer may rule that this is supported**; then Buffer passes and the round passes 6 of 6. That is the reviewer's call, not mine.
+Its three reasons are two open roles (supported: listed under "Open roles … We post all open roles here"; one says "Express interest", which may mean the role is not yet an opening) and **"Connect Buffer to Claude or ChatGPT and manage your whole workflow from a conversation."** That line is a feature the home page puts forward, but nothing on the page says it is new or gives a date. I called it unsupported as a "reason to call now". Our approved instruction text (rule 4) says such a connection counts, so **the reviewer may rule that this is supported**; then Buffer passes and the round passes 6 of 6. That was the reviewer's call, not mine: on 15 December the reviewer ruled that the line is a supported launch reason, so Buffer passes and the round passes 6 of 6. No code, bar or run changed; only the reading of that one line.
 
 ## What changed in the code (tested first: tests/researchRecall.test.ts, 31 tests)
 
