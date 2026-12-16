@@ -1214,3 +1214,9 @@ No sentence on the site changes. One AI instruction text is new; it is not read 
 | - | - | - |
 | APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-89) | README.md, "Status and limits", the bullet "Research has had little real use" | Research has had little real use. It was tried on eleven companies from my own computer, not yet on the live site: two refused automated readers and nine were read. In the latest paid run (15 December 2026), all six companies gave three or more reasons to call that passed the quote check; one doubtful line was ruled supported by my AI reviewer. (The reviewer changed the builder's wording to this.) |
 | APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-89) | README.md, "Status and limits", the last bullet (counts only) | On 16 December 2026, 3,154 small code tests passed, and 448 browser tests passed with 23 skipped and none failed. |
+
+## PF-95: the meaning check result (README.md)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-95) | README.md, "Status and limits", the bullet "A meaning check was run once…" | A meaning check was run once, and it is off on the live site. On 16 December 2026 a second AI model (Claude Haiku 5.5) judged 20 sentence-and-quote pairs I wrote by hand, 10 that support and 10 that do not: 19 of 20 right, none of the 10 non-supporting pairs wrongly accepted, and one true pair rejected. That is one run on a small set, not proof that it works on real companies. |
