@@ -1180,3 +1180,15 @@ No sentence on the site changed. One AI instruction text changed.
 | - | - | - |
 | APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-85) | AI instruction text, sent with the pages of a company | docs/wording/RESEARCH-INSTRUCTIONS.md, two changes. Rule 3 now ends: "The one exception is an open job: in a list of open jobs, the job's title (or its line, such as "Lead Security Engineer Apply") is the quote." Rule 4 now names a release: "a release (a line of release notes or of a changelog, such as "v7.0 Events, Discover & more")". |
 
+## PF-86: a seller's walk (app/wording.ts)
+
+Six sentences, for the five fixes of docs/rounds/PF-86-issues.md.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-86) | Leads, a line above the table after a file is downloaded; {file} and {count} are filled in | Downloaded {file}. Leads in it: {count}. |
+| DRAFT (PF-86) | Find leads, on a phone, under the box: a link to the profile that stands further down | Your profile is below. Check it before you confirm. |
+| DRAFT (PF-86) | First page, after the note under the two buttons | On the demo you choose an example instead of describing your business. |
+| DRAFT (PF-86) | Find leads, under the box, when AI is off and the text is not an example's | AI is off on this demo, so this text is not read. Choose an example, or fill in the profile yourself. |
+| DRAFT (PF-86) | Under an email draft, when no name is saved for the sign-off | Your name is not on this draft. Save it under Email sign-off in Settings and new drafts carry it. |
+| DRAFT (PF-86) | Under an email draft, the link beside that sentence | Open Settings |

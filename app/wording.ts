@@ -99,6 +99,10 @@ export const UI = {
   findHeading: "Find leads",
   descriptionLabel: "What does your business sell, and to whom?",
   characters: "characters",
+  // PF-86: under the box, when AI is off and the text is not an example's.
+  descriptionNoAi: "AI is off on this demo, so this text is not read. Choose an example, or fill in the profile yourself.",
+  // PF-86: on a phone, a link to the profile that stands far below the form.
+  profileBelow: "Your profile is below. Check it before you confirm.",
   exampleLabel: "Try an example",
   exampleChoose: "Choose an example",
   // Approved (was DRAFT, PF-68): Groq is explained where it is named.
@@ -263,6 +267,9 @@ export const UI = {
   draftSubject: "Subject",
   draftBody: "Email text",
   draftFacts: "Facts from the record used in this draft",
+  // PF-86: under a draft, when no name is saved for the sign-off.
+  draftNoName: "Your name is not on this draft. Save it under Email sign-off in Settings and new drafts carry it.",
+  draftNoNameLink: "Open Settings",
   consentNote: "Pipefinch never sends emails. In Germany and the EU, cold email to businesses can need prior consent — check before you send.",
   copy: "Copy",
   copied: "Copied.",
@@ -286,6 +293,8 @@ export const UI = {
   exportTop: "Export",
   exportAllShown: "All shown leads: {count}",
   exportTicked: "Selected leads: {count}",
+  // PF-86: said on the Leads page after a file is downloaded.
+  exported: "Downloaded {file}. Leads in it: {count}.",
   exportTarget: "File for",
   hubspot: "HubSpot",
   pipedrive: "Pipedrive",
@@ -367,6 +376,8 @@ export const UI = {
   stepRank: "Get ranked leads and a first email",
   stepRankText: "Each lead comes with reasons you can check against its record. Draft a first email, then send it yourself.",
   landingNote: "The demo uses invented people and companies. No lead database is searched and no email is sent.",
+  // PF-86: the first page promises a description; the demo takes an example.
+  landingDemoStep: "On the demo you choose an example instead of describing your business.",
 
   // The outreach board (/outreach).
   outreachTitle: "Pipefinch — outreach",

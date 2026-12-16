@@ -100,7 +100,9 @@ export default function Landing() {
                   </Link>
                 </div>
               </div>
-              <p className="mt-1 max-w-xl text-xs text-muted">{UI.landingNote}</p>
+              <p className="mt-1 max-w-xl text-xs text-muted">
+                {UI.landingNote} {UI.landingDemoStep}
+              </p>
             </div>
           </div>
           {/* Two people on the rings. Decoration: the cards further down say the same, to everyone. */}

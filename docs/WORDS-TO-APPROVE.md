@@ -1,12 +1,19 @@
 # Words to approve
 
-**Nothing is DRAFT now.** The 22 sentences of PF-83 (your own company) and its instruction text docs/wording/ICP-SITE-NOTE.md, and the two changed rules of docs/wording/RESEARCH-INSTRUCTIONS.md (PF-85), were approved by the reviewer on 15 December 2026 (see the last section), as were the 11 sentences of PF-84 and its instruction text. Everything else on the site is approved. On 15 December 2026 the reviewer (an AI model, not you) approved the 53 sentences of PF-79 and the words of the README diagram of PF-80: see the section "Approved by the reviewer on 15 December 2026" at the end. **You have not read them yet.** The same is true of the research words (PF-73) and the sentence and instruction texts of PF-74 to PF-76, which the reviewer approved for you on 13 and 14 December, and of every word that was DRAFT on 9 December (PF-71). Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
+**Six sentences of PF-86 (a seller's walk) are DRAFT** (the table below). Everything else is approved. Approved earlier: the 22 sentences of PF-83 (your own company) and its instruction text docs/wording/ICP-SITE-NOTE.md, and the two changed rules of docs/wording/RESEARCH-INSTRUCTIONS.md (PF-85), were approved by the reviewer on 15 December 2026 (see the last section), as were the 11 sentences of PF-84 and its instruction text. Everything else on the site is approved. On 15 December 2026 the reviewer (an AI model, not you) approved the 53 sentences of PF-79 and the words of the README diagram of PF-80: see the section "Approved by the reviewer on 15 December 2026" at the end. **You have not read them yet.** The same is true of the research words (PF-73) and the sentence and instruction texts of PF-74 to PF-76, which the reviewer approved for you on 13 and 14 December, and of every word that was DRAFT on 9 December (PF-71). Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
 
 A new sentence lands here as **DRAFT**, with where it shows and the round that added it. To approve, say so in chat ("all", or the ones to change). `npm run approve-sheet` makes a page to read and tick them (private/approve.html). A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
 
 ## On the site
 
-None: every sentence on the site is approved.
+| Words | Where it shows | Added by |
+| - | - | - |
+| Downloaded {file}. Leads in it: {count}. | Leads, a line above the table after a file is downloaded; {file} and {count} are filled in | PF-86 |
+| Your profile is below. Check it before you confirm. | Find leads, on a phone, under the box: a link to the profile that stands further down | PF-86 |
+| On the demo you choose an example instead of describing your business. | First page, after the note under the two buttons | PF-86 |
+| AI is off on this demo, so this text is not read. Choose an example, or fill in the profile yourself. | Find leads, under the box, when AI is off and the text is not an example's | PF-86 |
+| Your name is not on this draft. Save it under Email sign-off in Settings and new drafts carry it. | Under an email draft, when no name is saved for the sign-off | PF-86 |
+| Open Settings | Under an email draft, the link beside that sentence | PF-86 |
 
 ## Heard only by a screen reader
 
