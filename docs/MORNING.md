@@ -30,3 +30,12 @@ Nothing is turned on. The check is off, and the 20 test pairs have not been run 
 2. **Run it for real (your go):** `PF88_GO=yes npm run pf88`. It uses your own OpenRouter key from `.env.local` (you do not paste it anywhere) and **stops before the spend passes US$0.05**. It writes what the model said to `private/pf88/result.json`.
 3. **Read the last lines.** The bar: at least 18 of 20 right, no pair that does not support judged "supports", at most 2 true pairs rejected. Tell the reviewer the lines, and which pairs missed.
 4. **Do not turn the check on in the app yet.** The setting is `MEANING_CHECK_ENABLED=true`; it needs the instruction text docs/wording/MEANING-INSTRUCTIONS.md approved first (it is a DRAFT) and the run above to pass.
+
+## PF-90: the user test kit (about 20 minutes to read, then you recruit)
+
+Three files in `private/` (not in git): `USER-TEST-SCRIPT.md`, `USER-TEST-RECRUITING.md`, `USER-TEST-RESULTS-SHEET.md`.
+
+1. Read the three files. Tell the reviewer in chat what to change, or "approved"; then a round can move them into docs/.
+2. Ask six or seven people you know who sell for a small company. One person at a time, with the message in the recruiting file. Whether to give a thank-you is your call.
+3. Book 30 minutes each. Have a stopwatch, the results sheet, and the demo address `https://pipefinch.vercel.app/start?example=US`.
+4. Before the first session, write on the sheet your guess of the minutes from "lead opened" to "email I would send".
