@@ -10,13 +10,15 @@ import { EXAMPLES } from "../lib/demo/examples";
 //   npm run build && DATA_ENABLED=false AI_ENABLED=false npm run start -- -p 3202    then    npx tsx scripts/pf86-walk.ts
 
 const BASE = process.env.WALK_BASE ?? "http://127.0.0.1:3202";
-const OUT = "screenshots/pf-86";
+// After the fixes the walk is taken again for the steps they touch only: WALK_OUT=screenshots/pf-86-after WALK_LOOKS=light WALK_KEEP=home,find-leads-empty,...
+const OUT = process.env.WALK_OUT ?? "screenshots/pf-86";
+const KEEP = process.env.WALK_KEEP?.split(",");
 const DOWNLOADS = process.env.WALK_DOWNLOADS ?? "/private/tmp/claude-501/s/280816228116/scratchpad/walk-downloads";
 mkdirSync(OUT, { recursive: true });
 mkdirSync(DOWNLOADS, { recursive: true });
 
 const SIZES = { computer: { width: 1280, height: 800 }, phone: { width: 390, height: 844 } } as const;
-const LOOKS = ["light", "dark"] as const;
+const LOOKS = (process.env.WALK_LOOKS?.split(",") ?? ["light", "dark"]) as ("light" | "dark")[];
 
 type Measure = { step: string; pass: string; sideways: boolean; smallTargets: string[]; smallestText: number; axe: string[]; problems: string[] };
 const measures: Measure[] = [];
@@ -78,6 +80,7 @@ async function walk(size: keyof typeof SIZES, look: (typeof LOOKS)[number], brow
     n++;
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(250);
+    if (KEEP && !KEEP.includes(step)) return;
     const name = `${String(n).padStart(2, "0")}-${step}`;
     await page.screenshot({ path: `${OUT}/${name}-${pass}.jpg`, type: "jpeg", quality: 55, fullPage: options.full ?? false });
     await measure(page, name, pass, problems);
