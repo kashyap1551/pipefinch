@@ -8,6 +8,8 @@
 
 **Judged by the builder, an AI, looking at the pictures; not a person's test.** A first-time seller was imagined, not recruited.
 
+**After the fixes** the walk was taken again for the steps they touch, light only, computer and phone: `screenshots/pf-86-after/` (steps 01, 02, 03, 12 and 16). axe found nothing in those 10 scans either.
+
 ## What was fine
 
 - axe found nothing in 92 scans; no page scrolls sideways in any pass; no request left for another host; no console error on a real page.
