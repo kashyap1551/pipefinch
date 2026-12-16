@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { buildPayload } from "@/lib/crm/webhook";
 import { EXPORT_TARGETS, exportCsv, type ExportTarget } from "@/lib/csv/export";
 import { demoEmail } from "@/lib/demo/emails";
@@ -17,11 +17,12 @@ import { emailLookupFor } from "@/lib/email/lookup";
 import type { LeadEmail } from "@/lib/leads/types";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import type { RankedLead } from "@/lib/ranking/rank";
-import { exportRows } from "@/lib/results/rows";
+import { exportRows, withoutEmail } from "@/lib/results/rows";
 import { ALL_FILTER, DEFAULT_SORT, filterChoices, filterRows, sortRows, tableRows, type Filters, type Sort, type TableRow } from "@/lib/results/table";
 import { addToBoard, boardRows } from "@/lib/workspace/board";
 import { browserStorage, leadKey, logExport, profileIdOf, saveDraft, saveRanking } from "@/lib/workspace/store";
 import { downloadCsv } from "../download";
+import { exportFileName, exportSaid } from "./exportSaid";
 import { Drawer } from "../Drawer";
 import { fill } from "../fill";
 import { Icon } from "../icons";
@@ -84,10 +85,19 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
   const lowHidden = Boolean(list.nothingFits) && !anyway;
   /** How many leads the last "Add to outreach" put on the board; null before one, or when the browser did not keep it. */
   const [outreachAdded, setOutreachAdded] = useState<number | null>(null);
+  /** PF-86: what the last download said, for the picks it was made with; another pick takes the line away. */
+  const [fileSaid, setFileSaid] = useState<{ said: string; picks: ReadonlySet<string> } | null>(null);
+  const fileLine = useRef<HTMLParagraphElement>(null);
   // The bar says itself when the browser did not keep the picks (PF-61).
   const [bulkRefused, setBulkRefused] = useState(false);
   const focusNext = useFocusNext();
   const onBoardKeys = new Set(saved ? boardRows(saved.workspace).map((row) => row.key) : []);
+
+  const fileLineText = fileSaid && fileSaid.picks === picked ? fileSaid.said : "";
+  // The file goes to the downloads folder without a word: the line that says so is brought into sight (it may be far above the bar).
+  useEffect(() => {
+    if (fileSaid) fileLine.current?.scrollIntoView({ block: "nearest" });
+  }, [fileSaid]);
 
   const all = tableRows(ranked);
   const rows = sortRows(filterRows(all, filters), sort);
@@ -164,7 +174,8 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
     const found = Object.fromEntries(Object.entries(lookups).flatMap(([id, { email }]) => (email ? [[id, email]] : [])));
     const exported = exportRows(ranked, ids, found);
     if (exported.length === 0) return;
-    downloadCsv(exportCsv(exported, to), `pipefinch-${to}.csv`);
+    downloadCsv(exportCsv(exported, to), exportFileName(to));
+    setFileSaid({ said: exportSaid(to, exported.length, withoutEmail(exported)), picks: picked });
     changeWorkspace((workspace) => logExport(workspace, { format: to, count: exported.length }, new Date()));
   }
 
@@ -210,6 +221,9 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
 
   const body = (
     <>
+      <p ref={fileLine} role="status" className={fileLineText ? "mt-2 scroll-mt-20 font-medium" : "sr-only"}>
+        {fileLineText}
+      </p>
       {lowHidden ? (
         <section aria-labelledby="no-fit-heading" className="card mt-2">
           <h2 id="no-fit-heading" className="sr-only">

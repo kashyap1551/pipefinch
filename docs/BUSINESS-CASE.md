@@ -59,7 +59,7 @@ This page uses the higher figure. A draft our checks reject costs the same.
 | 100 drafts × $0.0014 | €0.14 |
 | Left, before the lead search and everything left out | €26.41 (about 91%) |
 
-This is not yet a margin: the lead search is missing. A returned lead may cost at most €26.41 ÷ 150, about €0.17, before the price stops covering the three services. One paying user alone would not cover a $49 Hunter plan.
+This is not yet a margin: the lead search is missing. A returned lead may cost at most €26.41 ÷ 150, about €0.176, before the price stops covering the three services. One paying user alone would not cover a $49 Hunter plan.
 
 ## 6. How it would reach buyers (a plan, untried)
 

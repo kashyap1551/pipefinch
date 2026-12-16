@@ -57,6 +57,10 @@ The person's name is not sent to the AI. Their job title is.
 
 The reasons from the website count 3 at most, and each kind once. The profile counts 7 at most, so the total is 10. Nothing scores under 1.
 
+## The meaning check (PF-88, off)
+
+The quote check says a quote stands on the page, word for word. It cannot say the quote supports the sentence under it: "Our customers are hiring more sales reps" is on the page, and it is not a reason to call the company. The meaning check asks a second model, Claude Haiku 5.5 (not the Sonnet model that wrote the claims), one question about each reason and each fact of the brief: given only this sentence and this quote, does the quote support the sentence, yes or no. One call for all the claims of a research. A "no" takes the claim out, counted in the same "left out by the checks" number; a "yes" changes nothing, so it can only remove. If the call fails, is over the daily cap or answers in a shape we do not accept, the research stays as it is and one log line says the check did not run. It is **off** unless the setting `MEANING_CHECK_ENABLED` is exactly `true`. It has not been run for real: the 20 hand-written test pairs and the command to run them are in docs/rounds/PF-88.md and docs/MORNING.md, and its instruction text is a DRAFT.
+
 ## Limits on cost
 
 Every AI call has a `max_tokens`, a prompt under 100,000 tokens (estimated from its size, refused before it is sent), at most two calls at once, retries after "too busy" answers (429, 529), a place in the daily cap and one log line with its cost. The model of each step is set in one file, `lib/ai/models.ts`.

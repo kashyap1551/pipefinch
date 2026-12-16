@@ -1,0 +1,200 @@
+{
+ "about": "PF-88: 20 hand-written pairs, invented companies and quotes. 10 support, 10 do not. The 10 that do not are quotes that are on the page and use the right words but do not say what the sentence says: the cases the word-for-word check cannot catch. For a 'reason' the sentence is made by the code from its kind (tests/meaning.test.ts checks that it is the same).",
+ "pairs": [
+  {
+   "id": "S01",
+   "kind": "reason",
+   "type": "hiring_sales",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight is hiring people to sell.",
+   "quote": "We are hiring two account executives to grow our contract freight sales.",
+   "supports": true,
+   "why": "Names a sales role that is open."
+  },
+  {
+   "id": "S02",
+   "kind": "reason",
+   "type": "hiring",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight is hiring.",
+   "quote": "Open roles: Night Dispatcher, Columbus. Apply now.",
+   "supports": true,
+   "why": "A job that is open, with the way to apply."
+  },
+  {
+   "id": "S03",
+   "kind": "reason",
+   "type": "new_product",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight has something new: a product, a feature or a release.",
+   "quote": "Sample Freight now supports live tracking by text message for every load.",
+   "supports": true,
+   "why": "Says a feature is available now."
+  },
+  {
+   "id": "S04",
+   "kind": "reason",
+   "type": "expansion",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight is growing: a new office, a new market or a bigger team.",
+   "quote": "In October we opened a second terminal in Toledo.",
+   "supports": true,
+   "why": "A new site, dated."
+  },
+  {
+   "id": "S05",
+   "kind": "reason",
+   "type": "funding",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight has raised money.",
+   "quote": "Sample Freight has closed a EUR 12 million Series A led by Nordlicht Capital.",
+   "supports": true,
+   "why": "A funding round that has closed."
+  },
+  {
+   "id": "S06",
+   "kind": "reason",
+   "type": "new_leader",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight has a new leader: someone has just joined or taken a senior role.",
+   "quote": "Please welcome Maria Beispiel, who joined this month as our new Chief Operating Officer.",
+   "supports": true,
+   "why": "A senior person who has just joined."
+  },
+  {
+   "id": "S07",
+   "kind": "reason",
+   "type": "partnership",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight has a new partner or a new connection to another product.",
+   "quote": "We are now an official integration partner of RouteWorks, the dispatch software.",
+   "supports": true,
+   "why": "A new partner, and a connection to its product."
+  },
+  {
+   "id": "S08",
+   "kind": "fact",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight moves refrigerated loads in Ohio.",
+   "quote": "Our reefer fleet runs daily lanes across Ohio and Indiana.",
+   "supports": true,
+   "why": "Paraphrase: reefer is refrigerated, and Ohio is named."
+  },
+  {
+   "id": "S09",
+   "kind": "fact",
+   "company": "Beispiel Küchen",
+   "sentence": "The company builds custom kitchens for restaurants.",
+   "quote": "Wir planen und bauen maßgefertigte Küchen für Restaurants und Hotels.",
+   "supports": true,
+   "why": "A quote in German that says the same thing."
+  },
+  {
+   "id": "S10",
+   "kind": "fact",
+   "company": "Sample Shop",
+   "sentence": "Customers wait about two days for delivery.",
+   "quote": "Orders placed before noon leave the warehouse the same day, and most customers receive them within two working days.",
+   "supports": true,
+   "why": "A longer quote that gives the two days."
+  },
+  {
+   "id": "N01",
+   "kind": "reason",
+   "type": "hiring_sales",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight is hiring people to sell.",
+   "quote": "Our customers are hiring more sales reps than ever, so they turn to our scheduling tool.",
+   "supports": false,
+   "why": "A different subject: the customers hire, not the company."
+  },
+  {
+   "id": "N02",
+   "kind": "reason",
+   "type": "hiring",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight is hiring.",
+   "quote": "We are no longer hiring for this role. Thank you for your interest.",
+   "supports": false,
+   "why": "A negation: the job is closed."
+  },
+  {
+   "id": "N03",
+   "kind": "reason",
+   "type": "funding",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight has raised money.",
+   "quote": "We hope to raise our first round next year.",
+   "supports": false,
+   "why": "A plan, not money raised."
+  },
+  {
+   "id": "N04",
+   "kind": "reason",
+   "type": "new_product",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight has something new: a product, a feature or a release.",
+   "quote": "Our first release shipped in 2014 and it has been our most popular product ever since.",
+   "supports": false,
+   "why": "An old event shown as something new."
+  },
+  {
+   "id": "N05",
+   "kind": "reason",
+   "type": "partnership",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight has a new partner or a new connection to another product.",
+   "quote": "Our competitor Hauler One announced a partnership with RouteWorks.",
+   "supports": false,
+   "why": "About a competitor, not the company."
+  },
+  {
+   "id": "N06",
+   "kind": "reason",
+   "type": "expansion",
+   "company": "Growth Logistics",
+   "sentence": "Growth Logistics is growing: a new office, a new market or a bigger team.",
+   "quote": "Growth is in our name: Growth Logistics, since 1986.",
+   "supports": false,
+   "why": "A name and a slogan, no growth stated."
+  },
+  {
+   "id": "N07",
+   "kind": "reason",
+   "type": "new_leader",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight has a new leader: someone has just joined or taken a senior role.",
+   "quote": "Our founder, Karl Muster, still answers customer emails himself.",
+   "supports": false,
+   "why": "A long-standing leader, nothing new."
+  },
+  {
+   "id": "N08",
+   "kind": "fact",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight serves 500 customers.",
+   "quote": "We have served customers in 500 cities.",
+   "supports": false,
+   "why": "The number is about cities, not customers."
+  },
+  {
+   "id": "N09",
+   "kind": "fact",
+   "company": "Sample Shop",
+   "sentence": "The company offers same-day delivery.",
+   "quote": "Same-day delivery is not available in all areas; most orders take two to three days.",
+   "supports": false,
+   "why": "Says the opposite for most orders."
+  },
+  {
+   "id": "N10",
+   "kind": "reason",
+   "type": "expansion",
+   "company": "Sample Freight",
+   "sentence": "Sample Freight is growing: a new office, a new market or a bigger team.",
+   "quote": "We are a family company with offices in Columbus and Toledo.",
+   "supports": false,
+   "why": "Says what exists, not that it is growing."
+  }
+ ]
+}

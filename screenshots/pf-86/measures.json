@@ -1,0 +1,1794 @@
+[
+ {
+  "step": "01-home",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [],
+  "smallestText": 11,
+  "axe": [],
+  "problems": []
+ },
+ {
+  "step": "02-find-leads-empty",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [],
+  "smallestText": 12,
+  "axe": [],
+  "problems": []
+ },
+ {
+  "step": "03-find-leads-example",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "input \"\" 16x16",
+   "a \"What is sent?\" 76x15"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": []
+ },
+ {
+  "step": "04-describe-empty-ai-on",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "a \"What is sent?\" 76x15"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "05-describe-typed-ai-on",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "a \"What is sent?\" 76x15"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "06-describe-profile-ai-on",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "a \"What is sent?\" 76x15",
+   "input \"\" 16x16",
+   "a \"What is sent?\" 76x15"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "07-confirm-bar",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "input \"\" 16x16",
+   "a \"What is sent?\" 76x15"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "08-leads",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "09-lead-panel",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "10-research",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "11-research-result",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "12-draft-en",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "13-draft-de",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "14-picked",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "15-export-menu",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "16-after-export",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "17-saved-lists",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select: Transportation, trucking and… +1\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "18-outreach",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "19-import",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "20-settings",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "a \"What is sent?\" 76x15"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "21-plans",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "22-privacy",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [
+   "a \"chinmay@chinmaykashyap.com\" 213x17"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "23-not-found",
+  "pass": "computer-light",
+  "sideways": false,
+  "smallTargets": [],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi",
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "step": "01-home",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [],
+  "smallestText": 11,
+  "axe": [],
+  "problems": []
+ },
+ {
+  "step": "02-find-leads-empty",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [],
+  "smallestText": 12,
+  "axe": [],
+  "problems": []
+ },
+ {
+  "step": "03-find-leads-example",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "input \"\" 16x16",
+   "a \"What is sent?\" 76x15"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": []
+ },
+ {
+  "step": "04-describe-empty-ai-on",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "a \"What is sent?\" 76x15"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "05-describe-typed-ai-on",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "a \"What is sent?\" 76x15"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "06-describe-profile-ai-on",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "a \"What is sent?\" 76x15",
+   "input \"\" 16x16",
+   "a \"What is sent?\" 76x15"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "07-confirm-bar",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "input \"\" 16x16",
+   "a \"What is sent?\" 76x15"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "08-leads",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "09-lead-panel",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "10-research",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "11-research-result",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "12-draft-en",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "13-draft-de",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "14-picked",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "15-export-menu",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "16-after-export",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select all shown leads\" 16x16",
+   "input \"Select Taylor Example\" 16x16",
+   "button \"Taylor Example\" 102x20",
+   "input \"Select Alex Sample\" 16x16",
+   "button \"Alex Sample\" 83x20",
+   "input \"Select Casey Demo\" 16x16",
+   "button \"Casey Demo\" 85x20",
+   "input \"Select Jamie Sample\" 16x16",
+   "button \"Jamie Sample\" 94x20",
+   "input \"Select Morgan Test\" 16x16",
+   "button \"Morgan Test\" 84x20",
+   "input \"Select Drew Sample\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "17-saved-lists",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "input \"Select: Transportation, trucking and… +1\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "18-outreach",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "19-import",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "20-settings",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "a \"What is sent?\" 76x15"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "21-plans",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "22-privacy",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [
+   "a \"chinmay@chinmaykashyap.com\" 213x17"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "23-not-found",
+  "pass": "computer-dark",
+  "sideways": false,
+  "smallTargets": [],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi",
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "step": "01-home",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "a \"Enter access code\" 147x40",
+   "a \"Planned prices\" 99x40",
+   "a \"Open the demo\" 143x42",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 11,
+  "axe": [],
+  "problems": []
+ },
+ {
+  "step": "02-find-leads-empty",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "select \"Choose an exampleSample Dispatch (United\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "button \"Fill it in myself\" 130x42",
+   "a \"Rank your own list (CSV)\" 199x42",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": []
+ },
+ {
+  "step": "03-find-leads-example",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "select \"Choose an exampleSample Dispatch (United\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "button \"Fill it in myself\" 129x42",
+   "a \"Rank your own list (CSV)\" 199x42",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "input \"\" 16x16",
+   "button \"Remove Transportation, trucking and rail\" 40x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": []
+ },
+ {
+  "step": "04-describe-empty-ai-on",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "select \"Choose an exampleSample Dispatch (United\" 316x42",
+   "a \"What is sent?\" 76x15",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "button \"Suggest my customer profile\" 229x42",
+   "button \"Fill it in myself\" 129x42",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "a \"Privacy\" 50x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "05-describe-typed-ai-on",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "select \"Choose an exampleSample Dispatch (United\" 316x42",
+   "a \"What is sent?\" 76x15",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "button \"Suggest my customer profile\" 229x42",
+   "button \"Fill it in myself\" 129x42",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "a \"Privacy\" 50x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "06-describe-profile-ai-on",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "select \"Choose an exampleSample Dispatch (United\" 316x42",
+   "a \"What is sent?\" 76x15",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "button \"Suggest my customer profile\" 227x42",
+   "button \"Fill it in myself\" 129x42",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "input \"\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "07-confirm-bar",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "select \"Choose an exampleSample Dispatch (United\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "button \"Fill it in myself\" 129x42",
+   "a \"Rank your own list (CSV)\" 199x42",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "input \"\" 16x16",
+   "button \"Remove Transportation, trucking and rail\" 40x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "08-leads",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "09-lead-panel",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "10-research",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "11-research-result",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "12-draft-en",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "13-draft-de",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "14-picked",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "15-export-menu",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "16-after-export",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "17-saved-lists",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "a \"Find leads\" 103x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "input \"Select: Transportation, trucking and… +1\" 16x16",
+   "button \"Open: Transportation, trucking and… +1 ·\" 58x42",
+   "button \"Delete: Transportation, trucking and… +1\" 58x42",
+   "button \"Copy\" 69x42",
+   "button \"Report a wrong draft\" 118x40",
+   "button \"Copy\" 69x42",
+   "button \"Report a wrong draft\" 118x40",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "18-outreach",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "a \"Find leads\" 69x40",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 14,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "19-import",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "input \"\" 316x42",
+   "button \"Download a sample file\" 189x42",
+   "summary \"Which columns are read\" 316x40",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 14,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "20-settings",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "input \"\" 316x42",
+   "button \"Save address\" 125x42",
+   "a \"What is sent?\" 76x15",
+   "input \"\" 316x42",
+   "button \"Save name\" 108x42",
+   "select \"Theme\" 240x42",
+   "button \"Delete everything\" 152x42",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "21-plans",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 14,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "22-privacy",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "a \"chinmay@chinmaykashyap.com\" 213x17",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 14,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "23-not-found",
+  "pass": "phone-light",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "a \"Find leads\" 103x42",
+   "a \"First page\" 101x42",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 14,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi",
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ },
+ {
+  "step": "01-home",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "a \"Enter access code\" 147x40",
+   "a \"Planned prices\" 99x40",
+   "a \"Open the demo\" 143x42",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 11,
+  "axe": [],
+  "problems": []
+ },
+ {
+  "step": "02-find-leads-empty",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "select \"Choose an exampleSample Dispatch (United\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "button \"Fill it in myself\" 130x42",
+   "a \"Rank your own list (CSV)\" 199x42",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": []
+ },
+ {
+  "step": "03-find-leads-example",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "select \"Choose an exampleSample Dispatch (United\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "button \"Fill it in myself\" 129x42",
+   "a \"Rank your own list (CSV)\" 199x42",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "input \"\" 16x16",
+   "button \"Remove Transportation, trucking and rail\" 40x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": []
+ },
+ {
+  "step": "04-describe-empty-ai-on",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "select \"Choose an exampleSample Dispatch (United\" 316x42",
+   "a \"What is sent?\" 76x15",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "button \"Suggest my customer profile\" 229x42",
+   "button \"Fill it in myself\" 129x42",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "a \"Privacy\" 50x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "05-describe-typed-ai-on",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "select \"Choose an exampleSample Dispatch (United\" 316x42",
+   "a \"What is sent?\" 76x15",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "button \"Suggest my customer profile\" 229x42",
+   "button \"Fill it in myself\" 129x42",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "a \"Privacy\" 50x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "06-describe-profile-ai-on",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "select \"Choose an exampleSample Dispatch (United\" 316x42",
+   "a \"What is sent?\" 76x15",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "button \"Suggest my customer profile\" 227x42",
+   "button \"Fill it in myself\" 129x42",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "input \"\" 16x16"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "07-confirm-bar",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "select \"Choose an exampleSample Dispatch (United\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "input \"\" 316x42",
+   "button \"Fill it in myself\" 129x42",
+   "a \"Rank your own list (CSV)\" 199x42",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "input \"\" 16x16",
+   "button \"Remove Transportation, trucking and rail\" 40x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "08-leads",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "09-lead-panel",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "10-research",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "11-research-result",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "12-draft-en",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "13-draft-de",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "14-picked",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "15-export-menu",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "16-after-export",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "button \"▶Your confirmed profile\" 328x32",
+   "summary \"How fit is decided\" 328x32",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "select \"Fit\" 105x40",
+   "select \"Country\" 105x40",
+   "select \"Industry\" 105x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "17-saved-lists",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "a \"Find leads\" 103x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "input \"Select: Transportation, trucking and… +1\" 16x16",
+   "button \"Open: Transportation, trucking and… +1 ·\" 58x42",
+   "button \"Delete: Transportation, trucking and… +1\" 58x42",
+   "button \"Copy\" 69x42",
+   "button \"Report a wrong draft\" 118x40",
+   "button \"Copy\" 69x42",
+   "button \"Report a wrong draft\" 118x40",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "18-outreach",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "summary \"Export\" 78x42",
+   "button \"HubSpot\" 198x42",
+   "button \"Pipedrive\" 198x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "a \"Find leads\" 69x40",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 14,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "19-import",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "input \"\" 316x42",
+   "button \"Download a sample file\" 189x42",
+   "summary \"Which columns are read\" 316x40",
+   "summary \"Access code\" 328x32",
+   "input \"\" 328x42",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 14,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "20-settings",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "input \"\" 316x42",
+   "button \"Save address\" 125x42",
+   "a \"What is sent?\" 76x15",
+   "input \"\" 316x42",
+   "button \"Save name\" 108x42",
+   "select \"Theme\" 240x42",
+   "button \"Delete everything\" 152x42",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 12,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "21-plans",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 14,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "22-privacy",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "a \"chinmay@chinmaykashyap.com\" 213x17",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 14,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi"
+  ]
+ },
+ {
+  "step": "23-not-found",
+  "pass": "phone-dark",
+  "sideways": false,
+  "smallTargets": [
+   "button \"Open menu\" 42x42",
+   "button \"Change theme (now: System)\" 42x42",
+   "a \"Find leads\" 103x42",
+   "a \"First page\" 101x42",
+   "a \"Privacy\" 50x40",
+   "a \"Plans\" 40x40"
+  ],
+  "smallestText": 14,
+  "axe": [],
+  "problems": [
+   "page error: Minified React error #418; visit https://react.dev/errors/418?args[]=HTML&args[]= for the full message or use the non-mi",
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+ }
+]

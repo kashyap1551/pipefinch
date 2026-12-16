@@ -254,7 +254,25 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
               </p>
               {/* PF-68: the question first, then the box, then what sending it means (it stood above the question). */}
               {aiOn && <Consent id="send-notice">{UI.sendNotice}</Consent>}
+              {/* PF-86: with AI off nothing reads a text of one's own; an example's text is what the page itself put there. */}
+              {!aiOn && !EXAMPLES.some((e) => e.description === description) && <p className="text-xs text-muted">{UI.descriptionNoAi}</p>}
             </div>
+
+            {/* PF-86: on a phone the profile stands under the whole form; this takes the reader to it. Beside the form it is already in sight. */}
+            {shown && (
+              <a
+                href="#proposal-heading"
+                className="text-link order-2 mt-3 self-start lg:hidden"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const heading = document.getElementById("proposal-heading");
+                  heading?.scrollIntoView();
+                  heading?.focus({ preventScroll: true });
+                }}
+              >
+                {UI.profileBelow}
+              </a>
+            )}
 
             {/* PF-83: your own company and the companies to leave out. They add to the description; nothing here is required. */}
             <div className="order-3 mt-3 flex flex-col gap-3">
@@ -348,7 +366,7 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
 
           {shown ? (
             <section aria-labelledby="proposal-heading">
-              <h2 id="proposal-heading" className="section-heading">
+              <h2 id="proposal-heading" tabIndex={-1} className="section-heading scroll-mt-20 outline-none">
                 {UI.proposalHeading}
               </h2>
               <p className="text-muted">{{ ai: UI.sourceAi, example: UI.sourceExample, own: UI.sourceOwn }[shown.source]}</p>

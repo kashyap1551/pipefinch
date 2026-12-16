@@ -1,0 +1,2 @@
+rows with a checkbox: 9
+export file: pipefinch-hubspot.csv, 9 lines, header: ﻿First name,Last name,Email,Job title,LinkedIn URL,Company name,Company domain name,Industry,LinkedIn company page,Pipefinch industry,Pipefinch full name,Pipefinch role,Pipefinch levels,Pipefinch company size,Pipefinch company HQ country,Pipefinch company HQ city,Pipefinch job start date,Pipefinch l

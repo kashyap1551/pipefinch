@@ -1,11 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { DRAFT_MESSAGES, DRAFT_NEXT } from "@/lib/email/draftMessages";
 import type { Language } from "@/lib/email/draftTypes";
 import type { DraftView } from "@/lib/email/draftView";
+import { readSignature } from "@/lib/email/signature";
 import { factShown } from "@/lib/leads/display";
 import { rememberDraftKind } from "@/lib/workspace/board";
+import { browserStorage } from "@/lib/workspace/store";
 import { UI } from "../wording";
 import { changeWorkspace } from "../workspace/useWorkspace";
 import { ThisIsWrong } from "./ThisIsWrong";
@@ -32,6 +35,8 @@ export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, lead
   const [copy, setCopy] = useState<{ of: string; message: string } | null>(null);
   const { draft, language } = shown;
   const text = `${draft.subject}\n\n${draft.body}`;
+  // PF-86: a draft is signed in the browser (lib/email/signature.ts); with no name saved the seller is told where to put it.
+  const unsigned = readSignature(browserStorage()) === "";
 
   async function copyText() {
     try {
@@ -78,6 +83,14 @@ export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, lead
           </li>
         ))}
       </ul>
+      {unsigned && (
+        <p className="mt-2 text-muted">
+          {UI.draftNoName}{" "}
+          <Link href="/settings" className="text-link">
+            {UI.draftNoNameLink}
+          </Link>
+        </p>
+      )}
       <p className="consent mt-2">{UI.consentNote}</p>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <button type="button" className="btn" onClick={() => void copyText()}>

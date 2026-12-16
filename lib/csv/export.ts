@@ -1,4 +1,5 @@
 import { cityName, countryName } from "../leads/display";
+import { normalizeDomain } from "../leads/normalize";
 import { NAME_SPLIT_NOTE, namesForExport } from "../leads/names";
 import type { Lead } from "../leads/types";
 import { FIT_NAMES } from "../ranking/fitNames";
@@ -74,7 +75,8 @@ const COLUMNS = {
     ["Job title", ({ lead }) => lead.person.jobTitle],
     ["LinkedIn URL", ({ lead }) => lead.person.linkedinUrl],
     ["Company name", ({ lead }) => lead.company.name],
-    ["Company domain name", ({ lead }) => lead.company.domain],
+    // HubSpot keeps a domain up to the top-level domain and drops what follows (set-up page, PF-87): so nothing else is written.
+    ["Company domain name", ({ lead }) => normalizeDomain(lead.company.domain)],
     // A fixed list in HubSpot: empty unless there is an exact value there (hubspotIndustry.ts). Ours is kept beside it.
     ["Industry", ({ lead }) => hubspotIndustry(lead.company.industry)],
     ["LinkedIn company page", ({ lead }) => lead.company.linkedinUrl],
@@ -91,7 +93,7 @@ const COLUMNS = {
     ["Person - Job title", ({ lead }) => lead.person.jobTitle],
     ["Person - LinkedIn URL", ({ lead }) => lead.person.linkedinUrl],
     ["Organization - Name", ({ lead }) => lead.company.name],
-    ["Organization - Website", ({ lead }) => lead.company.domain],
+    ["Organization - Website", ({ lead }) => normalizeDomain(lead.company.domain)],
     ["Organization - Industry", ({ lead }) => lead.company.industry],
     ["Organization - LinkedIn profile", ({ lead }) => lead.company.linkedinUrl],
     ...OWN_COLUMNS,
