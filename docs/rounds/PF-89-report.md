@@ -12,10 +12,10 @@ Four documents were read number by number: **README.md**, **private/CASE-STUDY-S
 | - | - | - | - |
 | README, Status and limits: companies researched | "tried on five companies … two refused automated readers, so three gave briefs" | "tried on eleven companies … two refused automated readers and nine were read" | Five is the count of PF-73 to PF-76 (TeamViewer, Pipedrive, Typeform, Personio, Contentful). PF-85 later read six more (PostHog, Buffer, Cal.com, Supabase, Sentry, Vercel; the first three had been in PF-82 too). 5 + 6 = 11; 11 − 2 refused = 9 |
 | README, same bullet: paid run | "The newest checks have not had a paid run yet." | "In the last paid run, on 15 December 2026, six companies each gave three or more reasons to call that passed the quote check (I doubted one line; the reviewer, an AI, ruled it supported)." | False since PF-82 and PF-85 (US$0.1788 and US$0.4035). The PF-85 pass rests on the reviewer's ruling on Buffer's line, so the sentence says so |
-| README, Status and limits: tests | "On 14 December 2026, 2,723 small code tests and 363 browser tests passed." | "On 16 December 2026, 3,154 small code tests passed, and 438 browser tests passed with 23 skipped and none failed." | Counts of the runs of this night: `npm run verify` (134 files, 3,154) and the full browser run of PF-87 (438 passed, 23 skipped, 0 failed, 32.5 minutes) |
+| README, Status and limits: tests | "On 14 December 2026, 2,723 small code tests and 363 browser tests passed." | "On 16 December 2026, 3,154 small code tests passed, and 448 browser tests passed with 23 skipped and none failed." (first written as 438, the count at PF-89; PF-91 added 10 browser tests and its fourth full run gave 448) | Counts of the runs of this night: `npm run verify` (134 files, 3,154) and the full browser run of PF-87 (438 passed, 23 skipped, 0 failed, 32.5 minutes; later 448 with PF-91's spec) |
 | docs/BUSINESS-CASE.md §5: most a returned lead may cost | "about €0.17" | "about €0.176" | 26.41 ÷ 150 = 0.1761. "€0.17" rounds down; "about €0.18" would have broken tests/businessCase.test.ts, whose own comment says 0.176. The test is unchanged |
 
-The wording of the README bullet is a DRAFT (docs/WORDING.md, PF-89 section) until the owner approves it. The README's test counts will be brought up to date again at the end of the night (PF-91).
+The wording of the README bullet is a DRAFT (docs/WORDING.md, PF-89 section) until the owner approves it. The README's test counts were brought up to date again at the end of the night (PF-91: 448).
 
 ## Every number, and where it comes from
 
@@ -39,7 +39,7 @@ The wording of the README bullet is a DRAFT (docs/WORDING.md, PF-89 section) unt
 | 4 of 5 email drafts | drafts accepted by the checks | same line ("Drafts on Haiku 5.5: 4 of 5 accepted") | true |
 | five → eleven companies; two refused; nine read | real companies tried | DECISIONS 2026-12-13 (five, two refused); docs/rounds/PF-85-report.md (six more) | **fixed** |
 | 15 December 2026; six companies; three or more reasons | last paid run | docs/rounds/PF-85-report.md; Buffer ruling in DECISIONS | **fixed** (was "no paid run yet") |
-| 2,723 → 3,154 code tests; 363 → 438 browser tests; 23 skipped | test counts | verify of 16 December; browser run log | **fixed** |
+| 2,723 → 3,154 code tests; 363 → 438 → 448 browser tests (438 at PF-89, 448 after PF-91's axe spec); 23 skipped | test counts | verify of 16 December; browser run log | **fixed** |
 | "once" (n8n and Google Sheets) | CRM webhook tries | docs/CRM-WEBHOOK.md | true |
 | Next.js 16, Tailwind 4 | versions | package.json | not a claim of measure; true |
 

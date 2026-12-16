@@ -1213,4 +1213,4 @@ No sentence on the site changes. One AI instruction text is new; it is not read 
 | Status | Where | Sentence |
 | - | - | - |
 | DRAFT (PF-89) | README.md, "Status and limits", the bullet "Research has had little real use" | Research has had little real use. It was tried on eleven companies, from my own computer and not yet on the live site: two refused automated readers and nine were read. In the last paid run, on 15 December 2026, six companies each gave three or more reasons to call that passed the quote check (I doubted one line; the reviewer, an AI, ruled it supported). |
-| DRAFT (PF-89) | README.md, "Status and limits", the last bullet (counts only) | On 16 December 2026, 3,154 small code tests passed, and 438 browser tests passed with 23 skipped and none failed. |
+| DRAFT (PF-89) | README.md, "Status and limits", the last bullet (counts only) | On 16 December 2026, 3,154 small code tests passed, and 448 browser tests passed with 23 skipped and none failed. |

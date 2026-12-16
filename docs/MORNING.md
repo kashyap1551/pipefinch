@@ -1,6 +1,23 @@
 # Morning
 
-**Summary (written at the end of the night).** To be filled in.
+**Summary of the night (16 December).** Nothing was merged and nothing paid was run.
+
+**Done, on branch `overnight-1216`:**
+- **PF-86:** walked the demo like a first-time seller; 16 issues found, the top 5 fixed.
+- **PF-87:** the CSV files checked against HubSpot's and Pipedrive's import pages; two real faults fixed.
+- **PF-88:** the meaning check is built but **off and never run on a real model**.
+- **PF-89:** every number in four documents traced; four were wrong and are fixed.
+- **PF-90:** the user test kit is in `private/`.
+- **PF-91:** the checks ran several times, all green (3,154 code tests, 448 browser tests, 0 failed). Every page passes the accessibility scan. No dead README link.
+
+**What did not work:** I could not open the pull request (no `gh` on this computer). Three code tests timed out once while other programs loaded the machine; they pass alone, so the time limit was raised.
+
+**What you must do:**
+1. Open the pull request: https://github.com/kashyap1551/pipefinch/compare/main...overnight-1216?expand=1 (text in `docs/OVERNIGHT-PR.md`). Do not merge before you have read the steps below.
+2. Do the 5-minute CSV import test (PF-87).
+3. Run `npm run pf88` (free), then, if you agree, `PF88_GO=yes npm run pf88` (about 1 cent).
+4. Read and approve the user test kit and recruit five sellers (PF-90).
+5. Approve the new draft words (`docs/WORDS-TO-APPROVE.md`).
 
 ---
 
