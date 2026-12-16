@@ -68,7 +68,7 @@ const ask = (fetch: typeof globalThis.fetch, options: { maxRetries?: number } = 
 
 describe("the steps and their models", () => {
   it("names one model for each AI step, in one place", () => {
-    expect(Object.keys(AI_STEPS).sort()).toEqual(["brief", "draft", "profile", "research", "titles"]);
+    expect(Object.keys(AI_STEPS).sort()).toEqual(["brief", "draft", "meaning", "profile", "research", "titles"]);
     expect(AI_STEPS.draft.model).toBe("claude-haiku-5-5");
     for (const step of ["profile", "research", "brief"] as const) expect(AI_STEPS[step].model, step).toBe("claude-sonnet-5-5");
     for (const [name, step] of Object.entries(AI_STEPS)) {

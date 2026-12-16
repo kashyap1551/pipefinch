@@ -37,3 +37,5 @@
 - The step with AI on uses an answer made in the browser, so what the real AI says was not part of the walk. From that step on, `measures.json` lists a React hydration error (#418); it comes from the walk's own rewrite of the page for that step, and the steps before it have none.
 - The pictures are 11 MB (`screenshots/pf-86`) and 1.4 MB (`screenshots/pf-86-after`) in the repository.
 - The changed `screenshots/pf-64` files in the working tree are from live checks of earlier rounds; they were not committed.
+
+**Update, 16 December (PF-87's full run, which includes this round's code):** 438 passed, 23 skipped, 0 failed. The four timeouts of the first run did not return, which fits the reading that they came from load.

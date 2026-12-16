@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
     "/api/profile": ["./docs/wording/ICP-INSTRUCTIONS.md", "./docs/wording/ICP-SITE-NOTE.md"],
     "/api/search": ["./docs/wording/TITLE-INSTRUCTIONS.md"],
     "/api/draft": ["./docs/wording/EMAIL-INSTRUCTIONS.md"],
-    "/api/research": ["./docs/wording/RESEARCH-INSTRUCTIONS.md", "./docs/wording/BRIEF-INSTRUCTIONS.md"],
+    "/api/research": ["./docs/wording/RESEARCH-INSTRUCTIONS.md", "./docs/wording/BRIEF-INSTRUCTIONS.md", "./docs/wording/MEANING-INSTRUCTIONS.md"],
   },
   turbopack: {
     resolveAlias: testDrafts,

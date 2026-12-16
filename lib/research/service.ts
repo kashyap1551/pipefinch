@@ -5,7 +5,7 @@ import { answerFormat } from "../ai/answerFormat";
 import { aiFailureKind, aiReport, type AiReport } from "../ai/failure";
 import { AI_STEPS } from "../ai/models";
 import { anthropicKeyInUse, stepModel } from "../ai/provider";
-import { readSwitches, type Switches } from "../config/switches";
+import { meaningCheckOn, readSwitches, type Switches } from "../config/switches";
 import { DESCRIPTION_MAX, DESCRIPTION_MIN } from "../icp/proposal";
 import type { Lead } from "../leads/types";
 import { loggedModel } from "../log/aiCall";
@@ -13,6 +13,7 @@ import { dataCall, logCall, type CallRoute } from "../log/call";
 import { companyHost } from "./address";
 import { briefSchema, checkBrief } from "./brief";
 import { readResearchInstructions, type ResearchStep } from "./instructions";
+import { applyMeaning, serverMeaningDeps, type MeaningDeps } from "./meaning";
 import { researchError, type ResearchError, type ResearchErrorKind } from "./messages";
 import { getPublic } from "./net";
 import { buildBriefPrompt, buildResearchPrompt } from "./prompts";
@@ -36,6 +37,8 @@ export type ResearchDeps = AiAllowance & {
   /** With it, each call writes one log line. */
   callRoute?: CallRoute;
   maxRetries?: number;
+  /** PF-88: the meaning check. Absent unless MEANING_CHECK_ENABLED is "true"; without it the research is exactly what it was. */
+  meaning?: MeaningDeps;
   /** Told what was read, what the checks left out and which quotes they refused. For the owner's own runs: the app does not set it. */
   seen?: (found: { pages: Page[]; dropped: string[]; refused: Refusal[] }) => void;
 };
@@ -49,6 +52,7 @@ export function serverResearchDeps(env: Record<string, string | undefined> = pro
     get: getPublic(),
     report: aiReport(console.error, anthropicKeyInUse(env) ?? env.OPENROUTER_API_KEY),
     callRoute,
+    ...(meaningCheckOn(env) ? { meaning: serverMeaningDeps(env, allowance, callRoute) } : {}),
   };
 }
 
@@ -100,9 +104,11 @@ export async function researchCompany({ lead, sellerDescription }: ResearchInput
     const refuse = (refusal: Refusal) => void refused.push(refusal);
     const found = checkSignals(await ask("research", research, buildResearchPrompt(lead.company.name, pages), signalsSchema), pages, lead.company.name, refuse);
     const base: Research = { pages: pages.map(({ url, kind }) => ({ url, kind })), signals: found.signals, droppedSignals: found.dropped, brief: null, droppedSentences: 0 };
-    const without = (noBrief: Research["noBrief"]): ResearchResult => {
+    // PF-88: with the meaning check on, one more call takes out the claims whose quote does not support them.
+    const judged = (research: Research) => (deps.meaning ? applyMeaning(research, lead.company.name, deps.meaning) : research);
+    const without = async (noBrief: Research["noBrief"]): Promise<ResearchResult> => {
       deps.seen?.({ pages, dropped: [], refused });
-      return { ok: true, research: { ...base, noBrief } };
+      return { ok: true, research: await judged({ ...base, noBrief }) };
     };
     if (!writer) return without("needs_description");
     if (!(await deps.takeCall())) return without("daily_cap");
@@ -112,7 +118,7 @@ export async function researchCompany({ lead, sellerDescription }: ResearchInput
       const prompt = buildBriefPrompt({ companyName: lead.company.name, sellerDescription: description, jobTitle: lead.person.jobTitle, signals: found.signals, pages });
       const checked = checkBrief(await ask("brief", writer, prompt, briefSchema), pages, { sellerDescription: description, lead }, refuse);
       deps.seen?.({ pages, dropped: checked.dropped, refused });
-      return { ok: true, research: { ...base, brief: checked.brief, droppedSentences: checked.dropped.length, ...(checked.brief ? {} : { noBrief: "nothing_held" as const }) } };
+      return { ok: true, research: await judged({ ...base, brief: checked.brief, droppedSentences: checked.dropped.length, ...(checked.brief ? {} : { noBrief: "nothing_held" as const }) }) };
     } catch (error) {
       deps.report?.(error, { sent, names });
       return without("failed");

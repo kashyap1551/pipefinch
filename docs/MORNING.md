@@ -21,3 +21,12 @@ What it is for: the tests prove the file is well formed and follows what the two
 4. **Pipedrive** (free account): Settings, **Import data**, "From a spreadsheet", upload `pipefinch-pipedrive.csv`. On the mapping page write down which of **Person - Name, Person - First name, Person - Last name, Person - Email, Organization - Name, Organization - Website, Organization - Industry** Pipedrive mapped by itself (the pages do not say). Finish the import; check that people are linked to their organizations.
 5. **Delete** the invented contacts, companies and people you made (select all from the import, delete).
 6. Tell the reviewer: for each CRM, (a) what mapped by itself, (b) rows imported and rows skipped, with the CRM's reason, (c) anything odd. The report docs/rounds/PF-87-report.md has the list of what the pages say, so the reviewer can see what the test was meant to settle.
+
+## PF-88: the meaning check (about 2 minutes, costs under 1 cent)
+
+Nothing is turned on. The check is off, and the 20 test pairs have not been run on a real model.
+
+1. **See the cost first (free):** in the Terminal, in the project folder, run `npm run pf88`. It prints the pairs, the model, the price and the estimated cost (about US$0.001; worst case US$0.006) and makes no call.
+2. **Run it for real (your go):** `PF88_GO=yes npm run pf88`. It uses your own OpenRouter key from `.env.local` (you do not paste it anywhere) and **stops before the spend passes US$0.05**. It writes what the model said to `private/pf88/result.json`.
+3. **Read the last lines.** The bar: at least 18 of 20 right, no pair that does not support judged "supports", at most 2 true pairs rejected. Tell the reviewer the lines, and which pairs missed.
+4. **Do not turn the check on in the app yet.** The setting is `MEANING_CHECK_ENABLED=true`; it needs the instruction text docs/wording/MEANING-INSTRUCTIONS.md approved first (it is a DRAFT) and the run above to pass.

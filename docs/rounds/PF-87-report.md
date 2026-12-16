@@ -31,7 +31,7 @@
 
 ## Checks
 
-`npm run verify` and the browser run: see the last lines of this file.
+`npm run verify` before the commit: tsc OK, lint 0/0, 132 files, 3,114 tests, build OK. The full browser run of 16 December (port 3203, 32.5 minutes): **438 passed, 23 skipped, 0 failed**, including the two new tests of this round on a computer and a phone. This is also the clean full run that PF-86 lacked (its own run had four 30-second timeouts under load).
 
 ## Limits
 

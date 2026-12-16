@@ -33,6 +33,8 @@ export const AI_STEPS = {
   brief: { model: "claude-sonnet-5-5", openRouterModel: "anthropic/claude-sonnet-5.5", effort: "medium", maxTokens: 6000, timeoutMs: 60_000, promptVersion: "brief-1" },
   /** PF-84: a role and a level for job titles the word list cannot read. The cheapest model that passed the 50-title set (docs/quality/TITLE-SET.md). */
   titles: { model: "claude-haiku-5-5", openRouterModel: "anthropic/claude-haiku-5.5", effort: "low", maxTokens: 6000, timeoutMs: 30_000, promptVersion: "titles-1" },
+  /** PF-88: does a quote support the sentence it stands under? Another and cheaper model than the one that wrote the sentence. Off unless MEANING_CHECK_ENABLED is "true". */
+  meaning: { model: "claude-haiku-5-5", openRouterModel: "anthropic/claude-haiku-5.5", effort: "low", maxTokens: 3000, timeoutMs: 30_000, promptVersion: "meaning-1" },
 } as const satisfies Record<string, StepConfig>;
 
 export type AiStep = keyof typeof AI_STEPS;

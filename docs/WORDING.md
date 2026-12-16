@@ -1199,3 +1199,18 @@ Six sentences, for the five fixes of docs/rounds/PF-86-issues.md.
 | - | - | - |
 | DRAFT (PF-87) | Leads, after a HubSpot download, added to the line that names the file; {count} is a number | Leads without an email address: {count}. HubSpot's contact import needs an email for each contact. |
 | DRAFT (PF-87) | Leads, after a Pipedrive download, added to the line that names the file; {count} is a number | Leads without an email address: {count}. Pipedrive suggests an email or phone number for each person. |
+
+## PF-88: the meaning check (docs/wording/MEANING-INSTRUCTIONS.md)
+
+No sentence on the site changes. One AI instruction text is new; it is not read by any visitor, and it is used only when MEANING_CHECK_ENABLED is exactly "true" (off by default).
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-88) | AI instruction text, sent with the claims of one research to a second model | The whole of docs/wording/MEANING-INSTRUCTIONS.md (nine rules: one answer per claim; true only if the quote says what the sentence says; false for a quote about someone else, a denial or a plan, something old, a bare name or a slogan; use only the words of the two texts; when unsure, false). |
+
+## PF-89: every number true (README.md)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-89) | README.md, "Status and limits", the bullet "Research has had little real use" | Research has had little real use. It was tried on eleven companies, from my own computer and not yet on the live site: two refused automated readers and nine were read. In the last paid run, on 15 December 2026, six companies each gave three or more reasons to call that passed the quote check (I doubted one line; the reviewer, an AI, ruled it supported). |
+| DRAFT (PF-89) | README.md, "Status and limits", the last bullet (counts only) | On 16 December 2026, 3,154 small code tests passed, and 438 browser tests passed with 23 skipped and none failed. |

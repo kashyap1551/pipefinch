@@ -7,6 +7,9 @@ import { withoutTitle } from "../icp/instructions";
 
 export type ResearchStep = "research" | "brief";
 
+/** PF-88: the instruction text of the meaning check. DRAFT until the owner approves it. */
+export const readMeaningInstructions = (): string => withoutTitle(readFileSync(join(process.cwd(), "docs", "wording", "MEANING-INSTRUCTIONS.md"), "utf8")).trim();
+
 export const readResearchInstructions = (step: ResearchStep): string =>
   withoutTitle(
     step === "research"
