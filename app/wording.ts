@@ -295,6 +295,9 @@ export const UI = {
   exportTicked: "Selected leads: {count}",
   // PF-86: said on the Leads page after a file is downloaded.
   exported: "Downloaded {file}. Leads in it: {count}.",
+  // PF-87: added to that line when some leads have no email address (the CRMs' import rules).
+  exportNoEmailHubspot: "Leads without an email address: {count}. HubSpot's contact import needs an email for each contact.",
+  exportNoEmailPipedrive: "Leads without an email address: {count}. Pipedrive suggests an email or phone number for each person.",
   exportTarget: "File for",
   hubspot: "HubSpot",
   pipedrive: "Pipedrive",

@@ -17,7 +17,7 @@ import { emailLookupFor } from "@/lib/email/lookup";
 import type { LeadEmail } from "@/lib/leads/types";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
 import type { RankedLead } from "@/lib/ranking/rank";
-import { exportRows } from "@/lib/results/rows";
+import { exportRows, withoutEmail } from "@/lib/results/rows";
 import { ALL_FILTER, DEFAULT_SORT, filterChoices, filterRows, sortRows, tableRows, type Filters, type Sort, type TableRow } from "@/lib/results/table";
 import { addToBoard, boardRows } from "@/lib/workspace/board";
 import { browserStorage, leadKey, logExport, profileIdOf, saveDraft, saveRanking } from "@/lib/workspace/store";
@@ -175,7 +175,7 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
     const exported = exportRows(ranked, ids, found);
     if (exported.length === 0) return;
     downloadCsv(exportCsv(exported, to), exportFileName(to));
-    setFileSaid({ said: exportSaid(to, exported.length), picks: picked });
+    setFileSaid({ said: exportSaid(to, exported.length, withoutEmail(exported)), picks: picked });
     changeWorkspace((workspace) => logExport(workspace, { format: to, count: exported.length }, new Date()));
   }
 

@@ -15,3 +15,6 @@ export function exportRows(ranked: readonly RankedLead[], picked: ReadonlySet<st
     return [{ lead: email ? { ...item.lead, email } : item.lead, fit: item.fit, reasons: item.reasons, ...(item.notes ? { notes: item.notes } : {}) }];
   });
 }
+
+/** How many of the rows have no email address (PF-87): HubSpot's page says a contact needs one, Pipedrive's suggests one. */
+export const withoutEmail = (rows: readonly ExportRow[]): number => rows.filter(({ lead }) => !lead.email?.address).length;

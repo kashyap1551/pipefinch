@@ -1192,3 +1192,10 @@ Six sentences, for the five fixes of docs/rounds/PF-86-issues.md.
 | DRAFT (PF-86) | Find leads, under the box, when AI is off and the text is not an example's | AI is off on this demo, so this text is not read. Choose an example, or fill in the profile yourself. |
 | DRAFT (PF-86) | Under an email draft, when no name is saved for the sign-off | Your name is not on this draft. Save it under Email sign-off in Settings and new drafts carry it. |
 | DRAFT (PF-86) | Under an email draft, the link beside that sentence | Open Settings |
+
+## PF-87: the CSV against the CRMs' import rules (app/wording.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-87) | Leads, after a HubSpot download, added to the line that names the file; {count} is a number | Leads without an email address: {count}. HubSpot's contact import needs an email for each contact. |
+| DRAFT (PF-87) | Leads, after a Pipedrive download, added to the line that names the file; {count} is a number | Leads without an email address: {count}. Pipedrive suggests an email or phone number for each person. |
