@@ -1,21 +1,12 @@
 # Words to approve
 
-**Six sentences of PF-86 (a seller's walk) and two of PF-87 (the CSV export) are DRAFT** (the table below), and so are **two README bullets of PF-89** and **one AI instruction text of PF-88** (the meaning check; no visitor sees it; see "Not on the site"). Everything else is approved. Approved earlier: the 22 sentences of PF-83 (your own company) and its instruction text docs/wording/ICP-SITE-NOTE.md, and the two changed rules of docs/wording/RESEARCH-INSTRUCTIONS.md (PF-85), were approved by the reviewer on 15 December 2026 (see the last section), as were the 11 sentences of PF-84 and its instruction text. Everything else on the site is approved. On 15 December 2026 the reviewer (an AI model, not you) approved the 53 sentences of PF-79 and the words of the README diagram of PF-80: see the section "Approved by the reviewer on 15 December 2026" at the end. **You have not read them yet.** The same is true of the research words (PF-73) and the sentence and instruction texts of PF-74 to PF-76, which the reviewer approved for you on 13 and 14 December, and of every word that was DRAFT on 9 December (PF-71). Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
+**Nothing is DRAFT.** On 16 December 2026 the reviewer (an AI model, not you) approved, at your request, the eight sentences of PF-86 and PF-87, the two README bullets of PF-89 and the instruction text of PF-88: see the section "Approved by the reviewer on 16 December 2026" at the end. Approved earlier: the 22 sentences of PF-83 (your own company) and its instruction text docs/wording/ICP-SITE-NOTE.md, and the two changed rules of docs/wording/RESEARCH-INSTRUCTIONS.md (PF-85), were approved by the reviewer on 15 December 2026 (see the last section), as were the 11 sentences of PF-84 and its instruction text. Everything else on the site is approved. On 15 December 2026 the reviewer (an AI model, not you) approved the 53 sentences of PF-79 and the words of the README diagram of PF-80: see the section "Approved by the reviewer on 15 December 2026" at the end. **You have not read them yet.** The same is true of the research words (PF-73) and the sentence and instruction texts of PF-74 to PF-76, which the reviewer approved for you on 13 and 14 December, and of every word that was DRAFT on 9 December (PF-71). Read them when you have time, and say in chat which to change. The 23 that waited before them you approved yourself on 9 December 2026 (PF-59).
 
 A new sentence lands here as **DRAFT**, with where it shows and the round that added it. To approve, say so in chat ("all", or the ones to change). `npm run approve-sheet` makes a page to read and tick them (private/approve.html). A test (tests/wordsToApprove.test.ts) fails if a DRAFT sentence in the app's code is missing here, or if this list holds one that is no longer DRAFT.
 
 ## On the site
 
-| Words | Where it shows | Added by |
-| - | - | - |
-| Downloaded {file}. Leads in it: {count}. | Leads, a line above the table after a file is downloaded; {file} and {count} are filled in | PF-86 |
-| Your profile is below. Check it before you confirm. | Find leads, on a phone, under the box: a link to the profile that stands further down | PF-86 |
-| On the demo you choose an example instead of describing your business. | First page, after the note under the two buttons | PF-86 |
-| AI is off on this demo, so this text is not read. Choose an example, or fill in the profile yourself. | Find leads, under the box, when AI is off and the text is not an example's | PF-86 |
-| Your name is not on this draft. Save it under Email sign-off in Settings and new drafts carry it. | Under an email draft, when no name is saved for the sign-off | PF-86 |
-| Open Settings | Under an email draft, the link beside that sentence | PF-86 |
-| Leads without an email address: {count}. HubSpot's contact import needs an email for each contact. | Leads, after a HubSpot download, added to the line that names the file; {count} is a number | PF-87 |
-| Leads without an email address: {count}. Pipedrive suggests an email or phone number for each person. | Leads, after a Pipedrive download, added to the line that names the file; {count} is a number | PF-87 |
+None.
 
 ## Heard only by a screen reader
 
@@ -35,8 +26,8 @@ Approved on 9 December 2026 by the reviewer for you, at your request (PF-71), an
 - **22 sentences on the site (PF-83):** the fields for your company's name and website and the leave-out list, the lines that say who was left out and why, the lines about reading your website (including the four that say why it could not be read), "From your website", the profile's two new lines, and three lines of the privacy page. They are the rows of the section "PF-83" in WORDING.md.
 - **The AI instruction text docs/wording/ICP-SITE-NOTE.md (PF-83):** four rules added after the profile instructions when pages of your own website are sent.
 - **Two changed rules of docs/wording/RESEARCH-INSTRUCTIONS.md (PF-85):** an open job's title (or its line) in a list of open jobs may be quoted; a release (release notes, changelog) is a new product. No sentence on the site changed.
-- **DRAFT, not approved: two README bullets in "Status and limits" (PF-89):** the one that says research was tried on eleven companies and describes the 15 December run, and the one with the test counts (3,154 and 448). Their words are the rows of the PF-89 section in [WORDING.md](WORDING.md).
-- **DRAFT, not approved: the AI instruction text docs/wording/MEANING-INSTRUCTIONS.md (PF-88):** nine rules for a second model that says yes or no to "does this quote support this sentence". It is used only when the setting MEANING_CHECK_ENABLED is exactly true, which it is not, so today it is read by nobody. Approve it before the setting is ever turned on.
+- **Two README bullets in "Status and limits" (PF-89):** approved by the reviewer on 16 December 2026 (see the last section).
+- **The AI instruction text docs/wording/MEANING-INSTRUCTIONS.md (PF-88):** approved by the reviewer on 16 December 2026. It is used only when the setting MEANING_CHECK_ENABLED is exactly true, which it is not, and that stays so until the PF-88 run passes (see the last section).
 - **Ranking rules, not sentences:** the lists of job-title words and industry families, the order of the three levels and the "new in role" window (docs/RANKING.md). A family's name never appears on screen.
 - **Words of a feature that was not built:** docs/PLAN-REAL-COMPANIES.md, sections 8 and 12.
 
@@ -84,5 +75,16 @@ Change any of them by saying so in chat.
 
 - **53 sentences on the site (PF-79):** the error and empty messages that now say what to do next (a second sentence on most), and the page for a crash ("Something went wrong", "Press “Try again”. If it happens again, reload the page.", "Try again"). Two replace "Check the key in your settings", which pointed at a setting that does not exist. They are the rows marked "was DRAFT, PF-79" in WORDING.md.
 - **The words of the diagram in README.md (PF-80):** the 16 boxes, "passes" and "fails", and the sentence above the diagram. They are the rows of the section "PF-80" in WORDING.md.
+
+Change any of them by saying so in chat.
+
+## Approved by the reviewer on 16 December 2026 (PF-86, PF-87, PF-88 and PF-89)
+
+**This is the reviewer's approval (an AI model), given at your request. It is not yours.** Approved, and marked APPROVED in [WORDING.md](WORDING.md) with that date:
+
+- **The eight sentences on the site (PF-86 six, PF-87 two),** as written: the line after a download ("Downloaded {file}. Leads in it: {count}."), the link to the profile on a phone, the demo's note on the first page, the "AI is off on this demo" sentence, the two sentences under a draft that has no sign-off name, and the two "Leads without an email address" sentences for HubSpot and Pipedrive.
+- **README, "Status and limits", the bullet about research (PF-89),** with the reviewer's own wording: "Research has had little real use. It was tried on eleven companies from my own computer, not yet on the live site: two refused automated readers and nine were read. In the latest paid run (15 December 2026), all six companies gave three or more reasons to call that passed the quote check; one doubtful line was ruled supported by my AI reviewer."
+- **README, the last bullet (the test counts),** as written.
+- **The AI instruction text docs/wording/MEANING-INSTRUCTIONS.md (PF-88),** as written. The setting MEANING_CHECK_ENABLED stays off until the PF-88 run passes: 18 of 20 or better, and no false "supports".
 
 Change any of them by saying so in chat.

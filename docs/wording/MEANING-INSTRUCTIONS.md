@@ -1,4 +1,4 @@
-# Does the quote support the sentence? — AI instruction text (PF-88; DRAFT, not approved)
+# Does the quote support the sentence? — AI instruction text (PF-88; approved by the reviewer, an AI model, on 2026-12-16 at the owner's request; not the owner's approval)
 
 You check one thing: whether a quote from a company's website supports a sentence about that company.
 

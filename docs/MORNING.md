@@ -17,7 +17,7 @@
 2. Do the 5-minute CSV import test (PF-87).
 3. Run `npm run pf88` (free), then, if you agree, `PF88_GO=yes npm run pf88` (about 1 cent).
 4. Read and approve the user test kit and recruit five sellers (PF-90).
-5. Approve the new draft words (`docs/WORDS-TO-APPROVE.md`).
+5. Read the words the reviewer approved for you on 16 December (the last section of `docs/WORDS-TO-APPROVE.md`) and say which to change.
 
 ---
 
@@ -46,7 +46,7 @@ Nothing is turned on. The check is off, and the 20 test pairs have not been run 
 1. **See the cost first (free):** in the Terminal, in the project folder, run `npm run pf88`. It prints the pairs, the model, the price and the estimated cost (about US$0.001; worst case US$0.006) and makes no call.
 2. **Run it for real (your go):** `PF88_GO=yes npm run pf88`. It uses your own OpenRouter key from `.env.local` (you do not paste it anywhere) and **stops before the spend passes US$0.05**. It writes what the model said to `private/pf88/result.json`.
 3. **Read the last lines.** The bar: at least 18 of 20 right, no pair that does not support judged "supports", at most 2 true pairs rejected. Tell the reviewer the lines, and which pairs missed.
-4. **Do not turn the check on in the app yet.** The setting is `MEANING_CHECK_ENABLED=true`; it needs the instruction text docs/wording/MEANING-INSTRUCTIONS.md approved first (it is a DRAFT) and the run above to pass.
+4. **Do not turn the check on in the app yet.** The setting is `MEANING_CHECK_ENABLED=true`; it needs the instruction text docs/wording/MEANING-INSTRUCTIONS.md approved (the reviewer approved it on 16 December 2026, PF-93) and the run above to pass: 18 of 20 or better and no false "supports".
 
 ## PF-90: the user test kit (about 20 minutes to read, then you recruit)
 

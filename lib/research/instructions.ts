@@ -7,7 +7,7 @@ import { withoutTitle } from "../icp/instructions";
 
 export type ResearchStep = "research" | "brief";
 
-/** PF-88: the instruction text of the meaning check. DRAFT until the owner approves it. */
+/** PF-88: the instruction text of the meaning check. Approved by the reviewer on 16 December 2026 (PF-93). */
 export const readMeaningInstructions = (): string => withoutTitle(readFileSync(join(process.cwd(), "docs", "wording", "MEANING-INSTRUCTIONS.md"), "utf8")).trim();
 
 export const readResearchInstructions = (step: ResearchStep): string =>

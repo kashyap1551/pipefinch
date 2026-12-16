@@ -19,6 +19,6 @@ One branch for one night (`overnight-1216`, from `pf-86-walk`), one commit per s
 | PF-90 | A user test kit (script, recruiting message, results sheet) in `private/` | Prepared; waits for your approval |
 | PF-91 | The quality sweep: unit and browser suites run several times, axe on every route, README links | See docs/rounds/PF-91-report.md |
 
-Nothing paid was run: no AI call, no `*_GO` word, no `.env` file read. The new sentences are DRAFT (docs/WORDS-TO-APPROVE.md): two on the Leads page after a download, the README bullets, and one AI instruction text.
+Nothing paid was run: no AI call, no `*_GO` word, no `.env` file read. The new sentences (the Leads page after a download, the README bullets) and one AI instruction text were approved on 16 December by the reviewer, an AI, at the owner's request, not by the owner (docs/WORDS-TO-APPROVE.md, last section).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -81,11 +81,11 @@ describe("the step and its instruction text", () => {
     expect(AI_STEPS.meaning.model).not.toBe(AI_STEPS.research.model); // it does not grade its own work
   });
 
-  it("reads the instruction text, which is a draft the owner has not approved", () => {
+  it("reads the instruction text, which the reviewer approved on 16 December 2026 at the owner's request (PF-93)", () => {
     const text = readMeaningInstructions();
     expect(text).toContain("<claims>");
     expect(text).not.toMatch(/^# /);
-    expect(readFileSync("docs/wording/MEANING-INSTRUCTIONS.md", "utf8")).toMatch(/DRAFT/);
+    expect(readFileSync("docs/wording/MEANING-INSTRUCTIONS.md", "utf8")).toMatch(/approved by the reviewer, an AI model, on 2026-12-16/);
     expect(readResearchInstructions("research")).not.toContain("supports");
   });
 });

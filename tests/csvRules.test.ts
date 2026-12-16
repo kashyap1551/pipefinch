@@ -270,12 +270,12 @@ describe("a contact without an email address (HubSpot: Contacts need an Email)",
     expect(exportSaid("pipedrive", 1)).toBe("Downloaded pipefinch-pipedrive.csv. Leads in it: 1.");
   });
 
-  it("uses sentences that are in docs/WORDING.md as DRAFT for PF-87", async () => {
+  it("uses sentences that are in docs/WORDING.md, approved by the reviewer on 2026-12-16 (was DRAFT, PF-87; PF-93)", async () => {
     const { readFileSync } = await import("node:fs");
     const list = readFileSync("docs/WORDING.md", "utf8");
     for (const sentence of [UI.exportNoEmailHubspot, UI.exportNoEmailPipedrive]) {
       const row = list.split("\n").find((line) => line.startsWith("|") && line.includes(`| ${sentence} |`));
-      expect(row, sentence).toMatch(/^\|\s*DRAFT \(PF-87\)/);
+      expect(row, sentence).toMatch(/^\|\s*APPROVED \(2026-12-16, by the reviewer, an AI model, at the owner.s request; not the owner.s approval; was DRAFT, PF-87\)/);
     }
   });
 });

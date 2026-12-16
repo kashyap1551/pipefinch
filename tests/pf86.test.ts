@@ -25,11 +25,11 @@ describe("the new sentences (PF-86)", () => {
   const sentences = [UI.exported, UI.profileBelow, UI.landingDemoStep, UI.descriptionNoAi, UI.draftNoName, UI.draftNoNameLink];
   const list = readFileSync("docs/WORDING.md", "utf8");
 
-  it("are each in docs/WORDING.md, marked DRAFT for PF-86", () => {
+  it("are each in docs/WORDING.md, approved by the reviewer on 2026-12-16 (was DRAFT, PF-86; PF-93)", () => {
     for (const sentence of sentences) {
       const row = list.split("\n").find((line) => line.startsWith("|") && line.includes(`| ${sentence} |`));
       expect(row, sentence).toBeDefined();
-      expect(row, sentence).toMatch(/^\|\s*DRAFT \(PF-86\)/);
+      expect(row, sentence).toMatch(/^\|\s*APPROVED \(2026-12-16, by the reviewer, an AI model, at the owner.s request; not the owner.s approval; was DRAFT, PF-86\)/);
     }
   });
 

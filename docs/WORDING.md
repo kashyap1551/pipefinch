@@ -1186,19 +1186,19 @@ Six sentences, for the five fixes of docs/rounds/PF-86-issues.md.
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-86) | Leads, a line above the table after a file is downloaded; {file} and {count} are filled in | Downloaded {file}. Leads in it: {count}. |
-| DRAFT (PF-86) | Find leads, on a phone, under the box: a link to the profile that stands further down | Your profile is below. Check it before you confirm. |
-| DRAFT (PF-86) | First page, after the note under the two buttons | On the demo you choose an example instead of describing your business. |
-| DRAFT (PF-86) | Find leads, under the box, when AI is off and the text is not an example's | AI is off on this demo, so this text is not read. Choose an example, or fill in the profile yourself. |
-| DRAFT (PF-86) | Under an email draft, when no name is saved for the sign-off | Your name is not on this draft. Save it under Email sign-off in Settings and new drafts carry it. |
-| DRAFT (PF-86) | Under an email draft, the link beside that sentence | Open Settings |
+| APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-86) | Leads, a line above the table after a file is downloaded; {file} and {count} are filled in | Downloaded {file}. Leads in it: {count}. |
+| APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-86) | Find leads, on a phone, under the box: a link to the profile that stands further down | Your profile is below. Check it before you confirm. |
+| APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-86) | First page, after the note under the two buttons | On the demo you choose an example instead of describing your business. |
+| APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-86) | Find leads, under the box, when AI is off and the text is not an example's | AI is off on this demo, so this text is not read. Choose an example, or fill in the profile yourself. |
+| APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-86) | Under an email draft, when no name is saved for the sign-off | Your name is not on this draft. Save it under Email sign-off in Settings and new drafts carry it. |
+| APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-86) | Under an email draft, the link beside that sentence | Open Settings |
 
 ## PF-87: the CSV against the CRMs' import rules (app/wording.ts)
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-87) | Leads, after a HubSpot download, added to the line that names the file; {count} is a number | Leads without an email address: {count}. HubSpot's contact import needs an email for each contact. |
-| DRAFT (PF-87) | Leads, after a Pipedrive download, added to the line that names the file; {count} is a number | Leads without an email address: {count}. Pipedrive suggests an email or phone number for each person. |
+| APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-87) | Leads, after a HubSpot download, added to the line that names the file; {count} is a number | Leads without an email address: {count}. HubSpot's contact import needs an email for each contact. |
+| APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-87) | Leads, after a Pipedrive download, added to the line that names the file; {count} is a number | Leads without an email address: {count}. Pipedrive suggests an email or phone number for each person. |
 
 ## PF-88: the meaning check (docs/wording/MEANING-INSTRUCTIONS.md)
 
@@ -1206,11 +1206,11 @@ No sentence on the site changes. One AI instruction text is new; it is not read 
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-88) | AI instruction text, sent with the claims of one research to a second model | The whole of docs/wording/MEANING-INSTRUCTIONS.md (nine rules: one answer per claim; true only if the quote says what the sentence says; false for a quote about someone else, a denial or a plan, something old, a bare name or a slogan; use only the words of the two texts; when unsure, false). |
+| APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-88) | AI instruction text, sent with the claims of one research to a second model | The whole of docs/wording/MEANING-INSTRUCTIONS.md (nine rules: one answer per claim; true only if the quote says what the sentence says; false for a quote about someone else, a denial or a plan, something old, a bare name or a slogan; use only the words of the two texts; when unsure, false). |
 
 ## PF-89: every number true (README.md)
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-89) | README.md, "Status and limits", the bullet "Research has had little real use" | Research has had little real use. It was tried on eleven companies, from my own computer and not yet on the live site: two refused automated readers and nine were read. In the last paid run, on 15 December 2026, six companies each gave three or more reasons to call that passed the quote check (I doubted one line; the reviewer, an AI, ruled it supported). |
-| DRAFT (PF-89) | README.md, "Status and limits", the last bullet (counts only) | On 16 December 2026, 3,154 small code tests passed, and 448 browser tests passed with 23 skipped and none failed. |
+| APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-89) | README.md, "Status and limits", the bullet "Research has had little real use" | Research has had little real use. It was tried on eleven companies from my own computer, not yet on the live site: two refused automated readers and nine were read. In the latest paid run (15 December 2026), all six companies gave three or more reasons to call that passed the quote check; one doubtful line was ruled supported by my AI reviewer. (The reviewer changed the builder's wording to this.) |
+| APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-89) | README.md, "Status and limits", the last bullet (counts only) | On 16 December 2026, 3,154 small code tests passed, and 448 browser tests passed with 23 skipped and none failed. |
