@@ -23,7 +23,7 @@
 
 - `npm run verify`: green after the fixes (131 files, 3,084 tests, lint 0 errors 0 warnings, build OK).
 - The new browser tests (5 tests, two sizes) and the home, look, panel, polish and profile specs: 105 passed, 5 skipped, 0 failed (before the full run below).
-- Full browser run (`npm run e2e`, port 3203; the server on 3200 from an earlier round was not touched): see the last line of this file.
+- **Full browser run** (`npm run e2e`, port 3203; the server on 3200 from an earlier round was not touched): **430 passed, 23 skipped, 4 failed, 47.8 minutes** (the usual run is about 25). The 4 are phone tests that moved through the sidebar menu and ran into the 30-second limit on a busy machine: `look.e2e.ts` "on a phone the sidebar is a drawer…" and "each screen passes the accessibility scan" (light and dark), and `pf53.e2e.ts` "after a search the leads are on the first screen" (light). Their error pages show the page working but late (for example the Privacy page still open when the Saved lists heading was awaited). **The same two spec files run again alone on the phone: 19 passed, 1 skipped, 0 failed (1.7 minutes).** So the four are timeouts under load, not a fault of the fixes; none of the five fixes touches the menu, and the new tests (e2e/pf86.e2e.ts) passed in the full run. This is not the clean green the round asked for: a clean full run is repeated in PF-91 (three runs).
 
 ## Needs the owner
 
