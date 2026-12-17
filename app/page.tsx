@@ -8,7 +8,7 @@ import { Icon } from "./icons";
 import { Field, FitBadge } from "./LeadCard";
 import { PLANS } from "./plans/text";
 import { noteFor, plainNote, plainReason } from "./results/plainReason";
-import { UI } from "./wording";
+import { CONTACT_EMAIL, UI } from "./wording";
 
 export const metadata: Metadata = { title: UI.landingTitle };
 
@@ -97,6 +97,14 @@ export default function Landing() {
                     {UI.navFind}
                   </Link>
                   <span className="text-xs text-muted">{UI.needsAccessCode}</span>
+                  {/* PF-100: where the code is to be had; the address is a link (same sentence as the access-code box). */}
+                  <span className="max-w-xs text-center text-xs text-muted wrap-anywhere">
+                    {UI.ownerWhere.split(CONTACT_EMAIL)[0]}
+                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-link underline underline-offset-2">
+                      {CONTACT_EMAIL}
+                    </a>
+                    {UI.ownerWhere.split(CONTACT_EMAIL)[1]}
+                  </span>
                 </div>
               </div>
               <p className="mt-3 flex flex-wrap justify-center gap-x-5">

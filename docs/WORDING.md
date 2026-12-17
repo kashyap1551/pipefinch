@@ -1282,6 +1282,7 @@ All rows here were **approved by the reviewer (an AI), at the owner's request, 1
 | APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-98) | APP_MESSAGES.email_needs_access (the line is added) | Email lookup needs the access code. Type it in the “Access code” box. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com. |
 | APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-98) | RESEARCH_MESSAGES.access (the line is added) | Company research needs the access code. Nothing was sent to the AI. Type the code in the “Access code” box. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com. |
 | APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-98) | PROFILE_MESSAGES.access (the line is added) | Suggesting a profile from your own text needs the access code. Try one of the examples. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com. |
+| APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-100) | the first page, right under "Needs the access code" (the address is a mailto link; the same sentence as in the access-code box) | The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com. |
 
 ## PF-99: the README after PF-97 and PF-98 (README.md)
 
