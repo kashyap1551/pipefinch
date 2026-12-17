@@ -58,11 +58,11 @@ describe("the README, checked inside the repository", () => {
       expect(index, text).toBeGreaterThan(-1);
       return index;
     };
-    const order = [at("# Pipefinch"), at("docs/pictures/showcase/mockup.jpg"), at("[Live site](https://pipefinch.vercel.app)"), at("[Demo, no sign-up](https://pipefinch.vercel.app/start?example=US)"), at("docs/pictures/showcase/desktop-hero.png")];
+    const order = [at("# Pipefinch"), at("docs/pictures/current/landing-desktop.jpg"), at("[Live site](https://pipefinch.vercel.app)"), at("[Demo, no sign-up](https://pipefinch.vercel.app/start?example=US)"), at("docs/pictures/current/leads-desktop.jpg")];
     expect(order).toEqual([...order].sort((a, b) => a - b));
     expect(order[4]).toBeLessThan(readme.indexOf("\n## "));
-    expect(pictures.map((p) => p.path)).toEqual(["docs/pictures/showcase/mockup.jpg", "docs/pictures/showcase/desktop-hero.png", "docs/pictures/showcase/desktop-new.png"]);
-    expect(readme.indexOf("desktop-new.png")).toBeGreaterThan(at("## What is new in this version"));
+    expect(pictures.map((p) => p.path)).toEqual(["docs/pictures/current/landing-desktop.jpg", "docs/pictures/current/leads-desktop.jpg", "docs/pictures/current/draft-desktop.jpg"]);
+    expect(readme.indexOf("draft-desktop.jpg")).toBeGreaterThan(at("## What is new in this version"));
   });
 
   it("is short: 120 lines or fewer, and what was cut lives in docs/DETAILS.md", () => {

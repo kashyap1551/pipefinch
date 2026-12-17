@@ -123,3 +123,10 @@ Change any of them by saying so in chat.
 - **README, "Status and limits", one new bullet (DRAFT):** "A meaning check was run once, and it is off on the live site. On 16 December 2026 a second AI model (Claude Haiku 5.5) judged 20 sentence-and-quote pairs I wrote by hand, 10 that support and 10 that do not: 19 of 20 right, none of the 10 non-supporting pairs wrongly accepted, and one true pair rejected. That is one run on a small set, not proof that it works on real companies." It sits beside the bullet "A quote is not full proof", which is still true while the check is off.
 
 Change it by saying so in chat.
+
+## Waiting for approval (PF-99, 17 December 2026)
+
+- **README.md, four additions (DRAFT):** a bullet about the new first email (it starts from the company's own words and greets by first name; the AI path is untried), the section "Demo or real run" (a five-row table and two sentences), a limits bullet "The new email instructions are untried", and a bullet with the test counts of 17 December. The two approved lines (the access code, "Still being built") are not among them. Rows: docs/WORDING.md, section PF-99.
+
+Change any of them by saying so in chat.
+

@@ -46,7 +46,8 @@ describe("the README", () => {
   // Then (the reviewer): a framed mockup on top, a JPEG.
   it("shows its three pictures, which are in the repository, linked by a relative path", () => {
     const pictures = [...readme.matchAll(/!\[[^\]]+\]\(([^)]+)\)/g)].map(([, path]) => path);
-    expect(pictures).toEqual(["docs/pictures/showcase/mockup.jpg", "docs/pictures/showcase/desktop-hero.png", "docs/pictures/showcase/desktop-new.png"]);
+    // PF-99: replaced by pictures of the app as it is after PF-97 and PF-98 (docs/pictures/current, scripts/pf99-shots.ts).
+    expect(pictures).toEqual(["docs/pictures/current/landing-desktop.jpg", "docs/pictures/current/leads-desktop.jpg", "docs/pictures/current/draft-desktop.jpg"]);
     // Each file is what its name says: a JPEG or a PNG.
     for (const path of pictures) {
       const start = path.endsWith(".jpg") ? [0xff, 0xd8, 0xff] : [0x89, 0x50, 0x4e, 0x47];
