@@ -113,3 +113,27 @@ export function rulesTable(): string {
     table("Level", LEVEL_RULES.map((r) => [r.levels.join(", ") || "nothing", r.phrases])),
   ].join("\n\n");
 }
+
+/**
+ * PF-100b: words that name work of another kind than any buyer role, which a provider may still file under "operations". People Data
+ * Labs puts the sub roles administrative, corporate development, strategy and investor relations (and aides, building and grounds,
+ * executive) under the role "operations" (https://docs.peopledatalabs.com/docs/title-subroles-to-roles, read 2026-12-17), so that a
+ * "Senior Vice President of Corporate Development" and an "Administrative Director" carry the role "operations" in the record. The
+ * rest are functions the rules above do not read. Approved by the reviewer (an AI), at the owner's request, 17 December 2026 (docs/WORDING.md, PF-100b).
+ */
+export const OTHER_FUNCTION_PHRASES: readonly string[] = [
+  "corporate development", "business development", "strategy", "administrative", "administration", "corporate affairs", "investor relations",
+  "communications", "public relations", "treasury", "tax", "real estate",
+];
+
+/**
+ * True when the job title names a function of its own and none of the roles asked: a word of the lists above for another role, or one
+ * of OTHER_FUNCTION_PHRASES. A title that names a role asked as well ("Strategy and Operations") is not another function's.
+ */
+export function namesOtherFunction(jobTitle: string | null, asked: readonly string[]): boolean {
+  const title = words(jobTitle ?? "");
+  if (!title.trim()) return false;
+  const named = (phrases: readonly string[]) => phrases.some((phrase) => title.includes(words(phrase)));
+  if (ROLE_RULES.some((rule) => rule.role !== null && asked.includes(rule.role) && named(rule.phrases))) return false;
+  return ROLE_RULES.some((rule) => rule.role !== null && named(rule.phrases)) || named(OTHER_FUNCTION_PHRASES);
+}

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { ACCESS_WHERE } from "../lib/access/where";
+import { ACCESS_WHERE, CONTACT_EMAIL } from "../lib/access/where";
 import { UI } from "../app/wording";
 import { accessible } from "./helpers";
 
@@ -38,6 +38,22 @@ test("the first page: Try the demo and Find leads, both above the fold, and a no
   await expect(page.getByRole("main").getByText(UI.stillBuilding, { exact: true })).toHaveCount(1);
   const line = (await page.getByRole("main").getByText(UI.stillBuilding, { exact: true }).boundingBox())!;
   expect(line.y, "under Try the demo").toBeGreaterThan(d.y + d.height);
+  await accessible(page);
+});
+
+// PF-100: right after "Needs the access code" the page says where the code is, and the address is a mailto link.
+test("the first page: the note is followed by where to get the code, and the address opens a mail", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" });
+  await settled(page);
+  const height = page.viewportSize()!.height;
+  const note = (await page.getByText(UI.needsAccessCode, { exact: true }).boundingBox())!;
+  const where = page.getByRole("main").getByText(ACCESS_WHERE, { exact: true });
+  await expect(where).toHaveCount(1);
+  const w = (await where.boundingBox())!;
+  expect(w.y, "right after the note").toBeGreaterThanOrEqual(note.y + note.height - 1);
+  expect(w.y + w.height, "above the fold").toBeLessThanOrEqual(height);
+  await expect(where.getByRole("link", { name: CONTACT_EMAIL, exact: true })).toHaveAttribute("href", `mailto:${CONTACT_EMAIL}`);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), "no sideways scroll").toBe(true);
   await accessible(page);
 });
 

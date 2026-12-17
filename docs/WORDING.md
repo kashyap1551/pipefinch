@@ -1282,6 +1282,7 @@ All rows here were **approved by the reviewer (an AI), at the owner's request, 1
 | APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-98) | APP_MESSAGES.email_needs_access (the line is added) | Email lookup needs the access code. Type it in the “Access code” box. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com. |
 | APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-98) | RESEARCH_MESSAGES.access (the line is added) | Company research needs the access code. Nothing was sent to the AI. Type the code in the “Access code” box. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com. |
 | APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-98) | PROFILE_MESSAGES.access (the line is added) | Suggesting a profile from your own text needs the access code. Try one of the examples. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com. |
+| APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-100) | the first page, right under "Needs the access code" (the address is a mailto link; the same sentence as in the access-code box) | The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com. |
 
 ## PF-99: the README after PF-97 and PF-98 (README.md)
 
@@ -1294,3 +1295,10 @@ The two lines about the access code and about being built are the ones the revie
 | DRAFT (PF-99) | README.md, "Status and limits", new bullet | **The new email instructions are untried.** The 17 December wording (greet by first name, open with the found reason, under 90 words) is checked by code only where AI is off. A paid check on 8 invented leads, old email against new for blind rating, is prepared and not yet run, so it is not known whether the AI writes better emails now. |
 | DRAFT (PF-99) | README.md, "Status and limits", new bullet (the counts, which were the end of the bullet "Not tried yet") | **Tests.** On 17 December 2026, 3,211 small code tests passed, and 467 browser tests passed with 23 skipped; one more browser test timed out on a slow machine and passed when run alone straight after. |
 | DRAFT (PF-99) | README.md, "Demo or real run", the table (five rows: leads, customer profile, work email, first email, company research; each says what the demo does and what a real run does) | See README.md. Every cell restates what docs/DETAILS.md and the privacy page already say. |
+
+## PF-100b: the profile suggestion after a real run (lib/icp/messages.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-100b) | the notes under a suggested profile, when the words a company size rests on count places (locations, stores), not people; {words} is the quote | Company size left open: “{words}” counts places, not employees. Choose a size yourself. |
+| APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-100b) | lib/ranking/titleRules.ts, OTHER_FUNCTION_PHRASES (docs/RANKING.md): job-title words that mean other work than the buyer role asked | corporate development, business development, strategy, administrative, administration, corporate affairs, investor relations, communications, public relations, treasury, tax, real estate |

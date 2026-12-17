@@ -6,7 +6,7 @@ import { leadField, type Lead, type LeadFieldPath, type LeadFieldValue } from ".
 import { COUNTRIES, JOB_LEVELS, JOB_ROLES, SIZE_BANDS, type JobLevel } from "../leads/vocab";
 import { newInRole } from "./newInRole";
 import { readingFor, type TitleReadings } from "./titleAi";
-import type { TitleReading } from "./titleRules";
+import { namesOtherFunction, type TitleReading } from "./titleRules";
 
 // The ranking rule, in code. The same rule in plain words: docs/RANKING.md. Pure, and no AI.
 // A reason holds nothing but the name of a criterion, an outcome, and a field of the lead record with its value: there is no free text.
@@ -174,7 +174,11 @@ function levelsAsked(lead: Lead, icp: Icp, title: TitleReading, openHit: boolean
  * where such a buyer exists and the level is unknown, nothing shows that the person is not one: no evidence.
  */
 function judgeRole(lead: Lead, icp: Icp, title: TitleReading): { reason: Reason; openHit: boolean } {
-  const named = judge(lead, "role", JOB_ROLES, namedRoles(icp.buyers), title.role ? [title.role] : [], Boolean(title.byAi?.role));
+  const judged = judge(lead, "role", JOB_ROLES, namedRoles(icp.buyers), title.role ? [title.role] : [], Boolean(title.byAi?.role));
+  // PF-100b: a provider may file a corporate development or an administrative title under "operations". When the title names other work
+  // and none of the roles asked, the record's role does not make a buyer: the point is not met, and the reason shows the title.
+  const otherWork = judged.outcome === "met" && !judged.inferred && namesOtherFunction(lead.person.jobTitle, namedRoles(icp.buyers));
+  const named: Reason = otherWork ? { criterion: "role", outcome: "not met", fieldPath: "person.jobTitle", value: lead.person.jobTitle, inferred: true } : judged;
   const open = openBuyers(icp.buyers);
   if (open.length === 0) return { reason: named, openHit: false };
   const level = judgeLevel(lead, open.flatMap((b) => b.levels), title).reason;

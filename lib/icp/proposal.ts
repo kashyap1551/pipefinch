@@ -5,7 +5,7 @@ import { findQuote } from "../research/quote";
 import type { Page } from "../research/site";
 import { PROFILE_NOTES } from "./messages";
 import { namedBuyers } from "./ownBuyers";
-import { namedIndustries } from "./ownWords";
+import { namedIndustries, namedIndustriesIn } from "./ownWords";
 import { allowsNoRole, ANY_INDUSTRY, MAX_BUYERS, MAX_EXCLUSIONS, MAX_INDUSTRIES, type Buyer } from "./types";
 
 // A profile as PROPOSED by the AI, before the user confirms it: the shape the model must answer in, and the checks our code runs
@@ -169,6 +169,25 @@ function readBuyers(values: unknown, drop: (levels: string) => void): Buyer[] {
   return [...byRole].map(([role, levels]) => ({ role, levels }));
 }
 
+/** PF-100b: a count of places (locations, stores, branches), which says how many sites a company has and nothing about its people. */
+const PLACE = "(?:locations?|stores?|outlets?|branch(?:es)?|sites?|shops?|venues?|restaurants?|standorte?|filial(?:en|e))";
+const COUNT_OF_PLACES = new RegExp(`\\d[\\d,.]*\\s*(?:(?:to|-|–|and|or|bis|und)\\s*\\d[\\d,.]*\\s*)?${PLACE}(?![\\p{L}\\p{N}])`, "iu");
+const ENDS_IN_NUMBER = /\d[\d,.]*\s*$/;
+const STARTS_WITH_PLACE = new RegExp(`^\\s*${PLACE}(?![\\p{L}\\p{N}])`, "iu");
+/** Words that say a size is about people. A quote with one of these is a size, whatever else it counts. */
+const PEOPLE = /\b(?:employees?|staff|people|headcount|workers|fte|mitarbeiter\w*|beschäftigte\w*)\b/iu;
+
+/** The quote when the words a size rests on count places, not people: either they hold the count and the place, or they end in the count and the description goes on with the place. */
+function countsPlaces(quote: string, description: string): string | null {
+  if (PEOPLE.test(quote)) return null;
+  if (COUNT_OF_PLACES.test(quote)) return quote;
+  if (!ENDS_IN_NUMBER.test(quote)) return null;
+  const at = flat(description).indexOf(flat(quote));
+  const after = at < 0 ? "" : flat(description).slice(at + flat(quote).length);
+  const place = after.match(STARTS_WITH_PLACE);
+  return place ? `${quote}${place[0]}` : null;
+}
+
 export type CheckOptions = {
   /**
    * Read the buyers from the description's own words when the model's come out empty (lib/icp/ownBuyers.ts, PF-41). On for the profile
@@ -184,6 +203,8 @@ export function checkProposal(answer: unknown, description: string, { ownBuyers 
   const unsupported: ProposalField[] = [];
   const refused: NonNullable<Checked["refused"]> = [];
   const dropped: string[] = [];
+  /** Sentences of our own that stand on a line of their own under the notes. */
+  const ownNotes: string[] = [];
   const industry = (kind: string) => (values: unknown) => placed(values, mapIndustry, (written) => dropped.push(`${kind} "${shortened(written)}"`));
   const countries = (values: unknown) => placed(values, mapCountry, (written) => dropped.push(`${PROFILE_NOTES.country} "${shortened(written)}"`));
   const buyers = (values: unknown) => readBuyers(values, (levels) => dropped.push(`${PROFILE_NOTES.openBuyer} ${levels})`));
@@ -212,13 +233,29 @@ export function checkProposal(answer: unknown, description: string, { ownBuyers 
   // Anything else in the note, NO_VALUE included, means no note.
   const saysAny = raw.industries_note === ANY_INDUSTRY && !list(record(raw.industries).values).some((v) => typeof v === "string" && mapIndustry(v));
   const industries = check("industries", industry(PROFILE_NOTES.industry), MAX_PROPOSED_INDUSTRIES, saysAny);
-  const sizeBands = check("sizeBands", (v) => allowed(v, SIZE_BANDS), SIZE_BANDS.length);
+  const sizeGiven = check("sizeBands", (v) => allowed(v, SIZE_BANDS), SIZE_BANDS.length);
+  // PF-100b: "5 to 50 locations" is not a company size of 1-10 and 11-50 people. Locations are not guessed into a size: the field stays open, and the note says why.
+  const places = sizeGiven.values.length ? countsPlaces(sizeGiven.evidence, description) : null;
+  const sizeBands: Quoted<SizeBand> = places ? { values: [], evidence: NOT_ENOUGH } : sizeGiven;
+  if (places) ownNotes.push(PROFILE_NOTES.sizeOpen.replace("{words}", shortened(places)));
   const hqCountries = check("hqCountries", countries, COUNTRIES.length);
   const modelsBuyers = check("buyers", buyers, MAX_BUYERS);
   // Buyers the model left empty (its quote was not in the description, or no value was on our lists) are read from the description's own
   // words by our code (lib/icp/ownBuyers.ts), with the words they rest on. The model's buyers, when it has any, are never changed.
   const own = ownBuyers && modelsBuyers.values.length === 0 ? namedBuyers(description) : null;
-  const wantedBuyers: Quoted<Buyer> = own ? { values: own.buyers.slice(0, MAX_BUYERS), evidence: own.evidence } : modelsBuyers;
+  // PF-100b: a buyer of a role the model's buyers do not have, which the description names as well ("the director of operations or the
+  // head of food safety"), is added after them, with its words. Buyers the model gave are not touched, nor is a quote from a website page.
+  const extra = ownBuyers && modelsBuyers.values.length > 0 && !modelsBuyers.from ? namedBuyers(description) : null;
+  const added = extra ? extra.buyers.filter((b) => !modelsBuyers.values.some((m) => m.role === b.role)) : [];
+  const modelPieces = asQuote(modelsBuyers.evidence, description)?.pieces ?? [];
+  // A piece that lies inside another says nothing more.
+  const every = added.length ? [...new Set([...modelPieces, ...extra!.pieces])] : [];
+  const joined = every.filter((piece) => !every.some((other) => other !== piece && other.includes(piece)));
+  const wantedBuyers: Quoted<Buyer> = own
+    ? { values: own.buyers.slice(0, MAX_BUYERS), evidence: own.evidence }
+    : added.length
+      ? { values: [...modelsBuyers.values, ...added].slice(0, MAX_BUYERS), evidence: joined.length === 1 ? joined[0] : joined.map((piece) => `“${piece}”`).join(" and ") }
+      : modelsBuyers;
   const exclusions = check("exclusions", industry(PROFILE_NOTES.exclusion), MAX_EXCLUSIONS);
 
   /** Industries named in the words of the industries quote join the model's own. Never one it says the seller never sells to. */
@@ -229,6 +266,16 @@ export function checkProposal(answer: unknown, description: string, { ownBuyers 
     return named.length ? { values: [...given.values, ...named].slice(0, MAX_INDUSTRIES), evidence: found.quote } : given;
   }
 
+  /** PF-100b: when the model left industries empty, the industries the description names in plain words, with those words. Never one the seller never sells to. */
+  function fromDescription(given: Quoted<Industry>): Quoted<Industry> {
+    if (!ownBuyers || saysAny || given.values.length > 0) return given;
+    const named = namedIndustriesIn(description);
+    const values = named?.industries.filter((i) => !exclusions.values.includes(i));
+    if (!named || !values?.length) return given;
+    const pieces = named.industries.flatMap((industry, at) => (values.includes(industry) ? [named.pieces[at]] : []));
+    return { values: values.slice(0, MAX_INDUSTRIES), evidence: pieces.length === 1 ? pieces[0] : pieces.map((piece) => `“${piece}”`).join(" and ") };
+  }
+
   const said = typeof raw.notes === "string" ? raw.notes.trim() : "";
   // The answer format wants a note; a model with nothing to say may write the word for "no value".
   const theirs = said.toLowerCase() === NO_VALUE ? "" : said.slice(0, MAX_NOTES);
@@ -237,13 +284,13 @@ export function checkProposal(answer: unknown, description: string, { ownBuyers 
 
   return {
     proposal: {
-      industries: withOwnWords(industries),
+      industries: fromDescription(withOwnWords(industries)),
       ...(saysAny && industries.evidence !== NOT_ENOUGH ? { industriesNote: ANY_INDUSTRY } : {}),
       sizeBands,
       hqCountries,
       buyers: wantedBuyers,
       exclusions,
-      notes: [theirs, ours].filter(Boolean).join("\n"),
+      notes: [theirs, ours, ...ownNotes].filter(Boolean).join("\n"),
     },
     unsupported,
     ...(refused.length ? { refused } : {}),

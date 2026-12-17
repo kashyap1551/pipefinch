@@ -61,6 +61,14 @@ const DEPARTMENTS: Record<string, JobRole> = {
   produktion: "manufacturing",
   fertigung: "manufacturing",
   partnerships: "partnerships",
+  // PF-100b: People Data Labs files health and safety and quality assurance under the role "manufacturing", not under "health" or
+  // "operations" (https://docs.peopledatalabs.com/docs/title-subroles-to-roles, read 2026-12-17).
+  "food safety": "manufacturing",
+  "food quality": "manufacturing",
+  "health and safety": "manufacturing",
+  "quality assurance": "manufacturing",
+  "quality control": "manufacturing",
+  safety: "manufacturing",
 };
 
 const NOT_LETTER = "(?<![\\p{L}\\p{N}])";
@@ -155,7 +163,7 @@ function aboutTheSeller(description: string, found: Found): boolean {
 /** Two pieces with only commas and joining words between them are one piece of the description. */
 const JOINED = /^[\s,;/&]*(?:(?:and|or|und|oder)\s+)?$/i;
 
-export type OwnBuyers = { buyers: Buyer[]; evidence: string };
+export type OwnBuyers = { buyers: Buyer[]; evidence: string; /** The pieces of the description the evidence is made of, each exact. */ pieces: string[] };
 
 /**
  * The buyers the description names, each with the level its title stands for, and the words they rest on: one exact piece of the
@@ -180,5 +188,5 @@ export function namedBuyers(description: string): OwnBuyers | null {
   if (roles.length === 0) return null;
   const pieces = spans.map(({ start, end }) => description.slice(start, end));
   const evidence = pieces.length === 1 ? pieces[0] : pieces.map((piece) => `“${piece}”`).join(" and ");
-  return { buyers: roles.slice(0, MAX_BUYERS).map(([role, levels]) => ({ role, levels })), evidence };
+  return { buyers: roles.slice(0, MAX_BUYERS).map(([role, levels]) => ({ role, levels })), evidence, pieces };
 }

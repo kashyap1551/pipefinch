@@ -116,16 +116,17 @@ describe("ranking with what the title says", () => {
 
   it("fills only the gap", () => {
     const noLevel = person({ jobTitle: "Head of Marketing", role: "sales", levels: [] });
-    expect(reasonFor(noLevel, "role")).toEqual({ criterion: "role", outcome: "met", fieldPath: "person.role", value: "sales" });
+    // PF-100b: a role the record states is no longer met when the title names other work (here marketing, for a sales buyer).
+    expect(reasonFor(noLevel, "role")).toEqual({ criterion: "role", outcome: "not met", fieldPath: "person.jobTitle", value: "Head of Marketing", inferred: true });
     expect(reasonFor(noLevel, "level")).toMatchObject({ outcome: "met", fieldPath: "person.jobTitle", inferred: true });
     const noRole = person({ jobTitle: "Vertriebsleiter", role: null, levels: ["entry"] });
     expect(reasonFor(noRole, "role")).toMatchObject({ outcome: "met", fieldPath: "person.jobTitle", inferred: true });
     expect(reasonFor(noRole, "level")).toEqual({ criterion: "level", outcome: "not met", fieldPath: "person.levels", value: ["entry"] });
   });
 
-  it("never overrides what the record says, even when the title says otherwise", () => {
+  it("never overrides the level the record says; a role it says is not met when the title names other work (PF-100b)", () => {
     const lead = person({ jobTitle: "Praktikant Marketing", role: "sales", levels: ["director"] });
-    expect(reasonFor(lead, "role")).toEqual({ criterion: "role", outcome: "met", fieldPath: "person.role", value: "sales" });
+    expect(reasonFor(lead, "role")).toEqual({ criterion: "role", outcome: "not met", fieldPath: "person.jobTitle", value: "Praktikant Marketing", inferred: true });
     expect(reasonFor(lead, "level")).toEqual({ criterion: "level", outcome: "met", fieldPath: "person.levels", value: ["director"] });
   });
 
