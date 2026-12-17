@@ -15,7 +15,7 @@
 **What you must do:**
 1. Open the pull request: https://github.com/kashyap1551/pipefinch/compare/main...overnight-1216?expand=1 (text in `docs/OVERNIGHT-PR.md`). Do not merge before you have read the steps below.
 2. Do the 5-minute CSV import test (PF-87).
-3. Run `npm run pf88` (free), then, if you agree, `PF88_GO=yes npm run pf88` (about 1 cent).
+3. ~~Run `npm run pf88`~~ **Done on 16 December 2026: all three bars passed (19 of 20, no false "supports", 1 true pair rejected). The check is still OFF on the live site; to turn it on, follow "PF-95: turn the meaning check on" below, only if you want it.**
 4. Read and approve the user test kit and recruit five sellers (PF-90).
 5. Read the words the reviewer approved for you on 16 December (the last section of `docs/WORDS-TO-APPROVE.md`) and say which to change.
 
@@ -50,14 +50,30 @@ What it is for: the tests prove the file is well formed and follows what the two
 5. **Delete** the invented contacts, companies and people you made (select all from the import, delete).
 6. Tell the reviewer: for each CRM, (a) what mapped by itself, (b) rows imported and rows skipped, with the CRM's reason, (c) anything odd. The report docs/rounds/PF-87-report.md has the list of what the pages say, so the reviewer can see what the test was meant to settle.
 
-## PF-88: the meaning check (about 2 minutes, costs under 1 cent)
+## PF-95: turn the meaning check on (optional; about 3 minutes; nothing to pay)
+
+**Where things stand.** You ran the 20 pairs on 16 December 2026 (US$0.0011): 19 of 20 right, no false "supports", one true pair (S10) rejected; all bars passed (docs/rounds/PF-88-report.md). That is 20 pairs written by hand and one run, so it says "worth trying", not "accurate". **The check is off on the live site and stays off until you do the steps below.** Nothing in the code or the repository turns it on.
+
+**What it does when on.** After the research of a company, one more call (Claude Haiku 5.5, about a tenth of a cent) reads each reason and fact with its quote. A "no" takes that line out and adds to "left out by the checks"; a "yes" changes nothing; if the call fails or the daily cap is reached, the research is shown as it was. It only runs when live research runs, so with the demo or an off AI switch nothing changes. It uses the same key as the research (your Anthropic key if `AI_PROVIDER` is `anthropic`, otherwise your OpenRouter key) and counts against the daily AI cap.
+
+**Steps (you do them; type the value yourself):**
+1. Open vercel.com, then the Pipefinch project, then **Settings**, then **Environment Variables**.
+2. Press **Add**. Name: `MEANING_CHECK_ENABLED`. Value: `true`, exactly, in lower case, no spaces, no quotes. Tick **Production** only. Press **Save**.
+3. A new setting reaches the site only in a new deployment: open **Deployments**, find the latest Production one, open its **⋯** menu, press **Redeploy**, and confirm.
+4. Check: on the live site, with your access code, research one company you know. The result should still show its reasons; "left out by the checks" may be one higher than before. If anything looks wrong, do the steps below.
+
+**To turn it off again:** in the same list, delete `MEANING_CHECK_ENABLED` (or change its value to anything but `true`), then **Redeploy**. Off is the default.
+
+**Tell the reviewer** what you saw on step 4, so a round can record the first live use.
+
+## PF-88: the meaning check (about 2 minutes, costs under 1 cent) — done on 16 December 2026, see above
 
 Nothing is turned on. The check is off, and the 20 test pairs have not been run on a real model.
 
 1. **See the cost first (free):** in the Terminal, in the project folder, run `npm run pf88`. It prints the pairs, the model, the price and the estimated cost (about US$0.001; worst case US$0.006) and makes no call.
 2. **Run it for real (your go):** `PF88_GO=yes npm run pf88`. It uses your own OpenRouter key from `.env.local` (you do not paste it anywhere) and **stops before the spend passes US$0.05**. It writes what the model said to `private/pf88/result.json`.
 3. **Read the last lines.** The bar: at least 18 of 20 right, no pair that does not support judged "supports", at most 2 true pairs rejected. Tell the reviewer the lines, and which pairs missed.
-4. **Do not turn the check on in the app yet.** The setting is `MEANING_CHECK_ENABLED=true`; it needs the instruction text docs/wording/MEANING-INSTRUCTIONS.md approved (the reviewer approved it on 16 December 2026, PF-93) and the run above to pass: 18 of 20 or better and no false "supports".
+4. **(Written before the run.) Do not turn the check on in the app yet.** The setting is `MEANING_CHECK_ENABLED=true`; it needs the instruction text docs/wording/MEANING-INSTRUCTIONS.md approved (the reviewer approved it on 16 December 2026, PF-93) and the run above to pass: 18 of 20 or better and no false "supports".
 
 ## PF-90: the user test kit (about 20 minutes to read, then you recruit)
 

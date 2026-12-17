@@ -706,7 +706,8 @@ Column names in the downloaded file ("Export"). A company size is written as for
 | Status | File | Column names |
 | - | - | - |
 | APPROVED (2026-12-04) | HubSpot | "First name", "Last name", "Email", "Job title", "LinkedIn URL", "Company name", "Company domain name", "Industry", "LinkedIn company page", "Pipefinch industry", "Pipefinch full name" |
-| APPROVED (2026-12-04) | Pipedrive | "Person - Name", "Person - First name", "Person - Last name", "Person - Email", "Person - Job title", "Person - LinkedIn URL", "Organization - Name", "Organization - Website", "Organization - Industry", "Organization - LinkedIn profile" |
+| APPROVED (2026-12-04) | Pipedrive | "Person - Name", "Person - First name", "Person - Last name", "Person - Email", "Organization - Name", "Organization - Website", "Organization - Industry", "Organization - LinkedIn profile" |
+| DRAFT (PF-96) | Pipedrive, the job title and the LinkedIn address (were "Person - Job title" and "Person - LinkedIn URL", which Pipedrive's import put into Person label and Email) | "Pipefinch job title", "Pipefinch LinkedIn URL" |
 | APPROVED (2026-12-04) | both | "Pipefinch role", "Pipefinch levels", "Pipefinch company size", "Pipefinch company HQ country", "Pipefinch company HQ city", "Pipefinch job start date", "Pipefinch last verified", "Pipefinch fit", "Pipefinch reasons", "Pipefinch email status", "Pipefinch name split" |
 | APPROVED (2026-12-04) | both, value | "from full name" (in "Pipefinch name split": the first and last name in that row were split off the full name) |
 
@@ -1199,7 +1200,7 @@ Six sentences, for the five fixes of docs/rounds/PF-86-issues.md.
 
 | Status | Where | Sentence |
 | - | - | - |
-| APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-87) | Leads, after a HubSpot download, added to the line that names the file; {count} is a number | Leads without an email address: {count}. HubSpot's contact import needs an email for each contact. |
+| REPLACED (PF-96: not true, the real import of 16 December created all 8 contacts without an email; see the PF-96 section) | Leads, after a HubSpot download, added to the line that names the file; {count} is a number | Leads without an email address: {count}. HubSpot's contact import needs an email for each contact. |
 | APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-87) | Leads, after a Pipedrive download, added to the line that names the file; {count} is a number | Leads without an email address: {count}. Pipedrive suggests an email or phone number for each person. |
 
 ## PF-88: the meaning check (docs/wording/MEANING-INSTRUCTIONS.md)
@@ -1250,3 +1251,18 @@ The instruction text and the template's new line are in the tables above (rows m
 | DRAFT (PF-97) | the plain name of the field `email.source` on a lead's panel, in a draft's facts and in "Show the record" | Email source |
 | DRAFT (PF-97) | the plain name of the field `source` on a lead's panel, in a draft's facts and in "Show the record" | Where the record comes from |
 | DRAFT (PF-97) | /privacy, "With an access code: live features", after the line about the month of a start in role | If you have pressed 'Research this company' for that lead, the first reason to call that it found, in the company's own words from its website, goes with the draft request too. |
+
+## PF-95: the meaning check result (README.md)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-95) | README.md, "Status and limits", the bullet "A meaning check was run once…" | A meaning check was run once, and it is off on the live site. On 16 December 2026 a second AI model (Claude Haiku 5.5) judged 20 sentence-and-quote pairs I wrote by hand, 10 that support and 10 that do not: 19 of 20 right, none of the 10 non-supporting pairs wrongly accepted, and one true pair rejected. That is one run on a small set, not proof that it works on real companies. |
+
+## PF-96: fixes from the real CRM import test (app/wording.ts, README.md)
+
+| Status | Where | Sentence |
+| - | - | - |
+| APPROVED (2026-12-16, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-96) | Leads, after a HubSpot download, added to the line that names the file; {count} is a number; replaces the PF-87 sentence | Leads without an email address: {count}. HubSpot still imports them, but can't match them to contacts you already have, so importing the same file twice makes duplicates. |
+| DRAFT (PF-96) | Export menu on Leads and on Outreach, under the two buttons, first line | HubSpot: choose “Contacts and Companies”, in one file. The contacts-only quick import leaves out the company columns. |
+| DRAFT (PF-96) | Export menu on Leads and on Outreach, under the two buttons, second line | Pipedrive: map Industry, job title and LinkedIn by hand, to text fields of your own. Pipedrive has no field that takes them as they are. |
+| DRAFT (PF-96) | README.md, "Status and limits", the first part of the bullet "Not tried yet" (the rest of the bullet is unchanged) | **Not tried yet:** importing the CSV files into Apollo, a real iPhone, and a screen reader. HubSpot and Pipedrive were tried once, on 16 December 2026, with the demo's 8 leads and free accounts: HubSpot made 8 contacts and 5 companies with no errors; Pipedrive added 13 records, merged 3 organisations and skipped none, but put two columns into the wrong fields. Those two are renamed since, and not imported again yet. |

@@ -9,7 +9,7 @@ export const exportFileName = (to: ExportTarget): string => `pipefinch-${to}.csv
 
 /**
  * "Downloaded pipefinch-hubspot.csv. Leads in it: 8." PF-87: with leads that have no email address, a second sentence says how many,
- * and what the CRM's import page says about it (HubSpot: a contact needs an email; Pipedrive: an email or phone is recommended).
+ * and what that means in the CRM (HubSpot: imported, but a second import makes duplicates, PF-96; Pipedrive: an email or phone is recommended).
  */
 export function exportSaid(to: ExportTarget, count: number, noEmail = 0): string {
   const first = fill(UI.exported, { file: exportFileName(to), count });
