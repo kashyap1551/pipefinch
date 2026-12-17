@@ -1282,3 +1282,15 @@ All rows here were **approved by the reviewer (an AI), at the owner's request, 1
 | APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-98) | APP_MESSAGES.email_needs_access (the line is added) | Email lookup needs the access code. Type it in the “Access code” box. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com. |
 | APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-98) | RESEARCH_MESSAGES.access (the line is added) | Company research needs the access code. Nothing was sent to the AI. Type the code in the “Access code” box. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com. |
 | APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-98) | PROFILE_MESSAGES.access (the line is added) | Suggesting a profile from your own text needs the access code. Try one of the examples. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com. |
+
+## PF-99: the README after PF-97 and PF-98 (README.md)
+
+The two lines about the access code and about being built are the ones the reviewer approved on 16 and 17 December (see PF-97 and PF-98 above). The rest is **DRAFT until the owner approves it.**
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-99) | README.md, "What is new in this version", new first bullet | **A first email that starts from what was found (17 December 2026).** When research has found a reason to call, the email opens with the company's own words, greets an English reader by first name, and asks for one thing. The facts under a draft and in a lead's panel have plain names ("Job title", "Company"), not field codes. The AI's new instructions have not yet been tried on a real model (see the limits below). |
+| DRAFT (PF-99) | README.md, new section "Demo or real run", the sentences under the table | The first page has two ways in: "Try the demo" and "Find leads". The demo sends nothing and needs no sign-up. |
+| DRAFT (PF-99) | README.md, "Status and limits", new bullet | **The new email instructions are untried.** The 17 December wording (greet by first name, open with the found reason, under 90 words) is checked by code only where AI is off. A paid check on 8 invented leads, old email against new for blind rating, is prepared and not yet run, so it is not known whether the AI writes better emails now. |
+| DRAFT (PF-99) | README.md, "Status and limits", new bullet (the counts, which were the end of the bullet "Not tried yet") | **Tests.** On 17 December 2026, 3,211 small code tests passed, and 467 browser tests passed with 23 skipped; one more browser test timed out on a slow machine and passed when run alone straight after. |
+| DRAFT (PF-99) | README.md, "Demo or real run", the table (five rows: leads, customer profile, work email, first email, company research; each says what the demo does and what a real run does) | See README.md. Every cell restates what docs/DETAILS.md and the privacy page already say. |

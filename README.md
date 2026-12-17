@@ -2,22 +2,37 @@
 
 Say what you sell, and Pipefinch shows which companies to approach first and why, with proof you can check.
 
-![Pipefinch: the new version on a laptop and a phone (real screens, invented data)](docs/pictures/showcase/mockup.jpg)
+![Pipefinch's first page: two ways in, Try the demo (invented leads, no code) and Find leads (a real search, which needs the access code).](docs/pictures/current/landing-desktop.jpg)
 
 [Live site](https://pipefinch.vercel.app) · [Demo, no sign-up](https://pipefinch.vercel.app/start?example=US) · [Case study](docs/CASE-STUDY.md)
 
-![The Leads page: eight invented leads ranked Strong, Medium or Low against a confirmed customer profile.](docs/pictures/showcase/desktop-hero.png)
+Still being built: this is an early version, and more features are on the way.
+
+![The Leads page: eight invented leads ranked Strong, Medium or Low against a confirmed customer profile.](docs/pictures/current/leads-desktop.jpg)
 
 ## What is new in this version
 
 - **Company research.** Open a lead and press "Research this company". Pipefinch reads up to five public pages of that company's own website and lists reasons to call now, each with the company's exact words. It skips a site that asks programs not to read it.
 - **A fit score from 1 to 10 that you can add up yourself.** Code counts it, not AI, and shows every point.
 - **A call prep brief:** what they do, what may be hurting them (marked as guesses), five questions and two ways to open.
+- **A first email that starts from what was found (17 December 2026).** When research has found a reason to call, the email opens with the company's own words, greets an English reader by first name, and asks for one thing. The facts under a draft and in a lead's panel have plain names ("Job title", "Company"), not field codes. The AI's new instructions have not yet been tried on a real model (see the limits below).
 - **Stricter proof.** A number or a name in a statement of the brief must stand in the quoted words. A short menu label does not count as a quote, and a quote that is not in English says which language it is in.
 
-![One lead's research: the fit score point by point, three reasons to call with the company's words, and the start of the call brief. The company and its pages are invented.](docs/pictures/showcase/desktop-new.png)
+![A first email for an invented lead, made by code with no AI: it greets by first name and starts from the company's own words found on its website. The facts it used are listed under it in plain words.](docs/pictures/current/draft-desktop.jpg)
 
 In the demo this is a saved example for invented companies, written by hand, and nothing is sent. Researching a real company needs an access code. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com.
+
+## Demo or real run
+
+| | The demo (no code) | A real run (needs the access code) |
+| - | - | - |
+| Leads | 8 invented people for each of five example businesses | A real search, at most 5 people at a time |
+| Customer profile | An example, or filled in by hand | Proposed by an AI from your two sentences |
+| Work email | An invented result made in your browser | Looked up for one picked person |
+| First email | One written in advance, or a template made by code | Drafted by an AI, checked by code, template if it fails |
+| Company research | A saved example for an invented company | Reads up to 5 public pages of the real company's site |
+
+The first page has two ways in: "Try the demo" and "Find leads". The demo sends nothing and needs no sign-up. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com.
 
 ## How it works
 
@@ -82,7 +97,9 @@ To switch on the live features, copy `.env.example` to `.env.local` and put your
 - **Research has had little real use.** It was tried on eleven companies from my own computer, not yet on the live site: two refused automated readers and nine were read. In the latest paid run (15 December 2026), all six companies gave three or more reasons to call that passed the quote check; one doubtful line was ruled supported by my AI reviewer.
 - **A meaning check was run once, and it is off on the live site.** On 16 December 2026 a second AI model (Claude Haiku 5.5) judged 20 sentence-and-quote pairs I wrote by hand, 10 that support and 10 that do not: 19 of 20 right, none of the 10 non-supporting pairs wrongly accepted, and one true pair rejected. That is one run on a small set, not proof that it works on real companies.
 - **The AI is good, not perfect.** On 13 December 2026 the profile builder matched my answer key on 4 of 5 test businesses (the target) and 2 of 3 it had not seen, and the checks accepted 4 of 5 email drafts. Read a draft before you use it.
-- **Not tried yet:** importing the CSV files into Apollo, a real iPhone, and a screen reader. HubSpot and Pipedrive were tried once, on 16 December 2026, with the demo's 8 leads and free accounts: HubSpot made 8 contacts and 5 companies with no errors; Pipedrive added 13 records, merged 3 organisations and skipped none, but put two columns into the wrong fields. Those two are renamed since, and not imported again yet. "Send to my CRM" (the sales team's contact tool) was tried once, with n8n and Google Sheets ([how](docs/CRM-WEBHOOK.md)). On 16 December 2026, 3,154 small code tests passed, and 448 browser tests passed with 23 skipped and none failed.
+- **Not tried yet:** importing the CSV files into Apollo, a real iPhone, and a screen reader. HubSpot and Pipedrive were tried once, on 16 December 2026, with the demo's 8 leads and free accounts: HubSpot made 8 contacts and 5 companies with no errors; Pipedrive added 13 records, merged 3 organisations and skipped none, but put two columns into the wrong fields. Those two are renamed since, and not imported again yet. "Send to my CRM" (the sales team's contact tool) was tried once, with n8n and Google Sheets ([how](docs/CRM-WEBHOOK.md)).
+- **The new email instructions are untried.** The 17 December wording (greet by first name, open with the found reason, under 90 words) is checked by code only where AI is off. A paid check on 8 invented leads, old email against new for blind rating, is prepared and not yet run, so it is not known whether the AI writes better emails now.
+- **Tests.** On 17 December 2026, 3,211 small code tests passed, and 467 browser tests passed with 23 skipped; one more browser test timed out on a slow machine and passed when run alone straight after.
 
 More: [the details](docs/DETAILS.md) · [every decision, with its source](docs/DECISIONS.md) · [the rounds it was built in](docs/rounds/) · [privacy](https://pipefinch.vercel.app/privacy)
 
