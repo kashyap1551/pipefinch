@@ -1,8 +1,10 @@
 // Approved (was DRAFT, PF-73), see docs/WORDING.md. Pipefinch's own answers when a research cannot be given.
 
+import { ACCESS_WHERE } from "@/lib/access/where";
+
 export const RESEARCH_MESSAGES = {
   ai_off: "Company research is switched off on this server. Nothing was sent to the AI. Read their website yourself before you call.",
-  access: "Company research needs the access code. Nothing was sent to the AI. Type the code in the “Access code” box.",
+  access: `Company research needs the access code. Nothing was sent to the AI. Type the code in the “Access code” box. ${ACCESS_WHERE}`,
   bad_request: "The research request was not understood. Open the lead again and try once more.",
   no_website: "This lead has no company website, so there is nothing to read. Nothing was sent to the AI. Look the company up yourself before you call.",
   site_unreadable: "The company's website could not be read. Nothing was sent to the AI. Try again later, or read it yourself.",

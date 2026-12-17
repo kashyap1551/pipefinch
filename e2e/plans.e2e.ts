@@ -48,10 +48,12 @@ test("every page has a footer link to the plans, and the first page one under 'V
   await page.goto("/", { waitUntil: "networkidle" });
   const link = page.getByRole("main").getByRole("link", { name: UI.landingPlans, exact: true });
   await settled(page); // the home page's text rises into place (PF-54)
-  const above = (await page.getByRole("link", { name: UI.viewGitHub }).boundingBox())!;
+  // PF-98: "View on GitHub" is now a text link beside this one, under the two buttons (Try the demo, Find leads).
+  const above = (await page.getByRole("main").getByRole("link", { name: UI.navFind, exact: true }).first().boundingBox())!;
   const below = (await link.boundingBox())!;
-  expect(below.y, "under the button").toBeGreaterThanOrEqual(above.y + above.height);
-  expect(Math.abs(below.x + below.width / 2 - (above.x + above.width / 2)), "centred under it").toBeLessThanOrEqual(1);
+  expect(below.y, "under the buttons").toBeGreaterThanOrEqual(above.y + above.height);
+  const github = (await page.getByRole("link", { name: UI.viewGitHub }).boundingBox())!;
+  expect(Math.abs(below.y - github.y), "on the line of the GitHub link").toBeLessThanOrEqual(2);
   await link.click();
   await expect(page.getByRole("heading", HEADING)).toBeVisible();
 

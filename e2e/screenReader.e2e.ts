@@ -119,7 +119,9 @@ const SHAPES: Record<string, string> = {
     - main:
       - heading ${q(UI.landingPromise)} [level=1]
       - link ${q(UI.tryDemo)}
-      - link ${q(UI.viewGitHub)}
+      - link ${q(UI.navFind)}
+      - paragraph:
+        - link ${q(UI.viewGitHub)}
       - figure ${q(UI.previewName)}:
         - 'img ${q(UI.previewAlt)}'
         - link ${q(UI.openDemo)}

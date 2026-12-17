@@ -116,7 +116,8 @@ for (const theme of THEMES) {
     await expect(page.locator(".home-band")).toHaveCSS("background-image", GLOW);
     await expect(page.locator(".home-band p")).toHaveCount(3);
 
-    const last = page.getByRole("main").getByRole("link", { name: UI.navFind, exact: true });
+    // PF-98: "Find leads" is also the second button at the top; the last one is the closing button.
+    const last = page.getByRole("main").getByRole("link", { name: UI.navFind, exact: true }).last();
     await expect(last).toHaveCSS("border-top-left-radius", PILL);
     await expect(last).toHaveAttribute("href", "/start");
   });

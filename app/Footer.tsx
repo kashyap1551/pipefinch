@@ -21,12 +21,14 @@ export function Footer() {
         </Link>
       </nav>
       {/* PF-97: on every page. The case study is on the owner's own site, so it opens in a new tab. */}
-      <p className="column pb-2 text-muted">
+      <p className="column text-muted">
         {UI.footerBuiltBy} ·{" "}
         <a href={CASE_STUDY_URL} target="_blank" rel="noopener noreferrer" className="text-link">
           {UI.footerCaseStudy}
         </a>
       </p>
+      {/* PF-98: on every page too. */}
+      <p className="column pb-2 text-muted">{UI.stillBuilding}</p>
     </footer>
   );
 }

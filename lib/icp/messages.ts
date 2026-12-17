@@ -1,4 +1,5 @@
 // DRAFT wording, see docs/WORDING.md.
+import { ACCESS_WHERE } from "@/lib/access/where";
 
 /** What Pipefinch itself adds under the AI's notes. */
 export const PROFILE_NOTES = {
@@ -13,7 +14,7 @@ export const PROFILE_NOTES = {
 // Pipefinch's own answers when a customer profile cannot be suggested.
 export const PROFILE_MESSAGES = {
   ai_off: "AI is switched off. Try one of the examples.",
-  access: "Suggesting a profile from your own text needs the access code. Try one of the examples.",
+  access: `Suggesting a profile from your own text needs the access code. Try one of the examples. ${ACCESS_WHERE}`,
   daily_cap: "Today's AI calls with the shared key are used up. Try one of the examples, or try again tomorrow.",
   bad_request: "Describe your business in 20 to 2,000 characters.",
   not_set_up: "The AI service is not set up on this server. Try one of the examples.",
