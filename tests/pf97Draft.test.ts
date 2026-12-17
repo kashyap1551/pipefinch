@@ -245,7 +245,7 @@ describe("the footer lines (PF-97)", () => {
     expect(CASE_STUDY_URL).toBe(["https://chinmaykashyap.com", "work/pipefinch/case-study"].join("/"));
     // The owner's own address, given by him for this line (the rule against real addresses in tests is for leads); written in two parts so that the rule's scan sees none.
     expect(CONTACT_EMAIL).toBe(["contact", "chinmaykashyap.com"].join("@"));
-    expect(UI.ownerWhere).toBe(`The access code is on Chinmay's CV, or ask at ${CONTACT_EMAIL}.`);
+    expect(UI.ownerWhere).toBe(`Needs an access code. Ask for one at ${CONTACT_EMAIL}.`);
     expect(UI.ownerWhere).toContain(CONTACT_EMAIL);
   });
 });

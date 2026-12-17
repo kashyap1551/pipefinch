@@ -11,6 +11,7 @@ import { UI } from "../wording";
 import { DraftPanel, type OpenDraft } from "./DraftPanel";
 import { offersLookup, type LookupState } from "./lookupState";
 import type { Where } from "./wrongMail";
+import { Linked } from "../Linked";
 
 // In the panel of one lead: what can be done with that one person.
 
@@ -105,7 +106,11 @@ export function LeadActions({ lead, lookup, onFindEmail, draft, onLanguage, onDr
       <div ref={answer} data-lookup-answer tabIndex={-1} className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <div role="status" className="min-w-0">
           {lookup.email && <Email label={UI.emailFound} email={lookup.email} />}
-          {lookup.message && <p className="font-medium">{lookup.message}</p>}
+          {lookup.message && (
+            <p className="font-medium">
+              <Linked text={lookup.message} />
+            </p>
+          )}
           {lookup.invented && <p className="text-muted">{UI.emailInvented}</p>}
         </div>
         {lookup.email && <CopyAddress key={lookup.email.address} address={lookup.email.address} />}

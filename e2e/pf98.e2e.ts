@@ -14,46 +14,60 @@ async function settled(page: Page) {
   await page.waitForTimeout(1200); // the first page's text rises into place (PF-54)
 }
 
-test("the first page: Try the demo and Find leads, both above the fold, and a note that one needs the code", async ({ page }) => {
+// PF-101 (UX-1): the two hero buttons stand in ONE row, the same height (stacked, full width and the same width on a phone); no caption under
+// one button; ONE note under them, at most two lines on a computer, that says what needs no code and where to ask for a code, with the
+// address as a mail link; then the line about being built; then the links in one line. No word about a CV on the page.
+test("the first page: two buttons in one row, one note under them, the still-being-built line, the links in one line", async ({ page }, info) => {
+  const phone = info.project.name === "phone";
   await page.goto("/", { waitUntil: "networkidle" });
   await settled(page);
   const height = page.viewportSize()!.height;
-  const demo = page.getByRole("main").getByRole("link", { name: UI.tryDemo, exact: true }).first();
-  const find = page.getByRole("main").getByRole("link", { name: UI.navFind, exact: true }).first();
+  const main = page.getByRole("main");
+  const demo = main.getByRole("link", { name: UI.tryDemo, exact: true }).first();
+  const find = main.getByRole("link", { name: UI.navFind, exact: true }).first();
   await expect(demo).toHaveAttribute("href", "/start?example=US");
   await expect(find).toHaveAttribute("href", "/start");
   const [d, f] = [(await demo.boundingBox())!, (await find.boundingBox())!];
   expect(d.y + d.height, "the demo button is above the fold").toBeLessThanOrEqual(height);
   expect(f.y + f.height, "the Find leads button is above the fold").toBeLessThanOrEqual(height);
-  // The note stands under Find leads, on show too.
-  const note = page.getByText(UI.needsAccessCode, { exact: true });
+  expect(Math.abs(d.height - f.height), "the same height").toBeLessThanOrEqual(1);
+  await expect(page.locator(".home-hero .home-large")).toHaveCount(2);
+  const headline = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
+  if (phone) {
+    expect(f.y, "stacked: Find leads under Try the demo").toBeGreaterThanOrEqual(d.y + d.height);
+    expect(Math.abs(d.width - f.width), "the same width").toBeLessThanOrEqual(1);
+    expect(d.width, "full width").toBeGreaterThanOrEqual(page.viewportSize()!.width * 0.6);
+  } else {
+    expect(Math.abs(d.y - f.y), "one row").toBeLessThanOrEqual(1);
+    // The row stands in the middle of the headline, whose text is centred.
+    expect(Math.abs((d.x + f.x + f.width) / 2 - (headline.x + headline.width / 2)), "aligned with the headline").toBeLessThanOrEqual(8);
+  }
+  // No caption under one button: nothing sits between the buttons and the note.
+  const note = main.getByText(UI.landingNote, { exact: true });
   await expect(note).toHaveCount(1);
   const n = (await note.boundingBox())!;
-  expect(n.y, "under Find leads").toBeGreaterThanOrEqual(f.y + f.height - 1);
-  expect(n.y + n.height, "above the fold").toBeLessThanOrEqual(height);
-  expect(Math.abs(n.x + n.width / 2 - (f.x + f.width / 2)), "centred under it").toBeLessThanOrEqual(2);
-  // Two paths, not three: the large buttons at the top are these two.
-  await expect(page.locator(".home-hero .home-large")).toHaveCount(2);
-  // The line about being built stands once under the buttons, and once more in the footer.
-  await expect(page.getByRole("main").getByText(UI.stillBuilding, { exact: true })).toHaveCount(1);
-  const line = (await page.getByRole("main").getByText(UI.stillBuilding, { exact: true }).boundingBox())!;
-  expect(line.y, "under Try the demo").toBeGreaterThan(d.y + d.height);
-  await accessible(page);
-});
-
-// PF-100: right after "Needs the access code" the page says where the code is, and the address is a mailto link.
-test("the first page: the note is followed by where to get the code, and the address opens a mail", async ({ page }) => {
-  await page.goto("/", { waitUntil: "networkidle" });
-  await settled(page);
-  const height = page.viewportSize()!.height;
-  const note = (await page.getByText(UI.needsAccessCode, { exact: true }).boundingBox())!;
-  const where = page.getByRole("main").getByText(ACCESS_WHERE, { exact: true });
-  await expect(where).toHaveCount(1);
-  const w = (await where.boundingBox())!;
-  expect(w.y, "right after the note").toBeGreaterThanOrEqual(note.y + note.height - 1);
-  expect(w.y + w.height, "above the fold").toBeLessThanOrEqual(height);
-  await expect(where.getByRole("link", { name: CONTACT_EMAIL, exact: true })).toHaveAttribute("href", `mailto:${CONTACT_EMAIL}`);
+  expect(n.y, "the note is under the buttons").toBeGreaterThanOrEqual(f.y + f.height - 1);
+  if (!phone) {
+    const line = await note.evaluate((el) => parseFloat(getComputedStyle(el).lineHeight));
+    expect(n.height, "at most two lines").toBeLessThanOrEqual(line * 2 + 2);
+    expect(n.y + n.height, "above the fold").toBeLessThanOrEqual(height);
+  }
+  await expect(note.getByRole("link", { name: CONTACT_EMAIL, exact: true })).toHaveAttribute("href", `mailto:${CONTACT_EMAIL}`);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), "no sideways scroll").toBe(true);
+  // The line about being built stands once under the note, and once more in the footer, nowhere else.
+  const still = main.getByText(UI.stillBuilding, { exact: true });
+  await expect(still).toHaveCount(1);
+  expect((await still.boundingBox())!.y, "under the note").toBeGreaterThanOrEqual(n.y + n.height - 1);
+  await expect(page.getByText(UI.stillBuilding, { exact: true })).toHaveCount(2);
+  // The links in one line under the note.
+  const github = main.getByRole("link", { name: UI.viewGitHub, exact: true });
+  const plans = main.getByRole("link", { name: UI.landingPlans, exact: true });
+  const [g, p] = [(await github.boundingBox())!, (await plans.boundingBox())!];
+  expect(Math.abs(g.y - p.y), "the links in one line").toBeLessThanOrEqual(2);
+  expect(g.y, "under the note").toBeGreaterThan(n.y);
+  // No word about a CV, and the nav item that opens the code box.
+  expect(await page.locator("body").innerText()).not.toMatch(/\bCV\b/);
+  await expect(page.getByRole("banner").getByRole("link", { name: "Enter access code", exact: true })).toHaveAttribute("href", "/start#access-code");
   await accessible(page);
 });
 

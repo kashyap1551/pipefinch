@@ -33,7 +33,7 @@ export const PRIVACY: { title: string; heading: string; intro: string; sections:
       heading: "With an access code: live features",
       lines: [
         "Live features work only where they are switched on and only with an access code that the owner has given you. Without it, this site is the demo.",
-        "The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com.",
+        "Needs an access code. Ask for one at contact@chinmaykashyap.com.",
         "When you press 'Search', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 5. It does not receive your description.",
         "When you press 'Find email', Hunter receives that person's first name, last name and company web address.",
         "When you press 'Suggest a profile', Groq receives your business description. When you press 'Draft email', the AI service receives the lead's name, job title, role, level, company name, size, industry and headquarters, with your description, your buyers and the language.",

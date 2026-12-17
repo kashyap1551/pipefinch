@@ -59,9 +59,8 @@ test("2b. with nothing chosen there is no link to a profile", async ({ page }) =
   if (phone()) await expect(page.getByRole("link", { name: UI.profileBelow })).toBeVisible();
 });
 
-test("3. the first page says that the demo takes an example instead of a description", async ({ page }) => {
+test("3. the first page says that the demo needs no code and uses invented people (PF-101: one note; the line about choosing an example is gone)", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  await expect(page.getByText(UI.landingDemoStep)).toBeVisible();
   await expect(page.getByText(UI.landingNote)).toBeVisible();
   await settled(page);
   await accessible(page);

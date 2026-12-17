@@ -16,6 +16,7 @@ import { Consent } from "../Consent";
 import { fill } from "../fill";
 import { useShowResult } from "../useFocusNext";
 import { UI } from "../wording";
+import { Linked } from "../Linked";
 
 // In the panel of one lead: what the company's own website says. A fit score our code adds up, reasons to call with the
 // company's own words, and a call prep brief. Nothing is sent to the lead.
@@ -206,7 +207,7 @@ export function ResearchPanel({ lead, leadKey, reasons, state, onResearch }: Pro
       <div ref={result} tabIndex={-1} data-research-result className="flex scroll-mt-4 flex-col gap-3">
         {state.message && (
           <p role="alert" className="font-medium break-words">
-            {state.message}
+            <Linked text={state.message} />
           </p>
         )}
         {research && score && (

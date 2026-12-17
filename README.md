@@ -2,7 +2,7 @@
 
 Say what you sell, and Pipefinch shows which companies to approach first and why, with proof you can check.
 
-![Pipefinch's first page: two ways in, Try the demo (invented leads, no code) and Find leads (a real search, which needs the access code).](docs/pictures/current/landing-desktop.jpg)
+![Pipefinch's first page: two ways in, Try the demo (invented leads, no code) and Find leads (a real search, which needs an access code).](docs/pictures/current/landing-desktop.jpg)
 
 [Live site](https://pipefinch.vercel.app) · [Demo, no sign-up](https://pipefinch.vercel.app/start?example=US) · [Case study](docs/CASE-STUDY.md)
 
@@ -20,11 +20,11 @@ Still being built: this is an early version, and more features are on the way.
 
 ![A first email for an invented lead, made by code with no AI: it greets by first name and starts from the company's own words found on its website. The facts it used are listed under it in plain words.](docs/pictures/current/draft-desktop.jpg)
 
-In the demo this is a saved example for invented companies, written by hand, and nothing is sent. Researching a real company needs an access code. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com.
+In the demo this is a saved example for invented companies, written by hand, and nothing is sent. Researching a real company is a live feature. Needs an access code. Ask for one at contact@chinmaykashyap.com.
 
 ## Demo or real run
 
-| | The demo (no code) | A real run (needs the access code) |
+| | The demo (no code) | A real run (needs an access code) |
 | - | - | - |
 | Leads | 8 invented people for each of five example businesses | A real search, at most 5 people at a time |
 | Customer profile | An example, or filled in by hand | Proposed by an AI from your two sentences |
@@ -32,7 +32,7 @@ In the demo this is a saved example for invented companies, written by hand, and
 | First email | One written in advance, or a template made by code | Drafted by an AI, checked by code, template if it fails |
 | Company research | A saved example for an invented company | Reads up to 5 public pages of the real company's site |
 
-The first page has two ways in: "Try the demo" and "Find leads". The demo sends nothing and needs no sign-up. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com.
+The first page has two ways in: "Try the demo" and "Find leads". The demo sends nothing and needs no sign-up. Needs an access code. Ask for one at contact@chinmaykashyap.com.
 
 ## How it works
 
@@ -67,7 +67,7 @@ flowchart TD
 
 You can also look up a work email, and export a CSV (a spreadsheet file) with the column names of HubSpot or Pipedrive, two tools sales teams keep contacts in, or send the leads to your own webhook (an address where another tool waits for them). Pipefinch never sends an email itself.
 
-The demo needs no sign-up and ranks invented people and companies. Real search, email lookup, company research and AI drafts need an access code, which I give to people I choose. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com.
+The demo needs no sign-up and ranks invented people and companies. Real search, email lookup, company research and AI drafts are live features. I give the code to people I choose. Needs an access code. Ask for one at contact@chinmaykashyap.com.
 
 ## What I'm proud of
 

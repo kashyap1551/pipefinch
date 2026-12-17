@@ -13,6 +13,7 @@ import { fieldLabel, UI } from "../wording";
 import { changeWorkspace } from "../workspace/useWorkspace";
 import { ThisIsWrong } from "./ThisIsWrong";
 import type { Where } from "./wrongMail";
+import { Linked } from "../Linked";
 
 // One email draft: where it came from, the text, the facts of the record it rests on, the consent note, and Copy. Nothing is sent.
 
@@ -63,7 +64,12 @@ export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, lead
       )}
       <p className="mt-1 text-muted">
         {shown.source === "ai" ? UI.draftAi : shown.source === "prepared" ? `${UI.draftPrepared} ${UI.draftReadIt}` : UI.draftTemplate}
-        {shown.source === "template" && shown.why && ` ${shown.why === "ai_off" ? UI.draftAiOff : UI.draftNoAccess}`}
+        {shown.source === "template" && shown.why && (
+          <>
+            {" "}
+            <Linked text={shown.why === "ai_off" ? UI.draftAiOff : UI.draftNoAccess} />
+          </>
+        )}
       </p>
       <div className="mt-2 rounded-control border border-subtle bg-raised p-3">
         <p className="break-words">

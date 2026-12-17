@@ -26,6 +26,7 @@ import { nextSerial, useSession } from "../session";
 import { searchSaid } from "../results/numbers";
 import { changeWorkspace } from "../workspace/useWorkspace";
 import { UI } from "../wording";
+import { Linked } from "../Linked";
 import { IndustryPicker } from "./IndustryPicker";
 import { ProfileForm } from "./ProfileForm";
 
@@ -340,7 +341,7 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
           {problem && (
             <div className="notice">
               <p role="alert" className="font-medium">
-                {problem.message}
+                <Linked text={problem.message} />
               </p>
               {OFFERS_EXAMPLES.includes(problem.kind) && (
                 <ul aria-label={UI.examplesOffered} className="mt-2 flex flex-wrap gap-2">
@@ -423,7 +424,7 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
           )}
           {searchProblem && (
             <p role="alert" className="mt-1 font-medium">
-              {searchProblem.message}
+              <Linked text={searchProblem.message} />
             </p>
           )}
         </div>
