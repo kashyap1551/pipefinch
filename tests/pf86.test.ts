@@ -22,7 +22,7 @@ describe("what the page says after a download (PF-86, issue 1)", () => {
 });
 
 describe("the new sentences (PF-86)", () => {
-  const sentences = [UI.exported, UI.profileBelow, UI.landingDemoStep, UI.descriptionNoAi, UI.draftNoName, UI.draftNoNameLink];
+  const sentences = [UI.exported, UI.profileBelow, UI.descriptionNoAi, UI.draftNoName, UI.draftNoNameLink];
   const list = readFileSync("docs/WORDING.md", "utf8");
 
   it("are each in docs/WORDING.md, approved by the reviewer on 2026-12-16 (was DRAFT, PF-86; PF-93)", () => {
@@ -35,7 +35,6 @@ describe("the new sentences (PF-86)", () => {
 
   it("say nothing that is not so on a demo with AI off", () => {
     // The demo does not read the box, and it does not describe a business: the sentences say exactly that, and no more.
-    expect(UI.landingDemoStep).toMatch(/choose an example/i);
     expect(UI.descriptionNoAi).toMatch(/not read/i);
     expect(UI.draftNoName).toMatch(/Email sign-off/);
   });

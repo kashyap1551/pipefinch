@@ -103,8 +103,6 @@ export const UI = {
   footerCaseStudy: "Read the case study",
   // PF-98: approved by the reviewer (an AI), at the owner's request, 17 Dec 2026 (not the owner's approval). In the footer of every page, and once on the first page under "Try the demo".
   stillBuilding: "Still being built: this is an early version, and more features are on the way.",
-  // PF-98: same approval. Under "Find leads" on the first page.
-  needsAccessCode: "Needs the access code",
   whatSent: "What is sent?",
 
   // Find leads (/start).
@@ -395,9 +393,9 @@ export const UI = {
   stepCheckText: "Change anything that is wrong, then confirm it. No leads are searched before that.",
   stepRank: "Get ranked leads and a first email",
   stepRankText: "Each lead comes with reasons you can check against its record. Draft a first email, then send it yourself.",
-  landingNote: "The demo uses invented people and companies. No lead database is searched and no email is sent.",
+  // PF-101: the one note under the two hero buttons (the address in it is a mail link).
+  landingNote: `The demo uses invented people and companies and needs no code. Finding real leads needs an access code. Ask for one at ${CONTACT_EMAIL}.`,
   // PF-86: the first page promises a description; the demo takes an example.
-  landingDemoStep: "On the demo you choose an example instead of describing your business.",
 
   // The outreach board (/outreach).
   outreachTitle: "Pipefinch — outreach",

@@ -11,6 +11,7 @@ import { levelName } from "./profile/buyerNames";
 import { noteFor, plainNote, plainReason, whySummary } from "./results/plainReason";
 import { RecordFold } from "./results/RecordFold";
 import { fieldLabel, UI } from "./wording";
+import { Linked } from "./Linked";
 
 // One ranked lead in full, as the panel beside the table shows it: the person, the company, and why this fit.
 
@@ -140,7 +141,11 @@ export function LeadCard({ ranked: { lead, fit, reasons, notes }, children }: { 
         </RecordFold>
       </section>
 
-      {!lookup.offered && <p>{lookup.message}</p>}
+      {!lookup.offered && (
+        <p>
+          <Linked text={lookup.message} />
+        </p>
+      )}
       {children}
     </div>
   );

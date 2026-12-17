@@ -6,9 +6,10 @@ import { homePeople, initials } from "./home/people";
 import { Rings } from "./home/Rings";
 import { Icon } from "./icons";
 import { Field, FitBadge } from "./LeadCard";
+import { Linked } from "./Linked";
 import { PLANS } from "./plans/text";
 import { noteFor, plainNote, plainReason } from "./results/plainReason";
-import { CONTACT_EMAIL, UI } from "./wording";
+import { UI } from "./wording";
 
 export const metadata: Metadata = { title: UI.landingTitle };
 
@@ -86,27 +87,20 @@ export default function Landing() {
               {AFTER_FACES}
             </h1>
             <p className="home-line rise rise-2 mt-5 max-w-2xl">{UI.landingLine}</p>
-            <div className="rise rise-3 flex flex-col items-center">
-              {/* PF-98: two paths, side by side, on a phone as well: the demo (no code, invented leads) and a real search (needs the code). */}
-              <div className="mt-8 flex flex-wrap items-start justify-center gap-3">
+            <div className="rise rise-3 flex w-full flex-col items-center">
+              {/* PF-101: both paths in one row, the same height (stacked and full width on a phone); one shared note under them. */}
+              <div className="mt-8 flex w-full max-w-sm flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:justify-center">
                 <Link href={`/start?example=${DEMO_EXAMPLE}`} className="home-white home-large">
                   {UI.tryDemo}
                 </Link>
-                <div className="flex flex-col items-center gap-1">
-                  <Link href="/start" className="home-ghost home-large">
-                    {UI.navFind}
-                  </Link>
-                  <span className="text-xs text-muted">{UI.needsAccessCode}</span>
-                  {/* PF-100: where the code is to be had; the address is a link (same sentence as the access-code box). */}
-                  <span className="max-w-xs text-center text-xs text-muted wrap-anywhere">
-                    {UI.ownerWhere.split(CONTACT_EMAIL)[0]}
-                    <a href={`mailto:${CONTACT_EMAIL}`} className="text-link underline underline-offset-2">
-                      {CONTACT_EMAIL}
-                    </a>
-                    {UI.ownerWhere.split(CONTACT_EMAIL)[1]}
-                  </span>
-                </div>
+                <Link href="/start" className="home-ghost home-large">
+                  {UI.navFind}
+                </Link>
               </div>
+              <p className="mt-3 max-w-xl text-xs text-muted">
+                <Linked text={UI.landingNote} />
+              </p>
+              <p className="mt-1 max-w-xl text-xs text-muted">{UI.stillBuilding}</p>
               <p className="mt-3 flex flex-wrap justify-center gap-x-5">
                 <a href={REPOSITORY} rel="noreferrer" className="text-link text-ink underline underline-offset-4">
                   {UI.viewGitHub}
@@ -115,10 +109,6 @@ export default function Landing() {
                   {UI.landingPlans}
                 </Link>
               </p>
-              <p className="mt-1 max-w-xl text-xs text-muted">
-                {UI.landingNote} {UI.landingDemoStep}
-              </p>
-              <p className="mt-1 max-w-xl text-xs text-muted">{UI.stillBuilding}</p>
             </div>
           </div>
           {/* Two people on the rings. Decoration: the cards further down say the same, to everyone. */}

@@ -139,3 +139,13 @@ Change any of them by saying so in chat.
 - **The list of job-title words that mean other work** (`OTHER_FUNCTION_PHRASES` in lib/ranking/titleRules.ts, printed in docs/RANKING.md): corporate development, business development, strategy, administrative, administration, corporate affairs, investor relations, communications, public relations, treasury, tax, real estate.
 
 Change any of them by saying so in chat.
+
+## Approved by the reviewer on 17 December 2026 (PF-101)
+
+**This is the reviewer's approval (an AI model), given at your request. It is not yours.** Approved, and marked APPROVED in [WORDING.md](WORDING.md) with that date:
+
+- **The sentence about where to get the code,** said everywhere the code is asked for: "Needs an access code. Ask for one at contact@chinmaykashyap.com." (no word about a CV), and the six messages that end with it.
+- **The one note under the two buttons on the first page:** "The demo uses invented people and companies and needs no code. Finding real leads needs an access code. Ask for one at contact@chinmaykashyap.com."
+- **Two README sentences** that changed with it ("Researching a real company is a live feature." and "Real search, email lookup, company research and AI drafts are live features. I give the code to people I choose.").
+
+Change any of them by saying so in chat.

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { useSession } from "./session";
-import { CONTACT_EMAIL, UI } from "./wording";
+import { Linked } from "./Linked";
+import { UI } from "./wording";
 
 // The owner's access code. Not in a form, so no browser offers to save it; kept in page memory only (session.tsx).
 // An address that ends in "#access-code" (the home page's "Enter access code") opens the box and puts the keyboard in it.
@@ -36,11 +37,7 @@ export function OwnerAccess() {
       </p>
       {/* PF-97: where the code is to be had; the address is a link. */}
       <p className="pb-2 text-muted wrap-anywhere">
-        {UI.ownerWhere.split(CONTACT_EMAIL)[0]}
-        <a href={`mailto:${CONTACT_EMAIL}`} className="text-link">
-          {CONTACT_EMAIL}
-        </a>
-        {UI.ownerWhere.split(CONTACT_EMAIL)[1]}
+        <Linked text={UI.ownerWhere} />
       </p>
     </details>
   );
