@@ -15,6 +15,7 @@
     "pf85": "tsx scripts/pf85-research.ts",
     "pf84": "tsx scripts/pf84-titles.ts",
     "pf88": "tsx scripts/pf88-meaning.ts",
+    "pf97": "tsx scripts/pf97-drafts.ts",
     "titles:approve": "tsx scripts/titles-approve.ts",
     "pf74:b": "tsx scripts/rerun-b.ts pf74",
     "pf75:b": "tsx scripts/rerun-b.ts pf75",

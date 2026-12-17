@@ -3,7 +3,7 @@ import { serverAllowance } from "@/lib/ai/allowance";
 import { accessRefusal, answer, readBody, refusal, serverContext } from "@/lib/api/http";
 import { draftEmail, serverDraftDeps } from "@/lib/email/draft";
 import { draftError } from "@/lib/email/draftMessages";
-import { LANGUAGES } from "@/lib/email/draftTypes";
+import { draftReasonSchema, LANGUAGES } from "@/lib/email/draftTypes";
 import { DESCRIPTION_MAX } from "@/lib/icp/proposal";
 import { icpSchema } from "@/lib/icp/types";
 import { leadSchema } from "@/lib/leads/types";
@@ -21,6 +21,8 @@ const bodySchema = z.strictObject({
   icp: icpSchema,
   sellerDescription: z.string().max(DESCRIPTION_MAX),
   language: z.enum(LANGUAGES),
+  /** PF-97: the first reason the research found, in the company's own words. */
+  reason: draftReasonSchema.optional(),
 });
 
 export async function POST(request: Request) {

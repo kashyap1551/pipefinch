@@ -26,7 +26,7 @@ export const AI_STEPS = {
   /** The customer profile from the user's description. With the default AI_PROVIDER this step stays on Groq. */
   profile: { model: "claude-sonnet-5-5", openRouterModel: "anthropic/claude-sonnet-5.5", effort: "medium", maxTokens: 8000, timeoutMs: 60_000, promptVersion: "profile-2" },
   /** A first email. With the default AI_PROVIDER, DRAFT_PROVIDER picks Groq or OpenRouter, as before. */
-  draft: { model: "claude-haiku-5-5", openRouterModel: "anthropic/claude-haiku-5.5", effort: "medium", maxTokens: 4096, timeoutMs: 30_000, promptVersion: "email-5" },
+  draft: { model: "claude-haiku-5-5", openRouterModel: "anthropic/claude-haiku-5.5", effort: "medium", maxTokens: 4096, timeoutMs: 30_000, promptVersion: "email-6" },
   /** Reasons to call, from the pages of a company's website. */
   research: { model: "claude-sonnet-5-5", openRouterModel: "anthropic/claude-sonnet-5.5", effort: "medium", maxTokens: 6000, timeoutMs: 60_000, promptVersion: "research-1" },
   /** The call prep brief, from the same pages. */

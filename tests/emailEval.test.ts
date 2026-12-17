@@ -19,7 +19,8 @@ describe("the email eval command", () => {
   // PF-39: the answer in five parts and rules 1 and 20 reworded (the owner approved both on 2026-12-07); it was 44e02048dc before.
   it("has the pinned request hash for the five drafts with the default model", () => {
     expect(REAL_CASES).toHaveLength(5);
-    expect(emailRequestHash(DEFAULT_GROQ_MODEL)).toBe("ee24daacb1");
+    // PF-97: the new instruction text (a DRAFT) changed the request: it was ee24daacb1.
+    expect(emailRequestHash(DEFAULT_GROQ_MODEL)).toBe("56b8f32e54");
   });
 
   it("changes when the new case is left out, so the owner can tell which request a run asked", () => {

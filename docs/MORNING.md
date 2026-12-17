@@ -21,6 +21,17 @@
 
 ---
 
+## PF-97: try the new email draft on the 8 invented leads (about 10 minutes; under 1 cent; your go)
+
+What it is for: the draft now opens with a reason the research found on the company's website, greets by first name and is shorter. The code can count some of that; whether the email is *better* only you can say. This writes new drafts for the 8 invented leads of the US example and puts each beside the old one, in a mixed order, so that you rate them without knowing which is which.
+
+1. **See the cost first (free):** `npm run pf97`. It prints the 8 leads with the reason each will get, the model, the price and its source, the estimate (about US$0.0035; worst case US$0.018) and the cap (**US$0.20**). It makes no call.
+2. **Run it for real (your go):** `PF97_GO=yes npm run pf97`. It uses your own OpenRouter key from `.env.local` and stops before the spend passes US$0.20. It writes to `private/pf97/` only (not in git) and does **not** change the demo's drafts.
+3. **Rate before you look at the key:** open `private/pf97/SHEET-to-rate.md`, and for each of the 8 leads write which email you would rather send (1, 2 or neither), whether it uses what the research found, and anything untrue in it. Only then open `private/pf97/KEY.md`.
+4. **The bars:** by code, at least 7 of 8 pass the checks, 7 of 8 greet by first name and are under 90 words, 7 of 8 use the reason (the last lines of the run print them); by you, the new email preferred in at least 6 of 8 and nothing untrue. Tell the reviewer the lines and your marks. A later round then moves the drafts you like into the demo.
+5. The instruction text is a DRAFT (docs/wording/EMAIL-INSTRUCTIONS.md); it is already what a code holder's AI draft uses, so say in chat whether to keep it.
+
+
 # Steps for you (details; the summary above links here)
 
 ## PF-87: the 5-minute import test in a free HubSpot and a free Pipedrive account

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { UI } from "../app/wording";
+import { fieldLabel, UI } from "../app/wording";
 import { ALL_EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
 import { TEST_BUSINESSES } from "../lib/eval/businesses";
 import { checkProposal } from "../lib/icp/proposal";
@@ -322,7 +322,8 @@ test("an industry both chosen and never sold to: a warning by both fields, and t
   const left = page.getByRole("list", { name: UI.excludedByYours }).locator(":scope > li");
   await expect(left).toHaveCount(excluded.length);
   await expect(left.first()).toContainText(excluded[0].lead.person.fullName);
-  await expect(left.first()).toContainText(excluded[0].field);
+  // PF-97: the field is named in plain words, not by its path.
+  await expect(left.first()).toContainText(`${fieldLabel(excluded[0].field)}:`);
 
   // Taken out of one list, the warning goes from both. The form is as it was left.
   await goTo(page, UI.navFind);

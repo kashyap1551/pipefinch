@@ -1,3 +1,4 @@
+import { z } from "zod";
 import type { Icp } from "../icp/types";
 import { leadField, type Lead, type LeadFieldPath } from "../leads/types";
 
@@ -31,7 +32,27 @@ export type DraftField = (typeof DRAFT_FIELDS)[number];
 export type FactUsed = { fieldPath: DraftField; value: string };
 export type Draft = { subject: string; body: string; factsUsed: FactUsed[] };
 
-export type DraftInput = { lead: Lead; icp: Icp; sellerDescription: string; language: Language };
+/**
+ * PF-97: a reason to call that the research found for this lead: its kind (our name for it) and the company's own words, which
+ * the research already checked against the page. The only thing besides the record and the description a draft may build on.
+ */
+export const REASON_TYPES = ["hiring_sales", "hiring", "new_product", "expansion", "funding", "new_leader", "partnership"] as const;
+export const MAX_REASON_QUOTE = 400;
+export const draftReasonSchema = z.strictObject({ type: z.enum(REASON_TYPES), quote: z.string().min(1).max(MAX_REASON_QUOTE) });
+export type DraftReason = z.infer<typeof draftReasonSchema>;
+
+/** What kind of reason it is, in plain words, as the model is told (English: the instructions are). */
+export const REASON_KIND_TEXT: Readonly<Record<DraftReason["type"], string>> = {
+  hiring_sales: "the company is hiring for sales",
+  hiring: "the company is hiring",
+  new_product: "the company has launched something new",
+  expansion: "the company is growing (a new place, market or team)",
+  funding: "the company raised money",
+  new_leader: "the company has a new leader",
+  partnership: "the company has a new partner or connection to another tool",
+};
+
+export type DraftInput = { lead: Lead; icp: Icp; sellerDescription: string; language: Language; /** Absent: the draft is made from the record alone. */ reason?: DraftReason };
 
 /** A record's value as a fact is written: the value itself, a list joined. null when the record does not say, or the field is not a fact. */
 export function factValue(lead: Lead, fieldPath: string): string | null {

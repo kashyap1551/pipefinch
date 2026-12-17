@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useId, useState, type ReactNode } from "react";
-import { boardRows } from "@/lib/workspace/board";
+import { boardCounts } from "@/lib/workspace/board";
 import { Drawer } from "./Drawer";
 import { Icon, type IconName } from "./icons";
 import { useSession } from "./session";
@@ -33,7 +33,7 @@ function useCounts(): Partial<Record<string, number>> {
   return {
     "/results": list?.ranked.length,
     "/workspace": saved?.workspace.profiles.length,
-    "/outreach": saved ? boardRows(saved.workspace).length : undefined,
+    "/outreach": saved ? boardCounts(saved.workspace, []).total : undefined,
   };
 }
 

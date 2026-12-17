@@ -1,6 +1,11 @@
 // Every sentence here is listed in docs/WORDING.md with its status: approved by the owner, or DRAFT until then.
+import type { LeadFieldPath } from "@/lib/leads/types";
 import type { JobLevel } from "@/lib/leads/vocab";
 import { FIT_NAMES } from "@/lib/ranking/fitNames";
+
+/** PF-97: where "Read the case study" goes, and the address in the access-code line (the owner's own; the line is UI.ownerWhere). */
+export const CASE_STUDY_URL = "https://chinmaykashyap.com/work/pipefinch/case-study";
+export const CONTACT_EMAIL = "contact@chinmaykashyap.com";
 
 export const UI = {
   title: "Pipefinch — demo mode",
@@ -92,6 +97,9 @@ export const UI = {
   footerName: "Footer",
   footerPrivacy: "Privacy",
   footerPlans: "Plans",
+  // PF-97: both lines approved by the reviewer (an AI), at the owner's request, 16 Dec 2026 (not the owner's approval).
+  footerBuiltBy: "Built by Chinmay Kashyap",
+  footerCaseStudy: "Read the case study",
   whatSent: "What is sent?",
 
   // Find leads (/start).
@@ -278,6 +286,7 @@ export const UI = {
   // The box for the access code (PF-41: no longer "Owner mode"; anyone with a code may use it).
   ownerHeading: "Access code",
   ownerLabel: "Access code",
+  ownerWhere: "The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com.",
   ownerNote: "Unlocks live search, email lookup and AI drafts where the server allows them. The code is kept only in this page's memory and is forgotten when you reload.",
   ownerSize: "Leads to ask for (a live search costs one credit per lead)",
   leadsLeft: "Real leads left this month: about {n}",
@@ -393,6 +402,8 @@ export const UI = {
   boardEmpty: "No leads yet. Open a lead on the Leads page and choose “Add to outreach”.",
   addToOutreach: "Add to outreach",
   onOutreach: "On the outreach board",
+  // PF-97 (DRAFT): when the board also holds leads of other saved lists, so that this card and the number beside "Outreach" agree.
+  onOutreachInAll: "On the outreach board ({total} in all lists)",
   addedToOutreach: "Added to the outreach board: {count}.",
   boardFilter: "Show by status",
   // Approved (was DRAFT, PF-36): above the board. Emailed is every lead at Emailed, Replied or Not now; a prepared draft counts as an AI draft.
@@ -568,3 +579,35 @@ export const LEVEL_NAMES: Record<JobLevel, string> = {
   training: "Trainee",
   unpaid: "Unpaid role",
 };
+
+/**
+ * PF-97 (DRAFT, docs/WORDING.md): what a field of the record is called on screen. The path itself (`person.jobTitle`) is shown only inside
+ * "Show the record", in small type, so that a reason can still be checked against the record.
+ */
+export const FIELD_LABELS: Record<LeadFieldPath | "person.startedInRole", string> = {
+  "person.fullName": "Name",
+  "person.firstName": "First name",
+  "person.lastName": "Last name",
+  "person.jobTitle": "Job title",
+  "person.role": "Role",
+  "person.levels": "Level",
+  "person.linkedinUrl": "Person on LinkedIn",
+  "person.startedInRole": "Started in this role",
+  "company.name": "Company",
+  "company.domain": "Company website",
+  "company.sizeRange": "Company size",
+  "company.industry": "Industry",
+  "company.hqCountry": "Company HQ country",
+  "company.hqCity": "Company HQ city",
+  "company.linkedinUrl": "Company on LinkedIn",
+  jobStartDate: "Job start date",
+  lastVerified: "Last verified",
+  "email.address": "Email address",
+  "email.status": "Email status",
+  "email.source": "Email source",
+  source: "Where the record comes from",
+};
+
+/** The plain name of a field; a path with no name here is shown as it is (none is left: a test walks every path). */
+export const fieldLabel = (path: string): string => (FIELD_LABELS as Record<string, string>)[path] ?? path;
+

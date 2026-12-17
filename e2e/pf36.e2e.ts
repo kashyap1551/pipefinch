@@ -37,11 +37,12 @@ for (const theme of ["light", "dark"] as const) {
     await open.getByRole("radio", { name: UI.langDe }).check();
     await open.getByRole("button", { name: UI.draftEmail }).click();
     const draft = open.getByRole("region", { name: `${UI.draftHeading} ${TAYLOR}` });
-    await expect(draft).toContainText("Sie sind seit November 2026 als Director of Operations bei");
+    // PF-97: with a reason from the research, the template opens with the company's own words (it was the start in role).
+    await expect(draft).toContainText("Auf Ihrer Website steht: „We launched a new tracking page");
     await expect(draft).toContainText("Mit freundlichen Grüßen");
     await expect(draft).toContainText(SIGN);
     await expect(draft).not.toContainText("[Ihr Name]");
-    await expect(draft.getByRole("list", { name: UI.draftFacts })).toContainText("person.startedInRole");
+    await expect(draft.getByRole("list", { name: UI.draftFacts })).toContainText("Company: Example Logistics LLC");
     await accessible(page);
     await shot("draft-de", false);
 

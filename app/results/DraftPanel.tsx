@@ -9,7 +9,7 @@ import { readSignature } from "@/lib/email/signature";
 import { factShown } from "@/lib/leads/display";
 import { rememberDraftKind } from "@/lib/workspace/board";
 import { browserStorage } from "@/lib/workspace/store";
-import { UI } from "../wording";
+import { fieldLabel, UI } from "../wording";
 import { changeWorkspace } from "../workspace/useWorkspace";
 import { ThisIsWrong } from "./ThisIsWrong";
 import type { Where } from "./wrongMail";
@@ -79,7 +79,7 @@ export function DraftPanel({ name, shown, saved, heading = UI.draftHeading, lead
       <ul aria-label={UI.draftFacts} className="text-xs text-muted">
         {draft.factsUsed.map((fact) => (
           <li key={fact.fieldPath} className="break-words">
-            <code className="font-mono">{fact.fieldPath}</code> = {factShown(fact.fieldPath, fact.value)}
+            {fieldLabel(fact.fieldPath)}: {factShown(fact.fieldPath, fact.value)}
           </li>
         ))}
       </ul>

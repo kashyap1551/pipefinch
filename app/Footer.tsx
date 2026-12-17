@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { UI } from "./wording";
+import { CASE_STUDY_URL, UI } from "./wording";
 
 // Under every page (app/Shell.tsx). The link to the page you are on is marked as such and drawn as plain words: pressing it would
 // show nothing (PF-61; app/globals.css).
@@ -20,6 +20,13 @@ export function Footer() {
           {UI.footerPlans}
         </Link>
       </nav>
+      {/* PF-97: on every page. The case study is on the owner's own site, so it opens in a new tab. */}
+      <p className="column pb-2 text-muted">
+        {UI.footerBuiltBy} ·{" "}
+        <a href={CASE_STUDY_URL} target="_blank" rel="noopener noreferrer" className="text-link">
+          {UI.footerCaseStudy}
+        </a>
+      </p>
     </footer>
   );
 }

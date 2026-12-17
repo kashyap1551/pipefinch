@@ -4,7 +4,8 @@ import { EXAMPLE_LEADS } from "@/lib/demo/exampleLeads";
 import { EXAMPLES } from "@/lib/demo/examples";
 import { formToIcp, proposalToForm } from "@/lib/icp/form";
 import { rankLeads, type RankedLead } from "@/lib/ranking/rank";
-import { leadKey } from "@/lib/workspace/store";
+import { addToBoard, boardCounts, boardRows } from "@/lib/workspace/board";
+import { emptyWorkspace, leadKey, saveRanking } from "@/lib/workspace/store";
 
 // PF-50 C.4: the Leads page leads with an answer made from the list itself. Every person here is invented.
 
@@ -54,5 +55,50 @@ describe("what a screen reader is told when a search ends (PF-56)", () => {
     expect(searchSaid(20)).toBe("Search finished: 20 leads.");
     expect(searchSaid(1)).toBe("Search finished: 1 lead.");
     expect(searchSaid(0)).toBe("Search finished: 0 leads.");
+  });
+});
+
+// PF-97: the sidebar said "Outreach 5" while the Leads page said "0 on the outreach board". Both counted right: the sidebar counts every
+// lead on the board (the rows of the Outreach page), the card counts the open list's leads. They differ when the board holds leads of
+// another saved list, and the card now says how many there are in all.
+describe("the board count of the sidebar and the card of the Leads page agree (PF-97)", () => {
+  const now = new Date("2026-12-16T08:00:00Z");
+  const listOf = (index: number) => {
+    const example = EXAMPLES[index];
+    const icp = formToIcp(proposalToForm(example.proposal));
+    if (!icp.ok) throw new Error("the example should be complete");
+    return { icp: icp.icp, description: example.description, ...rankLeads(EXAMPLE_LEADS[example.id], icp.icp) };
+  };
+  const first = listOf(0);
+  const second = listOf(1);
+  const saved = (list: ReturnType<typeof listOf>) => saveRanking(emptyWorkspace(), { ...list, source: "demo" }, now);
+
+  // a saved first list with five leads on the board
+  const board = addToBoard(saved(first), first.ranked.slice(0, 5).map((r) => r.lead));
+
+  it("has five leads on the board in all, as the sidebar says", () => {
+    expect(boardCounts(board, first.ranked.map((r) => r.lead))).toMatchObject({ total: 5, inList: 5 });
+  });
+
+  it("shows five on the card too, with the plain label, for the list that holds them", () => {
+    const { keys, total } = boardCounts(board, first.ranked.map((r) => r.lead));
+    expect(leadNumbers(first.ranked, keys, total)[3]).toEqual({ icon: "outreach", value: 5, label: "On the outreach board" });
+  });
+
+  it("shows none on the card for another list, and says that the board holds five in all", () => {
+    const counts = boardCounts(board, second.ranked.map((r) => r.lead));
+    expect(counts.total).toBe(5); // the sidebar
+    expect(counts.inList).toBe(0);
+    const card = leadNumbers(second.ranked, counts.keys, counts.total)[3];
+    expect(card.value).toBe(0);
+    expect(card.label).toBe("On the outreach board (5 in all lists)");
+  });
+
+  it("is the number of rows of the Outreach page", () => {
+    expect(boardCounts(board, []).total).toBe(boardRows(board).length);
+  });
+
+  it("is none, with no workspace yet", () => {
+    expect(boardCounts(undefined, first.ranked.map((r) => r.lead))).toMatchObject({ total: 0, inList: 0 });
   });
 });

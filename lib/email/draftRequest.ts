@@ -1,6 +1,6 @@
 import type { Icp } from "../icp/types";
 import type { Lead } from "../leads/types";
-import type { Language } from "./draftTypes";
+import type { DraftReason, Language } from "./draftTypes";
 import { startedInRole } from "./months";
 
 /**
@@ -21,4 +21,11 @@ export function leadForDraft(lead: Lead, now: Date = new Date()): Lead {
  * the user's sign-off name (lib/email/signature.ts) is added to the draft in the browser after the answer, and the route would refuse
  * a request that carried it (its body format is strict).
  */
-export const draftRequestBody = (lead: Lead, icp: Icp, sellerDescription: string, language: Language, now: Date = new Date()) => ({ lead: leadForDraft(lead, now), icp, sellerDescription, language });
+export const draftRequestBody = (lead: Lead, icp: Icp, sellerDescription: string, language: Language, now: Date = new Date(), reason?: DraftReason | null) => ({
+  lead: leadForDraft(lead, now),
+  icp,
+  sellerDescription,
+  language,
+  // PF-97: a reason the research found for this lead, in the company's own words; absent where there is none.
+  ...(reason ? { reason } : {}),
+});

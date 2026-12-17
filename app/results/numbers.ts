@@ -22,13 +22,18 @@ export function searchSaid(count: number): string {
 
 export type LeadNumber = { icon: IconName; value: number; label: string };
 
-export function leadNumbers(ranked: readonly RankedLead[], onBoard: ReadonlySet<string>): LeadNumber[] {
+/**
+ * `boardTotal` (PF-97): how many leads the whole board holds, which the sidebar shows beside "Outreach". The card counts this list's
+ * leads only; where the board holds others too, the card says how many in all, so that the two numbers never seem to disagree.
+ */
+export function leadNumbers(ranked: readonly RankedLead[], onBoard: ReadonlySet<string>, boardTotal?: number): LeadNumber[] {
   const strong = withFit(ranked, "high");
+  const here = ranked.filter((r) => onBoard.has(leadKey(r.lead))).length;
   const medium = withFit(ranked, "medium");
   return [
     { icon: "check", value: strong, label: strong === 1 ? UI.numberStrongOne : UI.numberStrong },
     { icon: "half", value: medium, label: medium === 1 ? UI.numberMediumOne : UI.numberMedium },
     { icon: "people", value: ranked.length, label: ranked.length === 1 ? UI.numberLeadsOne : UI.numberLeads },
-    { icon: "outreach", value: ranked.filter((r) => onBoard.has(leadKey(r.lead))).length, label: UI.onOutreach },
+    { icon: "outreach", value: here, label: boardTotal !== undefined && boardTotal !== here ? fill(UI.onOutreachInAll, { total: boardTotal }) : UI.onOutreach },
   ];
 }
