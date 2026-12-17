@@ -1,11 +1,12 @@
 // Every sentence here is listed in docs/WORDING.md with its status: approved by the owner, or DRAFT until then.
+import { ACCESS_WHERE, CONTACT_EMAIL } from "@/lib/access/where";
 import type { LeadFieldPath } from "@/lib/leads/types";
 import type { JobLevel } from "@/lib/leads/vocab";
 import { FIT_NAMES } from "@/lib/ranking/fitNames";
 
 /** PF-97: where "Read the case study" goes, and the address in the access-code line (the owner's own; the line is UI.ownerWhere). */
+export { CONTACT_EMAIL };
 export const CASE_STUDY_URL = "https://chinmaykashyap.com/work/pipefinch/case-study";
-export const CONTACT_EMAIL = "contact@chinmaykashyap.com";
 
 export const UI = {
   title: "Pipefinch — demo mode",
@@ -100,6 +101,10 @@ export const UI = {
   // PF-97: both lines approved by the reviewer (an AI), at the owner's request, 16 Dec 2026 (not the owner's approval).
   footerBuiltBy: "Built by Chinmay Kashyap",
   footerCaseStudy: "Read the case study",
+  // PF-98: approved by the reviewer (an AI), at the owner's request, 17 Dec 2026 (not the owner's approval). In the footer of every page, and once on the first page under "Try the demo".
+  stillBuilding: "Still being built: this is an early version, and more features are on the way.",
+  // PF-98: same approval. Under "Find leads" on the first page.
+  needsAccessCode: "Needs the access code",
   whatSent: "What is sent?",
 
   // Find leads (/start).
@@ -271,7 +276,7 @@ export const UI = {
   draftReadIt: "The checks can miss things: read it before you use it.",
   draftTemplate: "Template made by code from the record's fields. No AI was used.",
   draftAiOff: "AI is switched off.",
-  draftNoAccess: "A draft by AI needs the access code. Type it in the “Access code” box.",
+  draftNoAccess: `A draft by AI needs the access code. Type it in the “Access code” box. ${ACCESS_WHERE}`,
   draftSubject: "Subject",
   draftBody: "Email text",
   draftFacts: "Facts from the record used in this draft",
@@ -286,7 +291,7 @@ export const UI = {
   // The box for the access code (PF-41: no longer "Owner mode"; anyone with a code may use it).
   ownerHeading: "Access code",
   ownerLabel: "Access code",
-  ownerWhere: "The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com.",
+  ownerWhere: ACCESS_WHERE,
   ownerNote: "Unlocks live search, email lookup and AI drafts where the server allows them. The code is kept only in this page's memory and is forgotten when you reload.",
   ownerSize: "Leads to ask for (a live search costs one credit per lead)",
   leadsLeft: "Real leads left this month: about {n}",

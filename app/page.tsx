@@ -87,22 +87,30 @@ export default function Landing() {
             </h1>
             <p className="home-line rise rise-2 mt-5 max-w-2xl">{UI.landingLine}</p>
             <div className="rise rise-3 flex flex-col items-center">
+              {/* PF-98: two paths, side by side, on a phone as well: the demo (no code, invented leads) and a real search (needs the code). */}
               <div className="mt-8 flex flex-wrap items-start justify-center gap-3">
                 <Link href={`/start?example=${DEMO_EXAMPLE}`} className="home-white home-large">
                   {UI.tryDemo}
                 </Link>
-                <div className="flex flex-col items-center">
-                  <a href={REPOSITORY} rel="noreferrer" className="home-ghost home-large">
-                    {UI.viewGitHub}
-                  </a>
-                  <Link href="/plans" className="text-link text-ink underline underline-offset-4">
-                    {UI.landingPlans}
+                <div className="flex flex-col items-center gap-1">
+                  <Link href="/start" className="home-ghost home-large">
+                    {UI.navFind}
                   </Link>
+                  <span className="text-xs text-muted">{UI.needsAccessCode}</span>
                 </div>
               </div>
+              <p className="mt-3 flex flex-wrap justify-center gap-x-5">
+                <a href={REPOSITORY} rel="noreferrer" className="text-link text-ink underline underline-offset-4">
+                  {UI.viewGitHub}
+                </a>
+                <Link href="/plans" className="text-link text-ink underline underline-offset-4">
+                  {UI.landingPlans}
+                </Link>
+              </p>
               <p className="mt-1 max-w-xl text-xs text-muted">
                 {UI.landingNote} {UI.landingDemoStep}
               </p>
+              <p className="mt-1 max-w-xl text-xs text-muted">{UI.stillBuilding}</p>
             </div>
           </div>
           {/* Two people on the rings. Decoration: the cards further down say the same, to everyone. */}

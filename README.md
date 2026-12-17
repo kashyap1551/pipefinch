@@ -17,7 +17,7 @@ Say what you sell, and Pipefinch shows which companies to approach first and why
 
 ![One lead's research: the fit score point by point, three reasons to call with the company's words, and the start of the call brief. The company and its pages are invented.](docs/pictures/showcase/desktop-new.png)
 
-In the demo this is a saved example for invented companies, written by hand, and nothing is sent. Researching a real company needs an access code.
+In the demo this is a saved example for invented companies, written by hand, and nothing is sent. Researching a real company needs an access code. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com.
 
 ## How it works
 
@@ -52,7 +52,7 @@ flowchart TD
 
 You can also look up a work email, and export a CSV (a spreadsheet file) with the column names of HubSpot or Pipedrive, two tools sales teams keep contacts in, or send the leads to your own webhook (an address where another tool waits for them). Pipefinch never sends an email itself.
 
-The demo needs no sign-up and ranks invented people and companies. Real search, email lookup, company research and AI drafts need an access code, which I give to people I choose.
+The demo needs no sign-up and ranks invented people and companies. Real search, email lookup, company research and AI drafts need an access code, which I give to people I choose. The access code is on Chinmay's CV, or ask at contact@chinmaykashyap.com.
 
 ## What I'm proud of
 
