@@ -1295,3 +1295,9 @@ The two lines about the access code and about being built are the ones the revie
 | DRAFT (PF-99) | README.md, "Status and limits", new bullet | **The new email instructions are untried.** The 17 December wording (greet by first name, open with the found reason, under 90 words) is checked by code only where AI is off. A paid check on 8 invented leads, old email against new for blind rating, is prepared and not yet run, so it is not known whether the AI writes better emails now. |
 | DRAFT (PF-99) | README.md, "Status and limits", new bullet (the counts, which were the end of the bullet "Not tried yet") | **Tests.** On 17 December 2026, 3,211 small code tests passed, and 467 browser tests passed with 23 skipped; one more browser test timed out on a slow machine and passed when run alone straight after. |
 | DRAFT (PF-99) | README.md, "Demo or real run", the table (five rows: leads, customer profile, work email, first email, company research; each says what the demo does and what a real run does) | See README.md. Every cell restates what docs/DETAILS.md and the privacy page already say. |
+
+## PF-100b: the profile suggestion after a real run (lib/icp/messages.ts)
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-100b) | the notes under a suggested profile, when the words a company size rests on count places (locations, stores), not people; {words} is the quote | Company size left open: “{words}” counts places, not employees. Choose a size yourself. |

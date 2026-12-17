@@ -119,10 +119,12 @@ describe("a proposal whose buyers the checks emptied", () => {
 });
 
 describe("a proposal with buyers the model gave and the checks kept", () => {
-  it("is not changed, even when the description names other titles", () => {
+  it("is not changed, but a buyer of another role the description names is added after it (PF-100b)", () => {
     const given = answer({ values: [{ role: "marketing", levels: ["vp"] }], evidence: "heads of marketing or product" });
     const { proposal, unsupported } = checkProposal(given, O1.description, ON);
-    expect(proposal.buyers).toEqual({ values: [{ role: "marketing", levels: ["vp"] }], evidence: "heads of marketing or product" });
+    expect(proposal.buyers.values[0]).toEqual({ role: "marketing", levels: ["vp"] });
+    expect(proposal.buyers.values.map((b) => b.role)).toEqual(["marketing", null, "product"]);
+    expect(proposal.buyers.evidence).toBe("founders, CEOs and heads of marketing or product");
     expect(unsupported).toEqual([]);
   });
 });
