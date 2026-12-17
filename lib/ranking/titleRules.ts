@@ -119,7 +119,7 @@ export function rulesTable(): string {
  * Labs puts the sub roles administrative, corporate development, strategy and investor relations (and aides, building and grounds,
  * executive) under the role "operations" (https://docs.peopledatalabs.com/docs/title-subroles-to-roles, read 2026-12-17), so that a
  * "Senior Vice President of Corporate Development" and an "Administrative Director" carry the role "operations" in the record. The
- * rest are functions the rules above do not read. DRAFT: the owner approves this list like the tables above.
+ * rest are functions the rules above do not read. Approved by the reviewer (an AI), at the owner's request, 17 December 2026 (docs/WORDING.md, PF-100b).
  */
 export const OTHER_FUNCTION_PHRASES: readonly string[] = [
   "corporate development", "business development", "strategy", "administrative", "administration", "corporate affairs", "investor relations",

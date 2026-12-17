@@ -1300,4 +1300,5 @@ The two lines about the access code and about being built are the ones the revie
 
 | Status | Where | Sentence |
 | - | - | - |
-| DRAFT (PF-100b) | the notes under a suggested profile, when the words a company size rests on count places (locations, stores), not people; {words} is the quote | Company size left open: “{words}” counts places, not employees. Choose a size yourself. |
+| APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-100b) | the notes under a suggested profile, when the words a company size rests on count places (locations, stores), not people; {words} is the quote | Company size left open: “{words}” counts places, not employees. Choose a size yourself. |
+| APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-100b) | lib/ranking/titleRules.ts, OTHER_FUNCTION_PHRASES (docs/RANKING.md): job-title words that mean other work than the buyer role asked | corporate development, business development, strategy, administrative, administration, corporate affairs, investor relations, communications, public relations, treasury, tax, real estate |

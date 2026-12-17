@@ -9,7 +9,7 @@ export const PROFILE_NOTES = {
   exclusion: "industry to leave out",
   openBuyer: "buyer without a role (levels:",
   none: "none",
-  /** DRAFT (PF-100b): said when the words a size rests on count places (locations, stores), not people. {words} is that quote. */
+  /** Approved by the reviewer, 17 December 2026 (PF-100b): said when the words a size rests on count places (locations, stores), not people. {words} is that quote. */
   sizeOpen: "Company size left open: “{words}” counts places, not employees. Choose a size yourself.",
 } as const;
 
