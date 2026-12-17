@@ -61,7 +61,8 @@ export function templateDraft(lead: Lead, language: Language, now: Date = new Da
   const fact = lead.person.startedInRole ?? startedInRole(lead, now);
   const month = fact ? startedInRoleIn(fact, language) : null;
   const subject = `${t.subject} ${company}`;
-  const used: DraftField[] = [byFirstName ? "person.firstName" : "person.fullName", ...(jobTitle ? (["person.jobTitle"] as const) : []), ...(fact ? (["person.startedInRole"] as const) : []), "company.name"];
+  // With a reason the first line is the company's own words, so the job and the start in role are not used.
+  const used: DraftField[] = [byFirstName ? "person.firstName" : "person.fullName", ...(jobTitle && !reason ? (["person.jobTitle"] as const) : []), ...(fact && !reason ? (["person.startedInRole"] as const) : []), "company.name"];
   // The record's own fact is written in English ("October 2026"): factsUsed holds it exactly as it stands in the record.
   const facts = fact ? { ...lead, person: { ...lead.person, startedInRole: fact } } : lead;
   return {

@@ -145,6 +145,12 @@ describe("the template made by code", () => {
     expect(templateDraft(en.lead, "en", undefined, undefined).body).toContain("You work as Head of Operations at Kestrel Sample Logistics.");
   });
 
+  it("lists only the facts it uses: with a reason the job and the start in role are not among them", () => {
+    const fields = (reason?: DraftReason) => templateDraft(en.lead, "en", undefined, reason).factsUsed.map((f) => f.fieldPath);
+    expect(fields(REASON)).toEqual(["person.firstName", "company.name"]);
+    expect(fields()).toEqual(["person.firstName", "person.jobTitle", "company.name"]);
+  });
+
   it("puts a quote that spans lines on one line", () => {
     expect(templateDraft(en.lead, "en", undefined, { type: "hiring", quote: "We are\nhiring." }).body).toContain("“We are hiring.”");
   });

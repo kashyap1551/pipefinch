@@ -35,7 +35,7 @@ export function OwnerAccess() {
         {UI.ownerNote}
       </p>
       {/* PF-97: where the code is to be had; the address is a link. */}
-      <p className="pb-2 text-muted">
+      <p className="pb-2 text-muted wrap-anywhere">
         {UI.ownerWhere.split(CONTACT_EMAIL)[0]}
         <a href={`mailto:${CONTACT_EMAIL}`} className="text-link">
           {CONTACT_EMAIL}

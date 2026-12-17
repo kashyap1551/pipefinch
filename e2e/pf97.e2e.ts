@@ -40,7 +40,7 @@ test("a lead's panel and a draft name the record's fields in plain words; the pa
   await expect(facts).toContainText("Company: Test Cartage Co.");
   expect(await open.innerText()).not.toMatch(/\b(person|company)\.[a-zA-Z]+/);
   await open.getByText(UI.showRecord, { exact: true }).click();
-  await expect(open).toContainText(/Job title: .* \(person\.jobTitle\)/);
+  await expect(open).toContainText(/Industry: .* \(company\.industry\)/);
 });
 
 test("a draft for a lead with no prepared draft starts from the company's own words, and greets by first name", async ({ page }) => {
