@@ -1,0 +1,26 @@
+p1 1280: sent POST /api/search: {"icp":{"industries":["computer software"],"sizeBands":["11-50"],"hqCountries":["germany"],"buyers":[{"role":"marketing"
+p1 1280: sent POST /api/draft: {"lead":{"person":{"fullName":"Arjun Example","firstName":"Arjun","lastName":"Example","jobTitle":"Finance Director","ro
+p1 390: sent POST /api/search: {"icp":{"industries":["computer software"],"sizeBands":["11-50"],"hqCountries":["germany"],"buyers":[{"role":"marketing"
+p1 390: sent POST /api/draft: {"lead":{"person":{"fullName":"Arjun Example","firstName":"Arjun","lastName":"Example","jobTitle":"Finance Director","ro
+p2 1280: could not "set up a profile": locator.click: Timeout 3000ms exceeded.
+p2 1280: sent POST /api/search: {"icp":{"industries":["food production","food & beverages","cosmetics"],"sizeBands":["51-200","201-500"],"hqCountries":[
+p2 1280: could not "open the first lead": locator.click: Timeout 4000ms exceeded.
+p2 1280: could not "close": locator.click: Timeout 3000ms exceeded.
+p2 1280: could not "select all and export": locator.check: Timeout 3000ms exceeded.
+p2 390: could not "set up a profile": locator.click: Timeout 3000ms exceeded.
+p2 390: sent POST /api/search: {"icp":{"industries":["food production","food & beverages","cosmetics"],"sizeBands":["51-200","201-500"],"hqCountries":[
+p2 390: could not "open the first lead": locator.click: Timeout 4000ms exceeded.
+p2 390: could not "close": locator.click: Timeout 3000ms exceeded.
+p2 390: could not "select all and export": locator.check: Timeout 3000ms exceeded.
+p3 1280: sent POST /api/search: {"icp":{"industries":["facilities services","construction","utilities"],"sizeBands":["11-50","51-200","201-500"],"hqCoun
+p3 1280: could not "open the first lead": locator.click: Timeout 4000ms exceeded.
+p3 1280: could not "close": locator.click: Timeout 3000ms exceeded.
+p3 1280: could not "export": locator.click: Timeout 3000ms exceeded.
+p3 390: sent POST /api/search: {"icp":{"industries":["facilities services","construction","utilities"],"sizeBands":["11-50","51-200","201-500"],"hqCoun
+p3 390: could not "open the first lead": locator.click: Timeout 4000ms exceeded.
+p3 390: could not "close": locator.click: Timeout 3000ms exceeded.
+p3 390: could not "export": locator.click: Timeout 3000ms exceeded.
+p4 1280: sent POST /api/search: {"icp":{"industries":["hospital & health care","logistics and supply chain"],"sizeBands":["51-200","201-500","501-1000"]
+p4 1280: sent POST /api/draft: {"lead":{"person":{"fullName":"Andrea Lohmüller","firstName":"Andrea","lastName":"Lohmüller","jobTitle":"Personalleiteri
+p4 390: sent POST /api/search: {"icp":{"industries":["hospital & health care","logistics and supply chain"],"sizeBands":["51-200","201-500","501-1000"]
+p4 390: sent POST /api/draft: {"lead":{"person":{"fullName":"Andrea Lohmüller","firstName":"Andrea","lastName":"Lohmüller","jobTitle":"Personalleiteri
