@@ -9,7 +9,7 @@ import { Field, FitBadge } from "./LeadCard";
 import { Linked } from "./Linked";
 import { PLANS } from "./plans/text";
 import { noteFor, plainNote, plainReason } from "./results/plainReason";
-import { UI } from "./wording";
+import { CASE_STUDY_URL, UI } from "./wording";
 
 export const metadata: Metadata = { title: UI.landingTitle, description: UI.describeHome };
 
@@ -93,6 +93,10 @@ export default function Landing() {
                 <Link href={`/start?example=${DEMO_EXAMPLE}`} className="home-white home-large">
                   {UI.tryDemo}
                 </Link>
+                {/* PF-107: the third way in, for someone who has a list: no code, and the file stays in the browser. */}
+                <Link href="/import" className="home-ghost home-large">
+                  {UI.rankOwnList}
+                </Link>
                 <Link href="/start" className="home-ghost home-large">
                   {UI.navFind}
                 </Link>
@@ -163,11 +167,28 @@ export default function Landing() {
           </ol>
         </section>
 
+        <section id="your-list" aria-labelledby="own-heading" className="column home-section">
+          <h2 id="own-heading" className="home-heading">
+            {UI.ownHeading}
+          </h2>
+          <p className="home-text mt-3 max-w-2xl">{UI.ownText}</p>
+          <p className="home-text mt-2 max-w-2xl">{UI.ownPrivacy}</p>
+          <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link href="/import" className="btn-primary btn-large">
+              {UI.rankOwnList}
+            </Link>
+            <a href={CASE_STUDY_URL} target="_blank" rel="noopener noreferrer" className="text-link underline underline-offset-4">
+              {UI.ownCaseStudy}
+            </a>
+          </p>
+        </section>
+
         <section aria-labelledby="fit-heading" className="column home-section grid items-center gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <div>
             <h2 id="fit-heading" className="home-heading">
               {UI.ruleHeading}
             </h2>
+            <p className="home-text mt-3 max-w-md">{UI.rulePoints}</p>
             {[UI.ruleHigh, UI.ruleMedium, UI.ruleLow].map((rule) => (
               <p key={rule} className="home-text mt-3 max-w-md">
                 {rule}

@@ -332,7 +332,7 @@ export function ProfileBuilder({ startWith, forList }: { startWith?: ExampleId; 
               if (aiOn) void suggest();
             }}
           >
-            {!aiOn && <p className="mb-3 text-muted">{UI.noAiLine}</p>}
+            {ownList ? <p className="notice mb-3 font-medium">{UI.forListLine}</p> : !aiOn && <p className="mb-3 text-muted">{UI.noAiLine}</p>}
             {/* PF-106: one thing first, the rest behind "More"; the order on screen is the order in the page. The example comes first:
                 it is what a newcomer can try at once, without a code. */}
             <div>
@@ -384,7 +384,7 @@ export function ProfileBuilder({ startWith, forList }: { startWith?: ExampleId; 
               <button type="button" className={aiOn || shown ? "btn" : "btn-primary"} onClick={fillMyself}>
                 {UI.fillMyself}
               </button>
-              {!aiOn && (
+              {!aiOn && !ownList && (
                 <Link href="/import" className="btn">
                   {UI.rankOwnList}
                 </Link>

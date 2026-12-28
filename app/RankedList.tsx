@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import { useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { countryName, industryName, industryShown, NOT_STATED, sizeName } from "@/lib/leads/display";
 import type { ExcludedLead } from "@/lib/ranking/rank";
 import { DEFAULT_SORT, EVERY, FIT_CHOICES, NOT_STATED_FILTER, SORT_KEYS, toggleSort, type Filters, type Sort, type SortKey, type TableRow } from "@/lib/results/table";
 import { fill } from "./fill";
 import { Field, FitBadge } from "./LeadCard";
 import { rowReason } from "./results/plainReason";
+import { useFocusNext } from "./useFocusNext";
 import { useMedia } from "./useMedia";
 import { UI } from "./wording";
 
@@ -14,6 +15,7 @@ import { UI } from "./wording";
 // picked or open is held by the screen around it (app/results/Results.tsx).
 
 const COLUMN: Record<SortKey, string> = { name: UI.colName, company: UI.colCompany, industry: UI.colIndustry, size: UI.colSize, country: UI.colCountry, fit: UI.colFit };
+const ROWS_AT_ONCE = 100;
 /** A list longer than this gets the box to search it. */
 const SEARCH_ABOVE = 30;
 /** On a narrower screen these fold into a line under the company's name. */
@@ -66,6 +68,11 @@ type Props = {
 export function LeadTable({ listName, note, rows, total, sort, onSort, filters, onFilters, choices, picked, onPick, openId, onOpen }: Props) {
   const body = useRef<HTMLTableSectionElement>(null);
   const phone = useMedia(PHONE);
+  // PF-107: a list of 2,000 rows is drawn a hundred at a time, so that a press is answered at once. Sorting, filtering, search,
+  // "select all" and the export still take every row.
+  const [limit, setLimit] = useState(ROWS_AT_ONCE);
+  const drawn = rows.slice(0, limit);
+  const focusNext = useFocusNext();
   const shown = rows.map((r) => r.id);
   const allPicked = shown.length > 0 && shown.every((id) => picked.has(id));
 
@@ -134,7 +141,7 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
             </tr>
           </thead>
           <tbody ref={body}>
-            {rows.map(({ id, item: { lead, fit, reasons, notes } }) => {
+            {drawn.map(({ id, item: { lead, fit, reasons, notes } }) => {
               const { person, company } = lead;
               const size = company.sizeRange ? sizeName(company.sizeRange) : NOT_STATED;
               const country = countryName(company.hqCountry);
@@ -200,6 +207,21 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
           </tbody>
         </table>
         {rows.length === 0 && <p className="border-t border-subtle px-3 py-3">{UI.noRows}</p>}
+        {rows.length > drawn.length && (
+          <p className="border-t border-subtle px-3 py-2">
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                // The keyboard goes on with the first of the new rows.
+                focusNext(() => body.current?.querySelectorAll<HTMLElement>("button[data-name]")[limit]);
+                setLimit(limit + ROWS_AT_ONCE);
+              }}
+            >
+              {fill(UI.showMore, { count: Math.min(ROWS_AT_ONCE, rows.length - drawn.length), left: rows.length - drawn.length })}
+            </button>
+          </p>
+        )}
       </div>
       {/* Under the table, so that the leads start high. */}
       {sort.key === DEFAULT_SORT.key && sort.direction === DEFAULT_SORT.direction && rows.length > 1 && <p className="border-t border-subtle px-3 py-2 text-xs text-muted sm:px-5">{UI.orderNote}</p>}

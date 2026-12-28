@@ -7,7 +7,7 @@ import { importCsv, readColumns, type ChoosableField, type ImportResult } from "
 import { SAMPLE_FILE_NAME, sampleCsv } from "@/lib/csv/sample";
 import { countryName, industryName } from "@/lib/leads/display";
 import { rankLeads } from "@/lib/ranking/rank";
-import { importSlot, profileIdOf, realProfiles } from "@/lib/workspace/store";
+import { importSlot, MAX_SAVED_LEADS, profileIdOf, realProfiles } from "@/lib/workspace/store";
 import { downloadCsv } from "../download";
 import { fill } from "../fill";
 import { OwnerAccess } from "../OwnerAccess";
@@ -151,6 +151,14 @@ export function ImportScreen() {
         <h2 id="import-heading" className="card-heading">
           {UI.importLead}
         </h2>
+        {/* PF-107: the whole way in one line. */}
+        <ol aria-label={UI.importStepsName} className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 font-medium">
+          {[UI.importStepFile, UI.importStepWho, UI.importStepList].map((step, index) => (
+            <li key={step}>
+              {index + 1}. {step}
+            </li>
+          ))}
+        </ol>
         <p id="import-note" className="mt-1 text-muted">
           {UI.importNote}
         </p>
@@ -282,6 +290,7 @@ export function ImportScreen() {
               {fill(UI.seeRanked, { count: ranked.ranked.length })}
             </button>
           )}
+          {ranked && ranked.ranked.length > MAX_SAVED_LEADS && <p>{fill(UI.importSavedFirst, { max: MAX_SAVED_LEADS, count: ranked.ranked.length })}</p>}
         </div>
       )}
 
@@ -293,7 +302,7 @@ export function ImportScreen() {
           {read && read.leads.length > 0 && (
             <>
               <p className="font-medium">{UI.importNeedsProfile}</p>
-              <Link href="/start?for=list" className="text-link">
+              <Link href="/start?for=list" className="btn-primary mt-2">
                 {UI.profileLink}
               </Link>
             </>

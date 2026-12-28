@@ -1403,3 +1403,23 @@ The two lines about the access code and about being built are the ones the revie
 | DRAFT (PF-106) | app/privacy/text.ts, with an access code | When you press 'Confirm profile and find leads', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 5. It does not receive your description. |
 | DRAFT (PF-106) | app/privacy/text.ts, with an access code | When you press 'Suggest my customer profile', Groq receives your business description. When you press 'Draft first email', the AI service receives the lead's name, job title, role, level, company name, size, industry and headquarters, with your description, your buyers and the language. |
 | DRAFT (PF-106) | app/privacy/text.ts, with an access code | If you give your company's website, the server reads up to 3 public pages of it when you press 'Suggest my customer profile', as far as the site's rules for robots allow, and the AI service receives their text, which may name people, together with your description. If the site cannot be read, only your description is sent. The profile is still yours to change and confirm. |
+
+## PF-107: rank your own list, the third way in (app/page.tsx, app/import)
+
+**DRAFT until the reviewer or the owner approves it.**
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-107) | app/wording.ts, UI.ownHeading | Already have a list? |
+| DRAFT (PF-107) | app/wording.ts, UI.ownText | A CSV from a trade fair, your CRM or an old customer file is ranked against the customer you describe, with a reason on every line. |
+| DRAFT (PF-107) | app/wording.ts, UI.ownPrivacy | Your browser reads the file; it is not uploaded. No code is needed. |
+| DRAFT (PF-107) | app/wording.ts, UI.ownCaseStudy | Case study: how Pipefinch was built |
+| DRAFT (PF-107) | app/wording.ts, UI.rulePoints | Five points are checked: industry, company size, country, buyer role and buyer level. |
+| DRAFT (PF-107) | app/wording.ts, UI.importStepsName | Steps |
+| DRAFT (PF-107) | app/wording.ts, UI.importStepFile | Choose your file |
+| DRAFT (PF-107) | app/wording.ts, UI.importStepWho | Say who you sell to |
+| DRAFT (PF-107) | app/wording.ts, UI.importStepList | Get your ranked list |
+| DRAFT (PF-107) | app/wording.ts, UI.importSavedFirst | Saved in this browser: the first {max} of {count}. Export the list to keep all of it. |
+| DRAFT (PF-107) | app/wording.ts, UI.savedOnly | the first {count} kept |
+| DRAFT (PF-107) | app/wording.ts, UI.forListLine | First say who you sell to: fill in the profile yourself, or start from an example. Then confirm it, and your list is ranked. |
+| DRAFT (PF-107) | app/wording.ts, UI.showMore | Show {count} more ({left} left) |

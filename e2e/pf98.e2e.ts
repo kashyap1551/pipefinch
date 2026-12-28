@@ -14,10 +14,10 @@ async function settled(page: Page) {
   await page.waitForTimeout(1200); // the first page's text rises into place (PF-54)
 }
 
-// PF-101 (UX-1): the two hero buttons stand in ONE row, the same height (stacked, full width and the same width on a phone); no caption under
+// PF-101 (UX-1), and PF-107 (a third way in, "Rank your own list", between the two): the hero buttons stand in ONE row, the same height (stacked, full width and the same width on a phone); no caption under
 // one button; ONE note under them, at most two lines on a computer, that says what needs no code and where to ask for a code, with the
 // address as a mail link; then the line about being built; then the links in one line. No word about a CV on the page.
-test("the first page: two buttons in one row, one note under them, the still-being-built line, the links in one line", async ({ page }, info) => {
+test("the first page: three buttons in one row, one note under them, the still-being-built line, the links in one line", async ({ page }, info) => {
   const phone = info.project.name === "phone";
   await page.goto("/", { waitUntil: "networkidle" });
   await settled(page);
@@ -31,7 +31,13 @@ test("the first page: two buttons in one row, one note under them, the still-bei
   expect(d.y + d.height, "the demo button is above the fold").toBeLessThanOrEqual(height);
   expect(f.y + f.height, "the Find leads button is above the fold").toBeLessThanOrEqual(height);
   expect(Math.abs(d.height - f.height), "the same height").toBeLessThanOrEqual(1);
-  await expect(page.locator(".home-hero .home-large")).toHaveCount(2);
+  await expect(page.locator(".home-hero .home-large")).toHaveCount(3);
+  const own = main.getByRole("link", { name: UI.rankOwnList, exact: true }).first();
+  await expect(own).toHaveAttribute("href", "/import");
+  const o = (await own.boundingBox())!;
+  expect(Math.abs(o.height - d.height), "the third is as high").toBeLessThanOrEqual(1);
+  if (phone) expect(Math.abs(o.width - d.width), "and as wide").toBeLessThanOrEqual(1);
+  else expect(Math.abs(o.y - d.y), "in the same row").toBeLessThanOrEqual(1);
   const headline = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
   if (phone) {
     expect(f.y, "stacked: Find leads under Try the demo").toBeGreaterThanOrEqual(d.y + d.height);

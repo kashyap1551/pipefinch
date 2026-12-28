@@ -103,7 +103,11 @@ function ProfileRow({ profile, list, picked, onPick, onOpen, onDelete }: RowProp
           </form>
         )}
       </th>
-      <td data-label={UI.savedColLeads}>{list ? list.total : 0}</td>
+      <td data-label={UI.savedColLeads}>
+        {list ? list.total : 0}
+        {/* PF-107: of a long list only the best are kept (lib/workspace/store.ts). */}
+        {list && list.total > list.ranked.length && <span className="block text-xs text-muted">{fill(UI.savedOnly, { count: list.ranked.length })}</span>}
+      </td>
       <td>{moment(profile.savedAt)}</td>
       <td>{actions}</td>
     </tr>
