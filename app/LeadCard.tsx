@@ -8,7 +8,8 @@ import type { Fit, RankedLead, RankNote, Reason } from "@/lib/ranking/rank";
 import type { JobLevel, JobRole } from "@/lib/leads/vocab";
 import { readTitle } from "@/lib/ranking/titleRules";
 import { levelName } from "./profile/buyerNames";
-import { noteFor, plainNote, plainReason, whySummary } from "./results/plainReason";
+import { askedFor, noteFor, plainNote, plainReason, whySummary } from "./results/plainReason";
+import type { Icp } from "@/lib/icp/types";
 import { RecordFold } from "./results/RecordFold";
 import { fieldLabel, UI } from "./wording";
 import { Linked } from "./Linked";
@@ -78,19 +79,31 @@ export function recordFields(reasons: readonly Reason[], fresh?: RankNote): { fi
   });
 }
 
-export function LeadCard({ ranked: { lead, fit, reasons, notes }, children }: { ranked: RankedLead; children?: ReactNode }) {
+type CardProps = {
+  ranked: RankedLead;
+  /** The confirmed profile: named beside each point the lead misses. */
+  asked?: Icp;
+  /** The panel's close button: it stays in sight with the name while the panel is scrolled (PF-106). */
+  close?: ReactNode;
+  children?: ReactNode;
+};
+
+export function LeadCard({ ranked: { lead, fit, reasons, notes }, asked, close, children }: CardProps) {
   const lookup = emailLookupFor(lead);
   const { person, company } = lead;
   const title = readTitle(person.jobTitle);
   const fresh = notes?.find((n) => n.kind === "newInRole");
   return (
     <div className="flex flex-col gap-4">
-      <div>
-        <div className="flex flex-wrap items-center gap-2">
-          <h2 className="section-heading min-w-0 break-words">{person.fullName}</h2>
-          <FitBadge fit={fit} long />
+      <div className="lead-head sticky top-0 z-10 -mx-4 flex items-start justify-between gap-2 border-b border-subtle bg-surface px-4 py-2">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="section-heading min-w-0 break-words">{person.fullName}</h2>
+            <FitBadge fit={fit} long />
+          </div>
+          <p className="break-words text-muted">{[person.jobTitle, company.name].filter(Boolean).join(" · ")}</p>
         </div>
-        <p className="break-words text-muted">{[person.jobTitle, company.name].filter(Boolean).join(" · ")}</p>
+        {close}
       </div>
 
       <Facts
@@ -119,7 +132,13 @@ export function LeadCard({ ranked: { lead, fit, reasons, notes }, children }: { 
               {sentence}
             </p>
           ))}
+          {(asked ? askedFor(reasons, asked) : []).map((sentence) => (
+            <p key={sentence} className="break-words text-muted">
+              {sentence}
+            </p>
+          ))}
           {fresh && <p className="break-words">{plainNote(fresh, lead)}</p>}
+          {fit !== "high" && <p className="text-xs text-muted">{UI.fitRule}</p>}
         </div>
         <RecordFold summary={UI.whyReasonsFold} label={UI.whyFit}>
           {reasons.map((reason) => {
@@ -141,7 +160,8 @@ export function LeadCard({ ranked: { lead, fit, reasons, notes }, children }: { 
         </RecordFold>
       </section>
 
-      {!lookup.offered && (
+      {/* With an address in the record there is nothing to look up, and nothing to explain. */}
+      {!lookup.offered && !lead.email && (
         <p>
           <Linked text={lookup.message} />
         </p>

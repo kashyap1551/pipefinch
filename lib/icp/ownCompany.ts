@@ -46,17 +46,29 @@ export const domainOf = (text: string): string | null => normalizeDomain(text);
 const within = (host: string, domain: string) => host === domain || host.endsWith(`.${domain}`);
 
 /** Entries as the user typed them: one per line (or after a semicolon), each between two and 100 characters, each once. */
-export function parseLeaveOut(text: string): string[] {
+function readLeaveOut(text: string): { entries: string[]; wrongLength: number } {
   const seen = new Set<string>();
   const entries: string[] = [];
+  let wrongLength = 0;
   for (const part of text.split(/\r?\n|;/)) {
     const entry = part.trim().replace(/\s+/g, " ");
+    if (!entry) continue;
     const same = entry.toLocaleLowerCase("en");
-    if (entry.length < LEAST || entry.length > MOST || seen.has(same)) continue;
-    seen.add(same);
-    entries.push(entry);
+    if (entry.length < LEAST || entry.length > MOST) wrongLength++;
+    else if (!seen.has(same)) {
+      seen.add(same);
+      entries.push(entry);
+    }
   }
-  return entries.slice(0, MAX_LEAVE_OUT);
+  return { entries, wrongLength };
+}
+
+export const parseLeaveOut = (text: string): string[] => readLeaveOut(text).entries.slice(0, MAX_LEAVE_OUT);
+
+/** PF-106: what of the list will NOT be used, so that the page can say it: entries beyond the limit, and entries too short or too long. */
+export function leaveOutDropped(text: string): { over: number; wrongLength: number } {
+  const { entries, wrongLength } = readLeaveOut(text);
+  return { over: Math.max(0, entries.length - MAX_LEAVE_OUT), wrongLength };
 }
 
 /** What the user typed on the Find leads page for this. */

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { TopBar } from "../TopBar";
 import { PLANS } from "./text";
 
-export const metadata: Metadata = { title: PLANS.title };
+import { UI } from "../wording";
+
+export const metadata: Metadata = { title: PLANS.title, description: UI.describePlans };
 
 // What Pipefinch could cost. To read only: no price button, no form, and the page sends nothing.
 export default function PlansPage() {

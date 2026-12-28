@@ -11,7 +11,7 @@ import { PLANS } from "./plans/text";
 import { noteFor, plainNote, plainReason } from "./results/plainReason";
 import { UI } from "./wording";
 
-export const metadata: Metadata = { title: UI.landingTitle };
+export const metadata: Metadata = { title: UI.landingTitle, description: UI.describeHome };
 
 const STEPS: [title: string, text: string][] = [
   [UI.stepDescribe, UI.stepDescribeText],

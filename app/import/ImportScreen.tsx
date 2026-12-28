@@ -29,6 +29,11 @@ const WORDS_SHOWN = 8;
 
 type Read = Extract<ImportResult, { ok: true }>;
 
+const SKIPPED_FILE_NAME = "pipefinch-skipped-rows.csv";
+/** The row numbers and reasons, as a file to work from. Both are our own words and numbers. */
+const skippedCsv = (skipped: Read["skipped"]) =>
+  `\uFEFF${[[UI.importRow, UI.importReason], ...skipped.map((r) => [String(r.row), r.message])].map((line) => line.map((c) => `"${c.replaceAll('"', '""')}"`).join(",")).join("\r\n")}\r\n`;
+
 const NOT_READ_FIELD = { industry: UI.fieldIndustry, size: UI.fieldSize, hqCountry: UI.fieldCountry } as const;
 
 function SkippedRows({ skipped }: { skipped: Read["skipped"] }) {
@@ -64,6 +69,9 @@ export function ImportScreen() {
   const [problem, setProblem] = useState("");
   const [over, setOver] = useState(false);
   const run = useRef(0);
+  const listArea = useRef<HTMLDivElement>(null);
+  // PF-106: after a reload the file is gone from the page, but what was ranked is kept: say where.
+  const rankedBefore = Object.values(workspace?.workspace.lists ?? {}).some((list) => list.source === "import");
 
   const result = useMemo(() => (imported ? importCsv(imported.text, imported.choice) : null), [imported]);
   const columns = useMemo(() => (imported ? readColumns(imported.text, imported.choice) : null), [imported]);
@@ -182,6 +190,15 @@ export function ImportScreen() {
             ))}
           </ul>
         </details>
+        {!imported && rankedBefore && (
+          <p className="mt-2">
+            {UI.importSavedEarlier}{" "}
+            <Link href="/workspace" className="text-link">
+              {UI.workspaceLink}
+            </Link>
+            .
+          </p>
+        )}
         {said && (
           <p role="alert" className="notice mt-2 border-accent font-medium">
             {said}
@@ -236,6 +253,11 @@ export function ImportScreen() {
           {read && read.skipped.length > 0 && (
             <div>
               <p>{UI.importSkippedNext}</p>
+              <p className="mt-1">
+                <button type="button" className="btn" onClick={() => downloadCsv(skippedCsv(read.skipped), SKIPPED_FILE_NAME)}>
+                  {UI.importSkippedDownload}
+                </button>
+              </p>
               {read.skipped.length > SKIPPED_IN_SIGHT ? (
                 <details>
                   <summary className="min-h-10 cursor-pointer content-center font-semibold">{UI.importSkippedShow}</summary>
@@ -247,6 +269,19 @@ export function ImportScreen() {
             </div>
           )}
           {read && read.leads.length > 0 && <p className="text-muted">{UI.importConsent}</p>}
+          {/* The list stands below the profile; this goes straight to it. */}
+          {ranked && (
+            <button
+              type="button"
+              className="btn-primary self-start"
+              onClick={() => {
+                listArea.current?.scrollIntoView({ block: "start" });
+                listArea.current?.focus({ preventScroll: true });
+              }}
+            >
+              {fill(UI.seeRanked, { count: ranked.ranked.length })}
+            </button>
+          )}
         </div>
       )}
 
@@ -292,7 +327,9 @@ export function ImportScreen() {
       {ranked && (
         <>
           <ProfileSummary icp={ranked.icp} heading={ranked.profileHeading} />
-          <Results key={ranked.key} list={ranked} />
+          <div ref={listArea} tabIndex={-1} className="scroll-mt-16">
+            <Results key={ranked.key} list={ranked} />
+          </div>
         </>
       )}
       <div className="mt-2">

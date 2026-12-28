@@ -47,13 +47,24 @@ export const EVERY = "";
 /** In a filter: the rows whose record does not say. No country and no industry is written like this. */
 export const NOT_STATED_FILTER = "-";
 
-export type Filters = { fit: Fit | typeof EVERY; country: string; industry: string };
+export type Filters = { fit: Fit | typeof EVERY; country: string; industry: string; /** Part of a name or company. */ search?: string };
 export const ALL_FILTER: Filters = { fit: EVERY, country: EVERY, industry: EVERY };
 
 const passes = (wanted: string, value: string | null) => wanted === EVERY || (wanted === NOT_STATED_FILTER ? !value : value === wanted);
 
-export const filterRows = (rows: readonly TableRow[], { fit, country, industry }: Filters): TableRow[] =>
-  rows.filter(({ item }) => (fit === EVERY || item.fit === fit) && passes(country, item.lead.company.hqCountry) && passes(industry, item.lead.company.industry));
+/** Without case and accents, so that "muller" finds "Müller". */
+const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+
+export const filterRows = (rows: readonly TableRow[], { fit, country, industry, search }: Filters): TableRow[] => {
+  const sought = plain(search?.trim() ?? "");
+  return rows.filter(
+    ({ item }) =>
+      (fit === EVERY || item.fit === fit) &&
+      passes(country, item.lead.company.hqCountry) &&
+      passes(industry, item.lead.company.industry) &&
+      (!sought || plain(`${item.lead.person.fullName} ${item.lead.company.name}`).includes(sought)),
+  );
+};
 
 export const FIT_CHOICES: readonly Fit[] = FITS;
 

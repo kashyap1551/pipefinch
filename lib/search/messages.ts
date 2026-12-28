@@ -10,6 +10,8 @@ export const APP_MESSAGES = {
   search_not_set_up: "The shared lead database key is not set up. Try an example, or rank your own list.",
   wrong_access_code: `That access code is not right. Check it and type it again. ${ACCESS_WHERE}`,
   too_many_tries: `Too many wrong codes. Try again in 15 minutes. ${ACCESS_WHERE}`,
+  // DRAFT (PF-106)
+  too_many_requests: "Too many requests from your connection. Wait a minute, then try again.",
   search_used_up: "This month's free real leads are used up. Try an example, or rank your own list.",
   email_used_up: "This month's free email lookups are used up. You can still draft and export without an address.",
   own_keys_off: "Using your own key is switched off here.",

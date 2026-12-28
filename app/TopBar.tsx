@@ -10,7 +10,7 @@ import { UI } from "./wording";
 // Over every screen of the app: the page's title on the left, its main action on the right. On a phone, the menu button too.
 
 export function TopBar({ title, children }: { title: string; children?: ReactNode }) {
-  const { menuOpen, openMenu } = useMenu();
+  const { menuOpen, openMenu, badge } = useMenu();
   const heading = useRef<HTMLHeadingElement>(null);
   useNewHeading(heading);
   return (
@@ -21,6 +21,7 @@ export function TopBar({ title, children }: { title: string; children?: ReactNod
           <Icon name="menu" />
         </button>
         <h1 ref={heading} tabIndex={-1} className="min-w-0 flex-1 truncate text-xl font-semibold tracking-tight">{title}</h1>
+        {badge && <p className="badge badge-warning shrink-0 md:hidden">{badge === "own" ? UI.ownBadgeShort : UI.demoBadgeShort}</p>}
         {children}
         <ThemeButton />
       </div>

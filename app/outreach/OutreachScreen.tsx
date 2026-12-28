@@ -118,7 +118,8 @@ export function OutreachScreen() {
   return (
     <>
       <TopBar title={UI.navOutreach}>
-        <ExportMenu picked={false} count={rows.length} onExport={download} />
+        {/* With nothing on the board there is nothing to export (PF-106). */}
+        {all.length > 0 && <ExportMenu picked={false} count={rows.length} onExport={download} />}
       </TopBar>
       <main className="page">
         <p className="notice">{UI.outreachNote}</p>

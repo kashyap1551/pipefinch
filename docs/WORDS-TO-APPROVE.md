@@ -56,6 +56,54 @@ A new sentence lands here as **DRAFT**, with where it shows and the round that a
 | No column with a person's name was found. Choose it under “Your columns”, or add a Full Name column to the file. | lib/csv/messages.ts, IMPORT_MESSAGES.no_name_column | PF-106 |
 | No column with a company name was found. Choose it under “Your columns”, or add a Company column to the file. | lib/csv/messages.ts, IMPORT_MESSAGES.no_company_column | PF-106 |
 | A CSV file you load is read in your browser and is not uploaded. Without an access code, a draft for one of its leads is made in your browser and nothing is sent for it. Asking for an email address or company research for one of its leads, or for a draft with a code, sends that lead's details to Pipefinch's server. | app/privacy/text.ts, the public demo (replaces the CSV line) | PF-106 |
+| This is taking longer than usual. Wait, or reload the page and try again. | app/wording.ts, UI.slowAnswer | PF-106 |
+| No connection. Stay on this page: a link may not open until you are back online. | app/wording.ts, UI.offline | PF-106 |
+| The box is full. Anything after 2,000 characters was left out. | app/wording.ts, UI.descriptionFull | PF-106 |
+| Only the first {max} entries are used. {n} more are not: shorten the list. | app/wording.ts, UI.leaveOutOver | PF-106 |
+| {n} lines are not used: each needs 2 to 100 characters. | app/wording.ts, UI.leaveOutWrongLength | PF-106 |
+| and {n} more | app/wording.ts, UI.andMore | PF-106 |
+| Already on the outreach board. | app/wording.ts, UI.alreadyOnOutreach | PF-106 |
+| More (optional): your company, companies to leave out, industries | app/wording.ts, UI.moreSummary | PF-106 |
+| Optional, up to 5. They are put into the profile form. | app/wording.ts, UI.knownIndustriesNoteNoAi | PF-106 |
+| Your text names none. | app/wording.ts, UI.noneNamed | PF-106 |
+| What you type on Find leads is also kept in this browser for the open tab, so that a reload does not lose it. Closing the tab removes it. | app/privacy/text.ts, what is kept | PF-106 |
+| Export picked | app/wording.ts, UI.download | PF-106 |
+| Research score: {score} out of 10 | app/wording.ts, UI.researchScore | PF-106 |
+| Misses: {points} | app/wording.ts, UI.rowMisses | PF-106 |
+| Unknown: {points} | app/wording.ts, UI.rowUnknown | PF-106 |
+| All match | app/wording.ts, UI.rowAll | PF-106 |
+| New in role | app/wording.ts, UI.rowNew | PF-106 |
+| size | app/wording.ts, UI.shortSize | PF-106 |
+| role | app/wording.ts, UI.shortRole | PF-106 |
+| level | app/wording.ts, UI.shortLevel | PF-106 |
+| Order: fit first, then new in role, points matched, newest check date, name. | app/wording.ts, UI.orderNote | PF-106 |
+| You asked for {point}: {values}. | app/wording.ts, UI.askedFor | PF-106 |
+| Strong: every point matches. Medium: the role matches and only one other point is missed or unknown. Otherwise Low. | app/wording.ts, UI.fitRule | PF-106 |
+| Show only: {what} | app/wording.ts, UI.showOnly | PF-106 |
+| Not the fit above: up to 7 points for the profile, up to 3 for reasons to call found on the website. | app/wording.ts, UI.researchScoreNote | PF-106 |
+| Made in your browser from this lead's details. Nothing is sent. | app/wording.ts, UI.draftNoticeOwn | PF-106 |
+| Your own list | app/wording.ts, UI.ownBadge | PF-106 |
+| Your list | app/wording.ts, UI.ownBadgeShort | PF-106 |
+| Demo | app/wording.ts, UI.demoBadgeShort | PF-106 |
+| Country not stated | app/wording.ts, UI.countryNotStated | PF-106 |
+| Search name or company | app/wording.ts, UI.searchList | PF-106 |
+| See your ranked list ({count}) | app/wording.ts, UI.seeRanked | PF-106 |
+| The files you ranked earlier are in | app/wording.ts, UI.importSavedEarlier | PF-106 |
+| Download the skipped rows (CSV) | app/wording.ts, UI.importSkippedDownload | PF-106 |
+| None of the invented demo leads fit this profile. Rank your own list instead, or try an example. | app/wording.ts, UI.noDemoFit | PF-106 |
+| Missed most often: {point} ({count} of {total}). Loosen it on Find leads to see more. | app/wording.ts, UI.missedMost | PF-106 |
+| Too many requests from your connection. Wait a minute, then try again. | lib/search/messages.ts, APP_MESSAGES.too_many_requests | PF-106 |
+| Say what you sell, confirm the customer you want, and get a ranked list of leads with a reason for each. | app/wording.ts, UI.describeHome | PF-106 |
+| Describe your business or start from an example, and check the customer profile your leads are ranked against. | app/wording.ts, UI.describeFind | PF-106 |
+| Ranked leads, each with the points it matches and misses. Export them for HubSpot or Pipedrive. | app/wording.ts, UI.describeLeads | PF-106 |
+| The profiles, ranked lists and drafts saved in this browser. | app/wording.ts, UI.describeSaved | PF-106 |
+| The leads you picked, with where each stands. Kept in this browser. | app/wording.ts, UI.describeOutreach | PF-106 |
+| Rank your own CSV list against a customer profile. The file is read in your browser and is not uploaded. | app/wording.ts, UI.describeImport | PF-106 |
+| Your sign-off name, the theme, your CRM webhook, and deleting what this browser keeps. | app/wording.ts, UI.describeSettings | PF-106 |
+| What Pipefinch could cost. Nothing is sold here. | app/wording.ts, UI.describePlans | PF-106 |
+| When you press 'Confirm profile and find leads', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 5. It does not receive your description. | app/privacy/text.ts, with an access code | PF-106 |
+| When you press 'Suggest my customer profile', Groq receives your business description. When you press 'Draft first email', the AI service receives the lead's name, job title, role, level, company name, size, industry and headquarters, with your description, your buyers and the language. | app/privacy/text.ts, with an access code | PF-106 |
+| If you give your company's website, the server reads up to 3 public pages of it when you press 'Suggest my customer profile', as far as the site's rules for robots allow, and the AI service receives their text, which may name people, together with your description. If the site cannot be read, only your description is sent. The profile is still yours to change and confirm. | app/privacy/text.ts, with an access code | PF-106 |
 
 ## Heard only by a screen reader
 

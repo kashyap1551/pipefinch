@@ -39,6 +39,40 @@ function ProfileRow({ profile, list, picked, onPick, onOpen, onDelete }: RowProp
     setStep("rest");
   };
 
+  const actions =
+    step === "delete" ? (
+      <div className="flex flex-wrap items-center gap-2">
+        <p className="w-full font-medium">{UI.deleteProfileAsk}</p>
+        <button type="button" className="btn-primary" onClick={onDelete}>
+          {UI.deleteProfileYes}
+        </button>
+        <button type="button" className="btn" autoFocus onClick={() => rest(remove)}>
+          {UI.cancel}
+        </button>
+      </div>
+    ) : (
+      <div className="flex flex-wrap gap-2">
+        <button type="button" className="btn" aria-label={`${UI.openProfile}: ${profile.name}`} onClick={onOpen}>
+          {UI.openProfile}
+        </button>
+        <button
+          ref={rename}
+          type="button"
+          className="btn"
+          aria-label={`${UI.renameProfile}: ${profile.name}`}
+          onClick={() => {
+            setName(profile.name);
+            setStep("rename");
+          }}
+        >
+          {UI.renameProfile}
+        </button>
+        <button ref={remove} type="button" className="btn" aria-label={`${UI.deleteProfile}: ${profile.name}`} onClick={() => setStep("delete")}>
+          {UI.deleteProfile}
+        </button>
+      </div>
+    );
+
   return (
     <tr>
       <td className="border-t border-subtle align-middle">
@@ -69,42 +103,9 @@ function ProfileRow({ profile, list, picked, onPick, onOpen, onDelete }: RowProp
           </form>
         )}
       </th>
-      <td>{list ? list.total : 0}</td>
+      <td data-label={UI.savedColLeads}>{list ? list.total : 0}</td>
       <td>{moment(profile.savedAt)}</td>
-      <td>
-        {step === "delete" ? (
-          <div className="flex flex-wrap items-center gap-2">
-            <p className="w-full font-medium">{UI.deleteProfileAsk}</p>
-            <button type="button" className="btn-primary" onClick={onDelete}>
-              {UI.deleteProfileYes}
-            </button>
-            <button type="button" className="btn" autoFocus onClick={() => rest(remove)}>
-              {UI.cancel}
-            </button>
-          </div>
-        ) : (
-          <div className="flex flex-wrap gap-2">
-            <button type="button" className="btn" aria-label={`${UI.openProfile}: ${profile.name}`} onClick={onOpen}>
-              {UI.openProfile}
-            </button>
-            <button
-              ref={rename}
-              type="button"
-              className="btn"
-              aria-label={`${UI.renameProfile}: ${profile.name}`}
-              onClick={() => {
-                setName(profile.name);
-                setStep("rename");
-              }}
-            >
-              {UI.renameProfile}
-            </button>
-            <button ref={remove} type="button" className="btn" aria-label={`${UI.deleteProfile}: ${profile.name}`} onClick={() => setStep("delete")}>
-              {UI.deleteProfile}
-            </button>
-          </div>
-        )}
-      </td>
+      <td>{actions}</td>
     </tr>
   );
 }
@@ -132,7 +133,14 @@ export function WorkspaceScreen() {
   const heading = useRef<HTMLHeadingElement>(null);
   const focusNext = useFocusNext();
 
-  if (!snapshot) return <p>{UI.workspaceReading}</p>;
+  // PF-106: what needs no storage is drawn at once, also before the page's script has run: a slow phone then has the page's text early.
+  if (!snapshot)
+    return (
+      <>
+        <p className="notice">{UI.workspaceNote}</p>
+        <p className="mt-4 text-muted">{UI.workspaceReading}</p>
+      </>
+    );
   const { workspace, available, failed } = snapshot;
   const nameOf = (id: string) => workspace.profiles.find((p) => p.id === id)?.name ?? "";
 
@@ -198,7 +206,7 @@ export function WorkspaceScreen() {
           </div>
         ) : (
           <div className="table-box mt-2">
-            <table aria-labelledby="profiles-heading" className="data-table">
+            <table aria-labelledby="profiles-heading" className="data-table saved-rows">
               <Headings names={[UI.pick, UI.savedColName, UI.savedColLeads, UI.savedColOn, UI.savedColActions]} />
               <tbody>
                 {workspace.profiles.map((profile) => (

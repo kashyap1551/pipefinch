@@ -5,7 +5,7 @@ import { EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
 import { EXAMPLES, type ExampleId } from "../lib/demo/examples";
 import { formToIcp, proposalToForm } from "../lib/icp/form";
 import { rankLeads } from "../lib/ranking/rank";
-import { accessible, apiRequests, goTo, names, openLead, rowsOf, watch } from "./helpers";
+import { accessible, apiRequests, goTo, names, openLead, openMore, rowsOf, watch } from "./helpers";
 
 // "Find leads": description or example → profile → confirm → the leads. AI and data are off in the server.
 
@@ -44,6 +44,7 @@ test("example → profile → confirm → ranked leads with reasons, with AI and
   const { example, ranked } = expected("IN");
   await page.getByLabel(UI.exampleLabel).selectOption(example.id);
   await expect(page.getByLabel(UI.descriptionLabel)).toHaveValue(example.description);
+  await openMore(page);
   await expect(page.getByText(`${example.description.length} / 2,000 ${UI.characters}`)).toBeVisible();
   await expect(page.getByText(UI.sourceExample)).toBeVisible();
 
@@ -136,6 +137,7 @@ test("with AI off, the examples come first, nothing is sent for a text, and an e
   await page.goto("/start", { waitUntil: "networkidle" });
 
   // The example is the first thing on the page, above the box for the description.
+  await openMore(page);
   const exampleBox = (await page.getByLabel(UI.exampleLabel).boundingBox())!;
   const textBox = (await page.getByLabel(UI.descriptionLabel).boundingBox())!;
   expect(exampleBox.y).toBeLessThan(textBox.y);

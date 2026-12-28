@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { TopBar } from "../TopBar";
 import { CONTACT, PRIVACY } from "./text";
 
-export const metadata: Metadata = { title: PRIVACY.title };
+export const metadata: Metadata = { title: PRIVACY.title, description: PRIVACY.intro };
 
 /** A sentence of the page; the contact address in it is a mail link. */
 function Line({ text }: { text: string }) {

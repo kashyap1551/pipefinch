@@ -4,7 +4,7 @@ import { ProfileBuilder } from "../profile/ProfileBuilder";
 import { TopBar } from "../TopBar";
 import { UI } from "../wording";
 
-export const metadata: Metadata = { title: UI.findTitle };
+export const metadata: Metadata = { title: UI.findTitle, description: UI.describeFind };
 
 /** `?example=US` opens the screen with that example already chosen ("Try the demo" on the first page); `?for=list` says the person came from their own file (PF-106). */
 export default async function FindLeads({ searchParams }: PageProps<"/start">) {

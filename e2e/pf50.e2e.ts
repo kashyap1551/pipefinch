@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { expect, test, type Locator, type Page, type TestInfo } from "@playwright/test";
 import { LEVEL_NAMES, UI } from "../app/wording";
 import { buyers as quotedBuyers, from, unstated } from "../lib/icp/quoted";
-import { apiRequests, serverAiOn } from "./helpers";
+import { apiRequests, openMore, serverAiOn } from "./helpers";
 
 // PF-50: PF-49's leftovers in the browser, and pictures of the home page, Leads, Profile and Settings in screenshots/pf-50/. A
 // picture is taken only where none is there yet (`--update-snapshots=all` takes them again). Every person in them is invented.
@@ -23,7 +23,9 @@ async function tabTo(page: Page, target: Locator, key: "Tab" | "Shift+Tab" = "Ta
 
 test("by keyboard alone: after a chip or a buyer's row is removed, the focus is on that field's picker", async ({ page }) => {
   await page.goto("/start", { waitUntil: "networkidle" });
-  await tabTo(page, page.getByRole("button", { name: UI.fillMyself }));
+  // The box of industries one knows stands behind "More" (PF-106): it is opened first, for the last steps below.
+  await openMore(page);
+  await tabTo(page, page.getByRole("button", { name: UI.fillMyself }), "Shift+Tab");
   await page.keyboard.press("Enter");
 
   const industries = group(page, UI.profileIndustries);

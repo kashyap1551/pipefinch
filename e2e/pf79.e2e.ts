@@ -6,7 +6,7 @@ import { DRAFT_MESSAGES, DRAFT_NEXT } from "../lib/email/draftMessages";
 import { PROFILE_MESSAGES } from "../lib/icp/messages";
 import { PROVIDER_MESSAGES } from "../lib/providers/messages";
 import { RESEARCH_MESSAGES } from "../lib/research/messages";
-import { bulkBar, closeLead, confirmExample, goTo, names, openLead, ownerSummary, panel, rowsOf, serverAiOn, settled, tick } from "./helpers";
+import { bulkBar, closeLead, confirmExample, goTo, names, openLead, openMore, ownerSummary, panel, rowsOf, serverAiOn, settled, tick } from "./helpers";
 
 // PF-79: every page and every state behind a click, scanned by axe in light and in dark, on a computer and a phone (the two
 // projects). A state that should say something also has its sentence checked. Error answers are made here, in the browser: the
@@ -52,6 +52,7 @@ for (const scheme of SCHEMES) {
       await page.route("**/api/search", refusal(402, "out_of_credits", PROVIDER_MESSAGES.pdl.out_of_credits));
       await page.goto("/start", { waitUntil: "networkidle" });
       await expect(page.getByText(UI.profileEmptyNoAi)).toBeVisible();
+      await openMore(page);
       await page.getByRole("combobox", { name: UI.knownIndustries }).fill("zzzz");
       await expect(page.getByText(UI.pickerEmpty)).toBeVisible();
       await scan(page, "picker with no match");

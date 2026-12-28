@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useId, useRef, useState } from "react";
+import { useCallback, useId, useRef, useState, type ReactNode } from "react";
 import { LANGUAGES, type Language } from "@/lib/email/draftTypes";
 import { linkedInOf } from "@/lib/leads/linkedin";
 import type { EmailStatus, Lead, LeadEmail } from "@/lib/leads/types";
@@ -12,6 +12,7 @@ import { DraftPanel, type OpenDraft } from "./DraftPanel";
 import { offersLookup, type LookupState } from "./lookupState";
 import type { Where } from "./wrongMail";
 import { Linked } from "../Linked";
+import { SlowNote } from "../SlowNote";
 
 // In the panel of one lead: what can be done with that one person.
 
@@ -31,6 +32,10 @@ type Props = {
   kept?: OpenDraft;
   /** The lead's place in the list and its reason codes, for "This is wrong" under a draft. */
   where: Where;
+  /** PF-106: a person from the user's own file, and no access code: the draft is made in the browser. */
+  ownWithoutCode: boolean;
+  /** The company research, which stands before the draft (PF-106). */
+  research?: ReactNode;
 };
 
 function Email({ label, email }: { label: string; email: LeadEmail }) {
@@ -64,7 +69,7 @@ function CopyAddress({ address }: { address: string }) {
   );
 }
 
-export function LeadActions({ lead, lookup, onFindEmail, draft, onLanguage, onDraft, kept, where }: Props) {
+export function LeadActions({ lead, lookup, onFindEmail, draft, onLanguage, onDraft, kept, where, ownWithoutCode, research }: Props) {
   const group = useId();
   const linkedIn = linkedInOf(lead);
   const canFind = offersLookup(lead, lookup);
@@ -116,6 +121,8 @@ export function LeadActions({ lead, lookup, onFindEmail, draft, onLanguage, onDr
         {lookup.email && <CopyAddress key={lookup.email.address} address={lookup.email.address} />}
       </div>
 
+      {research}
+
       <div>
         <div className="flex flex-wrap items-center gap-3">
           <fieldset className="flex items-center gap-3">
@@ -140,8 +147,10 @@ export function LeadActions({ lead, lookup, onFindEmail, draft, onLanguage, onDr
             {draft.busy ? UI.drafting : UI.draftEmail}
           </button>
         </div>
-        <Consent id={`${group}-draft`}>{UI.draftNotice}</Consent>
+        <Consent id={`${group}-draft`}>{ownWithoutCode ? UI.draftNoticeOwn : UI.draftNotice}</Consent>
       </div>
+
+      <SlowNote busy={draft.busy || lookup.busy} />
 
       {draft.busy ? (
         // Where the draft will stand, marked while it is on its way.

@@ -9,7 +9,7 @@ import { industryName } from "../lib/leads/display";
 import { INDUSTRY_GROUPS } from "../lib/leads/industryGroups";
 import { INDUSTRIES, type Industry } from "../lib/leads/vocab";
 import { rankLeads } from "../lib/ranking/rank";
-import { accessible, apiRequests, goTo, names, rowsOf, serverAiOn, watch } from "./helpers";
+import { accessible, apiRequests, goTo, names, openMore, rowsOf, serverAiOn, watch } from "./helpers";
 
 /** A demo search that no example's own leads belong to ranks the invented leads of all five markets, and gives twenty. */
 const demoSearch = (icp: Icp) => rankLeads(ALL_EXAMPLE_LEADS, icp).ranked.slice(0, 20);
@@ -109,6 +109,7 @@ test("the industry picker by keyboard: groups, filter, arrows, Enter, Escape, ch
   await seen.start();
   const asked = apiRequests(page);
   await page.goto("/start", { waitUntil: "networkidle" });
+  await openMore(page);
   // A description is there, so that an Enter that got through to the form would send it.
   await page.getByLabel(UI.descriptionLabel).fill("We sell invented lighting to invented warehouses in Germany.");
 
@@ -208,6 +209,7 @@ test("pick before the AI: the picks win over a saved fake AI answer, and are not
 
   await page.goto("/start", { waitUntil: "networkidle" });
   await page.getByLabel(UI.descriptionLabel).fill(description);
+  await openMore(page);
   const box = picker(page, UI.knownIndustries);
   await choose(box, "banking");
   await choose(box, "retail");
@@ -247,6 +249,7 @@ test("with AI off, the picks carry into the form filled in by hand; five industr
   await seen.start();
   const asked = apiRequests(page);
   await page.goto("/start", { waitUntil: "networkidle" });
+  await openMore(page);
   await page.getByLabel(UI.descriptionLabel).fill("We sell invented lighting to invented warehouses in Germany.");
   await choose(picker(page, UI.knownIndustries), "industrial automation");
   await choose(picker(page, UI.knownIndustries), "logistics and supply chain");

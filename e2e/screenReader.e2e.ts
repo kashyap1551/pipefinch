@@ -149,10 +149,9 @@ const SHAPES: Record<string, string> = {
       - heading ${q(UI.findHeading)} [level=1]
     - main:
       - combobox ${q(UI.exampleLabel)}
-      - textbox ${q(UI.descriptionLabel)}
-      - combobox ${q(UI.knownIndustries)}
       - button ${q(UI.fillMyself)}
       - link ${q(UI.rankOwnList)}
+      - group
       - status: ${UI.proposalReady}
       - region ${q(UI.proposalHeading)}:
         - heading ${q(UI.proposalHeading)} [level=2]

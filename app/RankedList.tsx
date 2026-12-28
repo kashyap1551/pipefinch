@@ -3,9 +3,10 @@
 import { useRef, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { countryName, industryName, industryShown, NOT_STATED, sizeName } from "@/lib/leads/display";
 import type { ExcludedLead } from "@/lib/ranking/rank";
-import { EVERY, FIT_CHOICES, NOT_STATED_FILTER, SORT_KEYS, toggleSort, type Filters, type Sort, type SortKey, type TableRow } from "@/lib/results/table";
+import { DEFAULT_SORT, EVERY, FIT_CHOICES, NOT_STATED_FILTER, SORT_KEYS, toggleSort, type Filters, type Sort, type SortKey, type TableRow } from "@/lib/results/table";
 import { fill } from "./fill";
 import { Field, FitBadge } from "./LeadCard";
+import { rowReason } from "./results/plainReason";
 import { useMedia } from "./useMedia";
 import { UI } from "./wording";
 
@@ -13,6 +14,8 @@ import { UI } from "./wording";
 // picked or open is held by the screen around it (app/results/Results.tsx).
 
 const COLUMN: Record<SortKey, string> = { name: UI.colName, company: UI.colCompany, industry: UI.colIndustry, size: UI.colSize, country: UI.colCountry, fit: UI.colFit };
+/** A list longer than this gets the box to search it. */
+const SEARCH_ABOVE = 30;
 /** On a narrower screen these fold into a line under the company's name. */
 const WIDE: ReadonlySet<SortKey> = new Set(["industry", "size", "country"]);
 const BAND = { high: UI.bandHigh, medium: UI.bandMedium, low: UI.bandLow };
@@ -88,6 +91,13 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
       </h2>
 
       <div role="group" aria-label={UI.filtersName} className="grid grid-cols-3 items-end gap-x-2 gap-y-1 sm:flex sm:flex-1 sm:flex-wrap sm:gap-2">
+        {/* PF-106: a long list, as from one's own file, can be searched. */}
+        {total > SEARCH_ABOVE && (
+          <label className="col-span-3 flex min-w-0 flex-col gap-0.5 text-xs font-semibold text-muted sm:flex-row sm:items-center sm:gap-2">
+            {UI.searchList}
+            <input type="search" className="input min-h-10 w-full text-sm font-normal text-ink sm:w-48" value={filters.search ?? ""} onChange={(e) => onFilters({ ...filters, search: e.target.value })} />
+          </label>
+        )}
         <Filter label={UI.filterFit} value={filters.fit} choices={FIT_CHOICES} show={(fit) => BAND[fit as keyof typeof BAND]} onChange={(fit) => onFilters({ ...filters, fit: fit as Filters["fit"] })} />
         <Filter label={UI.filterCountry} value={filters.country} choices={choices.countries} show={countryName} onChange={(country) => onFilters({ ...filters, country })} />
         <Filter label={UI.filterIndustry} value={filters.industry} choices={choices.industries} show={industryName} onChange={(industry) => onFilters({ ...filters, industry })} />
@@ -115,7 +125,8 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
                   <button type="button" className="inline-flex min-h-10 min-w-10 cursor-pointer items-center gap-1 font-semibold" onClick={() => onSort(toggleSort(sort, key))}>
                     {COLUMN[key]}
                     <span aria-hidden="true" className="inline-block w-3 text-accent">
-                      {sort.key === key ? (sort.direction === "asc" ? "↑" : "↓") : ""}
+                      {/* Best fit first is "ascending" by place in the ranking; the arrow shows the fit itself, so it points down then. */}
+                      {sort.key === key ? ((sort.direction === "asc") !== (key === "fit") ? "↑" : "↓") : ""}
                     </span>
                   </button>
                 </th>
@@ -123,10 +134,11 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
             </tr>
           </thead>
           <tbody ref={body}>
-            {rows.map(({ id, item: { lead, fit } }) => {
+            {rows.map(({ id, item: { lead, fit, reasons, notes } }) => {
               const { person, company } = lead;
               const size = company.sizeRange ? sizeName(company.sizeRange) : NOT_STATED;
               const country = countryName(company.hqCountry);
+              const why = rowReason(reasons, notes);
               return (
                 <tr key={id} className="clickable" data-open={openId === id} data-picked={picked.has(id)} onClick={(e) => press(e, id)}>
                   <td className={phoneCell}>
@@ -137,7 +149,7 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
                   {/* On a phone this one cell stands under "Name", "Company" and "Fit" and holds the badge too, so that its lines get the whole width. */}
                   <td className={`${phoneCell} lg:min-w-40`} colSpan={phone ? 3 : undefined}>
                     <div className="max-sm:flex max-sm:items-start max-sm:justify-between max-sm:gap-2">
-                      <button type="button" data-name aria-haspopup="dialog" className="cursor-pointer text-left font-medium hover:underline max-sm:min-w-0 max-sm:truncate" onClick={() => onOpen(id)} onKeyDown={move}>
+                      <button type="button" data-name aria-haspopup="dialog" className="-my-0.5 cursor-pointer py-0.5 text-left font-medium hover:underline max-sm:min-w-0 max-sm:truncate" onClick={() => onOpen(id)} onKeyDown={move}>
                         {person.fullName}
                       </button>
                       {phone && (
@@ -153,14 +165,23 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
                         {company.name}
                       </span>
                     </div>
-                    <div data-line="where" className={`${phoneLine} sm:hidden`}>
-                      {country}
+                    <div className="flex gap-1 text-xs text-muted sm:hidden">
+                      <span data-line="where" className="shrink-0">
+                        {company.hqCountry ? country : UI.countryNotStated}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span data-line="why" className="min-w-0 truncate">
+                        {why}
+                      </span>
                     </div>
                   </td>
                   <td className="hidden sm:table-cell">
                     {company.name}
                     <div className="text-xs text-muted lg:hidden">
                       {industryShown(company.industry)} · {size} · {country}
+                    </div>
+                    <div data-line="why" className="w-0 min-w-full text-xs text-muted">
+                      {why}
                     </div>
                   </td>
                   <td className="hidden lg:table-cell">
@@ -180,6 +201,8 @@ export function LeadTable({ listName, note, rows, total, sort, onSort, filters, 
         </table>
         {rows.length === 0 && <p className="border-t border-subtle px-3 py-3">{UI.noRows}</p>}
       </div>
+      {/* Under the table, so that the leads start high. */}
+      {sort.key === DEFAULT_SORT.key && sort.direction === DEFAULT_SORT.direction && rows.length > 1 && <p className="border-t border-subtle px-3 py-2 text-xs text-muted sm:px-5">{UI.orderNote}</p>}
     </section>
   );
 }

@@ -6,6 +6,7 @@ import { createContext, useContext, useEffect, useId, useState, type ReactNode }
 import { boardCounts } from "@/lib/workspace/board";
 import { Drawer } from "./Drawer";
 import { Icon, type IconName } from "./icons";
+import { Offline } from "./Offline";
 import { useSession } from "./session";
 import { UI } from "./wording";
 import { useWorkspace } from "./workspace/useWorkspace";
@@ -22,25 +23,27 @@ const PLACES: { href: string; label: string; icon: IconName }[] = [
   { href: "/settings", label: UI.navSettings, icon: "settings" },
 ];
 
-const MenuContext = createContext<{ menuOpen: boolean; openMenu: () => void }>({ menuOpen: false, openMenu: () => {} });
+/** `badge`: whose list is on screen, for the top bar of a phone, where the sidebar is behind the menu. */
+const MenuContext = createContext<{ menuOpen: boolean; openMenu: () => void; badge: "demo" | "own" | null }>({ menuOpen: false, openMenu: () => {}, badge: null });
 /** For the top bar's menu button. */
 export const useMenu = () => useContext(MenuContext);
 
 /** How many there are in a place, where the page already knows: the open list's leads, the saved lists, the leads on the board. */
-function useCounts(): Partial<Record<string, number>> {
+function useCounts(path: string | null): Partial<Record<string, number>> {
   const { list } = useSession();
   const saved = useWorkspace();
   return {
-    "/results": list?.ranked.length,
+    // PF-106: beside one's own file, the example's count of leads could be taken for one's own.
+    "/results": path === "/import" && list?.from === "example" ? undefined : list?.ranked.length,
     "/workspace": saved?.workspace.profiles.length,
     "/outreach": saved ? boardCounts(saved.workspace, []).total : undefined,
   };
 }
 
-type SidebarProps = { path: string | null; demo: boolean; onGo?: () => void; onClose?: () => void };
+type SidebarProps = { path: string | null; badge: "demo" | "own" | null; onGo?: () => void; onClose?: () => void };
 
-function Sidebar({ path, demo, onGo, onClose }: SidebarProps) {
-  const counts = useCounts();
+function Sidebar({ path, badge, onGo, onClose }: SidebarProps) {
+  const counts = useCounts(path);
   const id = useId();
   return (
     <nav aria-label={UI.navName} className="side flex min-h-full flex-col">
@@ -83,7 +86,7 @@ function Sidebar({ path, demo, onGo, onClose }: SidebarProps) {
           <Icon name="lock" />
           {UI.navPrivacy}
         </Link>
-        {demo && <p className="badge badge-warning ml-3 self-start">{UI.demoBadge}</p>}
+        {badge && <p className="badge badge-warning ml-3 self-start">{badge === "own" ? UI.ownBadge : UI.demoBadge}</p>}
       </div>
       </div>
     </nav>
@@ -101,7 +104,9 @@ export function Shell({ footer, demo, children }: Props) {
   const path = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const close = () => setMenuOpen(false);
-  const { said, say } = useSession();
+  const { said, say, list } = useSession();
+  // PF-106: with a list from the person's own file on screen, "Demo data" would be said of their own contacts.
+  const badge = list?.ranked[0]?.lead.source === "csv" ? "own" : demo ? "demo" : null;
   // Once the user has moved on, the words are taken back, so that they are not read again as part of another page.
   useEffect(() => {
     if (path !== "/results") say("");
@@ -117,12 +122,13 @@ export function Shell({ footer, demo, children }: Props) {
   }
 
   return (
-    <MenuContext value={{ menuOpen, openMenu: () => setMenuOpen(true) }}>
+    <MenuContext value={{ menuOpen, openMenu: () => setMenuOpen(true), badge }}>
       <div className="flex min-h-dvh">
         <div className="app-side sticky top-0 hidden h-dvh w-sidebar shrink-0 overflow-y-auto md:block">
-          <Sidebar path={path} demo={demo} />
+          <Sidebar path={path} badge={badge} />
         </div>
         <div className="app-column flex min-w-0 flex-1 flex-col">
+          <Offline />
           {children}
           {footer}
           {/* Always there, so that a screen reader hears words that are put into it. */}
@@ -133,7 +139,7 @@ export function Shell({ footer, demo, children }: Props) {
       </div>
       <Drawer open={menuOpen} onClose={close} label={UI.menuName} side="left">
         <div className="flex h-dvh flex-col">
-          <Sidebar path={path} demo={demo} onGo={close} onClose={close} />
+          <Sidebar path={path} badge={badge} onGo={close} onClose={close} />
         </div>
       </Drawer>
     </MenuContext>

@@ -7,6 +7,7 @@ import { logCall } from "../log/call";
 import { sharedUsageStore } from "../limits/memoryStore";
 import { sharedMonthly } from "../limits/monthly";
 import { sendProviderRequest } from "../net/send";
+import { limitedText, sharedRate } from "./limits";
 import { APP_MESSAGES } from "../search/messages";
 import type { SearchDeps } from "../search/service";
 
@@ -18,8 +19,8 @@ export { ACCESS_HEADER };
 export const PDL_KEY_HEADER = "x-pipefinch-pdl-key";
 export const HUNTER_KEY_HEADER = "x-pipefinch-hunter-key";
 
-/** "locked": this client sent too many wrong codes lately, so a code from it is not looked at. */
-export type RouteAccess = Access | "locked";
+/** "locked": this client sent too many wrong codes lately, so a code from it is not looked at. "busy": too many requests at all. */
+export type RouteAccess = Access | "locked" | "busy";
 
 /**
  * Every live route starts here, before it reads anything else: the access code is checked on the server on every request, and a wrong
@@ -30,7 +31,8 @@ export function serverContext(request: Request): { access: RouteAccess; deps: Om
   const sent = request.headers.get(ACCESS_HEADER);
   const client = clientOf(request.headers);
   let access: RouteAccess;
-  if (sent && sharedTries.locked(client, now)) access = "locked";
+  if (sharedRate.over(client, now)) access = "busy";
+  else if (sent && sharedTries.locked(client, now)) access = "locked";
   else {
     access = checkAccess(process.env.PIPEFINCH_ACCESS_CODE, sent);
     if (access === "wrong") sharedTries.wrong(client, now);
@@ -45,6 +47,7 @@ export function serverContext(request: Request): { access: RouteAccess; deps: Om
 export function accessRefusal(access: RouteAccess): Response | null {
   if (access === "wrong") return refusal({ kind: "access", message: APP_MESSAGES.wrong_access_code });
   if (access === "locked") return refusal({ kind: "too_many_tries", message: APP_MESSAGES.too_many_tries });
+  if (access === "busy") return refusal({ kind: "rate_limited", message: APP_MESSAGES.too_many_requests });
   return null;
 }
 
@@ -83,7 +86,13 @@ export function refusal(error: { kind: string; message: string }): Response {
 
 /** The body, if it is JSON of the expected shape. What was wrong with it is not repeated back. */
 export async function readBody<T>(request: Request, schema: { safeParse: (value: unknown) => { success: true; data: T } | { success: false } }): Promise<T | null> {
-  const body = await request.json().catch(() => undefined);
+  const text = await limitedText(request).catch(() => null);
+  let body: unknown;
+  try {
+    body = text === null ? undefined : JSON.parse(text);
+  } catch {
+    body = undefined;
+  }
   const read = schema.safeParse(body);
   return read.success ? read.data : null;
 }

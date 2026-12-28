@@ -1,5 +1,6 @@
 import type { Icp } from "@/lib/icp/types";
 import { countryName, industryName, sizeName } from "@/lib/leads/display";
+import { fill } from "./fill";
 import { buyerLine } from "./profile/buyerNames";
 import { UI } from "./wording";
 
@@ -16,6 +17,10 @@ export function ProfileSummary({ icp, heading }: { icp: Icp; heading: string }) 
   );
 }
 
+/** A long list is named by its first entries, so that it does not push the leads off the screen (PF-106). */
+const SHOWN = 10;
+const shortList = (all: readonly string[]) => (all.length > SHOWN ? `${all.slice(0, SHOWN).join(", ")} ${fill(UI.andMore, { n: all.length - SHOWN })}` : all.join(", "));
+
 /** The profile's points, one line each. */
 export function ProfileFacts({ icp, className }: { icp: Icp; className: string }) {
   const rows: [string, string][] = [
@@ -25,7 +30,7 @@ export function ProfileFacts({ icp, className }: { icp: Icp; className: string }
     [UI.profileBuyers, icp.buyers.map(buyerLine).join(" · ")],
     ...(icp.exclusions.industries.length ? [[UI.excludedIndustries, icp.exclusions.industries.map(industryName).join(", ")] as [string, string]] : []),
     ...(icp.own ? [[UI.profileOwn, [icp.own.name, icp.own.website].filter(Boolean).join(" · ")] as [string, string]] : []),
-    ...(icp.leaveOut?.length ? [[UI.profileLeaveOut, icp.leaveOut.join(", ")] as [string, string]] : []),
+    ...(icp.leaveOut?.length ? [[UI.profileLeaveOut, shortList(icp.leaveOut)] as [string, string]] : []),
     ...(icp.exclusions.titleKeywords.length ? [[UI.profileLeftOut, icp.exclusions.titleKeywords.join(", ")] as [string, string]] : []),
   ];
   return (

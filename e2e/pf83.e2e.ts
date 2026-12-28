@@ -3,7 +3,7 @@ import { UI } from "../app/wording";
 import { EXAMPLE_LEADS } from "../lib/demo/exampleLeads";
 import { NOT_ENOUGH } from "../lib/icp/proposal";
 import { SITE_NOTES } from "../lib/icp/messages";
-import { accessible, confirmExample, goTo, serverAiOn } from "./helpers";
+import { accessible, confirmExample, goTo, openMore, serverAiOn } from "./helpers";
 
 // PF-83: your own company, and the companies to leave out. On a computer and on a phone (the two projects). The test server has
 // data and AI off and the demo leads are invented: nothing leaves the machine, and the AI's answers are made here, in the browser.
@@ -17,6 +17,7 @@ const LEAVE_OUT = "Test Cartage\nexamplelogistics.example.net";
 
 test("Find leads has the two fields and the leave-out list, labelled, with no sideways scroll or axe finding", async ({ page }) => {
   await page.goto("/start", { waitUntil: "networkidle" });
+  await openMore(page);
   for (const label of [UI.companyNameLabel, UI.companyWebsiteLabel, UI.leaveOutLabel]) await expect(page.getByLabel(label)).toBeVisible();
   await expect(page.getByText(UI.companyNote)).toBeVisible();
   await expect(page.getByText(UI.leaveOutNote)).toBeVisible();
@@ -29,6 +30,7 @@ test("Find leads has the two fields and the leave-out list, labelled, with no si
 
 test("a lead of your own company, or of a company on your list, is left out with its reason and a count", async ({ page }) => {
   await page.goto("/start", { waitUntil: "networkidle" });
+  await openMore(page);
   await page.getByLabel(UI.companyNameLabel).fill(OWN.name);
   await page.getByLabel(UI.companyWebsiteLabel).fill(OWN.website);
   await page.getByLabel(UI.leaveOutLabel).fill(LEAVE_OUT);
@@ -63,6 +65,7 @@ test("a list that leaves nobody out says nothing about it", async ({ page }) => 
 test("a website that is not a web address is refused before anything is searched", async ({ page }) => {
   await page.goto("/start", { waitUntil: "networkidle" });
   await page.getByLabel(UI.exampleLabel).selectOption("US");
+  await openMore(page);
   await page.getByLabel(UI.companyWebsiteLabel).fill("my company");
   await page.getByRole("button", { name: UI.confirm }).click();
   await expect(page.getByRole("alert").filter({ hasText: UI.websiteBad })).toBeVisible();
@@ -74,6 +77,7 @@ test("a website that is not a web address is refused before anything is searched
 
 test("the words are kept with the saved list, in this browser, and the fields still hold them on the way back", async ({ page }) => {
   await page.goto("/start", { waitUntil: "networkidle" });
+  await openMore(page);
   await page.getByLabel(UI.companyNameLabel).fill(OWN.name);
   await page.getByLabel(UI.leaveOutLabel).fill(LEAVE_OUT);
   await confirmExample(page, "US");
@@ -109,6 +113,7 @@ test.describe("with AI on, a website is sent and its quotes are shown", () => {
     });
     await page.goto("/start", { waitUntil: "networkidle" });
     await page.getByLabel(UI.descriptionLabel).fill(description);
+    await openMore(page);
     await page.getByLabel(UI.companyWebsiteLabel).fill("https://www.example.com");
     await expect(page.getByText(UI.companySiteNote)).toBeVisible();
     await page.getByRole("button", { name: UI.suggest }).click();
@@ -143,6 +148,7 @@ test.describe("with AI on, a website is sent and its quotes are shown", () => {
     );
     await page.goto("/start", { waitUntil: "networkidle" });
     await page.getByLabel(UI.descriptionLabel).fill(description);
+    await openMore(page);
     await page.getByLabel(UI.companyWebsiteLabel).fill("nothere.example.com");
     await page.getByRole("button", { name: UI.suggest }).click();
     await expect(page.getByTestId("site-note")).toHaveText(SITE_NOTES.unreadable);

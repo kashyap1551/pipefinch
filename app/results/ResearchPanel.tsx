@@ -17,6 +17,7 @@ import { fill } from "../fill";
 import { useShowResult } from "../useFocusNext";
 import { UI } from "../wording";
 import { Linked } from "../Linked";
+import { SlowNote } from "../SlowNote";
 
 // In the panel of one lead: what the company's own website says. A fit score our code adds up, reasons to call with the
 // company's own words, and a call prep brief. Nothing is sent to the lead.
@@ -205,6 +206,7 @@ export function ResearchPanel({ lead, leadKey, reasons, state, onResearch }: Pro
         </div>
       )}
       <div ref={result} tabIndex={-1} data-research-result className="flex scroll-mt-4 flex-col gap-3">
+        <SlowNote busy={state.busy} />
         {state.message && (
           <p role="alert" className="font-medium break-words">
             <Linked text={state.message} />
@@ -215,6 +217,7 @@ export function ResearchPanel({ lead, leadKey, reasons, state, onResearch }: Pro
             {demo && <p className="text-muted">{UI.researchSaved}</p>}
             <section>
               <h4 className="card-heading">{fill(UI.researchScore, { score: score.score })}</h4>
+              <p className="text-xs text-muted">{UI.researchScoreNote}</p>
               <ul className="mt-1 flex flex-col gap-1 text-xs">
                 {score.points.map((point) => (
                   <li key={point.from === "profile" ? point.criterion : point.type}>{pointLine(point)}</li>

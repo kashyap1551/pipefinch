@@ -221,7 +221,7 @@ PF-20 (the owner, 2026-12-05): the label above a draft prepared in advance now s
 | APPROVED (2026-12-04) | field name in the bar of selected leads (screen readers) | File for |
 | APPROVED (2026-12-04) | choice | HubSpot |
 | APPROVED (2026-12-04) | choice | Pipedrive |
-| APPROVED (2026-12-04) | button in the bar of selected leads | Export CSV |
+| REPLACED (PF-106; APPROVED (2026-12-04)) | button in the bar of selected leads | Export CSV |
 
 ## Working screens: Import page (/import) (app/wording.ts)
 
@@ -300,7 +300,7 @@ Since PF-55 ("Signal") the home page also shows sentences listed elsewhere, word
 | APPROVED (2026-12-07, the owner; docs/LIVE-FOR-CODE-PLAN.md, section 6, sentence 1) | With an access code | Live features work only where they are switched on and only with an access code that the owner has given you. Without it, this site is the demo. |
 | SUPERSEDED (PF-41: now "at most 5", see the PF-41 section) | With an access code | When you press 'Search', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 10. It does not receive your description. |
 | APPROVED (2026-12-07, the owner; plan sentence 3) | With an access code | When you press 'Find email', Hunter receives that person's first name, last name and company web address. |
-| APPROVED (2026-12-07, the owner; plan sentence 4) | With an access code | When you press 'Suggest a profile', Groq receives your business description. When you press 'Draft email', the AI service receives the lead's name, job title, role, level, company name, size, industry and headquarters, with your description, your buyers and the language. |
+| REPLACED (PF-106: the buttons' own names; APPROVED (2026-12-07, the owner; plan sentence 4)) | With an access code | When you press 'Suggest a profile', Groq receives your business description. When you press 'Draft email', the AI service receives the lead's name, job title, role, level, company name, size, industry and headquarters, with your description, your buyers and the language. |
 | REPLACED (PF-40, B6; its content is in the first half of the sentence about 'Suggest a profile') | Owner mode, before | Groq, an AI service, receives your business description when a profile is suggested. |
 | APPROVED (2026-12-05) | Owner mode (reworded, PF-18) | When the AI is asked for an email draft, Groq receives the lead's name, job title, role, level, company name, company size, industry and headquarters, with your business description, your buyers and the language. Pipefinch's instructions to the AI go with each request. |
 | REPLACED (PF-40, B6; by the sentence about 'Search') | Owner mode, before | People Data Labs, a lead database, receives the search filters from your confirmed profile: industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out, with the number of leads asked for. It does not receive your description. |
@@ -785,7 +785,7 @@ Every sentence row here was **APPROVED by the reviewer on 2026-12-06** (PF-36), 
 | APPROVED (2026-12-06, the reviewer; PF-35) | Person facts in a lead's panel: the role and level read from the title, after the value | (from job title) (the existing words "from job title", approved with the reasons) |
 | APPROVED (2026-12-06, the reviewer, with this one edit made by the reviewer in PF-36; PF-35) | first page when the server has AI off | AI is switched off on this public demo. Try an example, fill in the profile yourself, or rank your own list. |
 | APPROVED (2026-12-06, the reviewer; PF-35) | first page, button that opens the import page | Rank your own list (CSV) |
-| APPROVED (2026-12-06, the reviewer; PF-35) | leads page, when no invented lead is Strong or Medium for a profile of the visitor's own | None of the 40 invented demo leads fit this profile. Rank your own list instead, or try an example. |
+| REPLACED (PF-106; APPROVED (2026-12-06, the reviewer; PF-35)) | leads page, when no invented lead is Strong or Medium for a profile of the visitor's own | None of the 40 invented demo leads fit this profile. Rank your own list instead, or try an example. |
 | APPROVED (2026-12-06, the reviewer; PF-35) | the button that shows the Low rows after that | Show them anyway |
 | APPROVED (2026-12-06, the reviewer; PF-35) | import page, opens the list of columns | Which columns are read |
 | APPROVED (2026-12-06, the reviewer; PF-35) | import page, the list of columns | Needed: a name (Full Name, or First Name and Last Name) and a Company. |
@@ -877,7 +877,7 @@ The sentences of the round file are approved as written (2026-12-07, the owner, 
 | APPROVED (2026-12-07, PF-41 round file, E2) | on the leads page, in the notice of a real search, under "Real leads left this month"; "Plans" is a link to /plans | Free version: up to 5 real leads per search, from a small monthly allowance shared by everyone. Want more? See Plans: a Pro plan and bring-your-own-key are planned. |
 | APPROVED (2026-12-07, PF-41 round file, E3) | on the Plans page, after Pro | Bring your own key (planned): use your own People Data Labs or Hunter key, within your own credits. |
 | APPROVED (2026-12-07, the reviewer, PF-42 round file, A2) | APP_MESSAGES.search_too_many: a real search with the shared key asks for more than 5 leads (the page offers 1 and 5, so only a changed request can meet it) | A real search asks for 1 to 5 leads. Ask for fewer and try again. |
-| APPROVED (2026-12-07, the reviewer, PF-42 round file, A2; "at most 10" became "at most 5") | Privacy page, "With an access code", what People Data Labs receives | When you press 'Search', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 5. It does not receive your description. |
+| REPLACED (PF-106: the buttons' own names; APPROVED (2026-12-07, the reviewer, PF-42 round file, A2; "at most 10" became "at most 5")) | Privacy page, "With an access code", what People Data Labs receives | When you press 'Search', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 5. It does not receive your description. |
 
 ## PF-42: better example emails in the public demo (scripts/demo-drafts.ts, lib/eval/demoDraftsRun.ts, lib/eval/demoDraftsReviewFile.ts)
 
@@ -1013,7 +1013,7 @@ The reviewer approved these sentences and the two AI instruction texts, [RESEARC
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: under the button, for a real lead | Reads public pages of this company's website and sends their text, your description and the job title to the AI service. |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: under the button, for an invented lead | A saved example for this invented company. Nothing is sent. |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: over the saved example | These pages are invented and the answer was written by hand. Pipefinch's code checked every quote. |
-| APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: heading of the score; {score} is 1 to 10 | Fit score: {score} out of 10 |
+| REPLACED (PF-106; APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73)) | a lead's panel, company research: heading of the score; {score} is 1 to 10 | Fit score: {score} out of 10 |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: one point of the score from the profile | {points} of {max} · {point}: {outcome} |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: one point of the score from their website | +{points} · {reason} |
 | APPROVED (2026-12-13, approved by the reviewer for the owner, at his request; was DRAFT, PF-73) | a lead's panel, company research: in a point of the score | matches |
@@ -1152,7 +1152,7 @@ All approved by the reviewer on 15 December 2026 (an AI model, not the owner). A
 | APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | under a proposed profile: the server has reading of websites switched off | Reading websites is switched off here, so this profile comes from your description only. |
 | APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | under a proposed profile: what was typed is not a web address (the server's answer) | That does not look like a web address, so this profile comes from your description only. |
 | APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | AI instruction text, added after the profile instructions only when pages of your website are sent | The whole of docs/wording/ICP-SITE-NOTE.md (four rules: quote from the description or from one page, copy exactly, the description wins, say nothing the pages do not say). The approved text in docs/wording/ICP-INSTRUCTIONS.md is not changed. |
-| APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | /privacy, "With an access code: live features" | If you give your company's website, the server reads up to 3 public pages of it when you press 'Suggest a profile', as far as the site's rules for robots allow, and the AI service receives their text, which may name people, together with your description. If the site cannot be read, only your description is sent. The profile is still yours to change and confirm. |
+| REPLACED (PF-106: the buttons' own names; APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83)) | /privacy, "With an access code: live features" | If you give your company's website, the server reads up to 3 public pages of it when you press 'Suggest a profile', as far as the site's rules for robots allow, and the AI service receives their text, which may name people, together with your description. If the site cannot be read, only your description is sent. The profile is still yours to change and confirm. |
 | APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | /privacy, "With an access code: live features" | Your company's name and website and your list of companies to leave out are not sent to the lead database. Pipefinch's own code uses them to leave those companies' leads out of every list. |
 | APPROVED (2026-12-15, by the reviewer, an AI model, at the owner's request; not the owner's approval; was DRAFT, PF-83) | /privacy, "What is kept" | Your company's name, website and list of companies to leave out are kept in the same place, inside each confirmed profile, and nowhere else. |
 
@@ -1355,3 +1355,51 @@ The two lines about the access code and about being built are the ones the revie
 | DRAFT (PF-106) | lib/csv/words.ts, COUNTRY_CODES | de = germany, at = austria, ch = switzerland, gb = united kingdom, ie = ireland, nl = netherlands, fr = france |
 | DRAFT (PF-106) | lib/ranking/titleRules.ts (docs/RANKING.md): German production, plant and technical heads read as operations (director where the word means head), and field service | produktionsleiter, produktionsleitung, leiter produktion, fertigungsleiter, leiter fertigung, werksleiter, werkleiter, werksleitung, betriebsleiter, betriebsleitung, technischer leiter, technische leitung, leiter technik, field service (and the female forms) |
 | DRAFT (PF-106) | lib/ranking/titleRules.ts (docs/RANKING.md): read as human resources | leiter personal, leiterin personal, leitung personal, personalleitung, "People & Culture" |
+| DRAFT (PF-106) | app/wording.ts, UI.slowAnswer | This is taking longer than usual. Wait, or reload the page and try again. |
+| DRAFT (PF-106) | app/wording.ts, UI.offline | No connection. Stay on this page: a link may not open until you are back online. |
+| DRAFT (PF-106) | app/wording.ts, UI.descriptionFull | The box is full. Anything after 2,000 characters was left out. |
+| DRAFT (PF-106) | app/wording.ts, UI.leaveOutOver | Only the first {max} entries are used. {n} more are not: shorten the list. |
+| DRAFT (PF-106) | app/wording.ts, UI.leaveOutWrongLength | {n} lines are not used: each needs 2 to 100 characters. |
+| DRAFT (PF-106) | app/wording.ts, UI.andMore | and {n} more |
+| DRAFT (PF-106) | app/wording.ts, UI.alreadyOnOutreach | Already on the outreach board. |
+| DRAFT (PF-106) | app/wording.ts, UI.moreSummary | More (optional): your company, companies to leave out, industries |
+| DRAFT (PF-106) | app/wording.ts, UI.knownIndustriesNoteNoAi | Optional, up to 5. They are put into the profile form. |
+| DRAFT (PF-106) | app/wording.ts, UI.noneNamed | Your text names none. |
+| DRAFT (PF-106) | app/privacy/text.ts, what is kept | What you type on Find leads is also kept in this browser for the open tab, so that a reload does not lose it. Closing the tab removes it. |
+| DRAFT (PF-106) | app/wording.ts, UI.download | Export picked |
+| DRAFT (PF-106) | app/wording.ts, UI.researchScore | Research score: {score} out of 10 |
+| DRAFT (PF-106) | app/wording.ts, UI.rowMisses | Misses: {points} |
+| DRAFT (PF-106) | app/wording.ts, UI.rowUnknown | Unknown: {points} |
+| DRAFT (PF-106) | app/wording.ts, UI.rowAll | All match |
+| DRAFT (PF-106) | app/wording.ts, UI.rowNew | New in role |
+| DRAFT (PF-106) | app/wording.ts, UI.shortSize | size |
+| DRAFT (PF-106) | app/wording.ts, UI.shortRole | role |
+| DRAFT (PF-106) | app/wording.ts, UI.shortLevel | level |
+| DRAFT (PF-106) | app/wording.ts, UI.orderNote | Order: fit first, then new in role, points matched, newest check date, name. |
+| DRAFT (PF-106) | app/wording.ts, UI.askedFor | You asked for {point}: {values}. |
+| DRAFT (PF-106) | app/wording.ts, UI.fitRule | Strong: every point matches. Medium: the role matches and only one other point is missed or unknown. Otherwise Low. |
+| DRAFT (PF-106) | app/wording.ts, UI.showOnly | Show only: {what} |
+| DRAFT (PF-106) | app/wording.ts, UI.researchScoreNote | Not the fit above: up to 7 points for the profile, up to 3 for reasons to call found on the website. |
+| DRAFT (PF-106) | app/wording.ts, UI.draftNoticeOwn | Made in your browser from this lead's details. Nothing is sent. |
+| DRAFT (PF-106) | app/wording.ts, UI.ownBadge | Your own list |
+| DRAFT (PF-106) | app/wording.ts, UI.ownBadgeShort | Your list |
+| DRAFT (PF-106) | app/wording.ts, UI.demoBadgeShort | Demo |
+| DRAFT (PF-106) | app/wording.ts, UI.countryNotStated | Country not stated |
+| DRAFT (PF-106) | app/wording.ts, UI.searchList | Search name or company |
+| DRAFT (PF-106) | app/wording.ts, UI.seeRanked | See your ranked list ({count}) |
+| DRAFT (PF-106) | app/wording.ts, UI.importSavedEarlier | The files you ranked earlier are in |
+| DRAFT (PF-106) | app/wording.ts, UI.importSkippedDownload | Download the skipped rows (CSV) |
+| DRAFT (PF-106) | app/wording.ts, UI.noDemoFit | None of the invented demo leads fit this profile. Rank your own list instead, or try an example. |
+| DRAFT (PF-106) | app/wording.ts, UI.missedMost | Missed most often: {point} ({count} of {total}). Loosen it on Find leads to see more. |
+| DRAFT (PF-106) | lib/search/messages.ts, APP_MESSAGES.too_many_requests | Too many requests from your connection. Wait a minute, then try again. |
+| DRAFT (PF-106) | app/wording.ts, UI.describeHome | Say what you sell, confirm the customer you want, and get a ranked list of leads with a reason for each. |
+| DRAFT (PF-106) | app/wording.ts, UI.describeFind | Describe your business or start from an example, and check the customer profile your leads are ranked against. |
+| DRAFT (PF-106) | app/wording.ts, UI.describeLeads | Ranked leads, each with the points it matches and misses. Export them for HubSpot or Pipedrive. |
+| DRAFT (PF-106) | app/wording.ts, UI.describeSaved | The profiles, ranked lists and drafts saved in this browser. |
+| DRAFT (PF-106) | app/wording.ts, UI.describeOutreach | The leads you picked, with where each stands. Kept in this browser. |
+| DRAFT (PF-106) | app/wording.ts, UI.describeImport | Rank your own CSV list against a customer profile. The file is read in your browser and is not uploaded. |
+| DRAFT (PF-106) | app/wording.ts, UI.describeSettings | Your sign-off name, the theme, your CRM webhook, and deleting what this browser keeps. |
+| DRAFT (PF-106) | app/wording.ts, UI.describePlans | What Pipefinch could cost. Nothing is sold here. |
+| DRAFT (PF-106) | app/privacy/text.ts, with an access code | When you press 'Confirm profile and find leads', People Data Labs receives the filters of your confirmed profile (industries, company sizes, headquarters countries, buyer roles and levels, and what to leave out) and the number of leads asked for, at most 5. It does not receive your description. |
+| DRAFT (PF-106) | app/privacy/text.ts, with an access code | When you press 'Suggest my customer profile', Groq receives your business description. When you press 'Draft first email', the AI service receives the lead's name, job title, role, level, company name, size, industry and headquarters, with your description, your buyers and the language. |
+| DRAFT (PF-106) | app/privacy/text.ts, with an access code | If you give your company's website, the server reads up to 3 public pages of it when you press 'Suggest my customer profile', as far as the site's rules for robots allow, and the AI service receives their text, which may name people, together with your description. If the site cannot be read, only your description is sent. The profile is still yours to change and confirm. |

@@ -5,9 +5,10 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { EXAMPLES, type Example, type ExampleId } from "@/lib/demo/examples";
 import { emptyForm, formToIcp, proposalToForm, withPickedIndustries, type ProfileForm as Form, type RequiredField } from "@/lib/icp/form";
+import { FORM_KEY, parseKeptForm } from "@/lib/icp/keptForm";
 import { profileError, SITE_NOTES, type SiteState } from "@/lib/icp/messages";
 import { DESCRIPTION_MAX, DESCRIPTION_MIN, type Proposal } from "@/lib/icp/proposal";
-import { domainOf, withOwnCompany } from "@/lib/icp/ownCompany";
+import { domainOf, leaveOutDropped, MAX_LEAVE_OUT, withOwnCompany } from "@/lib/icp/ownCompany";
 import { MAX_INDUSTRIES } from "@/lib/icp/types";
 import { industryName } from "@/lib/leads/display";
 import type { LeadList } from "@/lib/leads/source";
@@ -21,6 +22,8 @@ import { useFlags } from "../flags";
 import { fill } from "../fill";
 import { OwnerAccess } from "../OwnerAccess";
 import { post, type Problem } from "../post";
+import { SlowNote } from "../SlowNote";
+import { useMedia } from "../useMedia";
 import { focusNewHeading, useFocusAfterWork } from "../useFocusNext";
 import { nextSerial, useSession } from "../session";
 import { searchSaid } from "../results/numbers";
@@ -53,6 +56,15 @@ const FIELD_NAME: Record<RequiredField, string> = { industries: UI.profileIndust
 
 /** Answers after which only the examples are left to try. */
 const OFFERS_EXAMPLES = ["ai_off", "access", "daily_cap"];
+
+/** What this tab kept under a key; nothing where the browser does not allow the question. */
+function readSession(key: string): string | null {
+  try {
+    return sessionStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
 
 /** A fixed example as the form shows it. */
 const exampleShown = ({ id, proposal }: Example): Shown => ({ source: "example", proposal, form: proposalToForm(proposal), set: id });
@@ -89,6 +101,25 @@ export function ProfileBuilder({ startWith, forList }: { startWith?: ExampleId; 
     return () => void ticket.current++;
   }, []);
 
+  // PF-106: after a reload nothing is in memory: what this tab kept is put back. It is read before the line below writes over it.
+  const fresh = !left && !start;
+  const restored = useRef(false);
+  useEffect(() => {
+    if (restored.current || !fresh) return;
+    restored.current = true;
+    const kept = parseKeptForm(readSession(FORM_KEY));
+    if (!kept) return;
+    queueMicrotask(() => {
+      setDescription(kept.description);
+      setCompany(kept.company);
+      picksNow.current = kept.picks;
+      setPicks(kept.picks);
+      const example = EXAMPLES.find((e) => e.id === kept.example);
+      if (example) setShown({ ...exampleShown(example), ...(kept.form ? { form: kept.form } : {}) });
+      else if (kept.form) setShown({ source: "own", proposal: null, form: kept.form });
+    });
+  }, [fresh]);
+
   useEffect(() => setBuilder({ description, picks, shown, company }), [description, picks, shown, company, setBuilder]);
 
   // Both buttons are off while their work runs; when it ends without leaving the page, the keyboard goes back to the one pressed.
@@ -99,6 +130,11 @@ export function ProfileBuilder({ startWith, forList }: { startWith?: ExampleId; 
 
   /** An empty website is fine; one that is typed must be a web address. */
   const websiteOk = !company.website.trim() || domainOf(company.website) !== null;
+  const dropped = leaveOutDropped(company.leaveOut);
+  const wide = useMedia("(width >= 64rem)"); // Tailwind's `lg`, from where the two columns show
+  // PF-106: "More" opens by itself when something in it is filled; after that the person's own press counts.
+  const hasMore = Boolean(company.name || company.website || company.leaveOut || picks.length);
+  const [moreOpen, setMoreOpen] = useState<boolean | null>(null);
 
   function clearSearch() {
     setSearchProblem(null);
@@ -223,6 +259,68 @@ export function ProfileBuilder({ startWith, forList }: { startWith?: ExampleId; 
     router.push("/results");
   }
 
+  const descriptionField = (
+    <>
+      <label htmlFor="description" className="block font-semibold">
+        {UI.descriptionLabel}
+      </label>
+      <textarea id="description" className="input mt-1 w-full py-2" rows={aiOn ? 5 : 3} maxLength={DESCRIPTION_MAX} aria-describedby="count" value={description} onChange={(e) => setDescription(e.target.value)} />
+      <p id="count" className="text-right text-xs text-muted">
+        {description.length.toLocaleString("en-US")} / {DESCRIPTION_MAX.toLocaleString("en-US")} {UI.characters}
+      </p>
+      {description.length >= DESCRIPTION_MAX && (
+        <p role="alert" className="font-medium">
+          {UI.descriptionFull}
+        </p>
+      )}
+      {/* PF-68: the question first, then the box, then what sending it means (it stood above the question). */}
+      {aiOn && <Consent id="send-notice">{UI.sendNotice}</Consent>}
+      {/* PF-86: with AI off nothing reads a text of one's own; an example's text is what the page itself put there. */}
+      {!aiOn && !EXAMPLES.some((e) => e.description === description) && <p className="text-xs text-muted">{UI.descriptionNoAi}</p>}
+    </>
+  );
+
+  // PF-106: beside the form (a wide screen) the bar stands in the profile's own column, so that it is never over the form; under
+  // the form (a narrow one) it is pinned over the whole page, so that it stays in sight.
+  const confirmBar = shown && (
+    <div className="card sticky-foot sticky bottom-0 z-10 mt-3 shadow-lg">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        {ownList && (
+          <button type="button" className="btn-primary" onClick={confirmForList}>
+            {UI.confirmForList}
+          </button>
+        )}
+        <button ref={confirmButton} type="button" aria-describedby="confirm-note" disabled={busy === "search"} className={ownList ? "btn" : "btn-primary"} onClick={() => void confirm()}>
+          {busy === "search" ? UI.confirming : UI.confirm}
+        </button>
+        {accessCode.trim() && (
+          <label className="flex flex-wrap items-center gap-2 font-semibold">
+            {UI.ownerSize}
+            <select className="input" value={ownerSize} onChange={(e) => setOwnerSize(Number(e.target.value))}>
+              {OWNER_SIZES.map((size) => (
+                <option key={size} value={size}>
+                  {size}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
+        <Consent id="confirm-note">{UI.confirmNote}</Consent>
+      </div>
+      <SlowNote busy={busy === "search"} />
+      {missing.length > 0 && (
+        <p role="alert" className="mt-1 font-medium">
+          {UI.missingIntro}: {missing.map((field) => FIELD_NAME[field]).join(", ")}
+        </p>
+      )}
+      {searchProblem && (
+        <p role="alert" className="mt-1 font-medium">
+          <Linked text={searchProblem.message} />
+        </p>
+      )}
+    </div>
+  );
+
   return (
     <main className="page">
       <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
@@ -235,8 +333,9 @@ export function ProfileBuilder({ startWith, forList }: { startWith?: ExampleId; 
             }}
           >
             {!aiOn && <p className="mb-3 text-muted">{UI.noAiLine}</p>}
-            {/* The examples come first when nothing can suggest a profile: they are what a visitor can try at once. */}
-            <div className={aiOn ? "order-2" : "order-1"}>
+            {/* PF-106: one thing first, the rest behind "More"; the order on screen is the order in the page. The example comes first:
+                it is what a newcomer can try at once, without a code. */}
+            <div>
               <label htmlFor="example" className="block font-semibold">
                 {UI.exampleLabel}
               </label>
@@ -258,33 +357,11 @@ export function ProfileBuilder({ startWith, forList }: { startWith?: ExampleId; 
               </select>
             </div>
 
-            <div className={`flex flex-col ${aiOn ? "order-1" : "order-2 mt-3"}`}>
-              <label htmlFor="description" className="block font-semibold">
-                {UI.descriptionLabel}
-              </label>
-              <textarea
-                id="description"
-                className="input mt-1 w-full py-2"
-                rows={5}
-                maxLength={DESCRIPTION_MAX}
-                aria-describedby="count"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-              />
-              <p id="count" className="text-right text-xs text-muted">
-                {description.length.toLocaleString("en-US")} / {DESCRIPTION_MAX.toLocaleString("en-US")} {UI.characters}
-              </p>
-              {/* PF-68: the question first, then the box, then what sending it means (it stood above the question). */}
-              {aiOn && <Consent id="send-notice">{UI.sendNotice}</Consent>}
-              {/* PF-86: with AI off nothing reads a text of one's own; an example's text is what the page itself put there. */}
-              {!aiOn && !EXAMPLES.some((e) => e.description === description) && <p className="text-xs text-muted">{UI.descriptionNoAi}</p>}
-            </div>
-
             {/* PF-86: on a phone the profile stands under the whole form; this takes the reader to it. Beside the form it is already in sight. */}
             {shown && (
               <a
                 href="#proposal-heading"
-                className="text-link order-2 mt-3 self-start lg:hidden"
+                className="text-link mt-2 self-start lg:hidden"
                 onClick={(e) => {
                   e.preventDefault();
                   const heading = document.getElementById("proposal-heading");
@@ -296,53 +373,9 @@ export function ProfileBuilder({ startWith, forList }: { startWith?: ExampleId; 
               </a>
             )}
 
-            {/* PF-83: your own company and the companies to leave out. They add to the description; nothing here is required. */}
-            <div className="order-3 mt-3 flex flex-col gap-3">
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="company-name" className="block font-semibold">
-                    {UI.companyNameLabel}
-                  </label>
-                  <input id="company-name" className="input mt-1 w-full" type="text" maxLength={100} autoComplete="organization" aria-describedby="company-note" value={company.name} onChange={(e) => setCompany({ ...company, name: e.target.value })} />
-                </div>
-                <div>
-                  <label htmlFor="company-website" className="block font-semibold">
-                    {UI.companyWebsiteLabel}
-                  </label>
-                  <input
-                    id="company-website"
-                    className="input mt-1 w-full"
-                    type="text"
-                    inputMode="url"
-                    maxLength={100}
-                    autoComplete="off"
-                    aria-describedby="company-note"
-                    aria-invalid={!websiteOk}
-                    value={company.website}
-                    onChange={(e) => setCompany({ ...company, website: e.target.value })}
-                  />
-                </div>
-              </div>
-              <p id="company-note" className="-mt-2 text-xs text-muted">
-                {UI.companyNote}
-                {aiOn && ` ${UI.companySiteNote}`}
-              </p>
-              <div>
-                <label htmlFor="leave-out" className="block font-semibold">
-                  {UI.leaveOutLabel}
-                </label>
-                <p id="leave-out-note" className="text-xs text-muted">
-                  {UI.leaveOutNote}
-                </p>
-                <textarea id="leave-out" className="input mt-1 w-full py-2" rows={3} aria-describedby="leave-out-note" value={company.leaveOut} onChange={(e) => setCompany({ ...company, leaveOut: e.target.value })} />
-              </div>
-            </div>
+            {aiOn && <div className="mt-3">{descriptionField}</div>}
 
-            <div className="order-4 mt-2">
-              <IndustryPicker label={UI.knownIndustries} name={UI.knownIndustries} hint={UI.knownIndustriesNote} chosen={picks} onChange={choosePicks} show={industryName} max={MAX_INDUSTRIES} labelIsHeading />
-            </div>
-
-            <div className="order-5 mt-3 flex flex-wrap items-center gap-2">
+            <div className="mt-3 flex flex-wrap items-center gap-2">
               {aiOn ? (
                 <button ref={suggestButton} type="submit" aria-describedby="send-notice" disabled={busy === "suggest"} className={shown ? "btn" : "btn-primary"}>
                   {busy === "suggest" ? UI.suggesting : UI.suggest}
@@ -357,7 +390,61 @@ export function ProfileBuilder({ startWith, forList }: { startWith?: ExampleId; 
                 </Link>
               )}
             </div>
+
+            {/* PF-83: your own company and the companies to leave out. They add to the description; nothing here is required. */}
+            <details className="mt-3" open={moreOpen ?? hasMore} onToggle={(e) => setMoreOpen(e.currentTarget.open)}>
+              <summary className="min-h-10 cursor-pointer content-center font-semibold">{UI.moreSummary}</summary>
+              <div className="mt-2 flex flex-col gap-3">
+                {!aiOn && <div>{descriptionField}</div>}
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="company-name" className="block font-semibold">
+                      {UI.companyNameLabel}
+                    </label>
+                    <input id="company-name" className="input mt-1 w-full" type="text" maxLength={100} autoComplete="organization" aria-describedby="company-note" value={company.name} onChange={(e) => setCompany({ ...company, name: e.target.value })} />
+                  </div>
+                  <div>
+                    <label htmlFor="company-website" className="block font-semibold">
+                      {UI.companyWebsiteLabel}
+                    </label>
+                    <input
+                      id="company-website"
+                      className="input mt-1 w-full"
+                      type="text"
+                      inputMode="url"
+                      maxLength={100}
+                      autoComplete="off"
+                      aria-describedby="company-note"
+                      aria-invalid={!websiteOk}
+                      value={company.website}
+                      onChange={(e) => setCompany({ ...company, website: e.target.value })}
+                    />
+                  </div>
+                </div>
+                <p id="company-note" className="-mt-2 text-xs text-muted">
+                  {UI.companyNote}
+                  {aiOn && ` ${UI.companySiteNote}`}
+                </p>
+                <div>
+                  <label htmlFor="leave-out" className="block font-semibold">
+                    {UI.leaveOutLabel}
+                  </label>
+                  <p id="leave-out-note" className="text-xs text-muted">
+                    {UI.leaveOutNote}
+                  </p>
+                  <textarea id="leave-out" className="input mt-1 w-full py-2" rows={3} aria-describedby="leave-out-note" value={company.leaveOut} onChange={(e) => setCompany({ ...company, leaveOut: e.target.value })} />
+                  {(dropped.over > 0 || dropped.wrongLength > 0) && (
+                    <p role="alert" className="font-medium">
+                      {[dropped.over > 0 && fill(UI.leaveOutOver, { max: MAX_LEAVE_OUT, n: dropped.over }), dropped.wrongLength > 0 && fill(UI.leaveOutWrongLength, { n: dropped.wrongLength })].filter(Boolean).join(" ")}
+                    </p>
+                  )}
+                </div>
+                <IndustryPicker label={UI.knownIndustries} name={UI.knownIndustries} hint={aiOn ? UI.knownIndustriesNote : UI.knownIndustriesNoteNoAi} chosen={picks} onChange={choosePicks} show={industryName} max={MAX_INDUSTRIES} labelIsHeading />
+              </div>
+            </details>
           </form>
+
+          <SlowNote busy={busy === "suggest"} />
 
           {problem && (
             <div className="notice">
@@ -415,46 +502,12 @@ export function ProfileBuilder({ startWith, forList }: { startWith?: ExampleId; 
           ) : (
             <p className="card text-muted">{aiOn ? UI.profileEmpty : UI.profileEmptyNoAi}</p>
           )}
+
+          {wide && confirmBar}
         </div>
       </div>
 
-      {shown && (
-        <div className="card sticky-foot sticky bottom-0 z-10 mt-3 shadow-lg">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            {ownList && (
-              <button type="button" className="btn-primary" onClick={confirmForList}>
-                {UI.confirmForList}
-              </button>
-            )}
-            <button ref={confirmButton} type="button" aria-describedby="confirm-note" disabled={busy === "search"} className={ownList ? "btn" : "btn-primary"} onClick={() => void confirm()}>
-              {busy === "search" ? UI.confirming : UI.confirm}
-            </button>
-            {accessCode.trim() && (
-              <label className="flex flex-wrap items-center gap-2 font-semibold">
-                {UI.ownerSize}
-                <select className="input" value={ownerSize} onChange={(e) => setOwnerSize(Number(e.target.value))}>
-                  {OWNER_SIZES.map((size) => (
-                    <option key={size} value={size}>
-                      {size}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            )}
-            <Consent id="confirm-note">{UI.confirmNote}</Consent>
-          </div>
-          {missing.length > 0 && (
-            <p role="alert" className="mt-1 font-medium">
-              {UI.missingIntro}: {missing.map((field) => FIELD_NAME[field]).join(", ")}
-            </p>
-          )}
-          {searchProblem && (
-            <p role="alert" className="mt-1 font-medium">
-              <Linked text={searchProblem.message} />
-            </p>
-          )}
-        </div>
-      )}
+      {!wide && confirmBar}
     </main>
   );
 }

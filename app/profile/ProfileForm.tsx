@@ -52,7 +52,7 @@ function BuyerRow({ buyer, onChange, onRemove }: { buyer: Buyer; onChange: (leve
 }
 
 /** `evidence` null: nothing is said under the field. */
-function Field({ legend, evidence, from, chosen, children }: { legend: string; evidence: string | null; /** PF-83: the page of the user's own website the quote is from. */ from?: string; chosen?: boolean; children: ReactNode }) {
+function Field({ legend, evidence, from, chosen, none = UI.notEnough, children }: { legend: string; evidence: string | null; /** PF-83: the page of the user's own website the quote is from. */ from?: string; chosen?: boolean; /** PF-106: said when the text names nothing for this field. */ none?: string; children: ReactNode }) {
   return (
     <fieldset className="card min-w-0">
       <legend className="float-left w-full font-semibold">{legend}</legend>
@@ -63,7 +63,7 @@ function Field({ legend, evidence, from, chosen, children }: { legend: string; e
             {chosen ? (
               <span className="italic">{UI.chosenByYou}</span>
             ) : evidence === NOT_ENOUGH ? (
-              <span className="italic">{UI.notEnough}</span>
+              <span className="italic">{none}</span>
             ) : (
               <>
                 {from ? UI.fromWebsite : UI.fromText}: <q className="break-words">{evidence}</q>
@@ -152,7 +152,7 @@ export function ProfileForm({ proposal, industriesPicked, form, onChange }: Form
         />
       </Field>
 
-      <Field legend={UI.excludedIndustries} {...evidence("exclusions")}>
+      <Field legend={UI.excludedIndustries} {...evidence("exclusions")} none={UI.noneNamed}>
         <IndustryPicker label={UI.addExcluded} name={UI.excludedIndustries} chosen={form.excludedIndustries} onChange={(excludedIndustries) => onChange({ excludedIndustries })} show={industryName} max={MAX_EXCLUSIONS} empty={UI.noneChosen} />
         <Clash industries={clash} announced />
       </Field>

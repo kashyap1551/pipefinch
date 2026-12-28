@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { expect, test, type Locator, type Page, type TestInfo } from "@playwright/test";
 import { LEVEL_NAMES, UI } from "../app/wording";
 import { LEVEL_CHOICES, RETIRED_LEVELS } from "../lib/icp/pickers";
-import { accessible, apiRequests, bulkBar, goTo, names, rowsOf, tick } from "./helpers";
+import { accessible, apiRequests, bulkBar, goTo, names, openMore, rowsOf, tick } from "./helpers";
 
 // The profile form (PF-49): one choice is one action, the chosen ones stand above their picker, and every dropdown's arrow has
 // room. The pictures of the form are kept in screenshots/pf-49/: one is taken only where none is there yet
@@ -83,6 +83,7 @@ test("with the mouse: each choice is one action, appears above its picker and is
   await expect(industries.getByRole("status").filter({ hasText: "logistics and supply chain added" })).toHaveCount(1);
 
   // And in the box before the profile: under its heading, above the box.
+  await openMore(page);
   const known = page.getByRole("combobox", { name: UI.knownIndustries, exact: true });
   await known.click();
   await page.getByRole("option", { name: "Banking", exact: true }).first().click();

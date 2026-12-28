@@ -38,6 +38,12 @@ export async function serverAiOn(page: Page) {
   });
 }
 
+/** On "Find leads" the optional fields stand behind "More" (PF-106). This opens it, if it is closed. */
+export async function openMore(page: Page) {
+  const summary = page.locator("summary", { hasText: UI.moreSummary });
+  if (!(await summary.evaluate((el) => (el.parentElement as HTMLDetailsElement).open))) await summary.click();
+}
+
 // The leads table and the panel of one lead.
 
 export const rowsOf = (page: Page, table: string) => page.getByRole("table", { name: table }).locator("tbody > tr");

@@ -1,11 +1,12 @@
 import { departmentName } from "@/lib/icp/pickers";
-import { industryName } from "@/lib/leads/display";
+import type { Icp } from "@/lib/icp/types";
+import { countryName, industryName, sizeName } from "@/lib/leads/display";
 import type { Lead } from "@/lib/leads/types";
 import type { JobLevel, JobRole } from "@/lib/leads/vocab";
 import { shownValue } from "@/lib/ranking/display";
 import { monthYear } from "@/lib/ranking/newInRole";
 import type { Criterion, RankNote, Reason } from "@/lib/ranking/rank";
-import { levelName } from "../profile/buyerNames";
+import { buyerName, levelName } from "../profile/buyerNames";
 import { fill } from "../fill";
 import { UI } from "../wording";
 
@@ -74,6 +75,53 @@ const POINT: Record<Criterion, string> = {
   role: UI.pointRole,
   level: UI.pointLevel,
 };
+
+const SHORT: Record<Criterion, string> = {
+  industry: UI.pointIndustry,
+  size: UI.shortSize,
+  hqCountry: UI.pointHqCountry,
+  role: UI.shortRole,
+  level: UI.shortLevel,
+};
+
+/**
+ * One short line for a row of the list (PF-106): what the lead misses, what its record does not say, and whether it is new in its
+ * job (which orders leads of the same fit). The same reasons as in the lead's panel, in fewer words.
+ */
+export function rowReason(reasons: readonly Reason[], notes: readonly RankNote[] = []): string {
+  const named = (outcome: Reason["outcome"]) => reasons.filter((r) => r.outcome === outcome).map((r) => SHORT[r.criterion]).join(", ");
+  const missed = named("not met");
+  const unknown = named("no evidence");
+  return [
+    missed && fill(UI.rowMisses, { points: missed }),
+    unknown && fill(UI.rowUnknown, { points: unknown }),
+    !missed && !unknown && UI.rowAll,
+    notes.some((n) => n.kind === "newInRole") && UI.rowNew,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+/** For each point the lead misses: what the confirmed profile asked for (PF-106). Without it "does not match" says nothing. */
+export function askedFor(reasons: readonly Reason[], icp: Icp): string[] {
+  const unique = (items: string[]) => [...new Set(items)].join(", ");
+  const asked: Record<Criterion, string> = {
+    industry: unique(icp.industries.map(industryName)),
+    size: unique(icp.sizeBands.map(sizeName)),
+    hqCountry: unique(icp.hqCountries.map(countryName)),
+    role: unique(icp.buyers.flatMap((b) => (b.role === null ? [] : [buyerName(b.role)]))),
+    level: unique(icp.buyers.flatMap((b) => b.levels.map(levelName))),
+  };
+  return reasons.filter((r) => r.outcome !== "met" && asked[r.criterion]).map((r) => fill(UI.askedFor, { point: POINT[r.criterion], values: asked[r.criterion] }));
+}
+
+/** The point most leads of a list miss, and how many; null when none is missed (PF-106). */
+export function mostMissed(ranked: readonly { reasons: readonly Reason[] }[]): { point: string; count: number } | null {
+  const counts = new Map<Criterion, number>();
+  for (const { reasons } of ranked) for (const r of reasons) if (r.outcome === "not met") counts.set(r.criterion, (counts.get(r.criterion) ?? 0) + 1);
+  const [top] = [...counts].sort((a, b) => b[1] - a[1]);
+  return top ? { point: POINT[top[0]], count: top[1] } : null;
+}
 
 /** "a", "a and b", "a, b and c". */
 const listed = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`);

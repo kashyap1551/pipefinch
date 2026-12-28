@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { exportSaid } from "../app/results/exportSaid";
 import { UI } from "../app/wording";
-import { accessible, confirmExample, goTo, openLead, panel, settled } from "./helpers";
+import { accessible, confirmExample, goTo, openLead, openMore, panel, settled } from "./helpers";
 
 // PF-86: the five fixes of a seller's walk (docs/rounds/PF-86-issues.md). Computer and phone. AI and data are off in the server.
 
@@ -35,6 +35,8 @@ test("1. an export says which file it made and how many leads are in it, in sigh
 });
 
 test("2. on a phone, a profile that is ready has a link to it, and the link takes the keyboard there", async ({ page }) => {
+  // A small phone (PF-106): the form got shorter, and on a tall screen the profile is now already in sight below it.
+  if (phone()) await page.setViewportSize({ width: 375, height: 480 });
   await page.goto("/start?example=US", { waitUntil: "networkidle" });
   const link = page.getByRole("link", { name: UI.profileBelow });
   const heading = page.getByRole("heading", { level: 2, name: UI.proposalHeading });
@@ -68,6 +70,7 @@ test("3. the first page says that the demo needs no code and uses invented peopl
 
 test("4. the box nobody reads on a demo says so, until an example fills it", async ({ page }) => {
   await page.goto("/start", { waitUntil: "networkidle" });
+  await openMore(page);
   const note = page.getByText(UI.descriptionNoAi);
   await expect(note).toBeVisible();
   await page.getByLabel(UI.descriptionLabel).fill("We sell route-planning software to trucking companies in Ohio.");

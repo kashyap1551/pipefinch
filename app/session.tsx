@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import type { Choice } from "@/lib/csv/import";
 import type { ExampleId } from "@/lib/demo/examples";
+import { FORM_KEY, isEmptyForm, type KeptForm } from "@/lib/icp/keptForm";
 import type { Icp } from "@/lib/icp/types";
 import type { Ranking } from "@/lib/ranking/rank";
 import type { ListSlot, ListSource } from "@/lib/workspace/store";
@@ -72,6 +73,24 @@ type Session = {
 const SessionContext = createContext<Session | null>(null);
 
 let serial = 0;
+/** PF-106: what was typed on "Find leads" is also kept for this tab, so that a reload does not lose it (lib/icp/keptForm.ts). */
+function keepForm(draft: BuilderDraft | null) {
+  const kept: KeptForm | null = draft && {
+    description: draft.description,
+    company: draft.company,
+    picks: draft.picks,
+    ...(draft.shown?.source === "example" ? { example: draft.shown.set } : {}),
+    // The AI's proposal is not kept: without it its form would be shown as the person's own.
+    form: draft.shown && draft.shown.source !== "ai" ? draft.shown.form : null,
+  };
+  try {
+    if (!kept || isEmptyForm(kept)) sessionStorage.removeItem(FORM_KEY);
+    else sessionStorage.setItem(FORM_KEY, JSON.stringify(kept));
+  } catch {
+    // A browser that does not allow it: the form is then kept only while the page is open.
+  }
+}
+
 /** A number no list of this page has had. */
 export const nextSerial = () => ++serial;
 
@@ -81,7 +100,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [imported, setImported] = useState<Imported | null>(null);
   const [list, setList] = useState<OpenList | null | undefined>(undefined);
   const [work, setWork] = useState<Record<string, Work>>({});
-  const [builder, setBuilder] = useState<BuilderDraft | null>(null);
+  const [builder, holdBuilder] = useState<BuilderDraft | null>(null);
+  const setBuilder = useCallback((next: BuilderDraft | null) => {
+    holdBuilder(next);
+    keepForm(next);
+  }, []);
   const [said, say] = useState("");
 
   const changeWork = useCallback((key: string, change: (before: Work) => Work) => setWork((all) => ({ ...all, [key]: change(all[key] ?? NO_WORK) })), []);

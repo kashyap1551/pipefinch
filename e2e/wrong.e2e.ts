@@ -6,7 +6,7 @@ import { EXAMPLES } from "../lib/demo/examples";
 import { formToIcp, proposalToForm } from "../lib/icp/form";
 import { rankLeads } from "../lib/ranking/rank";
 import { reasonCodes } from "../app/results/wrongMail";
-import { accessible, closeLead, goTo, names, openLead, rowsOf, watch } from "./helpers";
+import { accessible, closeLead, goTo, names, openLead, openMore, rowsOf, watch } from "./helpers";
 
 // PF-47 part C: "This is wrong" opens the visitor's email app by a mailto: link, in the demo too. Nothing goes to any server.
 // Every person here is invented.
@@ -109,6 +109,7 @@ test("after a search from an example: the example's name, and no word typed into
   const word = "Quollbrisket";
   const other = EXAMPLES.find((e) => e.id === "DE")!;
   await page.goto("/start?example=DE", { waitUntil: "networkidle" });
+  await openMore(page);
   await page.getByLabel(UI.descriptionLabel).fill(`${other.description} We call it ${word}.`);
   await page.getByRole("button", { name: UI.confirm }).click();
   await page.waitForURL("**/results");

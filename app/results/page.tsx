@@ -5,7 +5,7 @@ import type { OpenList } from "../session";
 import { UI } from "../wording";
 import { LeadsScreen } from "./LeadsScreen";
 
-export const metadata: Metadata = { title: UI.leadsTitle };
+export const metadata: Metadata = { title: UI.leadsTitle, description: UI.describeLeads };
 
 /** What the page shows before anything is chosen (app/exampleRanking.ts). */
 function exampleList(): OpenList {

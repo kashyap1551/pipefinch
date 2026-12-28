@@ -3,7 +3,7 @@ import { TopBar } from "../TopBar";
 import { UI } from "../wording";
 import { SettingsScreen } from "./SettingsScreen";
 
-export const metadata: Metadata = { title: UI.settingsTitle };
+export const metadata: Metadata = { title: UI.settingsTitle, description: UI.describeSettings };
 
 export default function SettingsPage() {
   return (

@@ -4,7 +4,7 @@ import { TopBar } from "../TopBar";
 import { UI } from "../wording";
 import { WorkspaceScreen } from "./WorkspaceScreen";
 
-export const metadata: Metadata = { title: UI.workspaceTitle };
+export const metadata: Metadata = { title: UI.workspaceTitle, description: UI.describeSaved };
 
 export default function SavedListsPage() {
   return (

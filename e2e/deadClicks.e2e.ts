@@ -184,6 +184,7 @@ for (const state of STATES) {
     const fresh = async () => {
       await page.evaluate((kept) => {
         localStorage.clear();
+        sessionStorage.clear(); // PF-106: the Find leads form is kept there; every press starts from an empty one
         for (const [key, value] of Object.entries(JSON.parse(kept) as Record<string, string>)) localStorage.setItem(key, value);
       }, kept);
       await page.goto(state.path, { waitUntil: "networkidle" });
