@@ -1,0 +1,259 @@
+## 1280 confirm with nothing
+Fill these before you confirm: Industries, Company size, Company HQ country, Buyers
+
+## 1280 50,000 characters in the description
+box holds 2000; (nothing is said); over 0
+
+## 1280 50,000 characters in the leave-out list
+http://127.0.0.1:3201/results 8 of 8 leads
+
+## 1280 file of 30 MB
+That file is too large. The limit is 2 MB. Remove columns or split it, then choose it again. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read That file is too large. The limit is 2 MB. Remove columns or split it, then choose it again. Access code
+
+## 1280 file of 2,000 rows
+2000 of 2000 leads :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read Access code The file has been read. Leads read: 2000. Rows skipped: 0. Ranked against your confirmed profile Industries: Food production, Food & beverages Company size: 51–200 people, 201
+
+## 1280 empty file
+The file is empty. Choose a file with a header row and one lead per row. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read The file is empty. Choose a file with a header row and one lead per row. Access code
+
+## 1280 header only
+(nothing is said) :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read Access code The file has been read. Leads read: 0. Rows skipped: 0. No leads could be read from this file. Check that each row has a name and a company, then choose it again.
+
+## 1280 an Excel workbook
+The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. Access code
+
+## 1280 a picture
+The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. Access code
+
+## 1280 a PDF
+The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. Access code
+
+## 1280 damaged: a quote never closed
+1 of 1 leads :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read Access code The file has been read. Leads read: 1. Rows skipped: 1. Fix these rows in your file and choose it again to include them. Skipped rows Row Why 3 A quotation mark is opened here
+
+## 1280 UTF-16 from Excel (Unicode text)
+The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. Access code
+
+## 1280 tab separated
+The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. Access code
+
+## 1280 a title above the header
+The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. Access code
+
+## 1280 odd text in names, companies and titles
+dialogs 0; page sticks out 0px; panel sticks out 0px
+
+## 1280 the same file chosen again after it was fixed
+input still holds "C:\fakepath\a.csv" (choosing the same file again fires no change while it does)
+
+## 1280 double clicks: confirm, export, add to outreach
+FAILED TO RUN: locator.dblclick: Error: strict mode violation: getByRole('button', { name: 'Add to outreach' }) resolved to 2 elements:
+
+## 1280 reload in the middle of a list of one's own
+import after reload: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Use a saved profile Choose a saved profile Food production +1 · United Kingdom +1 Which columns are read Acces :: leads after reload: 2 strong leads for this profile ▶ Example profile (fixed for this demo) Industries: Transportation, trucking and railroad, Logistics and supply chain Company size: 201–500 people, 501–1,000 people Company HQ country: United States Buyers: Operations: Director, VP How fit is decided Access code 2 Strong fits 3 Medium fits 8 Leads in this list 0 On the outreach board Demo leads (invented) Fit All St
+
+## 1280 back and forward
+after back, the company name field holds "Invented Sensors Ltd"
+
+## 1280 typed description, then reload
+after reload the box holds ""
+
+## 1280 two tabs
+the other tab after "Delete everything": Saved in this browser only. Anyone who can use this browser can see it. Saved profiles and lists Nothing is saved yet. Confirm a customer profile and it appears here. Find leads Saved drafts No draft 
+
+## 1280 search: offline
+button says "Confirm profile and find leads"; The server could not be reached. Try again.; url /start?example=UK
+console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+
+## 1280 search: slow 20s
+button says "Searching…"; (nothing is said); url /start?example=UK
+
+## 1280 search: empty answer
+button says "Confirm profile and find leads"; The server could not be reached. Try again.; url /start?example=UK
+
+## 1280 search: broken answer
+button says "Confirm profile and find leads"; The server could not be reached. Try again.; url /start?example=UK
+
+## 1280 search: answer of the wrong shape
+button says "Confirm profile and find leads"; (nothing is said); url /start?example=UK
+
+## 1280 search: refused 500
+button says "Confirm profile and find leads"; The server could not be reached. Try again.; url /start?example=UK
+console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+
+## 1280 offline, then a link to another screen
+url /workspace; Saved in this browser only. Anyone who can use this browser can see it. Saved profiles and lists Nothing is saved yet. Confirm a customer profile and it appears here. Find leads Saved drafts No draft 
+
+## 1280 storage full
+leads: "could not be saved" shown 1 times ; saved lists: Saved in this browser only. Anyone who can use this browser can see it. Saved profiles and lists Nothing is saved yet. Confirm a customer profile and it appears here. Find leads Saved drafts No draft 
+
+## 1280 storage switched off
+leads: "could not be saved" shown 1 times ; saved lists: Saved in this browser only. Anyone who can use this browser can see it. This browser does not allow saving, so nothing is kept. Export your list before you close this page. Saved profiles and lists No
+
+## 1280 saved state: not JSON
+saved lists says: Saved in this browser only. Anyone who can use this browser can see it. Saved profiles and lists Nothing is saved yet. Confirm a customer profile and it appears here. Find leads Saved drafts No draft  :: after a search the store starts {"version":1,"profiles":[{"id":"ca6e4e1f-508","name":"Food production +1 · Unite :: keys pipefinch.workspace.v1
+
+## 1280 saved state: from a newer version
+saved lists says: Saved in this browser only. Anyone who can use this browser can see it. Saved profiles and lists Nothing is saved yet. Confirm a customer profile and it appears here. Find leads Saved drafts No draft  :: after a search the store starts {"version":1,"profiles":[{"id":"ca6e4e1f-508","name":"Food production +1 · Unite :: keys pipefinch.workspace.v1
+
+## 1280 saved state: old shape
+saved lists says: Saved in this browser only. Anyone who can use this browser can see it. Saved profiles and lists Nothing is saved yet. Confirm a customer profile and it appears here. Find leads Saved drafts No draft  :: after a search the store starts {"version":1,"profiles":[{"id":"ca6e4e1f-508","name":"Food production +1 · Unite :: keys pipefinch.workspace.v1
+
+## 1280 a description that is one long word
+leads sticks out 0px
+
+## 1280 settings: a very long sign-off name and a webhook that is no address
+sign-off holds 60; That is not a web address. Paste the whole address, starting with https://. | Name saved in this browser.; over 0
+
+## 1280 draft: offline
+1 of 1 leads | The server could not be reached. Try again. :: panel ends "is draft. Save it under Email sign-off in Settings and new drafts carry it. Open Settings Pipefinch never sends emails. In Germany and the EU, cold email to businesses can need prior consent — check before you send. Copy Saved in this browser. Report a wrong draft Add to outreach Report a wrong lead"
+console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+
+## 1280 draft: empty answer
+1 of 1 leads | The server could not be reached. Try again. :: panel ends "is draft. Save it under Email sign-off in Settings and new drafts carry it. Open Settings Pipefinch never sends emails. In Germany and the EU, cold email to businesses can need prior consent — check before you send. Copy Saved in this browser. Report a wrong draft Add to outreach Report a wrong lead"
+
+## 1280 draft: answer of the wrong shape
+1 of 1 leads :: panel ends "vance for an invented lead is shown without sending anything. Otherwise this sends the lead's details and your description and buyers to Pipefinch's server, and to the AI service named on the privacy page if AI is on and your code is right. What is sent? Drafting… Add to outreach Report a wrong lead"
+console: page error: Cannot read properties of undefined (reading 'message')
+
+## 1280 draft: refused 500
+1 of 1 leads | The server could not be reached. Try again. :: panel ends "is draft. Save it under Email sign-off in Settings and new drafts carry it. Open Settings Pipefinch never sends emails. In Germany and the EU, cold email to businesses can need prior consent — check before you send. Copy Saved in this browser. Report a wrong draft Add to outreach Report a wrong lead"
+console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+
+## 1280 draft: slow 20s
+1 of 1 leads :: panel ends "vance for an invented lead is shown without sending anything. Otherwise this sends the lead's details and your description and buyers to Pipefinch's server, and to the AI service named on the privacy page if AI is on and your code is right. What is sent? Drafting… Add to outreach Report a wrong lead"
+
+## 1280 page not found
+Page not found There is no page at this address. Go to Find leads, or back to the first page. Find leads First page
+console: Failed to load resource: the server responded with a status of 404 (Not Found)
+
+## 390 confirm with nothing
+Fill these before you confirm: Industries, Company size, Company HQ country, Buyers
+
+## 390 50,000 characters in the description
+box holds 2000; (nothing is said); over 0
+
+## 390 50,000 characters in the leave-out list
+http://127.0.0.1:3201/results 8 of 8 leads
+
+## 390 file of 30 MB
+That file is too large. The limit is 2 MB. Remove columns or split it, then choose it again. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read That file is too large. The limit is 2 MB. Remove columns or split it, then choose it again. Access code
+
+## 390 file of 2,000 rows
+2000 of 2000 leads :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read Access code The file has been read. Leads read: 2000. Rows skipped: 0. Ranked against your confirmed profile Industries: Food production, Food & beverages Company size: 51–200 people, 201
+
+## 390 empty file
+The file is empty. Choose a file with a header row and one lead per row. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read The file is empty. Choose a file with a header row and one lead per row. Access code
+
+## 390 header only
+(nothing is said) :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read Access code The file has been read. Leads read: 0. Rows skipped: 0. No leads could be read from this file. Check that each row has a name and a company, then choose it again.
+
+## 390 an Excel workbook
+The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. Access code
+
+## 390 a picture
+The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. Access code
+
+## 390 a PDF
+The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. Access code
+
+## 390 damaged: a quote never closed
+1 of 1 leads :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read Access code The file has been read. Leads read: 1. Rows skipped: 1. Fix these rows in your file and choose it again to include them. Skipped rows Row Why 3 A quotation mark is opened here
+
+## 390 UTF-16 from Excel (Unicode text)
+The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. Access code
+
+## 390 tab separated
+The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. Access code
+
+## 390 a title above the header
+The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. :: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Which columns are read The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again. Access code
+
+## 390 odd text in names, companies and titles
+dialogs 0; page sticks out 0px; panel sticks out 0px
+
+## 390 the same file chosen again after it was fixed
+input still holds "C:\fakepath\a.csv" (choosing the same file again fires no change while it does)
+
+## 390 double clicks: confirm, export, add to outreach
+searches sent 1; files downloaded 2; Downloaded pipefinch-hubspot.csv. Leads in it: 8. Leads without an email address: 8. HubSpot still imports them, but can't match them to contacts you already have, so importing the same file twice makes duplicates. | 8 of 8 leads | Added to the outreach board: 0.
+
+## 390 reload in the middle of a list of one's own
+import after reload: Rank your own list Your CSV file is read in this page and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists. Finding or drafting an email for a lead sends that lead's details, as said in the lead's panel. CSV file Download a sample file Use a saved profile Choose a saved profile Food production +1 · United Kingdom +1 Which columns are read Acces :: leads after reload: 2 strong leads for this profile ▶ Example profile (fixed for this demo) How fit is decided Access code Demo leads (invented) Fit All Strong Medium Low Country All Canada United States Industry All Computer software Logistics and supply chain Transportation, trucking and railroad 8 of 8 leads Every person and company below is invented. No lead database is searched and no email is sent. Select Name 
+
+## 390 back and forward
+after back, the company name field holds "Invented Sensors Ltd"
+
+## 390 typed description, then reload
+after reload the box holds ""
+
+## 390 two tabs
+the other tab after "Delete everything": Saved in this browser only. Anyone who can use this browser can see it. Saved profiles and lists Nothing is saved yet. Confirm a customer profile and it appears here. Find leads Saved drafts No draft 
+
+## 390 search: offline
+button says "Confirm profile and find leads"; The server could not be reached. Try again.; url /start?example=UK
+console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+
+## 390 search: slow 20s
+button says "Searching…"; (nothing is said); url /start?example=UK
+
+## 390 search: empty answer
+button says "Confirm profile and find leads"; The server could not be reached. Try again.; url /start?example=UK
+
+## 390 search: broken answer
+button says "Confirm profile and find leads"; The server could not be reached. Try again.; url /start?example=UK
+
+## 390 search: answer of the wrong shape
+button says "Confirm profile and find leads"; (nothing is said); url /start?example=UK
+
+## 390 search: refused 500
+button says "Confirm profile and find leads"; The server could not be reached. Try again.; url /start?example=UK
+console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+
+## 390 offline, then a link to another screen
+url chrome-error://chromewebdata/; no main
+console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED / Failed to fetch RSC payload for http://127.0.0.1:3201/workspace. Falling back to browser navigation. TypeError: Failed to fetch
+    at d (http://127.0
+
+## 390 storage full
+leads: "could not be saved" shown 1 times ; saved lists: Saved in this browser only. Anyone who can use this browser can see it. Saved profiles and lists Nothing is saved yet. Confirm a customer profile and it appears here. Find leads Saved drafts No draft 
+
+## 390 storage switched off
+leads: "could not be saved" shown 1 times ; saved lists: Saved in this browser only. Anyone who can use this browser can see it. This browser does not allow saving, so nothing is kept. Export your list before you close this page. Saved profiles and lists No
+
+## 390 saved state: not JSON
+saved lists says: Saved in this browser only. Anyone who can use this browser can see it. Saved profiles and lists Nothing is saved yet. Confirm a customer profile and it appears here. Find leads Saved drafts No draft  :: after a search the store starts {"version":1,"profiles":[{"id":"ca6e4e1f-508","name":"Food production +1 · Unite :: keys pipefinch.workspace.v1
+
+## 390 saved state: from a newer version
+saved lists says: Saved in this browser only. Anyone who can use this browser can see it. Saved profiles and lists Nothing is saved yet. Confirm a customer profile and it appears here. Find leads Saved drafts No draft  :: after a search the store starts {"version":1,"profiles":[{"id":"ca6e4e1f-508","name":"Food production +1 · Unite :: keys pipefinch.workspace.v1
+
+## 390 saved state: old shape
+saved lists says: Saved in this browser only. Anyone who can use this browser can see it. Saved profiles and lists Nothing is saved yet. Confirm a customer profile and it appears here. Find leads Saved drafts No draft  :: after a search the store starts {"version":1,"profiles":[{"id":"ca6e4e1f-508","name":"Food production +1 · Unite :: keys pipefinch.workspace.v1
+
+## 390 a description that is one long word
+leads sticks out 0px
+
+## 390 settings: a very long sign-off name and a webhook that is no address
+sign-off holds 60; That is not a web address. Paste the whole address, starting with https://. | Name saved in this browser.; over 0
+
+## 390 draft: offline
+1 of 1 leads | The server could not be reached. Try again. :: panel ends "is draft. Save it under Email sign-off in Settings and new drafts carry it. Open Settings Pipefinch never sends emails. In Germany and the EU, cold email to businesses can need prior consent — check before you send. Copy Saved in this browser. Report a wrong draft Add to outreach Report a wrong lead"
+console: Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+
+## 390 draft: empty answer
+1 of 1 leads | The server could not be reached. Try again. :: panel ends "is draft. Save it under Email sign-off in Settings and new drafts carry it. Open Settings Pipefinch never sends emails. In Germany and the EU, cold email to businesses can need prior consent — check before you send. Copy Saved in this browser. Report a wrong draft Add to outreach Report a wrong lead"
+
+## 390 draft: answer of the wrong shape
+1 of 1 leads :: panel ends "vance for an invented lead is shown without sending anything. Otherwise this sends the lead's details and your description and buyers to Pipefinch's server, and to the AI service named on the privacy page if AI is on and your code is right. What is sent? Drafting… Add to outreach Report a wrong lead"
+console: page error: Cannot read properties of undefined (reading 'message')
+
+## 390 draft: refused 500
+1 of 1 leads | The server could not be reached. Try again. :: panel ends "is draft. Save it under Email sign-off in Settings and new drafts carry it. Open Settings Pipefinch never sends emails. In Germany and the EU, cold email to businesses can need prior consent — check before you send. Copy Saved in this browser. Report a wrong draft Add to outreach Report a wrong lead"
+console: Failed to load resource: the server responded with a status of 500 (Internal Server Error)
+
+## 390 draft: slow 20s
+1 of 1 leads :: panel ends "vance for an invented lead is shown without sending anything. Otherwise this sends the lead's details and your description and buyers to Pipefinch's server, and to the AI service named on the privacy page if AI is on and your code is right. What is sent? Drafting… Add to outreach Report a wrong lead"
+
+## 390 page not found
+Page not found There is no page at this address. Go to Find leads, or back to the first page. Find leads First page
+console: Failed to load resource: the server responded with a status of 404 (Not Found)

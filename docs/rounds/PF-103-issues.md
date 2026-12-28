@@ -81,3 +81,37 @@ Pictures: `screenshots/pf-103/<person>-<width>/`. People: 1 agency founder, 2 pa
 | 64 | /api | No limit on the size of a request or the number of requests (beyond wrong codes and the daily caps of live calls); 3 MB is read before it is refused. | B | 3 | A bar of the night. | open |
 | 65 | Saved lists, slow phone | Largest content visible after 3.6 s (bar: 2.5 s). | B | 2 | Feels slow. | open |
 | 66 | Every page | One description for every page, and it says "invented demo data only", also on the import page. | B | 2 | Wrong in search results and shared links. | open |
+
+## Found by comparing with three other importers (PF-105, docs/COMPARED.md)
+
+| # | Where | Problem | Who | Bad | Why it matters | Status |
+| - | - | - | - | - | - | - |
+| 67 | Import | The file cannot be dragged onto the page. | B | 2 | Normal elsewhere. | open |
+| 68 | Import | Which file types and how large is not said before choosing. | B | 1 | A surprise only after trying. | open |
+| 69 | Import | No look at the first rows, and no way to leave a column out (with 21). | B | 2 | No check before trusting the result. | open |
+| 70 | Imported list | The same person twice is not pointed out. | B | 2 | The same person may be written to twice. | open |
+| 71 | Import | No sentence about being allowed to contact the people (with 38). | B | 2 | Normal at import elsewhere. | open |
+| 72 | Lists | No search by name. | B | 2 | 2,000 rows cannot be searched for one person. | open |
+| 73 | Import | No file of the rows that could not be used. | B | 1 | Fixing many rows means copying numbers off the screen. | open |
+
+## Found by trying to break it (PF-104)
+
+Attempts: `scripts/night-break.ts`, at 1280 and 390 wide. Pictures and what the screen said: `screenshots/pf-104/`. The build under test was made before the import repairs of PF-106.
+
+| # | Where | Problem | Who | Bad | Why it matters | Status |
+| - | - | - | - | - | - | - |
+| 74 | Find leads and lead panel, a server answer of the wrong shape | "Draft first email" shows "Drafting…" for ever and the page throws an error; "Confirm profile and find leads" goes back with nothing said. | B | 3 | The person presses and nothing happens, with no way out. | open |
+| 75 | Find leads, the leave-out list | Only the first 100 lines are used (and none over 100 characters), and nothing says so. A customer listed further down stays in the list. | B | 3 | The page promises "their leads are left out of every list". | open |
+| 76 | Search and draft, slow answer (20 s) | Only "Searching…" or "Drafting…": nothing says it is slow or what to do. | B | 2 | Looks hung. | open |
+| 77 | Any page, connection lost, phone | A link opens the browser's own error page. | B | 2 | The person is out of the app with no sentence from it. | open |
+| 78 | Find leads, reload | The typed description and the form are gone. | B | 2 | What the person typed is lost. | open |
+| 79 | Import, reload after ranking | The import page is empty and Leads shows the example list again; nothing says the ranked file is in Saved lists. | B | 2 | Looks as if the list is lost. | open |
+| 80 | Import, a picture or a PDF | "No column with a person's name": says the wrong thing about the file. | B | 2 | The person looks for a column in a picture. | open |
+| 81 | Import | Excel's "Unicode text", tab-separated files and a title above the column names are refused. | B | 3 | Ordinary files do not go in (with 16). | open |
+| 82 | Find leads, the description | Text over 2,000 characters is cut off without a word. | B | 2 | Part of what was pasted is gone unseen. | open |
+| 83 | Leads, double click | "Export CSV" downloads two files; "Add to outreach" ends with "Added to the outreach board: 0." | B | 2 | Looks as if nothing was added. | open |
+| 84 | Saved lists, storage full | Says "Nothing is saved yet", not that the browser refused to save. | B | 1 | The reason is only on the Leads page. | open |
+| 85 | Saved data from a newer version | It is written over without a word. No such version exists today. | B | 1 | Only matters after a version 2. | open |
+
+Held up: nothing entered (names the four fields), 30 MB (says the limit), empty file, damaged quote (says the row), odd text in names and titles (shown as text, nothing runs, nothing sticks out), back and forward, two tabs, offline or refused server answers ("could not be reached. Try again"), storage switched off, unreadable saved data, a long word, a page that does not exist.
+
