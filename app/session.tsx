@@ -1,10 +1,9 @@
 "use client";
 
 import { createContext, useCallback, useContext, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
-import type { SkippedRow } from "@/lib/csv/import";
+import type { Choice } from "@/lib/csv/import";
 import type { ExampleId } from "@/lib/demo/examples";
 import type { Icp } from "@/lib/icp/types";
-import type { Lead } from "@/lib/leads/types";
 import type { Ranking } from "@/lib/ranking/rank";
 import type { ListSlot, ListSource } from "@/lib/workspace/store";
 import type { BuilderDraft } from "./profile/ProfileBuilder";
@@ -17,7 +16,8 @@ import type { ResearchState } from "./results/ResearchPanel";
 // (What is saved in the browser on purpose, ranked lists and drafts, is the workspace: lib/workspace/store.ts.)
 
 export type Confirmed = { icp: Icp; description: string };
-export type Imported = { leads: Lead[]; skipped: SkippedRow[]; ignored: string[]; run: number; /** The file's name, for the name of its saved list. */ fileName: string };
+/** The file chosen on the import page: its text, held in memory only, and what the person said its columns are. */
+export type Imported = { text: string; choice: Choice; /** Changes with every new reading, so that nothing picked for one reading carries over. */ run: number; /** The file's name, for the name of its saved list. */ fileName: string };
 
 /** A ranked list as a screen shows it, wherever it came from. */
 export type OpenList = Ranking & {

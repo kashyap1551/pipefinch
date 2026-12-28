@@ -26,7 +26,7 @@ export const PRIVACY: { title: string; heading: string; intro: string; sections:
         "Leave out names and contact details of people from your description. Choosing an example sends nothing.",
         "'Find email' on a demo lead shows an invented result made in your browser, and nothing is sent for it.",
         "'Research this company' on a demo lead shows a saved example made in your browser, and nothing is sent for it.",
-        "A CSV file you load is read in your browser and is not uploaded. Asking for an email address or a draft for one of its leads sends that lead's details to Pipefinch's server.",
+        "A CSV file you load is read in your browser and is not uploaded. Without an access code, a draft for one of its leads is made in your browser and nothing is sent for it. Asking for an email address or company research for one of its leads, or for a draft with a code, sends that lead's details to Pipefinch's server.",
       ],
     },
     {

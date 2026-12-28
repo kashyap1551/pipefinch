@@ -43,11 +43,11 @@ The table lives in `lib/ranking/titleRules.ts`; the copy here is checked by a te
 | 1 | sales_engineering | sales engineer, sales engineering, presales, pre sales, vertriebsingenieur, vertriebsingenieurin |
 | 2 | sales | sales, sdr, bdr, business development representative, revenue operations, vertrieb, vertriebsleiter, vertriebsleiterin, vertriebsmitarbeiter, vertriebsmitarbeiterin, verkauf, verkaufsleiter, verkaufsleiterin |
 | 3 | marketing | marketing, marketingleiter, marketingleiterin, cmo, demand generation |
-| 4 | human_resources | human resources, hr, talent acquisition, recruiter, recruiterin, personalleiter, personalleiterin, personalreferent, personalreferentin, personalwesen |
+| 4 | human_resources | human resources, hr, talent acquisition, recruiter, recruiterin, personalleiter, personalleiterin, personalreferent, personalreferentin, personalwesen, leiter personal, leiterin personal, leitung personal, personalleitung, people culture |
 | 5 | engineering | engineering, software engineer, software developer, softwareentwickler, softwareentwicklerin, cto, chief technology officer, head of it, it leiter, it leiterin, leiter it, leiterin it |
 | 6 | finance | finance, cfo, chief financial officer, controller, controlling, finanzen, buchhaltung |
 | 7 | product | product manager, product managerin, product owner, head of product, produktmanager, produktmanagerin |
-| 8 | operations | operations, ops, opérations, operaciones, operazioni, coo, chief operating officer |
+| 8 | operations | operations, ops, opérations, operaciones, operazioni, coo, chief operating officer, produktionsleiter, produktionsleiterin, produktionsleitung, leiter produktion, leiterin produktion, fertigungsleiter, fertigungsleiterin, leiter fertigung, werksleiter, werksleiterin, werkleiter, werkleiterin, werksleitung, betriebsleiter, betriebsleiterin, betriebsleitung, technischer leiter, technische leiterin, technische leitung, leiter technik, leiterin technik, field service |
 | 9 | legal | legal, general counsel, rechtsabteilung, justiziar, justiziarin |
 | 10 | support | customer support, technical support, customer service, kundendienst |
 
@@ -60,7 +60,7 @@ The table lives in `lib/ranking/titleRules.ts`; the copy here is checked by a te
 | 5 | owner | owner, founder, cofounder, inhaber, inhaberin, gründer, gründerin, mitgründer, mitgründerin |
 | 6 | vp | vp, svp, evp, vice president, vizepräsident, vizepräsidentin |
 | 7 | cxo | ceo, cfo, cto, coo, cmo, cro, cso, cio, chief executive officer, chief financial officer, chief technology officer, chief operating officer, chief marketing officer, chief revenue officer, chief sales officer, chief information officer, chief commercial officer, managing director, geschäftsführer, geschäftsführerin, vorstand, vorständin, pdg, vd |
-| 8 | director | director, direktor, direktorin, directeur, directrice, directora, direttore, direttrice, direktör, head of, leiter, leiterin, vertriebsleiter, vertriebsleiterin, verkaufsleiter, verkaufsleiterin, marketingleiter, marketingleiterin, personalleiter, personalleiterin, abteilungsleiter, abteilungsleiterin, bereichsleiter, bereichsleiterin |
+| 8 | director | director, direktor, direktorin, directeur, directrice, directora, direttore, direttrice, direktör, head of, leiter, leiterin, vertriebsleiter, vertriebsleiterin, verkaufsleiter, verkaufsleiterin, marketingleiter, marketingleiterin, personalleiter, personalleiterin, abteilungsleiter, abteilungsleiterin, bereichsleiter, bereichsleiterin, produktionsleiter, produktionsleiterin, produktionsleitung, fertigungsleiter, fertigungsleiterin, werksleiter, werksleiterin, werkleiter, werkleiterin, werksleitung, betriebsleiter, betriebsleiterin, betriebsleitung, technische leitung, personalleitung |
 | 9 | entry | junior |
 | 10 | manager | manager, managerin, responsable, responsabile, team lead, teamlead, teamleiter, teamleiterin, gruppenleiter, gruppenleiterin |
 | 11 | senior | senior |

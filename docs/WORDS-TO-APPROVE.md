@@ -29,6 +29,33 @@ A new sentence lands here as **DRAFT**, with where it shows and the round that a
 | Email status | the plain name of the record's field `email.status` (lead's panel, a draft's facts, "Show the record") | PF-97 |
 | Email source | the plain name of the record's field `email.source` (lead's panel, a draft's facts, "Show the record") | PF-97 |
 | Where the record comes from | the plain name of the record's field `source` (lead's panel, a draft's facts, "Show the record") | PF-97 |
+| Your file is read in this browser and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists, so anyone using this browser can see them. Without an access code, a draft for one of them is made in this browser and nothing is sent for it. | app/wording.ts, UI.importNote | PF-106 |
+| Needed: a name (Full Name, or First Name and Last Name) and a Company. German names such as Vorname, Nachname, Firma, Funktion, Branche and Mitarbeiter are read too. | app/wording.ts, UI.importColumnsNeeded | PF-106 |
+| A plain Country, Land or City column is not read by itself: in most files it says where the person lives. For a country column the page asks you. | app/wording.ts, UI.importColumnsCountry | PF-106 |
+| Drop your file here, or choose it. | app/wording.ts, UI.importDrop | PF-106 |
+| CSV, up to 2 MB. From Excel: File, Save as, CSV UTF-8. | app/wording.ts, UI.importFormats | PF-106 |
+| File read: {name} | app/wording.ts, UI.importChosen | PF-106 |
+| This is an Excel workbook, not a CSV file. In Excel choose File, Save as, CSV UTF-8, then choose that file here. | app/wording.ts, UI.importExcel | PF-106 |
+| This is not a CSV file. Export your list as CSV, then choose that file. | app/wording.ts, UI.importNotCsv | PF-106 |
+| Your columns, and what each is read as | app/wording.ts, UI.importColumnsYours | PF-106 |
+| Not in my file | app/wording.ts, UI.importNotInFile | PF-106 |
+| {column} (for example: {value}) | app/wording.ts, UI.importExample | PF-106 |
+| Is the column “{column}” the country where the company is? It is not read until you say so. | app/wording.ts, UI.importAsk | PF-106 |
+| Yes, the company's country | app/wording.ts, UI.importAskYes | PF-106 |
+| No, leave it out | app/wording.ts, UI.importAskNo | PF-106 |
+| Read as | app/wording.ts, UI.importReadAs | PF-106 |
+| “{from}” as {to} ({count}) | app/wording.ts, UI.importReadAsOne | PF-106 |
+| Could not be judged, so these count as not stated | app/wording.ts, UI.importNotRead | PF-106 |
+| {field} “{from}” ({count}) | app/wording.ts, UI.importNotReadOne | PF-106 |
+| {count} people appear more than once (for example rows {rows}). All rows are kept: check before you write twice. | app/wording.ts, UI.importRepeats | PF-106 |
+| Show the skipped rows | app/wording.ts, UI.importSkippedShow | PF-106 |
+| Confirm profile and rank my list | app/wording.ts, UI.confirmForList | PF-106 |
+| Before you write to anyone on your list, check that you may. In Germany cold email can need prior consent. | app/wording.ts, UI.importConsent | PF-106 |
+| Full name | app/wording.ts, UI.fieldFullName | PF-106 |
+| Company country | app/wording.ts, UI.fieldCountry | PF-106 |
+| No column with a person's name was found. Choose it under “Your columns”, or add a Full Name column to the file. | lib/csv/messages.ts, IMPORT_MESSAGES.no_name_column | PF-106 |
+| No column with a company name was found. Choose it under “Your columns”, or add a Company column to the file. | lib/csv/messages.ts, IMPORT_MESSAGES.no_company_column | PF-106 |
+| A CSV file you load is read in your browser and is not uploaded. Without an access code, a draft for one of its leads is made in your browser and nothing is sent for it. Asking for an email address or company research for one of its leads, or for a draft with a code, sends that lead's details to Pipefinch's server. | app/privacy/text.ts, the public demo (replaces the CSV line) | PF-106 |
 
 ## Heard only by a screen reader
 

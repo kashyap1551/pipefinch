@@ -21,11 +21,20 @@ export const ROLE_RULES: readonly RoleRule[] = [
     ],
   },
   { role: "marketing", phrases: ["marketing", "marketingleiter", "marketingleiterin", "cmo", "demand generation"] },
-  { role: "human_resources", phrases: ["human resources", "hr", "talent acquisition", "recruiter", "recruiterin", "personalleiter", "personalleiterin", "personalreferent", "personalreferentin", "personalwesen"] },
+  { role: "human_resources", phrases: ["human resources", "hr", "talent acquisition", "recruiter", "recruiterin", "personalleiter", "personalleiterin", "personalreferent", "personalreferentin", "personalwesen", "leiter personal", "leiterin personal", "leitung personal", "personalleitung", "people culture"] },
   { role: "engineering", phrases: ["engineering", "software engineer", "software developer", "softwareentwickler", "softwareentwicklerin", "cto", "chief technology officer", "head of it", "it leiter", "it leiterin", "leiter it", "leiterin it"] },
   { role: "finance", phrases: ["finance", "cfo", "chief financial officer", "controller", "controlling", "finanzen", "buchhaltung"] },
   { role: "product", phrases: ["product manager", "product managerin", "product owner", "head of product", "produktmanager", "produktmanagerin"] },
-  { role: "operations", phrases: ["operations", "ops", "opérations", "operaciones", "operazioni", "coo", "chief operating officer"] },
+  {
+    role: "operations",
+    phrases: [
+      "operations", "ops", "opérations", "operaciones", "operazioni", "coo", "chief operating officer",
+      // PF-106, DRAFT: production, plant and technical heads as German files write them, and field service.
+      "produktionsleiter", "produktionsleiterin", "produktionsleitung", "leiter produktion", "leiterin produktion", "fertigungsleiter", "fertigungsleiterin", "leiter fertigung",
+      "werksleiter", "werksleiterin", "werkleiter", "werkleiterin", "werksleitung", "betriebsleiter", "betriebsleiterin", "betriebsleitung",
+      "technischer leiter", "technische leiterin", "technische leitung", "leiter technik", "leiterin technik", "field service",
+    ],
+  },
   { role: "legal", phrases: ["legal", "general counsel", "rechtsabteilung", "justiziar", "justiziarin"] },
   { role: "support", phrases: ["customer support", "technical support", "customer service", "kundendienst"] },
 ];
@@ -53,6 +62,9 @@ export const LEVEL_RULES: readonly LevelRule[] = [
       "director", "direktor", "direktorin", "directeur", "directrice", "directora", "direttore", "direttrice", "direktör", "head of", "leiter", "leiterin",
       "vertriebsleiter", "vertriebsleiterin", "verkaufsleiter", "verkaufsleiterin", "marketingleiter", "marketingleiterin",
       "personalleiter", "personalleiterin", "abteilungsleiter", "abteilungsleiterin", "bereichsleiter", "bereichsleiterin",
+      // PF-106, DRAFT.
+      "produktionsleiter", "produktionsleiterin", "produktionsleitung", "fertigungsleiter", "fertigungsleiterin", "werksleiter", "werksleiterin", "werkleiter", "werkleiterin",
+      "werksleitung", "betriebsleiter", "betriebsleiterin", "betriebsleitung", "technische leitung", "personalleitung",
     ],
   },
   { levels: ["entry"], phrases: ["junior"] },

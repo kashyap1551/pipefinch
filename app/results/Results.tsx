@@ -9,11 +9,12 @@ import { draftOnPress, type PreparedDraft } from "@/lib/demo/prepared";
 import { demoResearch } from "@/lib/demo/research";
 import { leadForResearch } from "@/lib/research/request";
 import type { Research } from "@/lib/research/types";
-import { draftRequestBody } from "@/lib/email/draftRequest";
+import { draftRequestBody, leadForDraft } from "@/lib/email/draftRequest";
 import { pickReason } from "@/lib/email/draftReason";
 import { readSignature, signDraft } from "@/lib/email/signature";
 import type { Language } from "@/lib/email/draftTypes";
 import type { DraftAnswer } from "@/lib/email/draftView";
+import { templateDraft } from "@/lib/email/template";
 import { emailLookupFor } from "@/lib/email/lookup";
 import type { LeadEmail } from "@/lib/leads/types";
 import { PROVIDER_MESSAGES } from "@/lib/providers/messages";
@@ -26,6 +27,7 @@ import { downloadCsv } from "../download";
 import { exportFileName, exportSaid } from "./exportSaid";
 import { Drawer } from "../Drawer";
 import { fill } from "../fill";
+import { useFlags } from "../flags";
 import { Icon } from "../icons";
 import { LeadCard } from "../LeadCard";
 import { post } from "../post";
@@ -69,6 +71,7 @@ const NONE_PREPARED: readonly PreparedDraft[] = [];
 
 export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: Props) {
   const { accessCode, workOf, changeWork } = useSession();
+  const { aiOn } = useFlags();
   const saved = useWorkspace();
   const { key, ranked, excluded, icp, description, keepAs, slot } = list;
   const profileId = slot?.id ?? profileIdOf(icp, description);
@@ -136,7 +139,11 @@ export function Results({ list, title, intro, note, prepared = NONE_PREPARED }: 
     // PF-97: the first reason the research found for this company goes into the draft. An invented company's research is saved with the
     // app and made here for nothing; a real company's only when the seller has pressed "Research this company". With none, the draft is made as before.
     const reason = pickReason((researches[id]?.research ?? (await demoResearch(lead, description)))?.signals);
-    const ask = () => post<DraftAnswer>("/api/draft", draftRequestBody(lead, icp, description, language, new Date(), reason), accessCode);
+    // PF-106: a person from the user's own file is real. Without an access code the server could only answer with the code's template,
+    // so it is made here and nothing about them is sent.
+    const ask = lead.source === "csv" && !accessCode.trim()
+      ? () => Promise.resolve<DraftAnswer>({ ok: true, source: "template", why: aiOn ? "no_access" : "ai_off", draft: templateDraft(leadForDraft(lead), language, undefined, reason ?? undefined) })
+      : () => post<DraftAnswer>("/api/draft", draftRequestBody(lead, icp, description, language, new Date(), reason), accessCode);
     const answered = await draftOnPress({ lead, language, sellerDescription: description, prepared, reason }, ask);
     const { afterError } = answered;
     // The user's sign-off name goes on after the answer, in this browser (PF-36); it was never part of the request.

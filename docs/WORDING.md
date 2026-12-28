@@ -293,7 +293,7 @@ Since PF-55 ("Signal") the home page also shows sentences listed elsewhere, word
 | APPROVED (2026-12-05) | The public demo (reworded, PF-18) | Some buttons send what you typed to Pipefinch's own server, which answers and does not store it: your business description when you ask for a profile, the confirmed profile when you rank leads, and one lead's details with your profile and description when you ask for an email draft that was not prepared in advance for an invented lead. |
 | APPROVED (2026-12-04) | The public demo (new, PF-8) | Leave out names and contact details of people from your description. Choosing an example sends nothing. |
 | APPROVED (2026-12-04) | The public demo (new, PF-8) | 'Find email' on a demo lead shows an invented result made in your browser, and nothing is sent for it. |
-| APPROVED (2026-12-04) | The public demo | A CSV file you load is read in your browser and is not uploaded. Asking for an email address or a draft for one of its leads sends that lead's details to Pipefinch's server. |
+| REPLACED (PF-106: new wording, see the PF-106 section) · was APPROVED (2026-12-04) | The public demo | A CSV file you load is read in your browser and is not uploaded. Asking for an email address or a draft for one of its leads sends that lead's details to Pipefinch's server. |
 | REPLACED (PF-40, B6) | section heading, before | Owner mode, with live features |
 | APPROVED (2026-12-07, the owner; PF-40 round file, B6) | section heading | With an access code: live features |
 | REPLACED (PF-40, B6) | Owner mode, before | Live features work only where they are switched on and only with the owner's access code. They are meant for the owner's own computer. |
@@ -1317,3 +1317,41 @@ The two lines about the access code and about being built are the ones the revie
 | APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-101) | PROFILE_MESSAGES.access | Suggesting a profile from your own text needs the access code. Try one of the examples. Needs an access code. Ask for one at contact@chinmaykashyap.com. |
 | APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-101) | README.md, "Researching a real company is a live feature." (the sentence before the access-code line, in "How the demo and a real run differ") | Researching a real company is a live feature. |
 | APPROVED (2026-12-17, by the reviewer, an AI model, at the owner's request; not the owner's approval; PF-101) | README.md, "Status and limits", the sentence before the access-code line | The demo needs no sign-up and ranks invented people and companies. Real search, email lookup, company research and AI drafts are live features. I give the code to people I choose. |
+
+## PF-106: your own list (app/import, lib/csv)
+
+**DRAFT until the reviewer or the owner approves it.** A sentence that replaces an older one says so in the older row.
+
+| Status | Where | Sentence |
+| - | - | - |
+| DRAFT (PF-106) | app/wording.ts, UI.importNote | Your file is read in this browser and is not uploaded. Once ranked, its leads are saved in this browser until you delete them in Saved lists, so anyone using this browser can see them. Without an access code, a draft for one of them is made in this browser and nothing is sent for it. |
+| DRAFT (PF-106) | app/wording.ts, UI.importColumnsNeeded | Needed: a name (Full Name, or First Name and Last Name) and a Company. German names such as Vorname, Nachname, Firma, Funktion, Branche and Mitarbeiter are read too. |
+| DRAFT (PF-106) | app/wording.ts, UI.importColumnsCountry | A plain Country, Land or City column is not read by itself: in most files it says where the person lives. For a country column the page asks you. |
+| DRAFT (PF-106) | app/wording.ts, UI.importDrop | Drop your file here, or choose it. |
+| DRAFT (PF-106) | app/wording.ts, UI.importFormats | CSV, up to 2 MB. From Excel: File, Save as, CSV UTF-8. |
+| DRAFT (PF-106) | app/wording.ts, UI.importChosen | File read: {name} |
+| DRAFT (PF-106) | app/wording.ts, UI.importExcel | This is an Excel workbook, not a CSV file. In Excel choose File, Save as, CSV UTF-8, then choose that file here. |
+| DRAFT (PF-106) | app/wording.ts, UI.importNotCsv | This is not a CSV file. Export your list as CSV, then choose that file. |
+| DRAFT (PF-106) | app/wording.ts, UI.importColumnsYours | Your columns, and what each is read as |
+| DRAFT (PF-106) | app/wording.ts, UI.importNotInFile | Not in my file |
+| DRAFT (PF-106) | app/wording.ts, UI.importExample | {column} (for example: {value}) |
+| DRAFT (PF-106) | app/wording.ts, UI.importAsk | Is the column “{column}” the country where the company is? It is not read until you say so. |
+| DRAFT (PF-106) | app/wording.ts, UI.importAskYes | Yes, the company's country |
+| DRAFT (PF-106) | app/wording.ts, UI.importAskNo | No, leave it out |
+| DRAFT (PF-106) | app/wording.ts, UI.importReadAs | Read as |
+| DRAFT (PF-106) | app/wording.ts, UI.importReadAsOne | “{from}” as {to} ({count}) |
+| DRAFT (PF-106) | app/wording.ts, UI.importNotRead | Could not be judged, so these count as not stated |
+| DRAFT (PF-106) | app/wording.ts, UI.importNotReadOne | {field} “{from}” ({count}) |
+| DRAFT (PF-106) | app/wording.ts, UI.importRepeats | {count} people appear more than once (for example rows {rows}). All rows are kept: check before you write twice. |
+| DRAFT (PF-106) | app/wording.ts, UI.importSkippedShow | Show the skipped rows |
+| DRAFT (PF-106) | app/wording.ts, UI.confirmForList | Confirm profile and rank my list |
+| DRAFT (PF-106) | app/wording.ts, UI.importConsent | Before you write to anyone on your list, check that you may. In Germany cold email can need prior consent. |
+| DRAFT (PF-106) | app/wording.ts, UI.fieldFullName | Full name |
+| DRAFT (PF-106) | app/wording.ts, UI.fieldCountry | Company country |
+| DRAFT (PF-106) | lib/csv/messages.ts, IMPORT_MESSAGES.no_name_column | No column with a person's name was found. Choose it under “Your columns”, or add a Full Name column to the file. |
+| DRAFT (PF-106) | lib/csv/messages.ts, IMPORT_MESSAGES.no_company_column | No column with a company name was found. Choose it under “Your columns”, or add a Company column to the file. |
+| DRAFT (PF-106) | app/privacy/text.ts, the public demo (replaces the CSV line) | A CSV file you load is read in your browser and is not uploaded. Without an access code, a draft for one of its leads is made in your browser and nothing is sent for it. Asking for an email address or company research for one of its leads, or for a draft with a code, sends that lead's details to Pipefinch's server. |
+| DRAFT (PF-106) | lib/csv/words.ts, GERMAN_INDUSTRIES: a German industry word in a file, and the value it is read as | lebensmittel = food production, lebensmittelindustrie = food production, lebensmittelherstellung = food production, süßwaren = food production, backwaren = food production, feinkost = food production, getränke = food & beverages, getränkeindustrie = food & beverages, molkerei = dairy, milchwirtschaft = dairy, kosmetik = cosmetics, logistik = logistics and supply chain, spedition = logistics and supply chain, gesundheitswesen = hospital & health care, pflege = hospital & health care, maschinenbau = machinery, bauwesen = construction, baugewerbe = construction, softwareentwicklung = computer software, großhandel = wholesale, einzelhandel = retail, automobilindustrie = automotive, chemie = chemicals, chemieindustrie = chemicals, pharmaindustrie = pharmaceuticals, versicherung = insurance, versicherungen = insurance, energieversorgung = utilities, bildung = education management, gastronomie = restaurants, immobilien = real estate, werbung = marketing and advertising, landwirtschaft = farming, verpackung = packaging and containers, kunststoff = plastics, elektrotechnik = electrical/electronic manufacturing, medizintechnik = medical devices, unternehmensberatung = management consulting, telekommunikation = telecommunications, textil = textiles, möbel = furniture |
+| DRAFT (PF-106) | lib/csv/words.ts, COUNTRY_CODES | de = germany, at = austria, ch = switzerland, gb = united kingdom, ie = ireland, nl = netherlands, fr = france |
+| DRAFT (PF-106) | lib/ranking/titleRules.ts (docs/RANKING.md): German production, plant and technical heads read as operations (director where the word means head), and field service | produktionsleiter, produktionsleitung, leiter produktion, fertigungsleiter, leiter fertigung, werksleiter, werkleiter, werksleitung, betriebsleiter, betriebsleitung, technischer leiter, technische leitung, leiter technik, field service (and the female forms) |
+| DRAFT (PF-106) | lib/ranking/titleRules.ts (docs/RANKING.md): read as human resources | leiter personal, leiterin personal, leitung personal, personalleitung, "People & Culture" |

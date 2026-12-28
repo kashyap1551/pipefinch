@@ -61,10 +61,12 @@ const exampleShown = ({ id, proposal }: Example): Shown => ({ source: "example",
  * Without AI on the server (the public demo) nothing can suggest a profile, so the page does not offer to: it leads with the
  * examples, then filling the form in, then ranking one's own CSV list.
  */
-export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
+export function ProfileBuilder({ startWith, forList }: { startWith?: ExampleId; forList?: boolean }) {
   const { aiOn } = useFlags();
   const router = useRouter();
-  const { accessCode, confirmed, setConfirmed, setList, builder, setBuilder, say } = useSession();
+  const { accessCode, confirmed, setConfirmed, imported, setList, builder, setBuilder, say } = useSession();
+  // PF-106: the person came from their own file, and it is still held: confirming goes back to it.
+  const ownList = Boolean(forList && imported);
   const start = EXAMPLES.find((e) => e.id === startWith);
   const left = start ? null : builder;
   const [description, setDescription] = useState(start?.description ?? left?.description ?? confirmed?.description ?? "");
@@ -156,15 +158,34 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
     setShown((s) => s && { ...s, form: { ...s.form, ...part } });
   }
 
-  async function confirm() {
-    if (!shown) return;
+  /** The profile as confirmed, or null with the page saying what is still wrong. */
+  function readConfirmed() {
+    if (!shown) return null;
     clearSearch();
-    if (!websiteOk) return setSearchProblem({ kind: "bad_request", message: UI.websiteBad });
+    if (!websiteOk) {
+      setSearchProblem({ kind: "bad_request", message: UI.websiteBad });
+      return null;
+    }
     const read = formToIcp(shown.form);
-    if (!read.ok) return setMissing(read.missing);
+    if (!read.ok) {
+      setMissing(read.missing);
+      return null;
+    }
     // PF-83: the company's own words go into the confirmed profile, so a saved list keeps them with the rest.
     const icp = withOwnCompany(read.icp, company);
     setConfirmed({ icp, description });
+    return icp;
+  }
+
+  /** PF-106: nothing is searched and nothing is sent; the file's leads are ranked on the import page. */
+  function confirmForList() {
+    if (!readConfirmed()) return;
+    router.push("/import");
+  }
+
+  async function confirm() {
+    const icp = readConfirmed();
+    if (!icp || !shown) return;
     const ticket = ++current.current;
     backToConfirm();
     say("");
@@ -400,7 +421,12 @@ export function ProfileBuilder({ startWith }: { startWith?: ExampleId }) {
       {shown && (
         <div className="card sticky-foot sticky bottom-0 z-10 mt-3 shadow-lg">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <button ref={confirmButton} type="button" aria-describedby="confirm-note" disabled={busy === "search"} className="btn-primary" onClick={() => void confirm()}>
+            {ownList && (
+              <button type="button" className="btn-primary" onClick={confirmForList}>
+                {UI.confirmForList}
+              </button>
+            )}
+            <button ref={confirmButton} type="button" aria-describedby="confirm-note" disabled={busy === "search"} className={ownList ? "btn" : "btn-primary"} onClick={() => void confirm()}>
               {busy === "search" ? UI.confirming : UI.confirm}
             </button>
             {accessCode.trim() && (

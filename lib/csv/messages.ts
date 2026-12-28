@@ -2,8 +2,8 @@
 
 export const IMPORT_MESSAGES = {
   empty_file: "The file is empty. Choose a file with a header row and one lead per row.",
-  no_name_column: "The file has no column with a person's name. Add a Full Name column, or First Name and Last Name, then choose the file again.",
-  no_company_column: "The file has no column with a company name. Add a Company column, then choose the file again.",
+  no_name_column: "No column with a person's name was found. Choose it under “Your columns”, or add a Full Name column to the file.",
+  no_company_column: "No column with a company name was found. Choose it under “Your columns”, or add a Company column to the file.",
   no_name: "No name in this row.",
   no_company: "No company name in this row.",
   too_many_cells: "This row has more cells than the header row.",

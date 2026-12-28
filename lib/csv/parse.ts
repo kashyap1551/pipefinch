@@ -1,7 +1,7 @@
 // A CSV reader after RFC 4180: quoted cells may hold the delimiter, line breaks and doubled quotes. Also takes a byte order mark,
-// plain \n line endings, and the semicolon that German Excel writes.
+// plain \n line endings, the semicolon that German Excel writes, and the tabs of its "Unicode text".
 
-export type Delimiter = "," | ";";
+export type Delimiter = "," | ";" | "\t";
 
 export type CsvRecord = {
   cells: string[];
@@ -11,24 +11,27 @@ export type CsvRecord = {
 
 export type Csv = { delimiter: Delimiter; records: CsvRecord[] };
 
-/** Whichever of the two occurs more often in the header row, outside quotes. A comma unless the semicolon wins. */
+/** Whichever occurs more often in the first row, outside quotes. A comma unless a semicolon or a tab wins. */
 function detectDelimiter(text: string): Delimiter {
   let quoted = false;
   let commas = 0;
   let semicolons = 0;
+  let tabs = 0;
   for (const char of text) {
     if (char === '"') quoted = !quoted;
     else if (quoted) continue;
     else if (char === ",") commas++;
     else if (char === ";") semicolons++;
+    else if (char === "\t") tabs++;
     else if (char === "\n" || char === "\r") break;
   }
+  if (tabs > commas && tabs > semicolons) return "\t";
   return semicolons > commas ? ";" : ",";
 }
 
-export function parseCsv(input: string): Csv {
+export function parseCsv(input: string, as?: Delimiter): Csv {
   const text = input.replace(/^﻿/, "");
-  const delimiter = detectDelimiter(text);
+  const delimiter = as ?? detectDelimiter(text);
   const records: CsvRecord[] = [];
 
   let cells: string[] = [];
