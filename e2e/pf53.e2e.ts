@@ -76,6 +76,18 @@ async function startsHigh(page: Page, table: string, info: TestInfo, what: strin
   }
 }
 
+// PF-106 gave each row a line that says what it misses. GitHub's Linux wraps one of them where a Mac does not, which pushed the
+// fifth lead to 810px there. This wraps one on any machine.
+test("the fifth lead is on the first screen even when one row's line about the fit takes two lines", async ({ page }, info) => {
+  test.skip(onPhone(info), "a phone cuts that line short instead");
+  await stubLiveSearch(page);
+  await liveSearch(page, "US");
+  const why = rowsOf(page, UI.liveListName).first().locator('[data-line="why"]').filter({ visible: true });
+  await why.evaluate((el) => Object.assign(el.style, { width: "auto", minWidth: "0" }));
+  await twoLines(why);
+  await startsHigh(page, UI.liveListName, info, "US, one row on two lines");
+});
+
 for (const theme of ["light", "dark"] as const) {
   test(`${theme}: after a search the leads are on the first screen, with every line the search adds`, async ({ page, baseURL }, info) => {
     await page.emulateMedia({ colorScheme: theme });

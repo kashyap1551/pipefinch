@@ -638,6 +638,14 @@
     padding-block: 0.125rem;
   }
 
+  /* A lead's row says what it misses (PF-106), and where text is drawn wider that line takes a second line. 2px less above and below
+     each row keeps five leads on the first screen of a computer even then (e2e/pf53.e2e.ts). */
+  @media (width >= 40rem) {
+    .table-inset .data-table td {
+      padding-block: 0.4375rem;
+    }
+  }
+
   @media (width < 40rem) {
     .table-inset {
       margin: 0 0.25rem 0.25rem;
